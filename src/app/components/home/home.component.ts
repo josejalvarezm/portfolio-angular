@@ -2,6 +2,27 @@
 import { CommonModule } from '@angular/common';
 import { ClarityModule, ClrIconModule } from '@clr/angular';
 import { RouterModule } from '@angular/router';
+import {
+  ClarityIcons,
+  userIcon,
+  codeIcon,
+  briefcaseIcon,
+  envelopeIcon,
+  searchIcon,
+  organizationIcon,
+  talkBubblesIcon
+} from '@cds/core/icon';
+
+// Register the icons
+ClarityIcons.addIcons(
+  userIcon,
+  codeIcon,
+  briefcaseIcon,
+  envelopeIcon,
+  searchIcon,
+  organizationIcon,
+  talkBubblesIcon
+);
 
 @Component({
   selector: 'app-home',

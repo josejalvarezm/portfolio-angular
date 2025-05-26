@@ -147,6 +147,16 @@ clr-accordion-content {
       }
     }
 
+    .card-media-block {
+      padding: 1rem;
+
+      .card-media {
+        cds-icon {
+          color: var(--clr-color-action-600);
+        }
+      }
+    }
+
     .card-title {
       font-size: 1.25rem;
       color: var(--clr-color-neutral-900);
@@ -166,4 +176,3 @@ section {
     color: var(--clr-color-neutral-900);
   }
 }
-
