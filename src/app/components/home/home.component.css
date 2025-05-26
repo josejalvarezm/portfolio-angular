@@ -75,3 +75,95 @@
     margin-bottom: 0.5rem;
   }
 }
+
+clr-accordion-content {
+  .content-area {
+    padding: 0.75rem 1.5rem;
+  }
+
+  ul.list {
+    padding-left: 1.5rem;
+    margin-top: 0.5rem;
+
+    li {
+      margin-bottom: 0.5rem;
+    }
+  }
+}
+
+.hero {
+  padding: 1rem 0;
+  background-color: #e1f1f6; /* Clarity's very light blue */
+  color: #333333;
+  text-align: center;
+  margin: 0;
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: -0.05rem; // Negative margin to remove any small gap at the top
+
+.hero-content {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+  .hero-title {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    font-weight: 600;
+  }
+
+  .hero-subtitle {
+    font-size: 1.25rem;
+    margin-bottom: 2rem;
+    font-weight: 300;
+  }
+
+  .hero-actions {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+  }
+}
+
+.features-section {
+  .card {
+    height: 100%;
+    border: 1px solid var(--clr-color-neutral-200);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+    &:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .card-img {
+      display: flex;
+      justify-content: center;
+      padding: 1.5rem 0;
+
+      clr-icon {
+        color: var(--clr-color-action-600);
+      }
+    }
+
+    .card-title {
+      font-size: 1.25rem;
+      color: var(--clr-color-neutral-900);
+      margin-bottom: 0.5rem;
+    }
+  }
+}
+
+section {
+  padding: 1rem 1 rem 0rem 1rem;
+  margin-bottom: 3rem;
+
+  .section-title {
+    text-align: center;
+    margin-bottom: 2rem;
+    font-size: 1.8rem;
+    color: var(--clr-color-neutral-900);
+  }
+}
+
