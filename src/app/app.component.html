@@ -1,63 +1,34 @@
-﻿<clr-main-container>
-  <!-- Header -->
+﻿
+<div class="main-container">
   <header class="header header-6">
     <div class="branding">
-      <a href="javascript://" class="nav-link">
-        <clr-icon shape="vm-bug"></clr-icon>
-        <span class="title">{{ title }}</span>
+      <a href="javascript:void(0)">
+        <cds-icon shape="user"></cds-icon>
+        <span class="title">Jose Alvarez CV</span>
       </a>
     </div>
-    <div class="header-nav">
-      <a href="javascript://" class="nav-link nav-text">Home</a>
-      <a href="javascript://" class="nav-link nav-text">About</a>
-      <a href="javascript://" class="nav-link nav-text">Contact</a>
-    </div>
-    <div class="header-actions">
-      <a href="javascript://" class="nav-link nav-icon" aria-label="settings">
-        <clr-icon shape="cog"></clr-icon>
-      </a>
-    </div>
+    <form class="search">
+      <label for="search-input-sidenav-ng">
+        <input id="search-input-sidenav-ng" type="text" placeholder="Search for keywords..." />
+      </label>
+    </form>
+<!--    <div class="settings">-->
+<!--      <a href="javascript://" class="nav-link nav-icon">-->
+<!--        <cds-icon shape="cog"></cds-icon>-->
+<!--      </a>-->
+<!--    </div>-->
   </header>
-
-  <!-- Content Area with Vertical Navigation -->
   <div class="content-container">
-    <!-- Vertical Navigation -->
-    <nav class="sidenav">
-      <section class="sidenav-content">
-        <a href="javascript://" class="nav-link active">
-          <clr-icon shape="home"></clr-icon> Dashboard
-        </a>
-        <a href="javascript://" class="nav-link">
-          <clr-icon shape="user"></clr-icon> Profile
-        </a>
-        <section class="nav-group collapsible">
-          <input id="tabexample1" type="checkbox">
-          <label for="tabexample1">Projects</label>
-          <ul class="nav-list">
-            <li><a class="nav-link">Project 1</a></li>
-            <li><a class="nav-link">Project 2</a></li>
-            <li><a class="nav-link">Project 3</a></li>
-          </ul>
-        </section>
-        <section class="nav-group collapsible">
-          <input id="tabexample2" type="checkbox">
-          <label for="tabexample2">Resources</label>
-          <ul class="nav-list">
-            <li><a class="nav-link">Resource 1</a></li>
-            <li><a class="nav-link">Resource 2</a></li>
-            <li><a class="nav-link">Resource 3</a></li>
-          </ul>
-        </section>
-      </section>
-    </nav>
-
-    <!-- Main Content Area -->
     <div class="content-area">
-      <h1>Welcome to {{ title }}</h1>
-      <p>This is a basic Clarity Design System layout with a header, vertical navigation, and content area.</p>
-
-      <!-- Router Outlet for Child Components -->
-      <router-outlet></router-outlet>
+      <p>...</p>
     </div>
+    <clr-vertical-nav>
+      <a clrVerticalNavLink>Link 1</a>
+      <a clrVerticalNavLink>Link 2</a>
+      <a clrVerticalNavLink class="active">Link 3</a>
+      <a clrVerticalNavLink>Link 4</a>
+      <a clrVerticalNavLink>Link 5</a>
+      <a clrVerticalNavLink>Link 6</a>
+    </clr-vertical-nav>
   </div>
-</clr-main-container>
+</div>
