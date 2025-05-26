@@ -1,0 +1,76 @@
+﻿<div class="clr-row">
+  <div class="clr-col-12">
+    <div class="card">
+      <div class="card-header">
+        Key Technologies
+      </div>
+      <div class="card-block">
+        <clr-tabs>
+          <clr-tab>
+            <button clrTabLink>Core Projects</button>
+            <clr-tab-content>
+              <div class="clr-row">
+                <div class="clr-col-12">
+                  <h4>Frontend</h4>
+                  <div class="tech-badges">
+                    <span class="badge badge-info" *ngFor="let tech of coreProjects.frontend">{{tech}}</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="clr-row">
+                <div class="clr-col-12">
+                  <h4>Backend</h4>
+                  <div class="tech-badges">
+                    <span class="badge badge-success" *ngFor="let tech of coreProjects.backend">{{tech}}</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="clr-row">
+                <div class="clr-col-12">
+                  <h4>Database</h4>
+                  <div class="tech-badges">
+                    <span class="badge badge-warning" *ngFor="let tech of coreProjects.database">{{tech}}</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="clr-row">
+                <div class="clr-col-12">
+                  <h4>Cloud</h4>
+                  <div class="tech-badges">
+                    <span class="badge badge-purple" *ngFor="let tech of coreProjects.cloud">{{tech}}</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="clr-row">
+                <div class="clr-col-12">
+                  <h4>Version Control</h4>
+                  <div class="tech-badges">
+                    <span class="badge badge-gray" *ngFor="let tech of coreProjects.versionControl">{{tech}}</span>
+                  </div>
+                </div>
+              </div>
+            </clr-tab-content>
+          </clr-tab>
+
+          <clr-tab>
+            <button clrTabLink>Side Projects</button>
+            <clr-tab-content>
+              <div class="clr-row">
+                <div class="clr-col-12">
+                  <p>Technologies used in side projects to implement a scalable and distributed system for real-time data processing and communication:</p>
+                  <div class="tech-badges">
+                    <span class="badge badge-blue" *ngFor="let tech of sideProjects">{{tech}}</span>
+                  </div>
+                </div>
+              </div>
+            </clr-tab-content>
+          </clr-tab>
+        </clr-tabs>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,41 @@
+﻿<div class="clr-row">
+  <div class="clr-col-12">
+    <div class="card">
+      <div class="card-header">
+        Career History
+      </div>
+      <div class="card-block">
+        <div class="timeline">
+          <div class="timeline-item" *ngFor="let exp of experiences">
+            <div class="timeline-item-connector"></div>
+            <div class="timeline-item-content">
+              <h3 class="company-name">{{exp.company}}</h3>
+              <div class="company-details">
+                <span *ngIf="exp.location" class="location">{{exp.location}}</span>
+                <span class="period">{{exp.period}}</span>
+              </div>
+              <p class="description">{{exp.description}}</p>
+
+              <div *ngIf="exp.achievements && exp.achievements.length > 0">
+                <h4 class="achievements-title">Key Contributions:</h4>
+                <clr-accordion>
+                  <clr-accordion-panel *ngFor="let achievement of exp.achievements">
+                    <clr-accordion-title>{{achievement.title}}</clr-accordion-title>
+                    <clr-accordion-content>
+                      <p>{{achievement.description}}</p>
+                      <ng-container *ngIf="achievement.details">
+                        <ul class="list" *ngIf="achievement.details.length > 0">
+                          <li *ngFor="let detail of achievement.details">{{detail}}</li>
+                        </ul>
+                      </ng-container>
+                    </clr-accordion-content>
+                  </clr-accordion-panel>
+                </clr-accordion>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

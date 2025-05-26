@@ -1,0 +1,86 @@
+﻿.card {
+  margin-top: 1rem;
+  box-shadow: 0 2px 5px 0 rgba(0, 0, 0, 0.16), 0 2px 10px 0 rgba(0, 0, 0, 0.12);
+}
+
+.timeline {
+  position: relative;
+  padding: 1rem 0;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 1rem;
+  height: 100%;
+  width: 2px;
+  background-color: #ccc;
+}
+
+.timeline-item {
+  position: relative;
+  padding-left: 3rem;
+  margin-bottom: 2rem;
+}
+
+.timeline-item-connector {
+  position: absolute;
+  left: 0.7rem;
+  top: 0.5rem;
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50%;
+  background-color: #0072a3;
+  z-index: 1;
+}
+
+.timeline-item-content {
+  padding: 0.5rem 0;
+}
+
+.company-name {
+  margin-top: 0;
+  margin-bottom: 0.5rem;
+  color: #0072a3;
+  font-weight: 500;
+}
+
+.company-details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+  color: #666;
+  font-size: 0.9rem;
+}
+
+.description {
+  margin-bottom: 1rem;
+  line-height: 1.6;
+}
+
+.achievements-title {
+  margin-top: 1rem;
+  margin-bottom: 0.5rem;
+  color: #333;
+  font-weight: 500;
+}
+
+clr-accordion {
+  margin-top: 1rem;
+}
+
+clr-accordion-panel {
+  margin-bottom: 0.5rem;
+}
+
+.list {
+  margin-top: 0.5rem;
+  margin-left: 1.5rem;
+}
+
+.list li {
+  margin-bottom: 0.5rem;
+  line-height: 1.4;
+}

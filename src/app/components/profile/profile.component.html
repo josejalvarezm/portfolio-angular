@@ -1,0 +1,38 @@
+﻿<div class="clr-row">
+  <div class="clr-col-12">
+    <div class="card">
+      <div class="card-header">
+        Profile
+      </div>
+      <div class="card-block">
+        <div class="card-media-block">
+          <div class="card-media-description">
+            <span class="card-media-title">{{profileData.name}}</span>
+            <span class="card-media-text">{{profileData.title}}</span>
+          </div>
+        </div>
+        <div class="card-text">
+          <p>{{profileData.summary}}</p>
+        </div>
+      </div>
+      <div class="card-footer">
+        <div class="clr-row">
+          <div class="clr-col-lg-6 clr-col-md-12">
+            <div class="contact-info">
+              <p><strong>Residency:</strong> {{profileData.residency}}</p>
+              <p><strong>Address:</strong> {{profileData.address}}</p>
+              <p><strong>Availability:</strong> {{profileData.availability}}</p>
+            </div>
+          </div>
+          <div class="clr-col-lg-6 clr-col-md-12">
+            <div class="contact-info">
+              <p><strong>Phone:</strong> {{profileData.phone}}</p>
+              <p><strong>Email:</strong> <a href="mailto:{{profileData.email}}">{{profileData.email}}</a></p>
+              <p><strong>LinkedIn:</strong> <a href="{{profileData.linkedin}}" target="_blank">Profile</a></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
