@@ -1,0 +1,91 @@
+﻿<div class="clr-row">
+  <div class="clr-col-12">
+    <div class="card welcome-card">
+      <div class="card-header">
+        Welcome to My Professional Portfolio
+      </div>
+      <div class="card-block">
+        <div class="card-media-block">
+          <div class="card-media-description">
+            <span class="card-media-title">{{profileData.name}}</span>
+            <span class="card-media-text">{{profileData.title}}</span>
+          </div>
+        </div>
+        <div class="card-text">
+          <p>{{profileData.summary}}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Onboarding component based on Clarity Design System -->
+<div class="clr-row">
+  <div class="clr-col-12">
+    <div class="onboarding-wrapper">
+      <!-- Stepper navigation -->
+      <ul class="nav" role="tablist">
+        <li role="presentation" class="nav-item" *ngFor="let step of onboardingSteps; let i = index">
+          <button
+            [id]="'step' + i"
+            class="btn btn-link nav-link"
+            [class.active]="i === currentStepIndex"
+            [attr.aria-controls]="'panel' + i"
+            [attr.aria-selected]="i === currentStepIndex"
+            type="button"
+            (click)="goToStep(i)">
+            <!--suppress HtmlUnknownAttribute -->
+            <cds-icon [attr.shape]="step.icon"></cds-icon>
+            {{step.title}}
+          </button>
+        </li>
+      </ul>
+
+      <!-- Content panels -->
+      <div class="onboarding-content">
+        <div *ngFor="let step of onboardingSteps; let i = index"
+             [id]="'panel' + i"
+             role="tabpanel"
+             [attr.aria-labelledby]="'step' + i"
+             [class.active]="i === currentStepIndex"
+             class="onboarding-panel">
+          <div class="card">
+            <div class="card-header">
+              {{step.title}}
+            </div>
+            <div class="card-block">
+              <div class="card-text">
+                <p>{{step.description}}</p>
+              </div>
+            </div>
+            <div class="card-footer">
+              <button class="btn btn-sm btn-link" *ngIf="i > 0" (click)="previousStep()">Previous</button>
+              <button class="btn btn-sm btn-primary" *ngIf="i < onboardingSteps.length - 1" (click)="nextStep()">Next</button>
+              <button class="btn btn-sm btn-success" *ngIf="i === onboardingSteps.length - 1" routerLink="/profile">Explore My CV</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Call to action section -->
+<div class="clr-row">
+  <div class="clr-col-12">
+    <div class="card">
+      <div class="card-header">
+        Ready to Learn More?
+      </div>
+      <div class="card-block">
+        <div class="card-text">
+          <p>Explore my professional experience, technical skills, and education by navigating through the sections in the menu.</p>
+        </div>
+      </div>
+      <div class="card-footer">
+        <button class="btn btn-primary" routerLink="/profile">View My Profile</button>
+        <button class="btn btn-outline" routerLink="/contact">Contact Me</button>
+      </div>
+    </div>
+  </div>
+</div>

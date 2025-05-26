@@ -27,6 +27,10 @@
       <router-outlet></router-outlet>
     </div>
     <clr-vertical-nav [clrVerticalNavCollapsible]="true">
+      <a clrVerticalNavLink routerLink="/home" routerLinkActive="active">
+        <cds-icon clrVerticalNavIcon shape="home"></cds-icon>
+        Home
+      </a>
       <a clrVerticalNavLink routerLink="/profile" routerLinkActive="active">
         <cds-icon clrVerticalNavIcon shape="user"></cds-icon>
         Profile

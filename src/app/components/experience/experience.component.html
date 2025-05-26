@@ -18,19 +18,17 @@
 
               <div *ngIf="exp.achievements && exp.achievements.length > 0">
                 <h4 class="achievements-title">Key Contributions:</h4>
-                <clr-accordion>
-                  <clr-accordion-panel *ngFor="let achievement of exp.achievements">
-                    <clr-accordion-title>{{achievement.title}}</clr-accordion-title>
-                    <clr-accordion-content>
-                      <p>{{achievement.description}}</p>
-                      <ng-container *ngIf="achievement.details">
-                        <ul class="list" *ngIf="achievement.details.length > 0">
-                          <li *ngFor="let detail of achievement.details">{{detail}}</li>
-                        </ul>
-                      </ng-container>
-                    </clr-accordion-content>
-                  </clr-accordion-panel>
-                </clr-accordion>
+                <div class="achievement-list">
+                  <div class="achievement-item" *ngFor="let achievement of exp.achievements">
+                    <h5 class="achievement-title">{{achievement.title}}</h5>
+                    <p class="achievement-description">{{achievement.description}}</p>
+                    <ng-container *ngIf="achievement.details">
+                      <ul class="list" *ngIf="achievement.details.length > 0">
+                        <li *ngFor="let detail of achievement.details">{{detail}}</li>
+                      </ul>
+                    </ng-container>
+                  </div>
+                </div>
               </div>
             </div>
           </div>

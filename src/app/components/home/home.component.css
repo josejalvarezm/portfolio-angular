@@ -1,0 +1,77 @@
+﻿/* Styles for the welcome card */
+.welcome-card {
+  margin-bottom: 1.5rem;
+}
+
+/* Styles for the onboarding component */
+.onboarding-wrapper {
+  margin-bottom: 1.5rem;
+  border: 1px solid #ccc;
+  border-radius: 0.125rem;
+}
+
+.onboarding-wrapper .nav {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.5rem;
+  background-color: #fafafa;
+  border-bottom: 1px solid #ccc;
+}
+
+.onboarding-wrapper .nav-item {
+  flex: 1;
+  text-align: center;
+}
+
+.onboarding-wrapper .nav-link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.5rem;
+}
+
+.onboarding-wrapper .nav-link cds-icon {
+  margin-bottom: 0.25rem;
+}
+
+.onboarding-wrapper .nav-link.active {
+  color: #0072a3;
+  font-weight: bold;
+}
+
+.onboarding-content {
+  padding: 1rem;
+}
+
+.onboarding-panel {
+  display: none;
+}
+
+.onboarding-panel.active {
+  display: block;
+}
+
+.onboarding-panel .card {
+  margin-bottom: 0;
+}
+
+.onboarding-panel .card-footer {
+  display: flex;
+  justify-content: space-between;
+}
+
+/* Styles for the call to action section */
+.card-footer .btn {
+  margin-right: 0.5rem;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .onboarding-wrapper .nav {
+    flex-direction: column;
+  }
+
+  .onboarding-wrapper .nav-item {
+    margin-bottom: 0.5rem;
+  }
+}
