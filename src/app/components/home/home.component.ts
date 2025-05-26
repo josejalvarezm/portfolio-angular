@@ -10,7 +10,10 @@ import {
   envelopeIcon,
   searchIcon,
   organizationIcon,
-  talkBubblesIcon
+  talkBubblesIcon,
+  bullseyeIcon,
+  libraryIcon,
+  thinClientIcon
 } from '@cds/core/icon';
 
 // Register the icons
@@ -21,7 +24,10 @@ ClarityIcons.addIcons(
   envelopeIcon,
   searchIcon,
   organizationIcon,
-  talkBubblesIcon
+  talkBubblesIcon,
+  bullseyeIcon,
+  libraryIcon,
+  thinClientIcon
 );
 
 @Component({

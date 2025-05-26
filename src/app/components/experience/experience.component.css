@@ -31,7 +31,7 @@
   width: 1rem;
   height: 1rem;
   border-radius: 50%;
-  background-color: #0072a3;
+  background-color: var(--clr-color-action-600);
   z-index: 1;
 }
 
@@ -42,7 +42,7 @@
 .company-name {
   margin-top: 0;
   margin-bottom: 0.5rem;
-  color: #0072a3;
+  color: var(--clr-color-action-600);
   font-weight: 500;
 }
 
@@ -94,13 +94,13 @@ clr-accordion-panel {
   padding: 1rem;
   background-color: #f8f8f8;
   border-radius: 0.25rem;
-  border-left: 4px solid #0072a3;
+  border-left: 4px solid var(--clr-color-action-600);
 }
 
 .achievement-title {
   margin-top: 0;
   margin-bottom: 0.5rem;
-  color: #0072a3;
+  color: var(--clr-color-action-600);
   font-weight: 500;
 }
 

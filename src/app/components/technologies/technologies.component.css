@@ -25,7 +25,7 @@ h4 {
 }
 
 .badge-info {
-  background-color: #0072a3;
+  background-color: var(--clr-color-action-600);
 }
 
 .badge-success {

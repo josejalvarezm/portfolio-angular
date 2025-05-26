@@ -3,6 +3,26 @@
   margin-bottom: 1.5rem;
 }
 
+/* Removed clickable styles as cards are now static */
+
+/* General card link styles following Clarity Design guidelines */
+.card-link {
+  display: block;
+  margin-top: 0.5rem;
+  color: var(--clr-color-action-600) !important;
+  text-decoration: none;
+  font-weight: var(--cds-alias-typography-font-weight-regular);
+  font-size: var(--cds-alias-typography-font-size-3);
+  line-height: var(--cds-global-space-7);
+  letter-spacing: calc(-0.1 * (1rem / var(--cds-global-base)));
+  padding: 0;
+}
+
+.card-link:hover {
+  color: var(--clr-color-action-800, var(--clr-color-action-600)) !important;
+  text-decoration: underline;
+}
+
 /* Styles for the onboarding component */
 .onboarding-wrapper {
   margin-bottom: 1.5rem;
@@ -35,7 +55,7 @@
 }
 
 .onboarding-wrapper .nav-link.active {
-  color: #0072a3;
+  color: var(--clr-color-action-600);
   font-weight: bold;
 }
 
@@ -128,19 +148,21 @@ clr-accordion-content {
 
 .features-section {
   .card {
-    height: 100%;
+    height: auto;
     border: 1px solid var(--clr-color-neutral-200);
     transition: transform 0.3s ease, box-shadow 0.3s ease;
 
+    /* Removed clickable styles as cards are now static */
+
+    /* Reduced hover effect for static cards */
     &:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
     }
 
     .card-img {
       display: flex;
       justify-content: center;
-      padding: 1.5rem 0;
+      padding: 0.75rem 0;
 
       clr-icon {
         color: var(--clr-color-action-600);
@@ -148,9 +170,10 @@ clr-accordion-content {
     }
 
     .card-media-block {
-      padding: 1rem;
+      padding: 0.5rem;
 
       .card-media {
+        margin-right: 0.5rem;
         cds-icon {
           color: var(--clr-color-action-600);
         }
@@ -160,13 +183,19 @@ clr-accordion-content {
     .card-title {
       font-size: 1.25rem;
       color: var(--clr-color-neutral-900);
-      margin-bottom: 0.5rem;
+      margin-bottom: 0.25rem;
     }
+
+    .card-block {
+      padding: 0.5rem;
+    }
+
+    /* Card link styles are defined globally */
   }
 }
 
 section {
-  padding: 1rem 1 rem 0rem 1rem;
+  padding: 1rem 1rem 0 1rem;
   margin-bottom: 3rem;
 
   .section-title {
@@ -175,4 +204,10 @@ section {
     font-size: 1.8rem;
     color: var(--clr-color-neutral-900);
   }
+}
+
+/* src/app/components/home/home.component.css */
+.card-media cds-icon {
+  width: 48px;
+  height: 48px;
 }

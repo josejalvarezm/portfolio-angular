@@ -25,10 +25,11 @@
 }
 
 .contact-info a {
-  color: #0072a3;
+  color: var(--clr-color-action-600) !important;
   text-decoration: none;
 }
 
 .contact-info a:hover {
+  color: var(--clr-color-action-800, var(--clr-color-action-600)) !important;
   text-decoration: underline;
 }
