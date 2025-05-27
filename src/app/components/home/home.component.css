@@ -263,6 +263,34 @@ section .section-title {
   min-width: 24px;
 }
 
+/* Contact button styles */
+.contact-btn {
+  padding: 0;
+  color: var(--clr-color-action-600) !important;
+  font-weight: var(--cds-alias-typography-font-weight-regular);
+  text-decoration: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.contact-btn:hover {
+  color: var(--clr-color-action-800) !important;
+  text-decoration: underline;
+}
+
+/* LinkedIn link styles */
+.linkedin-link {
+  color: var(--clr-color-action-600);
+  text-decoration: none;
+  font-weight: var(--cds-alias-typography-font-weight-regular);
+}
+
+.linkedin-link:hover {
+  color: var(--clr-color-action-800);
+  text-decoration: underline;
+}
+
 /* Skills list styles */
 .cv-compact-section .list {
   padding-left: 1.5rem;
@@ -314,6 +342,16 @@ section .section-title {
   background-color: #f8f9fa;
   border-radius: 0.25rem;
   border-left: 3px solid var(--clr-color-action-600);
+  display: flex;
+  align-items: center;
+}
+
+.profile-highlights .list-unstyled li cds-icon {
+  margin-right: 0.75rem;
+  color: var(--clr-color-action-600);
+  min-width: 18px;
+  width: 18px;
+  height: 18px;
 }
 
 .profile-highlights .list-unstyled li:last-child {

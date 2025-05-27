@@ -96,11 +96,20 @@ export class HomeComponent {
       this.currentStepIndex++;
     }
   }
-
   // Method to navigate to the previous step
   previousStep(): void {
     if (this.currentStepIndex > 0) {
       this.currentStepIndex--;
     }
+  }
+
+  // Method to open email client
+  openEmailClient(): void {
+    const email = '{YOUR_EMAIL}';
+    const subject = 'Professional Inquiry';
+    const body = 'Hello Jose,\n\nI found your profile and would like to discuss...';
+    
+    const mailtoLink = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    window.open(mailtoLink, '_self');
   }
 }
