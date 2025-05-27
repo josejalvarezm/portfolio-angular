@@ -1,5 +1,5 @@
 # Azure DevOps CI Pipeline for Angular CV Application
-# Triggers on main branch and pull requests
+# Triggers on main branch and pull requests this
 
 trigger:
   branches:
