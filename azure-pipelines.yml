@@ -1,5 +1,5 @@
 # Azure DevOps CI Pipeline for Angular CV Application
-# Triggers on main branch and pull requests this
+# Triggers on main branch and pull requests
 
 trigger:
   branches:
@@ -24,7 +24,8 @@ variables:
   nodeVersion: '20.x'
   buildConfiguration: 'production'
   workingDirectory: '$(System.DefaultWorkingDirectory)'
-  npmCache: $[eq(variables['Agent.OS'], 'Windows_NT') ? '$(UserProfile)\.npm' : '~/.npm']
+  npmCache: >
+    $[eq(variables['Agent.OS'], 'Windows_NT') ? '$(UserProfile)\\.npm' : '~/.npm']
 
 stages:
 - stage: Build
