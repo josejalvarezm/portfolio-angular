@@ -32,12 +32,13 @@ stages:
   - job: BuildTest
     displayName: 'Build and Test Job'
     steps:
-    
     # Setup Node.js
     - task: NodeTool@0
       displayName: 'Install Node.js $(nodeVersion)'
       inputs:
-        versionSpec: '$(nodeVersion)'    # Cache npm cache directory (much faster than node_modules)
+        versionSpec: '$(nodeVersion)'
+        
+    # Cache npm cache directory (much faster than node_modules)
     - task: Cache@2
       displayName: 'Cache npm cache'
       inputs:
@@ -46,11 +47,15 @@ stages:
           npm-cache-v3 | "$(Agent.OS)"
           npm-cache-v2 | "$(Agent.OS)"
         path: '~/.npm'
-        cacheHitVar: 'NpmCacheRestored'    # Install dependencies (always run since npm cache speeds this up)
+        cacheHitVar: 'NpmCacheRestored'
+        
+    # Install dependencies (always run since npm cache speeds this up)
     - script: |
         npm ci
       displayName: 'Install Dependencies'
-      workingDirectory: '$(workingDirectory)'# Run linting
+      workingDirectory: '$(workingDirectory)'
+      
+    # Run linting
     - script: |
         npm run lint
       displayName: 'Run Linting'
