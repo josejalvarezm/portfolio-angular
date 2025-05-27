@@ -85,8 +85,7 @@ export class ExperienceComponent {
         }
       ],
       technologies: 'C#, ASP.NET Core, Angular 17, TypeScript, SQL Server, Azure DevOps, WPF, Windows Services'
-    },
-    {
+    },    {
       company: 'Wairbut S.A',
       location: 'Madrid, Spain',
       period: 'September 2000 - February 2013',
@@ -94,36 +93,19 @@ export class ExperienceComponent {
       description: 'IT consulting company serving Spanish Government ministries, Siemens, Ericsson, and enterprise clients.',
       categories: [
         {
-          title: 'Major Government Projects',
+          title: 'Major Projects',
           achievements: [
             {
               title: 'Animal Health Inspection System (2011)',
-              description: 'Team lead for cattle traceability system (Government of Aragon) using WPF 3.5, C#, NHibernate, implementing MVVM, IoC patterns with real-time web service integration'
+              description: 'Team lead for cattle traceability system (Government of Aragon) using WPF 3.5, C#, NHibernate with MVVM, IoC patterns'
             },
             {
               title: 'Einfosagex Platform (2008-2013)',
-              description: 'Architect for dual-system solution (Government of Extremadura) combining tablet-based WPF inspection tools with web-based management portal'
+              description: 'Architect for dual-system solution (Government of Extremadura) combining tablet-based WPF tools with web management portal'
             },
             {
               title: 'Enterprise Portfolio',
-              description: 'Delivered 22 .NET projects across multiple Spanish Government ministries'
-            }
-          ]
-        },
-        {
-          title: 'Early Career Foundation',
-          achievements: [
-            {
-              title: 'Technology Mastery',
-              description: 'Built expertise in VB6, ASP.NET, C#, SQL Server, and Crystal Reports'
-            },
-            {
-              title: 'Government Standards',
-              description: 'Developed applications following Métrica 3 methodology and EC compliance requirements'
-            },
-            {
-              title: 'Database Design',
-              description: 'Created robust RDBMS architectures for high-volume government data processing'
+              description: 'Delivered 22 .NET projects across multiple Spanish Government ministries following Métrica 3 methodology and EC compliance'
             }
           ]
         }

@@ -1,13 +1,13 @@
 ﻿Jose Joaquín Álvarez Muñoz
 Senior Full-Stack Software Developer
 Email: {YOUR_EMAIL} | Phone: +44 07498 316052
- LinkedIn: https://www.linkedin.com/in/jose-joaquin-alvarez-munoz-5330b72a | Location: Merstham, UK
- UK Indefinite Leave to Remain - Fully authorized to work
+LinkedIn: https://www.linkedin.com/in/jose-joaquin-alvarez-munoz-5330b72a | Location: Merstham, UK
+UK Indefinite Leave to Remain - Fully authorized to work
 
 Professional Summary
 Senior Full-Stack Developer with 15+ years of experience building mission-critical systems for political organizations and enterprise clients. Specialized in C#/.NET ecosystem, Angular, and SQL Server with proven expertise in modernizing legacy systems, optimizing database performance, and delivering scalable solutions. Successfully navigated multiple technology evolution cycles from Silverlight to modern Angular, demonstrating exceptional adaptability in rapidly changing technical landscapes. Currently serving thousands of users across political campaigns with high-availability, secure platforms.
 Key Achievements:
-Contributed to technical evolution through 4 major platform migrations (Silverlight → WebForms/MVC → AngularJS → Angular 17)
+Contributed to technical evolution through 4 major platform migrations (Silverlight → WebForms/MVC → AngularJS → Angular 17+)
 Modernized 3 major CRM applications, reducing page load times by 40%
 Optimized 50+ stored procedures, improving query performance by up to 300%
 Delivered 30+ enterprise applications for Spanish Government ministries
@@ -25,16 +25,6 @@ Enterprise Backend: WCF, .NET Framework (10+ years), RESTful APIs
 Data Access: Entity Framework, Dapper, stored procedures
 Monitoring: AppDynamics for performance analysis
 
-
-
-
-Technology Evolution Journey
-2000-2004: VB6, Crystal Reports, ASP, AS400, SQL Server
-2004-2008: VB.NET, ASP.NET, SQL Server, ORM
-2008-2013: WPF, Silverlight, C#, VB.NET, SQL Server
-2013-2017: ASP.NET MVC/WebForms, jQuery, SQL Server optimization
-2020-2022: AngularJS migration, .NET Framework to .NET Core transition
-2022-Present: Angular 17+ migration, ASP.NET Core, modern CI/CD practices
 Side Projects & Research (Current)
 Microservices Architecture: .NET Core microservices with Docker/Kubernetes
 Message Processing: RabbitMQ implementation with Akka.NET actor model
@@ -76,12 +66,12 @@ Database Design: Created robust RDBMS architectures for high-volume government d
 Technologies: C#, VB.NET, WPF, ASP.NET, SQL Server, Oracle, NHibernate, WebServices
 
 Education
-Engineering Studies • University of Oviedo, Spain
+Engineering Studies Chief engineer of Merchant Navy • University of Oviedo, Spain
  Software Methodology, Mathematical Analysis, Electronics
 
 Professional Differentiators
 Technology Evolution Specialist: Proven track record adapting through 4 major platform transitions over 15 years
- Government & Enterprise Security: Deep experience with secure, compliant systems for sensitive environments
- Performance Optimization Expert: Database tuning and system scalability specialist
- Remote Collaboration Veteran: 5+ years successful remote work with distributed teams
- Continuous Learning: Active research in microservices, message queuing, and modern architectural patterns
+Government & Enterprise Security: Deep experience with secure, compliant systems for sensitive environments
+Performance Optimization Expert: Database tuning and system scalability specialist
+Remote Collaboration Veteran: 5+ years successful remote work with distributed teams
+Continuous Learning: Active research in microservices, message queuing, and modern architectural patterns

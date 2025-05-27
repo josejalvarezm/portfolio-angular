@@ -9,18 +9,15 @@ import { ClarityModule } from '@clr/angular';
   templateUrl: './education.component.html',
   styleUrl: './education.component.css'
 })
-export class EducationComponent {
-  education = {
+export class EducationComponent {  education = {
     institution: 'University of Oviedo',
-    degree: 'Engineering Studies',
+    degree: 'Engineering Studies - Chief Engineer of Merchant Navy',
     location: 'Oviedo, Spain',
     focusAreas: [
       'Software Methodology',
       'Mathematical Analysis', 
-      'Electronics',
-      'Physics',
-      'Algebra'
+      'Electronics'
     ],
-    description: 'Comprehensive engineering education providing strong foundation in software development methodologies, mathematical analysis, and technical systems design. This academic background established the analytical thinking and problem-solving skills that have been essential throughout my 15+ year software development career.'
+    description: 'Engineering education providing strong foundation in software methodology, mathematical analysis, and electronics. This academic background established the analytical thinking and problem-solving skills essential throughout my 24+ year software development career.'
   };
 }

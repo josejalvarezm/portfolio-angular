@@ -7,12 +7,27 @@
       <div class="card-block">
         <clr-tabs>
           <clr-tab>
-            <button clrTabLink>Current Production Stack</button>
+            <button clrTabLink>Core Technologies</button>
+            <clr-tab-content>
+              <div class="stack-section">
+                <h4>Core Technology Stack</h4>
+                <div class="tech-grid">
+                  <div class="tech-item" *ngFor="let tech of coreStack">
+                    <span class="tech-name">{{tech.name}}</span>
+                    <span class="tech-experience">{{tech.experience}}</span>
+                  </div>
+                </div>
+              </div>
+            </clr-tab-content>
+          </clr-tab>
+
+          <clr-tab>
+            <button clrTabLink>Technical Expertise</button>
             <clr-tab-content>
               <div class="stack-section">
                 <h4>Frontend</h4>
                 <div class="tech-grid">
-                  <div class="tech-item" *ngFor="let tech of currentStack.frontend">
+                  <div class="tech-item" *ngFor="let tech of technicalExpertise.frontend">
                     <span class="tech-name">{{tech.name}}</span>
                     <span class="tech-experience">{{tech.experience}}</span>
                   </div>
@@ -20,7 +35,7 @@
 
                 <h4>Backend</h4>
                 <div class="tech-grid">
-                  <div class="tech-item" *ngFor="let tech of currentStack.backend">
+                  <div class="tech-item" *ngFor="let tech of technicalExpertise.backend">
                     <span class="tech-name">{{tech.name}}</span>
                     <span class="tech-experience">{{tech.experience}}</span>
                   </div>
@@ -28,7 +43,7 @@
 
                 <h4>Database</h4>
                 <div class="tech-grid">
-                  <div class="tech-item" *ngFor="let tech of currentStack.database">
+                  <div class="tech-item" *ngFor="let tech of technicalExpertise.database">
                     <span class="tech-name">{{tech.name}}</span>
                     <span class="tech-experience">{{tech.experience}}</span>
                   </div>
@@ -36,7 +51,15 @@
 
                 <h4>Cloud/DevOps</h4>
                 <div class="tech-grid">
-                  <div class="tech-item" *ngFor="let tech of currentStack.cloudDevOps">
+                  <div class="tech-item" *ngFor="let tech of technicalExpertise.cloudDevOps">
+                    <span class="tech-name">{{tech.name}}</span>
+                    <span class="tech-experience">{{tech.experience}}</span>
+                  </div>
+                </div>
+
+                <h4>Legacy Technologies</h4>
+                <div class="tech-grid">
+                  <div class="tech-item" *ngFor="let tech of technicalExpertise.legacy">
                     <span class="tech-name">{{tech.name}}</span>
                     <span class="tech-experience">{{tech.experience}}</span>
                   </div>
@@ -46,55 +69,16 @@
           </clr-tab>
 
           <clr-tab>
-            <button clrTabLink>Professional Experience Stack</button>
+            <button clrTabLink>Current Research</button>
             <clr-tab-content>
               <div class="stack-section">
-                <h4>Legacy Frontend</h4>
-                <div class="tech-grid">
-                  <div class="tech-item" *ngFor="let tech of legacyStack.frontend">
-                    <span class="tech-name">{{tech.name}}</span>
-                    <span class="tech-experience">{{tech.experience}}</span>
-                  </div>
-                </div>
-
-                <h4>Enterprise Backend</h4>
-                <div class="tech-grid">
-                  <div class="tech-item" *ngFor="let tech of legacyStack.backend">
-                    <span class="tech-name">{{tech.name}}</span>
-                    <span class="tech-experience">{{tech.experience}}</span>
-                  </div>
-                </div>
-
-                <h4>Data Access</h4>
-                <div class="tech-grid">
-                  <div class="tech-item" *ngFor="let tech of legacyStack.dataAccess">
-                    <span class="tech-name">{{tech.name}}</span>
-                    <span class="tech-experience">{{tech.experience}}</span>
-                  </div>
-                </div>
-
-                <h4>Monitoring</h4>
-                <div class="tech-grid">
-                  <div class="tech-item" *ngFor="let tech of legacyStack.monitoring">
-                    <span class="tech-name">{{tech.name}}</span>
-                    <span class="tech-experience">{{tech.experience}}</span>
-                  </div>
-                </div>
-              </div>
-            </clr-tab-content>
-          </clr-tab>
-
-          <clr-tab>
-            <button clrTabLink>Side Projects & Research</button>
-            <clr-tab-content>
-              <div class="stack-section">
-                <p class="section-intro">Technologies used in current research and proof-of-concept projects demonstrating distributed async processing, microservices architecture, and modern frontend patterns:</p>
+                <p class="section-intro">Technologies being researched for microservices architecture, message queuing, and modern architectural patterns:</p>
                 
                 <div class="side-projects-grid">
-                  <div class="category-group" *ngFor="let category of getSideProjectCategories()">
+                  <div class="category-group" *ngFor="let category of getResearchCategories()">
                     <h5>{{category}}</h5>
                     <div class="tech-badges">
-                      <span class="badge badge-blue" *ngFor="let tech of getSideProjectsByCategory(category)">{{tech.name}}</span>
+                      <span class="badge badge-blue" *ngFor="let tech of getResearchByCategory(category)">{{tech.name}}</span>
                     </div>
                   </div>
                 </div>
