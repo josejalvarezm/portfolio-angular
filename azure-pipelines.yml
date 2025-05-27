@@ -37,20 +37,17 @@ stages:
     - task: NodeTool@0
       displayName: 'Install Node.js $(nodeVersion)'
       inputs:
-        versionSpec: '$(nodeVersion)'
-    
-    # Cache node_modules for faster builds
+        versionSpec: '$(nodeVersion)'    # Cache node_modules for faster builds
     - task: Cache@2
       displayName: 'Cache node_modules'
       inputs:
         key: 'npm | "$(Agent.OS)" | package-lock.json'
         restoreKeys: |
+          npm | "$(Agent.OS)" | package.json
           npm | "$(Agent.OS)"
           npm
         path: '$(workingDirectory)/node_modules'
-        cacheHitVar: 'CacheRestored'
-    
-    # Install dependencies
+        cacheHitVar: 'CacheRestored'    # Install dependencies
     - script: |
         npm ci
       displayName: 'Install Dependencies'
