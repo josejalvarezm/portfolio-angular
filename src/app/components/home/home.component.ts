@@ -49,11 +49,10 @@ ClarityIcons.addIcons(
   templateUrl: './home.component.html',
   styleUrl: './home.component.css'
 })
-export class HomeComponent {
-  profileData = {
+export class HomeComponent {  profileData = {
     name: 'Jose Joaquín Álvarez Muñoz',
     title: 'Senior Full-Stack Software Developer',
-    summary: 'Senior Full-Stack Software Developer specializing in C#, ASP.NET Core, Angular and SQL Server for mission-critical CRM platforms. Skilled in full-stack development, system architecture, and CRM system implementation, I transform complex technical challenges into user-centered solutions with a focus on quality, security, and compliance. Experienced in both collaborative and independent problem-solving, I have successfully worked remotely for the past five years, delivering impactful results.'
+    summary: 'Experienced full-stack developer focused on delivering high-quality, scalable solutions that drive business success. I excel at transforming complex requirements into elegant technical solutions while maintaining strong collaboration with stakeholders and development teams.'
   };
 
   // Steps for the onboarding component
