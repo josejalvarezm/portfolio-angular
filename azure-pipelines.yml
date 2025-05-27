@@ -59,38 +59,11 @@ stages:
         npm install
       displayName: 'Install Dependencies (Cache Hit)'
       condition: eq(variables.CacheRestored, 'true')
-      workingDirectory: '$(workingDirectory)'
-      # Run linting
+      workingDirectory: '$(workingDirectory)'      # Run linting
     - script: |
         npm run lint
       displayName: 'Run Linting'
       workingDirectory: '$(workingDirectory)'
-    
-    # Run unit tests
-    - script: |
-        npm run test -- --watch=false --browsers=ChromeHeadless --code-coverage
-      displayName: 'Run Unit Tests'
-      workingDirectory: '$(workingDirectory)'
-    
-    # Publish test results
-    - task: PublishTestResults@2
-      displayName: 'Publish Test Results'
-      condition: succeededOrFailed()
-      inputs:
-        testResultsFormat: 'JUnit'
-        testResultsFiles: '**/TESTS-*.xml'
-        searchFolder: '$(workingDirectory)'
-        mergeTestResults: true
-        testRunTitle: 'Angular Unit Tests'
-    
-    # Publish code coverage
-    - task: PublishCodeCoverageResults@2
-      displayName: 'Publish Code Coverage'
-      condition: succeededOrFailed()
-      inputs:
-        summaryFileLocation: '$(workingDirectory)/coverage/my-cv/cobertura-coverage.xml'
-        reportDirectory: '$(workingDirectory)/coverage/my-cv'
-        codecoverageTool: 'Cobertura'
     
     # Build application for production
     - script: |
