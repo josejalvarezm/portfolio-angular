@@ -37,41 +37,20 @@ stages:
     - task: NodeTool@0
       displayName: 'Install Node.js $(nodeVersion)'
       inputs:
-        versionSpec: '$(nodeVersion)'    # Cache npm cache directory (faster alternative to node_modules)
+        versionSpec: '$(nodeVersion)'    # Cache npm cache directory (much faster than node_modules)
     - task: Cache@2
       displayName: 'Cache npm cache'
       inputs:
-        key: 'npm-cache | "$(Agent.OS)" | package-lock.json'
+        key: 'npm-cache-v3 | "$(Agent.OS)" | package-lock.json'
         restoreKeys: |
-          npm-cache | "$(Agent.OS)"
+          npm-cache-v3 | "$(Agent.OS)"
+          npm-cache-v2 | "$(Agent.OS)"
         path: '~/.npm'
-        cacheHitVar: 'NpmCacheRestored'
-
-    # Cache node_modules for faster builds (optimized for large folders)
-    - task: Cache@2
-      displayName: 'Cache node_modules'
-      inputs:
-        key: 'npm-v2 | "$(Agent.OS)" | package-lock.json'
-        restoreKeys: |
-          npm-v2 | "$(Agent.OS)" | package.json
-          npm-v2 | "$(Agent.OS)"
-        path: '$(workingDirectory)/node_modules'
-        cacheHitVar: 'CacheRestored'
-        # Optimize for large directories
-        options:
-          compress: true# Install dependencies
+        cacheHitVar: 'NpmCacheRestored'    # Install dependencies (always run since npm cache speeds this up)
     - script: |
         npm ci
       displayName: 'Install Dependencies'
-      condition: ne(variables.CacheRestored, 'true')
-      workingDirectory: '$(workingDirectory)'
-    
-    # Install dependencies if cache hit (in case of partial cache)
-    - script: |
-        npm install
-      displayName: 'Install Dependencies (Cache Hit)'
-      condition: eq(variables.CacheRestored, 'true')
-      workingDirectory: '$(workingDirectory)'      # Run linting
+      workingDirectory: '$(workingDirectory)'# Run linting
     - script: |
         npm run lint
       displayName: 'Run Linting'
