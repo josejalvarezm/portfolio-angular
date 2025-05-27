@@ -1,0 +1,100 @@
+# Azure DevOps CD Pipeline for Angular CV Application with Manual Validation
+# This pipeline requires manual approval before deployment
+
+# This pipeline is triggered manually, not by code changes
+trigger: none
+
+# No automatic triggering from CI builds
+resources:
+  pipelines:
+  - pipeline: ci-build
+    source: 'MyCV-CI'  # Replace with your actual CI pipeline name
+    trigger: none      # No automatic trigger
+
+pool:
+  name: 'Default'
+
+variables:
+  # These should match your Angular build output structure
+  artifactName: 'cv-app'
+  appLocation: '/dist'  # Location of built files in the artifact
+  apiLocation: ''       # No API for static Angular app
+  outputLocation: ''    # Use root of dist folder
+  # Use variable group for secure storage of tokens
+  - group: CV-App-Secrets
+
+stages:
+# Validation Stage
+- stage: Validation
+  displayName: 'Validation'
+  jobs:
+  - job: ManualValidation
+    displayName: 'Manual Validation'
+    pool: server
+    timeoutInMinutes: 4320 # 3 days
+    steps:
+    - task: ManualValidation@0
+      timeoutInMinutes: 4320 # 3 days
+      inputs:
+        notifyUsers: '$(Build.RequestedForEmail)'
+        instructions: 'Please validate the build artifacts before deployment to Azure Static Web App'
+        onTimeout: 'reject'
+
+# Production Deployment with Manual Approval
+- stage: DeployProduction
+  displayName: 'Deploy to Production'
+  dependsOn: Validation
+  condition: succeeded('Validation')
+  jobs:
+  - deployment: DeployToProduction
+    displayName: 'Deploy to Production Environment'
+    environment: 'cv-production'
+    strategy:
+      runOnce:
+        deploy:
+          steps:
+          # Download the build artifacts from the CI pipeline
+          - download: ci-build
+            artifact: $(artifactName)
+            displayName: 'Download build artifacts'
+            
+          # Display what's being deployed (optional)
+          - task: PowerShell@2
+            displayName: 'List Deployment Files'
+            inputs:
+              targetType: 'inline'
+              script: 'Get-ChildItem -Path $(Pipeline.Workspace)/ci-build/$(artifactName) -Recurse | Select-Object FullName, Length'
+              
+          # Deploy to Azure Static Web App
+          - task: AzureStaticWebApp@0
+            displayName: 'Deploy to Azure Static Web Apps (Production)'
+            inputs:              app_location: '$(Pipeline.Workspace)/ci-build/$(artifactName)/dist'
+              api_location: '$(apiLocation)'
+              output_location: '$(outputLocation)'
+              azure_static_web_apps_api_token: '$(AZURE_STATIC_WEB_APPS_API_TOKEN)'
+              branch: 'master'
+              production_branch: 'master'
+              action: 'upload'
+
+# Optional: Add a stage for deployment verification
+- stage: VerifyDeployment
+  displayName: 'Verify Deployment'
+  dependsOn: DeployProduction
+  condition: succeeded('DeployProduction')
+  jobs:
+  - job: VerifyJob
+    displayName: 'Verify Deployment'
+    steps:
+    - task: PowerShell@2
+      displayName: 'Check Website Availability'      inputs:
+        targetType: 'inline'
+        script: |
+          $staticWebAppUrl = "https://REPLACE-WITH-YOUR-STATIC-WEB-APP-URL"
+          $statusCode = (Invoke-WebRequest -Uri $staticWebAppUrl -UseBasicParsing -DisableKeepAlive).StatusCode
+          Write-Host "Website Status Code: $statusCode"
+          if ($statusCode -eq 200) {
+            Write-Host "Website is available!"
+          } else {
+            Write-Host "Website returned unexpected status code: $statusCode"
+            exit 1
+          }
