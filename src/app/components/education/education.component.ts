@@ -12,7 +12,15 @@ import { ClarityModule } from '@clr/angular';
 export class EducationComponent {
   education = {
     institution: 'University of Oviedo',
-    degree: 'Engineering with focus on Software Methodology, Algebra, Mathematical Analysis, Electronics and Physics',
-    location: 'Oviedo, Spain'
+    degree: 'Engineering Studies',
+    location: 'Oviedo, Spain',
+    focusAreas: [
+      'Software Methodology',
+      'Mathematical Analysis', 
+      'Electronics',
+      'Physics',
+      'Algebra'
+    ],
+    description: 'Comprehensive engineering education providing strong foundation in software development methodologies, mathematical analysis, and technical systems design. This academic background established the analytical thinking and problem-solving skills that have been essential throughout my 15+ year software development career.'
   };
 }

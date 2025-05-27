@@ -12,78 +12,123 @@ import { ClarityModule } from '@clr/angular';
 export class ExperienceComponent {
   experiences = [
     {
-      company: 'Major UK Political Organization – CCHQ',
-      location: 'London SW1H 9NP',
-      period: 'July 2013 to present',
-      description: 'At CCHQ (Conservative Party) I developed and maintained a mission-critical CRM platform for election campaigns that enabled voter engagement, campaign management, and data-driven decision-making while securely handling large voter datasets.',
-      achievements: [
+      company: 'Conservative Party (CCHQ)',
+      location: 'London, UK',
+      period: 'July 2013 - Present',
+      role: 'Senior Full-Stack Developer',
+      reporting: 'Reporting to Head of Applications',
+      description: 'Senior developer on mission-critical CRM platform serving political campaigns and voter engagement, handling thousands of concurrent users during peak campaign periods.',
+      categories: [
         {
-          title: 'Front-End Evolution and Modernization',
-          description: 'Contributed throughout the complete technical evolution of the CRM platform from co-developing the initial Web Forms/MVC implementation, transitioning core applications to AngularJS to improve user experience, and successfully migrating three major CRM applications to modern Angular. These migrations reduced page load times, improved maintainability through component-based architecture, and established reusable components that accelerated future development.',
-          details: []
+          title: 'Technical Leadership & Architecture',
+          achievements: [
+            {
+              title: 'Platform Evolution',
+              description: 'Contributed to technical evolution through 4 major technology transitions, adapting from legacy Silverlight/WebForms to modern Angular 17 + .NET Core architecture'
+            },
+            {
+              title: 'Modernization Projects',
+              description: 'Spearheaded migration of 3 major CRM applications from AngularJS to Angular, establishing component-based architecture and reusable libraries'
+            },
+            {
+              title: 'Legacy Migration',
+              description: 'Successfully transitioned monolithic .NET Framework applications to modular .NET Core services, enabling independent deployments and improved maintainability'
+            }
+          ]
         },
         {
-          title: 'Backend Development',
-          description: 'Developed and maintained essential backend systems for the CRM using C#, ASP.NET Core, ASP.NET MVC/Web API, Windows Services, and Azure CDN, including deployment of web applications to production environments. Maintained third-party software components (Braintree, Gocardless, Captcha, Azure Cognitive Services), ensuring compliance with licensing constraints.',
-          details: []
+          title: 'Performance & Optimization',
+          achievements: [
+            {
+              title: 'Database Excellence',
+              description: 'Designed optimized schemas and performance-tuned 50+ stored procedures using execution plan analysis, achieving 200-300% performance improvements'
+            },
+            {
+              title: 'System Scalability',
+              description: 'Resolved critical resource contention through parallel processing implementation in Windows services, improving throughput by 60%'
+            },
+            {
+              title: 'Monitoring Integration',
+              description: 'AppDynamics monitoring for proactive performance bottleneck identification'
+            }
+          ]
         },
         {
-          title: '.NET Modernization',
-          description: 'Successfully migrated apps from .NET Framework CRM to a modular .NET Core architecture, enabling independent deployments and enhancing maintainability.',
-          details: []
+          title: 'Development & Integration',
+          achievements: [
+            {
+              title: 'API Development',
+              description: 'Built secure RESTful APIs and custom webhooks, automating manual approval processes while maintaining strict confidentiality protocols'
+            },
+            {
+              title: 'Third-party Integration',
+              description: 'Maintained and integrated payment systems (Braintree, GoCardless), captcha services, and Azure Cognitive Services'
+            },
+            {
+              title: 'WPF Applications',
+              description: 'Developed 3 campaign monitoring applications, later migrated to .NET Core'
+            }
+          ]
         },
         {
-          title: 'API Development and Deployment',
-          description: 'Automated a previously manual, confidential approval process by integrating a third-party law enforcement API and developing a custom webhook. This integration significantly improved efficiency and data security while adhering to strict confidentiality protocols. Additionally, developed and deployed RESTful APIs for microsites and third-party applications, playing a key role in improving internal data accessibility and streamlining key operational workflows.',
-          details: []
-        },
-        {
-          title: 'Scalability and Performance Optimization',
-          description: 'Optimized the CRM platform\'s data synchronization process and resolved resource contention issues by implementing parallel processing in Windows services. This significantly improved system throughput and response times, enhancing overall system performance and stability.',
-          details: []
-        },
-        {
-          title: 'Database Architecture and Performance Tuning',
-          description: 'Designed and implemented database tables, including defining indexes and triggers, to optimize data storage and retrieval. Optimized dozens of stored procedures using execution plan analysis and deadlock resolution techniques, resulting in substantial improvements in query execution speed and overall database efficiency across key systems/applications. Migration to versioned tables, enhancing data management and integrity.',
-          details: []
-        },
-        {
-          title: 'Reporting Solutions',
-          description: 'Designed a Telerik Reporting abstraction library for enhanced maintainability and future migration. Developed dozens of PDF report templates used across multiple applications.',
-          details: []
-        },
-        {
-          title: 'WPF Development',
-          description: 'Took the initiative to create three WPF applications to streamline the monitoring and management of key campaigning backend processes and support specific ad-hoc requests, resulting in improved operational efficiency. Migrated them from .NET to .NET Core.',
-          details: []
-        },
-        {
-          title: 'Monitoring and Performance Tools',
-          description: 'Proficient in using AppDynamics for real-time performance monitoring, enabling proactive identification of performance bottlenecks and optimization of database and application performance.',
-          details: []
-        },
-        {
-          title: 'Technical Support',
-          description: 'Provided critical technical support for high-profile events, including annual political conferences and election days, involving data management, API integration, and real-time updates to ensure accurate and timely information dissemination. Due to the sensitive nature of these events, specific details are confidential.',
-          details: []
-        },
-        {
-          title: 'Technical Interviewer',
-          description: 'Collaborated with my manager to evaluate candidates for software development roles through technical interviews, focusing on C# proficiency, problem-solving skills, growth potential, and commitment to the profession.',
-          details: []
-        },
-        {
-          title: 'Mentorship',
-          description: 'Guided junior developers on various technologies and core parts of the CRM architecture, including C#, ASP.NET Core, AngularJS, and SQL Server optimization.',
-          details: []
+          title: 'Team Collaboration',
+          achievements: [
+            {
+              title: 'Technical Interviews',
+              description: 'Collaborated with management to evaluate C# developer candidates'
+            },
+            {
+              title: 'Mentorship',
+              description: 'Guided junior developers on ASP.NET Core, Angular, and SQL Server optimization'
+            }
+          ]
         }
-      ]
+      ],
+      technologies: 'C#, ASP.NET Core, Angular 17, TypeScript, SQL Server, Azure DevOps, WPF, Windows Services'
     },
     {
       company: 'Wairbut S.A',
+      location: 'Madrid, Spain',
       period: 'September 2000 - February 2013',
-      description: 'Previous employment history available upon request.',
-      achievements: []
+      role: 'Programmer Analyst',
+      description: 'IT consulting company serving Spanish Government ministries, Siemens, Ericsson, and enterprise clients.',
+      categories: [
+        {
+          title: 'Major Government Projects',
+          achievements: [
+            {
+              title: 'Animal Health Inspection System (2011)',
+              description: 'Team lead for cattle traceability system (Government of Aragon) using WPF 3.5, C#, NHibernate, implementing MVVM, IoC patterns with real-time web service integration'
+            },
+            {
+              title: 'Einfosagex Platform (2008-2013)',
+              description: 'Architect for dual-system solution (Government of Extremadura) combining tablet-based WPF inspection tools with web-based management portal'
+            },
+            {
+              title: 'Enterprise Portfolio',
+              description: 'Delivered 22 .NET projects across multiple Spanish Government ministries'
+            }
+          ]
+        },
+        {
+          title: 'Early Career Foundation',
+          achievements: [
+            {
+              title: 'Technology Mastery',
+              description: 'Built expertise in VB6, ASP.NET, C#, SQL Server, and Crystal Reports'
+            },
+            {
+              title: 'Government Standards',
+              description: 'Developed applications following Métrica 3 methodology and EC compliance requirements'
+            },
+            {
+              title: 'Database Design',
+              description: 'Created robust RDBMS architectures for high-volume government data processing'
+            }
+          ]
+        }
+      ],
+      technologies: 'C#, VB.NET, WPF, ASP.NET, SQL Server, Oracle, NHibernate, WebServices'
     }
   ];
 }

@@ -21,7 +21,7 @@
 .timeline-item {
   position: relative;
   padding-left: 3rem;
-  margin-bottom: 2rem;
+  margin-bottom: 3rem;
 }
 
 .timeline-item-connector {
@@ -43,36 +43,58 @@
   margin-top: 0;
   margin-bottom: 0.5rem;
   color: var(--clr-color-action-600);
+  font-weight: 600;
+  font-size: 1.3rem;
+}
+
+.role-info {
+  margin-bottom: 0.75rem;
+}
+
+.role {
+  margin: 0 0 0.25rem 0;
+  color: #333;
   font-weight: 500;
+  font-size: 1.1rem;
+}
+
+.reporting {
+  margin: 0;
+  font-style: italic;
+  color: #666;
+  font-size: 0.9rem;
 }
 
 .company-details {
   display: flex;
   flex-wrap: wrap;
   gap: 1rem;
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.75rem;
   color: #666;
   font-size: 0.9rem;
 }
 
 .description {
-  margin-bottom: 1rem;
+  margin-bottom: 1.5rem;
   line-height: 1.6;
+  color: #444;
 }
 
-.achievements-title {
-  margin-top: 1rem;
-  margin-bottom: 0.5rem;
-  color: #333;
+.achievements-container {
+  margin-bottom: 1.5rem;
+}
+
+.category {
+  margin-bottom: 2rem;
+}
+
+.category-title {
+  margin: 0 0 1rem 0;
+  color: var(--clr-color-action-600);
   font-weight: 500;
-}
-
-clr-accordion {
-  margin-top: 1rem;
-}
-
-clr-accordion-panel {
-  margin-bottom: 0.5rem;
+  font-size: 1.1rem;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 0.5rem;
 }
 
 .list {
@@ -86,25 +108,65 @@ clr-accordion-panel {
 }
 
 .achievement-list {
-  margin-top: 1rem;
+  margin-left: 1rem;
 }
 
 .achievement-item {
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.25rem;
+  padding: 0.75rem;
+  background-color: #f8f9fa;
+  border-radius: 0.25rem;
+  border-left: 3px solid var(--clr-color-action-200);
+}
+
+.achievement-title {
+  margin: 0 0 0.5rem 0;
+  color: var(--clr-color-action-700);
+  font-weight: 500;
+  font-size: 1rem;
+}
+
+.achievement-description {
+  margin: 0;
+  line-height: 1.6;
+  color: #555;
+}
+
+.technologies-section {
+  margin-top: 1.5rem;
   padding: 1rem;
-  background-color: #f8f8f8;
+  background-color: #e8f4f8;
   border-radius: 0.25rem;
   border-left: 4px solid var(--clr-color-action-600);
 }
 
-.achievement-title {
-  margin-top: 0;
-  margin-bottom: 0.5rem;
+.technologies-section h5 {
+  margin: 0 0 0.5rem 0;
   color: var(--clr-color-action-600);
   font-weight: 500;
 }
 
-.achievement-description {
-  margin-bottom: 0.5rem;
-  line-height: 1.6;
+.technologies {
+  margin: 0;
+  font-style: italic;
+  color: #555;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .timeline-item {
+    padding-left: 2rem;
+  }
+  
+  .timeline-item-connector {
+    left: 0.5rem;
+  }
+  
+  .timeline::before {
+    left: 0.75rem;
+  }
+  
+  .achievement-item {
+    margin-left: 0;
+  }
 }

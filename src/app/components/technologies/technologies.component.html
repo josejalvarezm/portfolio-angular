@@ -2,54 +2,43 @@
   <div class="clr-col-12">
     <div class="card">
       <div class="card-header">
-        Key Technologies
+        Technical Expertise
       </div>
       <div class="card-block">
         <clr-tabs>
           <clr-tab>
-            <button clrTabLink>Core Projects</button>
+            <button clrTabLink>Current Production Stack</button>
             <clr-tab-content>
-              <div class="clr-row">
-                <div class="clr-col-12">
-                  <h4>Frontend</h4>
-                  <div class="tech-badges">
-                    <span class="badge badge-info" *ngFor="let tech of coreProjects.frontend">{{tech}}</span>
+              <div class="stack-section">
+                <h4>Frontend</h4>
+                <div class="tech-grid">
+                  <div class="tech-item" *ngFor="let tech of currentStack.frontend">
+                    <span class="tech-name">{{tech.name}}</span>
+                    <span class="tech-experience">{{tech.experience}}</span>
                   </div>
                 </div>
-              </div>
 
-              <div class="clr-row">
-                <div class="clr-col-12">
-                  <h4>Backend</h4>
-                  <div class="tech-badges">
-                    <span class="badge badge-success" *ngFor="let tech of coreProjects.backend">{{tech}}</span>
+                <h4>Backend</h4>
+                <div class="tech-grid">
+                  <div class="tech-item" *ngFor="let tech of currentStack.backend">
+                    <span class="tech-name">{{tech.name}}</span>
+                    <span class="tech-experience">{{tech.experience}}</span>
                   </div>
                 </div>
-              </div>
 
-              <div class="clr-row">
-                <div class="clr-col-12">
-                  <h4>Database</h4>
-                  <div class="tech-badges">
-                    <span class="badge badge-warning" *ngFor="let tech of coreProjects.database">{{tech}}</span>
+                <h4>Database</h4>
+                <div class="tech-grid">
+                  <div class="tech-item" *ngFor="let tech of currentStack.database">
+                    <span class="tech-name">{{tech.name}}</span>
+                    <span class="tech-experience">{{tech.experience}}</span>
                   </div>
                 </div>
-              </div>
 
-              <div class="clr-row">
-                <div class="clr-col-12">
-                  <h4>Cloud</h4>
-                  <div class="tech-badges">
-                    <span class="badge badge-purple" *ngFor="let tech of coreProjects.cloud">{{tech}}</span>
-                  </div>
-                </div>
-              </div>
-
-              <div class="clr-row">
-                <div class="clr-col-12">
-                  <h4>Version Control</h4>
-                  <div class="tech-badges">
-                    <span class="badge badge-gray" *ngFor="let tech of coreProjects.versionControl">{{tech}}</span>
+                <h4>Cloud/DevOps</h4>
+                <div class="tech-grid">
+                  <div class="tech-item" *ngFor="let tech of currentStack.cloudDevOps">
+                    <span class="tech-name">{{tech.name}}</span>
+                    <span class="tech-experience">{{tech.experience}}</span>
                   </div>
                 </div>
               </div>
@@ -57,13 +46,78 @@
           </clr-tab>
 
           <clr-tab>
-            <button clrTabLink>Side Projects</button>
+            <button clrTabLink>Professional Experience Stack</button>
             <clr-tab-content>
-              <div class="clr-row">
-                <div class="clr-col-12">
-                  <p>Technologies used in side projects to implement a scalable and distributed system for real-time data processing and communication:</p>
-                  <div class="tech-badges">
-                    <span class="badge badge-blue" *ngFor="let tech of sideProjects">{{tech}}</span>
+              <div class="stack-section">
+                <h4>Legacy Frontend</h4>
+                <div class="tech-grid">
+                  <div class="tech-item" *ngFor="let tech of legacyStack.frontend">
+                    <span class="tech-name">{{tech.name}}</span>
+                    <span class="tech-experience">{{tech.experience}}</span>
+                  </div>
+                </div>
+
+                <h4>Enterprise Backend</h4>
+                <div class="tech-grid">
+                  <div class="tech-item" *ngFor="let tech of legacyStack.backend">
+                    <span class="tech-name">{{tech.name}}</span>
+                    <span class="tech-experience">{{tech.experience}}</span>
+                  </div>
+                </div>
+
+                <h4>Data Access</h4>
+                <div class="tech-grid">
+                  <div class="tech-item" *ngFor="let tech of legacyStack.dataAccess">
+                    <span class="tech-name">{{tech.name}}</span>
+                    <span class="tech-experience">{{tech.experience}}</span>
+                  </div>
+                </div>
+
+                <h4>Monitoring</h4>
+                <div class="tech-grid">
+                  <div class="tech-item" *ngFor="let tech of legacyStack.monitoring">
+                    <span class="tech-name">{{tech.name}}</span>
+                    <span class="tech-experience">{{tech.experience}}</span>
+                  </div>
+                </div>
+              </div>
+            </clr-tab-content>
+          </clr-tab>
+
+          <clr-tab>
+            <button clrTabLink>Side Projects & Research</button>
+            <clr-tab-content>
+              <div class="stack-section">
+                <p class="section-intro">Technologies used in current research and proof-of-concept projects demonstrating distributed async processing, microservices architecture, and modern frontend patterns:</p>
+                
+                <div class="side-projects-grid">
+                  <div class="category-group" *ngFor="let category of getSideProjectCategories()">
+                    <h5>{{category}}</h5>
+                    <div class="tech-badges">
+                      <span class="badge badge-blue" *ngFor="let tech of getSideProjectsByCategory(category)">{{tech.name}}</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="proof-of-concept">
+                  <h5>Current Proof of Concept</h5>
+                  <p>Distributed async processing pipeline demonstrating message queuing, actor-based processing, and architectural separation</p>
+                </div>
+              </div>
+            </clr-tab-content>
+          </clr-tab>
+
+          <clr-tab>
+            <button clrTabLink>Technology Evolution</button>
+            <clr-tab-content>
+              <div class="stack-section">
+                <div class="timeline">
+                  <div class="timeline-item" *ngFor="let evolution of technologyEvolution">
+                    <div class="timeline-connector"></div>
+                    <div class="timeline-content">
+                      <h5 class="period">{{evolution.period}}</h5>
+                      <p class="technologies">{{evolution.technologies}}</p>
+                    </div>
                   </div>
                 </div>
               </div>

@@ -20,6 +20,31 @@
   margin-bottom: 1rem;
 }
 
+.card-text h4 {
+  color: var(--clr-color-action-600);
+  margin-top: 1.5rem;
+  margin-bottom: 0.75rem;
+  font-weight: 500;
+}
+
+.achievement-list, .differentiator-list {
+  padding-left: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.achievement-list li, .differentiator-list li {
+  margin-bottom: 0.75rem;
+  line-height: 1.6;
+}
+
+.achievement-list li {
+  list-style-type: disc;
+}
+
+.differentiator-list li {
+  list-style-type: circle;
+}
+
 .contact-info p {
   margin-bottom: 0.5rem;
 }

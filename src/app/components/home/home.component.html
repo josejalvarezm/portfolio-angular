@@ -8,161 +8,221 @@
 <!--    </div>-->
   </div>
 </div>
-<div class="content-area">
-  <section class="features-section" id="features">
-    <h2 class="section-title">The Value I Offer</h2>
-    <div class="clr-row">
-      <div class="clr-col-lg-4 clr-col-md-6 clr-col-12">
-        <div class="card">
-          <div class="card-media-block">
-            <div class="card-media">
-              <cds-icon shape="bullseye"></cds-icon>
-            </div>
-            <div class="card-media-description">
-              <span class="card-title">Proven success record</span>
-              <span class="card-media-text">
+<section class="features-section" id="features">
+  <h2 class="section-title">The Value I Offer</h2>
+  <div class="clr-row">
+    <div class="clr-col-lg-4 clr-col-md-6 clr-col-12">
+      <div class="card">
+        <div class="card-media-block">
+          <div class="card-media">
+            <cds-icon shape="bullseye"></cds-icon>
+          </div>
+          <div class="card-media-description">
+            <span class="card-title">Proven success record</span>
+            <span class="card-media-text">
                 Delivering mission-critical solutions across government, political, and public and private enterprise sectors
               </span>
-              <a class="card-link" routerLink="/experience">View my experience →</a>
-            </div>
+            <a class="card-link" routerLink="/experience">View my experience →</a>
           </div>
         </div>
       </div>
+    </div>
 
-      <!-- Feature 2 -->
-      <div class="clr-col-lg-4 clr-col-md-6 clr-col-12">
-        <div class="card">
-          <div class="card-media-block">
-            <div class="card-media">
-              <cds-icon shape="library"></cds-icon>
-            </div>
-            <div class="card-media-description">
-              <span class="card-title">Tech-Driven & Adaptive</span>
-              <span class="card-media-text">
+    <!-- Feature 2 -->
+    <div class="clr-col-lg-4 clr-col-md-6 clr-col-12">
+      <div class="card">
+        <div class="card-media-block">
+          <div class="card-media">
+            <cds-icon shape="library"></cds-icon>
+          </div>
+          <div class="card-media-description">
+            <span class="card-title">Tech-Driven & Adaptive</span>
+            <span class="card-media-text">
                 Staying ahead of tech trends, adapting swiftly, and leveraging expertise to drive innovation and efficiency.
               </span>
-              <a class="card-link" routerLink="/technologies">Explore my tech stack →</a>
-            </div>
+            <a class="card-link" routerLink="/technologies">Explore my tech stack →</a>
           </div>
         </div>
       </div>
+    </div>
 
-      <!-- Feature 3 -->
-      <div class="clr-col-lg-4 clr-col-md-6 clr-col-12">
-        <div class="card">
-          <div class="card-media-block">
-            <div class="card-media">
-              <cds-icon shape="thin-client"></cds-icon>
-            </div>
-            <div class="card-media-description">
-              <span class="card-title">Software Architecture & Optimization</span>
-              <span class="card-media-text">
+    <!-- Feature 3 -->
+    <div class="clr-col-lg-4 clr-col-md-6 clr-col-12">
+      <div class="card">
+        <div class="card-media-block">
+          <div class="card-media">
+            <cds-icon shape="thin-client"></cds-icon>
+          </div>
+          <div class="card-media-description">
+            <span class="card-title">Software Architecture & Optimization</span>
+            <span class="card-media-text">
                 Building scalable, high-performance systems to maximize reliability, efficiency, and maintainability.
               </span>
-              <a class="card-link" routerLink="/technologies">See my architecture skills →</a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-</div>
-<div class="clr-row">
-  <div class="clr-col-12">
-    <div class="card welcome-card">
-      <div class="card-header">
-        Why Hire Me?
-      </div>
-      <div class="card-block">
-        <div class="card-media-block">
-          <div class="card-media-description">
-            <span class="card-media-title">{{profileData.name}}</span>
-            <span class="card-media-text">{{profileData.title}}</span>
-          </div>
-        </div>
-        <div class="card-text">
-          <p>{{profileData.summary}}</p>
-          <a class="card-link" routerLink="/profile">View my full profile →</a>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- Onboarding component based on Clarity Design System -->
-<div class="clr-row">
-  <div class="clr-col-12">
-    <div class="onboarding-wrapper">
-      <!-- Stepper navigation -->
-      <ul class="nav" role="tablist">
-        <li role="presentation" class="nav-item" *ngFor="let step of onboardingSteps; let i = index">
-          <button
-            [id]="'step' + i"
-            class="btn btn-link nav-link"
-            [class.active]="i === currentStepIndex"
-            [attr.aria-controls]="'panel' + i"
-            [attr.aria-selected]="i === currentStepIndex"
-            type="button"
-            (click)="goToStep(i)">
-            <!--suppress HtmlUnknownAttribute -->
-            <cds-icon [attr.shape]="step.icon"></cds-icon>
-            {{step.title}}
-          </button>
-        </li>
-      </ul>
-
-      <!-- Content panels -->
-      <div class="onboarding-content">
-        <div *ngFor="let step of onboardingSteps; let i = index"
-             [id]="'panel' + i"
-             role="tabpanel"
-             [attr.aria-labelledby]="'step' + i"
-             [class.active]="i === currentStepIndex"
-             class="onboarding-panel">
-          <div class="card">
-            <div class="card-header">
-              {{step.title}}
-            </div>
-            <div class="card-block">
-              <div class="card-text">
-                <p>{{step.description}}</p>
-                <a class="card-link" *ngIf="i === 0" routerLink="/profile">Learn about me →</a>
-                <a class="card-link" *ngIf="i === 1" routerLink="/technologies">See my tech skills →</a>
-                <a class="card-link" *ngIf="i === 2" routerLink="/experience">View my work history →</a>
-                <a class="card-link" *ngIf="i === 3" routerLink="/contact">Get in touch →</a>
-              </div>
-            </div>
-            <div class="card-footer">
-              <button class="btn btn-sm btn-link" *ngIf="i > 0" (click)="previousStep()">Previous</button>
-              <button class="btn btn-sm btn-primary" *ngIf="i < onboardingSteps.length - 1" (click)="nextStep()">Next</button>
-              <button class="btn btn-sm btn-success" *ngIf="i === onboardingSteps.length - 1" routerLink="/profile">Explore My CV</button>
-            </div>
+            <a class="card-link" routerLink="/technologies">See my architecture skills →</a>
           </div>
         </div>
       </div>
     </div>
   </div>
-</div>
+</section>
 
 <!-- Call to action section -->
-<div class="clr-row">
-  <div class="clr-col-12">
-    <div class="card">
-      <div class="card-header">
-        Ready to Learn More?
-      </div>
-      <div class="card-block">
-        <div class="card-text">
-          <p>Explore my professional experience, technical skills, and education by navigating through the sections in the menu.</p>
-          <a class="card-link" routerLink="/experience">See my professional experience →</a>
-          <a class="card-link" routerLink="/technologies">Explore my technical skills →</a>
-          <a class="card-link" routerLink="/education">View my education →</a>
+<!-- CV Compact View Section -->
+<section class="cv-compact-section">
+  <h2 class="section-title">Curriculum Vitae at a Glance</h2>
+
+  <!-- Contact Information -->
+  <div class="clr-row">
+    <div class="clr-col-lg-4 clr-col-md-6 clr-col-12">
+      <div class="card">
+        <div class="card-header">
+          <h3>Contact Information</h3>
+        </div>
+        <div class="card-block">
+          <div class="cv-contact-item">
+            <cds-icon shape="user"></cds-icon>
+            <span>Jose Joaquin Alvarez Munoz</span>
+          </div>          <div class="cv-contact-item">
+            <cds-icon shape="envelope"></cds-icon>
+            <span>josej.alvarezm&#64;gmail.com</span>
+          </div>
+          <div class="cv-contact-item">
+            <cds-icon shape="phone-handset"></cds-icon>
+            <span>+4407498316052</span>
+          </div>
+          <div class="cv-contact-item">
+            <cds-icon shape="map-marker"></cds-icon>
+            <span>8 Bletchingley Road, Merstham, RH1 3PH</span>
+          </div>
+          <div class="cv-contact-item">
+            <cds-icon shape="network-globe"></cds-icon>
+            <span>LinkedIn: jose-joaquin-alvarez-munoz-5330b72a</span>
+          </div>
         </div>
       </div>
-      <div class="card-footer">
-        <button class="btn btn-primary" routerLink="/profile">View My Profile</button>
-        <button class="btn btn-outline" routerLink="/contact">Contact Me</button>
+    </div>
+
+    <!-- Profile Section -->
+    <div class="clr-col-lg-8 clr-col-md-6 clr-col-12">
+      <div class="card">
+        <div class="card-header">
+          <h3>Profile</h3>
+        </div>        <div class="card-block">
+          <p>Senior Full-Stack Developer with 15+ years of experience building mission-critical systems for political organizations and enterprise clients. Specialized in C#/.NET ecosystem, Angular, and SQL Server with proven expertise in modernizing legacy systems, optimizing database performance, and delivering scalable solutions. Successfully navigated multiple technology evolution cycles from Silverlight to modern Angular, demonstrating exceptional adaptability in rapidly changing technical landscapes.</p>
+          <div class="profile-highlights">
+            <h4>Key Highlights</h4>            <ul class="list-unstyled">
+              <li><cds-icon shape="refresh"></cds-icon> <strong>Technology Evolution Specialist:</strong> Adapted through 4 major platform transitions over 15 years</li>
+              <li><cds-icon shape="shield"></cds-icon> <strong>Government & Enterprise Security:</strong> Deep experience with secure, compliant systems</li>
+              <li><cds-icon shape="bolt"></cds-icon> <strong>Performance Optimization Expert:</strong> Database tuning and system scalability specialist</li>
+              <li><cds-icon shape="network-globe"></cds-icon> <strong>Remote Collaboration Veteran:</strong> 5+ years successful remote work with distributed teams</li>
+            </ul>
+          </div>
+        </div>
       </div>
     </div>
   </div>
-</div>
+
+  <!-- Skills Section -->
+  <div class="clr-row">
+    <div class="clr-col-12">
+      <div class="card">
+        <div class="card-header">
+          <h3>Skills</h3>
+        </div>        <div class="card-block">
+          <div class="clr-row">
+            <div class="clr-col-lg-6 clr-col-md-12">
+              <h4>Current Production Stack</h4>
+              <ul class="list">
+                <li><strong>Frontend:</strong> Angular 17, TypeScript, JavaScript, HTML5/CSS3</li>
+                <li><strong>Backend:</strong> C#, ASP.NET Core (Web API, MVC), .NET Framework</li>
+                <li><strong>Database:</strong> SQL Server (T-SQL, optimization, design)</li>
+                <li><strong>Cloud/DevOps:</strong> Azure DevOps, Azure CDN, CI/CD pipelines</li>
+                <li><strong>Tools:</strong> Git, Visual Studio, SSMS, Postman</li>
+              </ul>
+            </div>
+            <div class="clr-col-lg-6 clr-col-md-12">
+              <h4>Research & Side Projects</h4>
+              <ul class="list">
+                <li><strong>Modern Frontend:</strong> Angular 19, React, NgRx</li>
+                <li><strong>Microservices:</strong> .NET Core, Akka.NET, RabbitMQ</li>
+                <li><strong>Data & Caching:</strong> Redis, Dapper, Entity Framework</li>
+                <li><strong>Containerization:</strong> Docker, Kubernetes</li>
+                <li><strong>Architecture:</strong> Event-driven, CQRS, Domain-driven design</li>
+              </ul>
+            </div>
+          </div>
+          <div class="tech-note">
+            <p><em>Explore the comprehensive technology timeline and detailed expertise in the Technologies section.</em></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Experience Section -->
+  <div class="clr-row">
+    <div class="clr-col-12">
+      <div class="card">
+        <div class="card-header">
+          <h3>Career History</h3>
+        </div>
+        <div class="card-block">
+          <h4>Major UK Political Organization – London SW1H 9NP (July 2013 to present)</h4>
+          <p>At CCHQ (Conservative Party) I developed and maintained a mission-critical CRM platform for election campaigns that enabled voter engagement, campaign management, and data-driven decision-making while securely handling large voter datasets. Key contributions include:</p>
+          <ul class="list">
+            <li><strong>Front-End Evolution and Modernization:</strong> Contributed throughout the complete technical evolution of the CRM platform from co-developing the initial Web Forms/MVC implementation, transitioning core applications to AngularJS to improve user experience, and successfully migrating three major CRM applications to modern Angular. These migrations reduced page load times, improved maintainability through component-based architecture, and established reusable components that accelerated future development.</li>
+            <li><strong>Backend Development:</strong> Developed and maintained essential backend systems for the CRM using C#, ASP.NET Core, ASP.NET MVC/Web API, Windows Services, and Azure CDN, including deployment of web applications to production environments. Maintained third-party software components (Braintree, Gocardless, Captcha, Azure Cognitive Services), ensuring compliance with licensing constraints.</li>
+            <li><strong>.NET Modernization:</strong> Successfully migrated apps from .NET Framework CRM to a modular .NET Core architecture, enabling independent deployments and enhancing maintainability.</li>
+            <li><strong>API Development and Deployment:</strong> Automated a previously manual, confidential approval process by integrating a third-party law enforcement API and developing a custom webhook. This integration significantly improved efficiency and data security while adhering to strict confidentiality protocols. Additionally, developed and deployed RESTful APIs for microsites and third-party applications, playing a key role in improving internal data accessibility and streamlining key operational workflows.</li>
+            <li><strong>Scalability and Performance Optimization:</strong> Optimized the CRM platform's data synchronization process and resolved resource contention issues by implementing parallel processing in Windows services. This significantly improved system throughput and response times, enhancing overall system performance and stability.</li>
+            <li><strong>Database Architecture and Performance Tuning:</strong> Designed and implemented database tables, including defining indexes and triggers, to optimize data storage and retrieval. Optimized dozens of stored procedures using execution plan analysis and deadlock resolution techniques, resulting in substantial improvements in query execution speed and overall database efficiency across key systems/applications. Migration to versioned tables, enhancing data management and integrity.</li>
+            <li><strong>Reporting Solutions:</strong> Designed a Telerik Reporting abstraction library for enhanced maintainability and future migration. Developed dozens of PDF report templates used across multiple applications.</li>
+            <li><strong>WPF Development:</strong> Took the initiative to create three WPF applications to streamline the monitoring and management of key campaigning backend processes and support specific ad-hoc requests, resulting in improved operational efficiency. Migrated them from .NET to .NET Core.</li>
+            <li><strong>Monitoring and Performance Tools:</strong> Proficient in using AppDynamics for real-time performance monitoring, enabling proactive identification of performance bottlenecks and optimization of database and application performance.</li>
+            <li><strong>Technical Support:</strong> Provided critical technical support for high-profile events, including annual political conferences and election days, involving data management, API integration, and real-time updates to ensure accurate and timely information dissemination. Due to the sensitive nature of these events, specific details are confidential.</li>
+            <li><strong>Technical Interviewer:</strong> Collaborated with my manager to evaluate candidates for software development roles through technical interviews, focusing on C# proficiency, problem-solving skills, growth potential, and commitment to the profession.</li>
+            <li><strong>Mentorship:</strong> Guided junior developers on various technologies and core parts of the CRM architecture, including C#, ASP.NET Core, AngularJS, and SQL Server optimization.</li>
+          </ul>
+          <p class="previous-experience">Previous employment: Wairbut S.A (September 2000 - February 2013)</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Education Section -->
+  <div class="clr-row">
+    <div class="clr-col-12">
+      <div class="card">
+        <div class="card-header">
+          <h3>Education</h3>
+        </div>
+        <div class="card-block">
+          <p>University of Oviedo - Engineering with focus on Software Methodology, Algebra, Mathematical Analysis, Electronics and Physics.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Call to action section -->
+  <div class="clr-row">
+    <div class="clr-col-12">
+      <div class="card">
+        <div class="card-header">
+          Ready to Learn More?
+        </div>
+        <div class="card-block">
+          <div class="card-text">
+            <p>Explore my professional experience, technical skills, and education by navigating through the sections in the menu.</p>
+            <a class="card-link" routerLink="/experience">See my professional experience →</a>
+            <a class="card-link" routerLink="/technologies">Explore my technical skills →</a>
+            <a class="card-link" routerLink="/education">View my education →</a>
+          </div>
+        </div>
+        <div class="card-footer">
+          <button class="btn btn-primary" routerLink="/profile">View My Profile</button>
+          <button class="btn btn-outline" routerLink="/contact">Contact Me</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

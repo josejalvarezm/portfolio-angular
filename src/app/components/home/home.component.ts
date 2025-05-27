@@ -13,7 +13,13 @@ import {
   talkBubblesIcon,
   bullseyeIcon,
   libraryIcon,
-  thinClientIcon
+  thinClientIcon,
+  phoneHandsetIcon,
+  mapMarkerIcon,
+  networkGlobeIcon,
+  refreshIcon,
+  shieldIcon,
+  boltIcon
 } from '@cds/core/icon';
 
 // Register the icons
@@ -27,7 +33,13 @@ ClarityIcons.addIcons(
   talkBubblesIcon,
   bullseyeIcon,
   libraryIcon,
-  thinClientIcon
+  thinClientIcon,
+  phoneHandsetIcon,
+  mapMarkerIcon,
+  networkGlobeIcon,
+  refreshIcon,
+  shieldIcon,
+  boltIcon
 );
 
 @Component({

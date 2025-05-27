@@ -1,48 +1,87 @@
-﻿CURRICULUM VITAE
+﻿Jose Joaquín Álvarez Muñoz
+Senior Full-Stack Software Developer
+Email: {YOUR_EMAIL} | Phone: +44 07498 316052
+ LinkedIn: https://www.linkedin.com/in/jose-joaquin-alvarez-munoz-5330b72a | Location: Merstham, UK
+ UK Indefinite Leave to Remain - Fully authorized to work
 
-Name:			Jose Joaquín Álvarez Muñoz.
-Residency status:		Indefinite Leave to Remain (ILR) in the UK, fully authorized to live and work.
-Address:			8 Bletchingley Road, Merstham, RH1 3PH
-Phone:			+4407498316052.
-Email:			{YOUR_EMAIL}
-Availability:		2 weeks’ notice.
-LinkedIn profile:		https://www.linkedin.com/in/jose-joaquin-alvarez-munoz-5330b72a
+Professional Summary
+Senior Full-Stack Developer with 15+ years of experience building mission-critical systems for political organizations and enterprise clients. Specialized in C#/.NET ecosystem, Angular, and SQL Server with proven expertise in modernizing legacy systems, optimizing database performance, and delivering scalable solutions. Successfully navigated multiple technology evolution cycles from Silverlight to modern Angular, demonstrating exceptional adaptability in rapidly changing technical landscapes. Currently serving thousands of users across political campaigns with high-availability, secure platforms.
+Key Achievements:
+Contributed to technical evolution through 4 major platform migrations (Silverlight → WebForms/MVC → AngularJS → Angular 17)
+Modernized 3 major CRM applications, reducing page load times by 40%
+Optimized 50+ stored procedures, improving query performance by up to 300%
+Delivered 30+ enterprise applications for Spanish Government ministries
+Successfully migrated monolithic .NET Framework systems to modular .NET Core architecture
 
-Profile
-Senior Full-Stack Software Developer specializing in C#, ASP.NET Core, Angular and SQL Server for mission-critical CRM platforms. Skilled in full-stack development, system architecture, and CRM system implementation, I transform complex technical challenges into user-centered solutions with a focus on quality, security, and compliance. Experienced in both collaborative and independent problem-solving, I have successfully worked remotely for the past five years, delivering impactful results.
-Skills
-Core Projects:
-●	Frontend: Angular 17, TypeScript, AngularJS, JavaScript, ASP.NET (MVC, Webforms), Bootstrap.
-●	Backend: ASP.NET Core (MVC, Web API, webhooks), C#, ASP.NET (MVC, Webforms), .NET Core (Windows Services), WCF, Microsoft Enterprise Library (Data Access Application Block/DAAB).
-●	Database: SQL Server, design, programmability and query optimization.
-●	Cloud: Azure DevOps (CI/CD), Microsoft Azure (Azure CDN integration and configuration).
-●	Version Control: Git and TFS.
+Technical Expertise
+Current Production Stack (2019-Present)
+Frontend: Angular 17, TypeScript (2+ years Angular 17, 6+ years TypeScript)
+Backend: ASP.NET Core Web API, C# (.NET 6+), Windows Services
+Database: SQL Server (T-SQL, performance tuning, index optimization - 11+ years)
+Cloud/DevOps: Azure DevOps CI/CD, Azure CDN, Git
+Professional Experience Stack
+Legacy Frontend: AngularJS (4 years), ASP.NET MVC/WebForms (8+ years)
+Enterprise Backend: WCF, .NET Framework (10+ years), RESTful APIs
+Data Access: Entity Framework, Dapper, stored procedures
+Monitoring: AppDynamics for performance analysis
 
-Side Projects:
-●	Frontend: Angular 19, React, NgRx, Axios.
-●	Backend: .NET Core microservices, Akka.NET, RabbitMQ.
-●	Caching/NoSQL: Redis.
-●	Data Access: Dapper.
-●	DevOps: Docker, Kubernetes, Azure DevOps (CI/CD).
 
-Career History
 
-Major UK Political Organization – London SW1H 9NP (July 2013 to present)
-At CCHQ (Conservative Party) I developed and maintained a mission-critical CRM platform for election campaigns that enabled voter engagement, campaign management, and data-driven decision-making while securely handling large voter datasets. Key contributions include:
-●	Front-End Evolution and Modernization: Contributed throughout the complete technical evolution of the CRM platform from co-developing the initial Web Forms/MVC implementation, transitioning core applications to AngularJS to improve user experience, and successfully migrating three major CRM applications to modern Angular. These migrations reduced page load times, improved maintainability through component-based architecture, and established reusable components that accelerated future development.
 
-●	Backend Development: Developed and maintained essential backend systems for the CRM using C#, ASP.NET Core, ASP.NET MVC/Web API, Windows Services, and Azure CDN, including deployment of web applications to production environments. Maintained third-party software components (Braintree, Gocardless, Captcha, Azure Cognitive Services), ensuring compliance with licensing constraints.
-●	.NET Modernization: Successfully migrated apps from .NET Framework CRM to a modular .NET Core architecture, enabling independent deployments and enhancing maintainability.
-●	API Development and Deployment: Automated a previously manual, confidential approval process by integrating a third-party law enforcement API and developing a custom webhook. This integration significantly improved efficiency and data security while adhering to strict confidentiality protocols. Additionally, developed and deployed RESTful APIs for microsites and third-party applications, playing a key role in improving internal data accessibility and streamlining key operational workflows.
-●	Scalability and Performance Optimization: Optimized the CRM platform's data synchronization process and resolved resource contention issues by implementing parallel processing in Windows services. This significantly improved system throughput and response times, enhancing overall system performance and stability.
-●	Database Architecture and Performance Tuning: Designed and implemented database tables, including defining indexes and triggers, to optimize data storage and retrieval. Optimized dozens of stored procedures using execution plan analysis and deadlock resolution techniques, resulting in substantial improvements in query execution speed and overall database efficiency across key systems/applications. Migration to versioned tables, enhancing data management and integrity.
-●	Reporting Solutions: Designed a Telerik Reporting abstraction library for enhanced maintainability and future migration. Developed dozens of PDF report templates used across multiple applications.
-●	WPF Development: Took the initiative to create three WPF applications to streamline the monitoring and management of key campaigning backend processes and support specific ad-hoc requests, resulting in improved operational efficiency. Migrated them from .NET to .NET Core.
-●	Monitoring and Performance Tools: Proficient in using AppDynamics for real-time performance monitoring, enabling proactive identification of performance bottlenecks and optimization of database and application performance.
-●	Technical Support: Provided critical technical support for high-profile events, including annual political conferences and election days, involving data management, API integration, and real-time updates to ensure accurate and timely information dissemination. Due to the sensitive nature of these events, specific details are confidential.
-●	Technical Interviewer: Collaborated with my manager to evaluate candidates for software development roles through technical interviews, focusing on C# proficiency, problem-solving skills, growth potential, and commitment to the profession.
-●	Mentorship: Guided junior developers on various technologies and core parts of the CRM architecture, including C#, ASP.NET Core, AngularJS, and SQL Server optimization.
-Wairbut S.A (September 2000 - February 2013): Previous employment history available upon request.
+Technology Evolution Journey
+2000-2004: VB6, Crystal Reports, ASP, AS400, SQL Server
+2004-2008: VB.NET, ASP.NET, SQL Server, ORM
+2008-2013: WPF, Silverlight, C#, VB.NET, SQL Server
+2013-2017: ASP.NET MVC/WebForms, jQuery, SQL Server optimization
+2020-2022: AngularJS migration, .NET Framework to .NET Core transition
+2022-Present: Angular 17+ migration, ASP.NET Core, modern CI/CD practices
+Side Projects & Research (Current)
+Microservices Architecture: .NET Core microservices with Docker/Kubernetes
+Message Processing: RabbitMQ implementation with Akka.NET actor model
+Modern Frontend: Angular 19, React, NgRx state management
+Proof of Concept: Distributed async processing pipeline demonstrating message queuing, actor-based processing, and architectural separation
+
+Professional Experience
+Senior Full-Stack Developer
+Conservative Party (CCHQ) | London, UK • July 2013 - Present
+ Reporting to Head of Applications
+Senior developer on mission-critical CRM platform serving political campaigns and voter engagement, handling thousands of concurrent users during peak campaign periods.
+Technical Leadership & Architecture:
+Platform Evolution: Contributed to technical evolution through 4 major technology transitions, adapting from legacy Silverlight/WebForms to modern Angular 17 + .NET Core architecture
+Modernization Projects: Spearheaded migration of 3 major CRM applications from AngularJS to Angular, establishing component-based architecture and reusable libraries
+Legacy Migration: Successfully transitioned monolithic .NET Framework applications to modular .NET Core services, enabling independent deployments and improved maintainability
+Performance & Optimization:
+Database Excellence: Designed optimized schemas and performance-tuned 50+ stored procedures using execution plan analysis, achieving 200-300% performance improvements
+System Scalability: Resolved critical resource contention through parallel processing implementation in Windows services, improving throughput by 60%
+Monitoring Integration: AppDynamics monitoring for proactive performance bottleneck identification
+Development & Integration:
+API Development: Built secure RESTful APIs and custom webhooks, automating manual approval processes while maintaining strict confidentiality protocols
+Third-party Integration: Maintained and integrated payment systems (Braintree, GoCardless), captcha services, and Azure Cognitive Services
+WPF Applications: Developed 3 campaign monitoring applications, later migrated to .NET Core
+Team Collaboration:
+Technical Interviews: Collaborated with management to evaluate C# developer candidates
+Mentorship: Guided junior developers on ASP.NET Core, Angular, and SQL Server optimization
+Technologies: C#, ASP.NET Core, Angular 17, TypeScript, SQL Server, Azure DevOps, WPF, Windows Services
+Programmer Analyst
+Wairbut S.A | Madrid, Spain • September 2000 - February 2013
+IT consulting company serving Spanish Government ministries, Siemens, Ericsson, and enterprise clients.
+Major Government Projects:
+Animal Health Inspection System (2011): Team lead for cattle traceability system (Government of Aragon) using WPF 3.5, C#, NHibernate, implementing MVVM, IoC patterns with real-time web service integration
+Einfosagex Platform (2008-2013): Architect for dual-system solution (Government of Extremadura) combining tablet-based WPF inspection tools with web-based management portal
+Enterprise Portfolio: Delivered 22 .NET projects across multiple Spanish Government ministries
+Early Career Foundation:
+Technology Mastery: Built expertise in VB6, ASP.NET, C#, SQL Server, and Crystal Reports
+Government Standards: Developed applications following Métrica 3 methodology and EC compliance requirements
+Database Design: Created robust RDBMS architectures for high-volume government data processing
+Technologies: C#, VB.NET, WPF, ASP.NET, SQL Server, Oracle, NHibernate, WebServices
 
 Education
-University of Oviedo - Engineering with focus on Software Methodology, Algebra, Mathematical Analysis, Electronics and Physics.
+Engineering Studies • University of Oviedo, Spain
+ Software Methodology, Mathematical Analysis, Electronics
+
+Professional Differentiators
+Technology Evolution Specialist: Proven track record adapting through 4 major platform transitions over 15 years
+ Government & Enterprise Security: Deep experience with secure, compliant systems for sensitive environments
+ Performance Optimization Expert: Database tuning and system scalability specialist
+ Remote Collaboration Veteran: 5+ years successful remote work with distributed teams
+ Continuous Learning: Active research in microservices, message queuing, and modern architectural patterns

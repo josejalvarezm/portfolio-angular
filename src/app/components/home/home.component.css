@@ -119,7 +119,8 @@ clr-accordion-content {
   margin: 0;
   width: 100%;
   box-sizing: border-box;
-  margin-top: -0.05rem; // Negative margin to remove any small gap at the top
+  margin-top: -0.05rem; /* Negative margin to remove any small gap at the top */
+}
 
 .hero-content {
   max-width: 800px;
@@ -127,87 +128,252 @@ clr-accordion-content {
   padding: 0 1rem;
 }
 
-  .hero-title {
-    font-size: 2.5rem;
-    margin-bottom: 1rem;
-    font-weight: 600;
-  }
+.hero-title {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+  font-weight: 600;
+}
 
-  .hero-subtitle {
-    font-size: 1.25rem;
-    margin-bottom: 2rem;
-    font-weight: 300;
-  }
+.hero-subtitle {
+  font-size: 1.25rem;
+  margin-bottom: 2rem;
+  font-weight: 300;
+}
 
-  .hero-actions {
-    display: flex;
-    justify-content: center;
-    gap: 1rem;
-  }
+.hero-actions {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
 }
 
 .features-section {
-  .card {
-    height: auto;
-    border: 1px solid var(--clr-color-neutral-200);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-
-    /* Removed clickable styles as cards are now static */
-
-    /* Reduced hover effect for static cards */
-    &:hover {
-      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
-    }
-
-    .card-img {
-      display: flex;
-      justify-content: center;
-      padding: 0.75rem 0;
-
-      clr-icon {
-        color: var(--clr-color-action-600);
-      }
-    }
-
-    .card-media-block {
-      padding: 0.5rem;
-
-      .card-media {
-        margin-right: 0.5rem;
-        cds-icon {
-          color: var(--clr-color-action-600);
-        }
-      }
-    }
-
-    .card-title {
-      font-size: 1.25rem;
-      color: var(--clr-color-neutral-900);
-      margin-bottom: 0.25rem;
-    }
-
-    .card-block {
-      padding: 0.5rem;
-    }
-
-    /* Card link styles are defined globally */
-  }
+  margin: 2rem 0;
+  padding: 1rem 0;
 }
+
+.features-section .card {
+  height: auto;
+  border: 1px solid var(--clr-color-neutral-200);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+  /* Removed clickable styles as cards are now static */
+
+  /* Reduced hover effect for static cards */
+}
+
+.features-section .card:hover {
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.features-section .card-img {
+  display: flex;
+  justify-content: center;
+  padding: 0.75rem 0;
+}
+
+.features-section .card-img clr-icon {
+  color: var(--clr-color-action-600);
+}
+
+.features-section .card-media-block {
+  padding: 0.5rem;
+}
+
+.features-section .card-media-block .card-media {
+  margin-right: 0.5rem;
+}
+
+.features-section .card-media-block .card-media cds-icon {
+  color: var(--clr-color-action-600);
+}
+
+.features-section .card-title {
+  font-size: 1.25rem;
+  color: var(--clr-color-neutral-900);
+  margin-bottom: 0.25rem;
+}
+
+.features-section .card-block {
+  padding: 0.5rem;
+}
+
+/* Card link styles are defined globally */
 
 section {
   padding: 1rem 1rem 0 1rem;
   margin-bottom: 3rem;
+}
 
-  .section-title {
-    text-align: center;
-    margin-bottom: 2rem;
-    font-size: 1.8rem;
-    color: var(--clr-color-neutral-900);
-  }
+section .section-title {
+  text-align: center;
+  margin-bottom: 2rem;
+  font-size: 1.8rem;
+  color: var(--clr-color-neutral-900);
 }
 
 /* src/app/components/home/home.component.css */
 .card-media cds-icon {
   width: 48px;
   height: 48px;
+}
+
+/* CV Compact View Styles */
+.cv-compact-section {
+  margin-top: 2rem;
+  margin-bottom: 2rem;
+}
+
+.cv-compact-section .card {
+  margin-bottom: 1rem;
+  height: 100%;
+}
+
+.cv-compact-section .card-header {
+  background-color: var(--clr-color-neutral-50);
+  font-weight: 600;
+}
+
+.cv-compact-section .card-header h3 {
+  margin: 0;
+  font-size: 1.2rem;
+  color: var(--clr-color-neutral-900);
+}
+
+.cv-compact-section .card-block {
+  padding: 1rem;
+}
+
+.cv-compact-section h4 {
+  font-size: 1.1rem;
+  margin-top: 0;
+  margin-bottom: 0.75rem;
+  color: var(--clr-color-neutral-800);
+}
+
+/* Contact item styles */
+.cv-contact-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 0.75rem;
+}
+
+.cv-contact-item cds-icon {
+  margin-right: 0.75rem;
+  color: var(--clr-color-action-600);
+  min-width: 24px;
+}
+
+/* Skills list styles */
+.cv-compact-section .list {
+  padding-left: 1.5rem;
+  margin-top: 0.5rem;
+}
+
+.cv-compact-section .list li {
+  margin-bottom: 0.5rem;
+}
+
+/* Previous experience styles */
+.previous-experience {
+  margin-top: 1rem;
+  font-style: italic;
+  color: var(--clr-color-neutral-700);
+}
+
+/* Accordion styles */
+.cv-compact-section clr-accordion {
+  margin-top: 1rem;
+}
+
+.cv-compact-section clr-accordion-panel {
+  margin-bottom: 0.5rem;
+}
+
+/* Profile highlights styling */
+.profile-highlights {
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid #e8e8e8;
+}
+
+.profile-highlights h4 {
+  margin-bottom: 1rem;
+  color: var(--clr-color-action-600);
+  font-weight: 500;
+}
+
+.profile-highlights .list-unstyled {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.profile-highlights .list-unstyled li {
+  margin-bottom: 0.75rem;
+  padding: 0.5rem;
+  background-color: #f8f9fa;
+  border-radius: 0.25rem;
+  border-left: 3px solid var(--clr-color-action-600);
+}
+
+.profile-highlights .list-unstyled li:last-child {
+  margin-bottom: 0;
+}
+
+/* Tech note styling */
+.tech-note {
+  margin-top: 1.5rem;
+  padding: 1rem;
+  background-color: #f0f7ff;
+  border-radius: 0.25rem;
+  border-left: 4px solid var(--clr-color-action-600);
+}
+
+.tech-note p {
+  margin: 0;
+  color: #555;
+  font-style: italic;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .cv-compact-section .clr-row {
+    margin-bottom: 0;
+  }
+
+  .cv-compact-section .card {
+    margin-bottom: 1rem;
+  }
+
+  .profile-highlights .list-unstyled li {
+    padding: 0.75rem 0.5rem;
+    font-size: 0.9rem;
+  }
+}
+
+/* Print styles */
+@media print {
+  .cv-compact-section {
+    page-break-inside: avoid;
+  }
+
+  .cv-compact-section .card {
+    border: 1px solid #ddd;
+    box-shadow: none;
+  }
+
+  .cv-compact-section .card-header {
+    background-color: #f5f5f5;
+  }
+
+  /* Ensure accordion content is visible when printing */
+  .cv-compact-section clr-accordion-content {
+    display: block !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  .cv-compact-section clr-accordion-panel {
+    page-break-inside: avoid;
+  }
 }
