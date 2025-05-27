@@ -1,0 +1,93 @@
+# Azure DevOps CD Pipeline for Angular CV Application
+# Continuous Deployment pipeline that deploys artifacts from CI builds
+
+# This pipeline is triggered by completed CI builds, not by code changes
+trigger: none
+
+# Define which CI pipeline builds should trigger this CD pipeline
+resources:
+  pipelines:
+  - pipeline: ci-build
+    source: 'MyCV-CI'  # Replace with your actual CI pipeline name
+    trigger:
+      branches:
+        include:
+        - master
+        - develop
+
+pool:
+  name: 'Default'
+
+variables:
+  # These should match your Angular build output structure
+  artifactName: 'cv-app'
+  appLocation: '/dist'  # Location of built files in the artifact
+  apiLocation: ''       # No API for static Angular app
+  outputLocation: ''    # Use root of dist folder
+
+stages:
+# Staging Deployment (for develop branch)
+- stage: DeployStaging
+  displayName: 'Deploy to Staging'
+  condition: eq(variables['resources.pipeline.ci-build.sourceBranch'], 'refs/heads/develop')
+  jobs:
+  - deployment: DeployToStaging
+    displayName: 'Deploy to Staging Environment'
+    environment: 'cv-staging'
+    strategy:
+      runOnce:
+        deploy:
+          steps:
+          - download: ci-build
+            artifact: $(artifactName)
+            displayName: 'Download build artifacts'
+            
+          - task: AzureStaticWebApp@0
+            displayName: 'Deploy to Azure Static Web Apps (Staging)'
+            inputs:
+              app_location: '$(Pipeline.Workspace)/ci-build/$(artifactName)/dist'
+              api_location: '$(apiLocation)'
+              output_location: '$(outputLocation)'
+              azure_static_web_apps_api_token: '$(AZURE_STATIC_WEB_APPS_API_TOKEN_STAGING)'
+              action: 'upload'
+
+# Production Deployment (for master branch only)
+- stage: DeployProduction
+  displayName: 'Deploy to Production'
+  dependsOn: []  # Run independently, not dependent on staging
+  condition: eq(variables['resources.pipeline.ci-build.sourceBranch'], 'refs/heads/master')
+  jobs:
+  - deployment: DeployToProduction
+    displayName: 'Deploy to Production Environment'
+    environment: 'cv-production'
+    strategy:
+      runOnce:
+        deploy:
+          steps:
+          - download: ci-build
+            artifact: $(artifactName)
+            displayName: 'Download build artifacts'
+            
+          # Optional: Add approval gates or additional checks here
+          - task: AzureStaticWebApp@0
+            displayName: 'Deploy to Azure Static Web Apps (Production)'
+            inputs:
+              app_location: '$(Pipeline.Workspace)/ci-build/$(artifactName)/dist'
+              api_location: '$(apiLocation)'
+              output_location: '$(outputLocation)'
+              azure_static_web_apps_api_token: '$(AZURE_STATIC_WEB_APPS_API_TOKEN_PRODUCTION)'
+              action: 'upload'
+
+# Optional: Rollback stage (can be triggered manually)
+- stage: Rollback
+  displayName: 'Rollback Deployment'
+  condition: false  # Only run when manually triggered
+  jobs:
+  - job: RollbackJob
+    displayName: 'Rollback to Previous Version'
+    steps:
+    - task: AzureStaticWebApp@0
+      displayName: 'Rollback Azure Static Web Apps'
+      inputs:
+        azure_static_web_apps_api_token: '$(AZURE_STATIC_WEB_APPS_API_TOKEN_PRODUCTION)'
+        action: 'close'
