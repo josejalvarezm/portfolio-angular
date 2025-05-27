@@ -1,15 +1,46 @@
-﻿import {Component} from '@angular/core';
+﻿import {Component, CUSTOM_ELEMENTS_SCHEMA} from '@angular/core';
 import {CommonModule} from '@angular/common';
-import {ClarityModule} from '@clr/angular';
-
+import {ClarityModule, ClrIconModule} from '@clr/angular';
+import {
+  ClarityIcons,
+  rackServerIcon,
+  displayIcon,
+  nodesIcon,
+  dataClusterIcon,
+  cloudIcon,
+  archiveIcon,
+  buildingIcon,
+  talkBubblesIcon,
+  computerIcon,
+  storageIcon,
+  flaskIcon,
+  timelineIcon
+} from '@cds/core/icon';
 @Component({
   selector: 'app-technologies',
   standalone: true,
-  imports: [CommonModule, ClarityModule],
+  imports: [CommonModule, ClarityModule, ClrIconModule],
+  schemas: [CUSTOM_ELEMENTS_SCHEMA],
   templateUrl: './technologies.component.html',
   styleUrl: './technologies.component.css'
 })
 export class TechnologiesComponent {
+  constructor() {
+    ClarityIcons.addIcons(
+      rackServerIcon,
+      displayIcon,
+      nodesIcon,
+      dataClusterIcon,
+      cloudIcon,
+      archiveIcon,
+      buildingIcon,
+      talkBubblesIcon,
+      computerIcon,
+      storageIcon,
+      flaskIcon,
+      timelineIcon
+    );
+  }
   coreStack = [
     { name: 'C#', experience: '20+ years' },
     { name: 'ASP.NET Core', experience: '5+ years' },
@@ -67,11 +98,9 @@ export class TechnologiesComponent {
     { name: 'Angular 19/React', category: 'Frontend' },
     { name: 'NgRx state management', category: 'State Management' }
   ];
-
   getResearchCategories(): string[] {
     return [...new Set(this.currentResearch.map(tech => tech.category))];
   }
-
   getResearchByCategory(category: string) {
     return this.currentResearch.filter(tech => tech.category === category);
   }
