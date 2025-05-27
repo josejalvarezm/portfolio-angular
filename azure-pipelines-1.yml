@@ -1,0 +1,148 @@
+# Azure DevOps CI Pipeline for Angular CV Application
+# Triggers on main branch and pull requests
+
+trigger:
+  branches:
+    include:
+      - main
+      - develop
+  paths:
+    exclude:
+      - README.md
+      - '*.md'
+
+pr:
+  branches:
+    include:
+      - main
+      - develop
+
+pool:
+  name: 'Default'
+
+variables:
+  nodeVersion: '20.x'
+  buildConfiguration: 'production'
+  workingDirectory: '$(System.DefaultWorkingDirectory)'
+
+stages:
+- stage: Build
+  displayName: 'Build and Test'
+  jobs:
+  - job: BuildTest
+    displayName: 'Build and Test Job'
+    steps:
+    
+    # Setup Node.js
+    - task: NodeTool@0
+      displayName: 'Install Node.js $(nodeVersion)'
+      inputs:
+        versionSpec: '$(nodeVersion)'
+    
+    # Cache node_modules for faster builds
+    - task: Cache@2
+      displayName: 'Cache node_modules'
+      inputs:
+        key: 'npm | "$(Agent.OS)" | package-lock.json'
+        restoreKeys: |
+          npm | "$(Agent.OS)"
+          npm
+        path: '$(workingDirectory)/node_modules'
+        cacheHitVar: 'CacheRestored'
+    
+    # Install dependencies
+    - script: |
+        npm ci
+      displayName: 'Install Dependencies'
+      condition: ne(variables.CacheRestored, 'true')
+      workingDirectory: '$(workingDirectory)'
+    
+    # Install dependencies if cache hit (in case of partial cache)
+    - script: |
+        npm install
+      displayName: 'Install Dependencies (Cache Hit)'
+      condition: eq(variables.CacheRestored, 'true')
+      workingDirectory: '$(workingDirectory)'
+      # Run linting
+    - script: |
+        npm run lint
+      displayName: 'Run Linting'
+      workingDirectory: '$(workingDirectory)'
+    
+    # Run unit tests
+    - script: |
+        npm run test -- --watch=false --browsers=ChromeHeadless --code-coverage
+      displayName: 'Run Unit Tests'
+      workingDirectory: '$(workingDirectory)'
+    
+    # Publish test results
+    - task: PublishTestResults@2
+      displayName: 'Publish Test Results'
+      condition: succeededOrFailed()
+      inputs:
+        testResultsFormat: 'JUnit'
+        testResultsFiles: '**/TESTS-*.xml'
+        searchFolder: '$(workingDirectory)'
+        mergeTestResults: true
+        testRunTitle: 'Angular Unit Tests'
+    
+    # Publish code coverage
+    - task: PublishCodeCoverageResults@2
+      displayName: 'Publish Code Coverage'
+      condition: succeededOrFailed()
+      inputs:
+        summaryFileLocation: '$(workingDirectory)/coverage/my-cv/cobertura-coverage.xml'
+        reportDirectory: '$(workingDirectory)/coverage/my-cv'
+        codecoverageTool: 'Cobertura'
+    
+    # Build application for production
+    - script: |
+        npm run build -- --configuration=$(buildConfiguration)
+      displayName: 'Build Application'
+      workingDirectory: '$(workingDirectory)'
+    
+    # Copy dist files to staging directory
+    - task: CopyFiles@2
+      displayName: 'Copy Build Files'
+      inputs:
+        sourceFolder: '$(workingDirectory)/dist'
+        contents: '**'
+        targetFolder: '$(Build.ArtifactStagingDirectory)/dist'
+        cleanTargetFolder: true
+    
+    # Copy package.json for potential deployment scripts
+    - task: CopyFiles@2
+      displayName: 'Copy Package.json'
+      inputs:
+        sourceFolder: '$(workingDirectory)'
+        contents: 'package.json'
+        targetFolder: '$(Build.ArtifactStagingDirectory)'
+    
+    # Publish build artifacts
+    - task: PublishBuildArtifacts@1
+      displayName: 'Publish Build Artifacts'
+      inputs:
+        pathToPublish: '$(Build.ArtifactStagingDirectory)'
+        artifactName: 'cv-app'
+        publishLocation: 'Container'
+
+# Optional: Add deployment stage (uncomment and configure as needed)
+# - stage: Deploy
+#   displayName: 'Deploy to Azure'
+#   dependsOn: Build
+#   condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/main'))
+#   jobs:
+#   - deployment: DeployJob
+#     displayName: 'Deploy to Azure Static Web Apps'
+#     environment: 'production'
+#     strategy:
+#       runOnce:
+#         deploy:
+#           steps:
+#           - task: AzureStaticWebApp@0
+#             displayName: 'Deploy to Azure Static Web Apps'
+#             inputs:
+#               app_location: '/'
+#               api_location: ''
+#               output_location: 'dist/my-cv'
+#               azure_static_web_apps_api_token: '$(AZURE_STATIC_WEB_APPS_API_TOKEN)'
