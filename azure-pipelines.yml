@@ -32,7 +32,7 @@ stages:
   - job: BuildTest
     displayName: 'Build and Test Job'
     steps:
-      # Setup Node.js
+    # Setup Node.js
     - task: NodeTool@0
       displayName: 'Install Node.js $(nodeVersion)'
       inputs:
@@ -47,7 +47,10 @@ stages:
           npm-cache-v3 | "$(Agent.OS)"
           npm-cache-v2 | "$(Agent.OS)"
         path: '~/.npm'
-        cacheHitVar: 'NpmCacheRestored'# Install dependencies (always run since npm cache speeds this up)    - script: |
+        cacheHitVar: 'NpmCacheRestored'
+        
+    # Install dependencies (always run since npm cache speeds this up)
+    - script: |
         npm ci
       displayName: 'Install Dependencies'
       workingDirectory: '$(workingDirectory)'
