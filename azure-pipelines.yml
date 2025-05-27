@@ -24,8 +24,6 @@ variables:
   nodeVersion: '20.x'
   buildConfiguration: 'production'
   workingDirectory: '$(System.DefaultWorkingDirectory)'
-  npmCache: >
-    $[eq(variables['Agent.OS'], 'Windows_NT') ? '$(UserProfile)\\.npm' : '~/.npm']
 
 stages:
 - stage: Build
@@ -39,35 +37,30 @@ stages:
       displayName: 'Install Node.js $(nodeVersion)'
       inputs:
         versionSpec: '$(nodeVersion)'
-          # Cache npm cache directory (much faster than node_modules)
-    - task: Cache@2
-      displayName: 'Cache npm cache'
-      inputs:
-        key: 'npm-cache-v3 | "$(Agent.OS)" | package-lock.json'
-        restoreKeys: |
-          npm-cache-v3 | "$(Agent.OS)"
-          npm-cache-v2 | "$(Agent.OS)"
-        path: '$(npmCache)'
-        cacheHitVar: 'NpmCacheRestored'
         
-    # Install dependencies (always run since npm cache speeds this up)
-    - script: |
-        npm ci
-      displayName: 'Install Dependencies'
-      workingDirectory: '$(workingDirectory)'
+    # Install dependencies
+    - task: Npm@1
+      displayName: 'npm install'
+      inputs:
+        command: 'install'
+        workingDir: '$(workingDirectory)'
       
     # Run linting
-    - script: |
-        npm run lint
-      displayName: 'Run Linting'
-      workingDirectory: '$(workingDirectory)'
+    - task: Npm@1
+      displayName: 'npm lint'
+      inputs:
+        command: 'custom'
+        workingDir: '$(workingDirectory)'
+        customCommand: 'run lint'
     
     # Build application for production
-    - script: |
-        npm run build -- --configuration=$(buildConfiguration)
-      displayName: 'Build Application'
-      workingDirectory: '$(workingDirectory)'
-    
+    - task: Npm@1
+      displayName: 'npm build'
+      inputs:
+        command: 'custom'
+        workingDir: '$(workingDirectory)'
+        customCommand: 'run build -- --configuration=$(buildConfiguration)'
+        
     # Copy dist files to staging directory
     - task: CopyFiles@2
       displayName: 'Copy Build Files'
@@ -76,7 +69,7 @@ stages:
         contents: '**'
         targetFolder: '$(Build.ArtifactStagingDirectory)/dist'
         cleanTargetFolder: true
-    
+
     # Copy package.json for potential deployment scripts
     - task: CopyFiles@2
       displayName: 'Copy Package.json'
@@ -84,7 +77,7 @@ stages:
         sourceFolder: '$(workingDirectory)'
         contents: 'package.json'
         targetFolder: '$(Build.ArtifactStagingDirectory)'
-    
+
     # Publish build artifacts
     - task: PublishBuildArtifacts@1
       displayName: 'Publish Build Artifacts'
