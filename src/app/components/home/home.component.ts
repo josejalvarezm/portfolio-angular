@@ -102,7 +102,6 @@ export class HomeComponent {
       this.currentStepIndex--;
     }
   }
-
   // Method to open email client
   openEmailClient(): void {
     const email = '{YOUR_EMAIL}';
@@ -111,5 +110,13 @@ export class HomeComponent {
     
     const mailtoLink = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     window.open(mailtoLink, '_self');
+  }
+
+  // Method to scroll to features section
+  scrollToFeatures(): void {
+    const featuresElement = document.getElementById('features');
+    if (featuresElement) {
+      featuresElement.scrollIntoView({ behavior: 'smooth' });
+    }
   }
 }

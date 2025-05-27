@@ -144,6 +144,7 @@ clr-accordion-content {
   display: flex;
   justify-content: center;
   gap: 1rem;
+  margin-top: 2rem;
 }
 
 .features-section {
@@ -219,13 +220,18 @@ section .section-title {
 
 /* CV Compact View Styles */
 .cv-compact-section {
-  margin-top: 2rem;
-  margin-bottom: 2rem;
+  margin-top: 3rem;
+  margin-bottom: 3rem;
 }
 
 .cv-compact-section .card {
-  margin-bottom: 1rem;
-  height: 100%;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  transition: box-shadow 0.3s ease;
+}
+
+.cv-compact-section .card:hover {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
 }
 
 .cv-compact-section .card-header {
@@ -240,7 +246,7 @@ section .section-title {
 }
 
 .cv-compact-section .card-block {
-  padding: 1rem;
+  padding: 1.5rem;
 }
 
 .cv-compact-section h4 {
@@ -319,9 +325,8 @@ section .section-title {
 
 /* Profile highlights styling */
 .profile-highlights {
-  margin-top: 1.5rem;
-  padding-top: 1rem;
-  border-top: 1px solid #e8e8e8;
+  margin-top: 2rem;
+  padding-top: 1.5rem;
 }
 
 .profile-highlights h4 {
@@ -337,8 +342,8 @@ section .section-title {
 }
 
 .profile-highlights .list-unstyled li {
-  margin-bottom: 0.75rem;
-  padding: 0.5rem;
+  margin-bottom: 1rem;
+  padding: 0.75rem;
   background-color: #f8f9fa;
   border-radius: 0.25rem;
   border-left: 3px solid var(--clr-color-action-600);
@@ -360,8 +365,8 @@ section .section-title {
 
 /* Tech note styling */
 .tech-note {
-  margin-top: 1.5rem;
-  padding: 1rem;
+  margin-top: 2rem;
+  padding: 1.25rem;
   background-color: #f0f7ff;
   border-radius: 0.25rem;
   border-left: 4px solid var(--clr-color-action-600);
@@ -373,19 +378,74 @@ section .section-title {
   font-style: italic;
 }
 
-/* Responsive adjustments */
+/* Experience summary styling */
+.experience-summary {
+  padding: 0;
+}
+
+.experience-summary h4 {
+  color: var(--clr-color-action-600);
+  margin-bottom: 0.75rem;
+  font-weight: 500;
+}
+
+.key-achievements {
+  margin: 1.5rem 0;
+  padding: 1rem;
+  background-color: #f8f9fa;
+  border-radius: 0.25rem;
+  border-left: 4px solid var(--clr-color-action-600);
+}
+
+.achievement-item {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 1rem;
+  padding: 0.5rem 0;
+}
+
+.achievement-item:last-child {
+  margin-bottom: 0;
+}
+
+.achievement-item cds-icon {
+  margin-right: 0.75rem;
+  margin-top: 0.125rem;
+  color: var(--clr-color-action-600);
+  min-width: 18px;
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.experience-cta {
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid #e8e8e8;
+}
+
+/* Responsive improvements */
 @media (max-width: 768px) {
-  .cv-compact-section .clr-row {
-    margin-bottom: 0;
+  .hero-actions {
+    flex-direction: column;
+    align-items: center;
   }
-
-  .cv-compact-section .card {
-    margin-bottom: 1rem;
+  
+  .hero-actions .btn {
+    width: 100%;
+    max-width: 280px;
   }
-
-  .profile-highlights .list-unstyled li {
+  
+  .achievement-item {
     padding: 0.75rem 0.5rem;
-    font-size: 0.9rem;
+  }
+  
+  .cv-compact-section .card-block {
+    padding: 1rem;
+  }
+  
+  .key-achievements {
+    padding: 0.75rem;
   }
 }
 
