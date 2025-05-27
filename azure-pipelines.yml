@@ -24,6 +24,7 @@ variables:
   nodeVersion: '20.x'
   buildConfiguration: 'production'
   workingDirectory: '$(System.DefaultWorkingDirectory)'
+  npmCache: $[eq(variables['Agent.OS'], 'Windows_NT') ? '$(UserProfile)\.npm' : '~/.npm']
 
 stages:
 - stage: Build
@@ -37,8 +38,7 @@ stages:
       displayName: 'Install Node.js $(nodeVersion)'
       inputs:
         versionSpec: '$(nodeVersion)'
-        
-    # Cache npm cache directory (much faster than node_modules)
+          # Cache npm cache directory (much faster than node_modules)
     - task: Cache@2
       displayName: 'Cache npm cache'
       inputs:
@@ -46,7 +46,7 @@ stages:
         restoreKeys: |
           npm-cache-v3 | "$(Agent.OS)"
           npm-cache-v2 | "$(Agent.OS)"
-        path: '~/.npm'
+        path: '$(npmCache)'
         cacheHitVar: 'NpmCacheRestored'
         
     # Install dependencies (always run since npm cache speeds this up)
