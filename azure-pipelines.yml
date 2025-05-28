@@ -1,196 +1,87 @@
-# Azure DevOps CD Pipeline for Angular CV Application with Manual Validation
-# This pipeline requires manual approval before deployment
+# Azure DevOps CI Pipeline for Angular CV Application
+# Triggers on main branch and pull requests
 
-# This pipeline is triggered manually, not by code changes
-trigger: none
+trigger:
+  branches:
+    include:
+      - master
+      - develop
+  paths:
+    exclude:
+      - README.md
+      - '*.md'
 
-# No automatic triggering from CI builds
-resources:
-  pipelines:
-  - pipeline: ci-build
-    source: 'CI.Pipeline.CV'  # This should match the name of your CI pipeline in Azure DevOps
-    trigger: none      # No automatic trigger
+pr:
+  branches:
+    include:
+      - master
+      - develop
 
 pool:
   name: 'Default'
 
 variables:
-  # These should match your Angular build output structure
-  artifactName: 'cv-app'
-  appLocation: '/dist'  # Location of built files in the artifact
-  apiLocation: ''       # No API for static Angular app
-  outputLocation: ''    # Use root of dist folder
-  # Use variable group for secure storage of tokens
-  group: CV-App-Secrets
-  # Optional - for troubleshooting
-  system.debug: false   # Set to true for verbose logging
+  nodeVersion: '20.x'
+  buildConfiguration: 'production'
+  workingDirectory: '$(System.DefaultWorkingDirectory)'
 
 stages:
-# Validation Stage
-- stage: Validation
-  displayName: 'Validation'
+- stage: Build
+  displayName: 'Build and Test'
   jobs:
-  - job: ManualValidation
-    displayName: 'Manual Validation'
-    pool: server
-    timeoutInMinutes: 4320 # 3 days
+  - job: BuildTest
+    displayName: 'Build and Test Job'
     steps:
-    - task: ManualValidation@0
-      timeoutInMinutes: 4320 # 3 days
+    # Setup Node.js
+    - task: NodeTool@0
+      displayName: 'Install Node.js $(nodeVersion)'
       inputs:
-        notifyUsers: '$(Build.RequestedForEmail)'
-        instructions: 'Please validate the build artifacts before deployment to Azure Static Web App'
-        onTimeout: 'reject'
-
-# Production Deployment with Manual Approval
-- stage: DeployProduction
-  displayName: 'Deploy to Production'
-  dependsOn: Validation
-  condition: succeeded('Validation')
-  jobs:
-  - deployment: DeployToProduction
-    displayName: 'Deploy to Production Environment'
-    environment: 'cv-production'
-    strategy:
-      runOnce:
-        deploy:
-          steps:
-          # Download the build artifacts from the CI pipeline
-          - download: ci-build
-            artifact: $(artifactName)
-            displayName: 'Download build artifacts'
-
-          # Display what's being deployed (optional)
-          - task: PowerShell@2
-            displayName: 'List Deployment Files'
-            inputs:
-              targetType: 'inline'
-              script: |
-                Write-Host "##[section]Verifying build artifacts"
-                # List all files in the artifact directory
-                $files = Get-ChildItem -Path "$(Pipeline.Workspace)/ci-build/$(artifactName)" -Recurse
-                Write-Host "Found $($files.Count) files in the artifact directory"
-                $files | Select-Object FullName, Length | Format-Table -AutoSize
-                
-                # Check for the dist directory
-                if (Test-Path "$(Pipeline.Workspace)/ci-build/$(artifactName)/dist") {
-                  Write-Host "##[info]Dist directory found"
-                  Get-ChildItem "$(Pipeline.Workspace)/ci-build/$(artifactName)/dist" -Recurse | Select-Object FullName, Length | Format-Table -AutoSize
-                } else {
-                  Write-Host "##[warning]Dist directory not found. Checking for other potential dist locations..."
-                  # Look for any directory that might contain the build
-                  Get-ChildItem "$(Pipeline.Workspace)/ci-build/$(artifactName)" -Directory | ForEach-Object {
-                    Write-Host "Checking directory: $($_.FullName)"
-                    Get-ChildItem $_.FullName -Recurse | Select-Object -First 5 | Format-Table Name, Length
-                  }
-                }
-
-          # Deploy to Azure Static Web App
-          - task: AzureStaticWebApp@0
-            displayName: 'Deploy to Azure Static Web Apps (Production)'
-            inputs:
-              app_location: '$(Pipeline.Workspace)/ci-build/$(artifactName)/dist'
-              api_location: '$(apiLocation)'
-              output_location: '$(outputLocation)'
-              azure_static_web_apps_api_token: '$(AZURE_STATIC_WEB_APPS_API_TOKEN)'
-              branch: 'master'
-              production_branch: 'master'
-              action: 'upload'
-
-# Optional: Add a stage for deployment verification
-- stage: VerifyDeployment
-  displayName: 'Verify Deployment'
-  dependsOn: DeployProduction
-  condition: succeeded('DeployProduction')
-  jobs:
-  - job: VerifyJob
-    displayName: 'Verify Deployment'
-    steps:
-    - task: PowerShell@2
-      displayName: 'Check Website Availability'
+        versionSpec: '$(nodeVersion)'
+        
+    # Install dependencies
+    - task: Npm@1
+      displayName: 'npm install'
       inputs:
-        targetType: 'inline'
-        script: |
-          # Set the URL of your deployed Static Web App
-          $staticWebAppUrl = "https://yellow-pebble-0e973d303.6.azurestaticapps.net"
-          Write-Host "##[section]Verifying deployment at $staticWebAppUrl"
-          
-          # Retry logic for website availability check
-          $maxRetries = 5
-          $retryIntervalSeconds = 30
-          $successfulCheck = $false
-          
-          for ($i = 1; $i -le $maxRetries; $i++) {
-            try {
-              Write-Host "Attempt $i of $maxRetries..."
-              $response = Invoke-WebRequest -Uri $staticWebAppUrl -UseBasicParsing -DisableKeepAlive -TimeoutSec 30
-              $statusCode = $response.StatusCode
-              
-              Write-Host "Website Status Code: $statusCode"
-              
-              if ($statusCode -eq 200) {
-                Write-Host "##[info]Website is available!"
-                $successfulCheck = $true
-                break
-              } else {
-                Write-Host "##[warning]Website returned unexpected status code: $statusCode"
-              }
-            } catch {
-              Write-Host "##[warning]Error checking website: $_"
-            }
-            
-            if ($i -lt $maxRetries) {
-              Write-Host "Waiting $retryIntervalSeconds seconds before next attempt..."
-              Start-Sleep -Seconds $retryIntervalSeconds
-            }
-          }
-          
-          if (-not $successfulCheck) {
-            Write-Host "##[error]Failed to verify website after $maxRetries attempts"
-            exit 1
-          }
-          
-  # Optional: Add a notification job
-  - job: NotifyDeployment
-    displayName: 'Send Deployment Notification'
-    dependsOn: VerifyJob
-    condition: succeeded()
-    steps:
-    - task: PowerShell@2
-      displayName: 'Prepare Deployment Report'
+        command: 'install'
+        workingDir: '$(workingDirectory)'
+      
+    # Run linting
+    - task: Npm@1
+      displayName: 'npm lint'
       inputs:
-        targetType: 'inline'
-        script: |
-          $deploymentTime = Get-Date -Format "yyyy-MM-dd HH:mm:ss"
-          $buildNumber = "$(Build.BuildNumber)"
-          $deployedBy = "$(Build.RequestedFor)"
-          
-          Write-Host "##[section]Deployment Report"
-          Write-Host "Deployment completed successfully"
-          Write-Host "Time: $deploymentTime"
-          Write-Host "Build: $buildNumber"
-          Write-Host "Deployed by: $deployedBy"
-          
-          # For email notification, you could save this to a file and attach it
-          $reportContent = @"
-          # Deployment Report
-          
-          - **Status**: Successful
-          - **Time**: $deploymentTime
-          - **Build**: $buildNumber
-          - **Deployed by**: $deployedBy
-          - **Environment**: Production
-          
-          The application is now available at [your app URL](https://yellow-pebble-0e973d303.6.azurestaticapps.net).
-          "@
-          
-          $reportContent | Out-File "$(Build.ArtifactStagingDirectory)/deployment-report.md"
-          
-    # Uncomment and configure if you want to use email notification
-    # - task: SendEmail@1
-    #   displayName: 'Send Deployment Notification Email'
-    #   inputs:
-    #     To: 'team@example.com'
-    #     Subject: 'CV App Deployment - Build $(Build.BuildNumber)'
-    #     Body: 'The CV App has been successfully deployed to production. See the attached report for details.'
-    #     AttachmentPath: '$(Build.ArtifactStagingDirectory)/deployment-report.md'
+        command: 'custom'
+        workingDir: '$(workingDirectory)'
+        customCommand: 'run lint'
+    
+    # Build application for production
+    - task: Npm@1
+      displayName: 'npm build'
+      inputs:
+        command: 'custom'
+        workingDir: '$(workingDirectory)'
+        customCommand: 'run build -- --configuration=$(buildConfiguration)'
+        
+    # Copy dist files to staging directory
+    - task: CopyFiles@2
+      displayName: 'Copy Build Files'
+      inputs:
+        sourceFolder: '$(workingDirectory)/dist'
+        contents: '**'
+        targetFolder: '$(Build.ArtifactStagingDirectory)/dist'
+        cleanTargetFolder: true
+
+    # Copy package.json for potential deployment scripts
+    - task: CopyFiles@2
+      displayName: 'Copy Package.json'
+      inputs:
+        sourceFolder: '$(workingDirectory)'
+        contents: 'package.json'
+        targetFolder: '$(Build.ArtifactStagingDirectory)'
+
+    # Publish build artifacts
+    - task: PublishBuildArtifacts@1
+      displayName: 'Publish Build Artifacts'
+      inputs:
+        pathToPublish: '$(Build.ArtifactStagingDirectory)'
+        artifactName: 'cv-app'
+        publishLocation: 'Container'
