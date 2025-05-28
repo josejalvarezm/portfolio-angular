@@ -169,9 +169,8 @@ stages:
               buildType: 'current'
               downloadType: 'single'
               artifactName: 'angular-app'
-              downloadPath: '$(System.ArtifactsDirectory)'
-
-          # Deploy using PowerShell and Static Web Apps API          - task: PowerShell@2
+              downloadPath: '$(System.ArtifactsDirectory)'          # Deploy using PowerShell and Static Web Apps API
+          - task: PowerShell@2
             displayName: 'Deploy to Azure Static Web App'
             inputs:
               targetType: 'inline'
