@@ -1,16 +1,13 @@
 {
-  "routes": [
-    {
-      "route": "/*",
-      "rewrite": "/index.html"
-    }
-  ],
   "navigationFallback": {
     "rewrite": "/index.html",
     "exclude": [
-      "/images/*",
       "/assets/*",
-      "/*.{css,js,ico,jpg,png,svg,webp,woff,woff2}"
+      "/*.js",
+      "/*.css",
+      "/*.ico",
+      "/*.png",
+      "/*.svg"
     ]
   },
   "mimeTypes": {
