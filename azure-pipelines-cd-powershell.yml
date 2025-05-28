@@ -229,11 +229,10 @@ stages:
               script: |
                 # Wait a moment for deployment to propagate
                 Start-Sleep -Seconds 30
-                
-                # Try to access the website
+                  # Try to access the website
                 $websiteUrl = "https://$(staticWebAppName).azurestaticapps.net"
                 Write-Host "Verifying deployment at: $websiteUrl"
-                  try {
+                try {
                   $response = Invoke-WebRequest -Uri $websiteUrl -Method Get -TimeoutSec 30 -UseBasicParsing
                   if ($response.StatusCode -eq 200) {
                     Write-Host "✅ Website is accessible and responding with status code: $($response.StatusCode)"

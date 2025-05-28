@@ -1,6 +1,15 @@
-# MyCV
+# MyCV - Angular CV Application
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 19.2.13.
+This is an Angular-based CV/Resume application deployed using Azure DevOps CI/CD pipelines to Azure Static Web Apps.
+
+## Azure DevOps Pipeline
+
+This project uses Azure DevOps for CI/CD:
+
+- **Repository**: Azure DevOps Git Repository
+- **Build Pipeline**: Angular application build using Node.js
+- **Deployment**: Azure Static Web Apps
+- **Pipeline File**: `azure-pipelines-cd-powershell.yml`
 
 ## Development server
 
