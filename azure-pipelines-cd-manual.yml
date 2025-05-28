@@ -53,14 +53,17 @@ stages:
     environment: 'Production'  # Changed from 'cv-production' to 'Production'
     strategy:
       runOnce:
-        deploy:
-          steps:
+        deploy:          steps:
           # Download the build artifacts from the CI pipeline
-          - download: ci-build
-            artifact: $(artifactName)
+          - task: DownloadPipelineArtifact@2
             displayName: 'Download build artifacts'
-
-          # Display what's being deployed (optional)
+            inputs:
+              buildType: 'specific'
+              project: '$(System.TeamProjectId)'
+              definition: 'CI.Pipeline.CV'
+              buildVersionToDownload: 'latest'
+              artifactName: '$(artifactName)'
+              targetPath: '$(Pipeline.Workspace)/ci-build'          # Display what's being deployed (optional)
           - task: PowerShell@2
             displayName: 'List Deployment Files'
             inputs:
@@ -68,28 +71,34 @@ stages:
               script: |
                 Write-Host "##[section]Verifying build artifacts"
                 # List all files in the artifact directory
-                $files = Get-ChildItem -Path "$(Pipeline.Workspace)/ci-build/$(artifactName)" -Recurse
-                Write-Host "Found $($files.Count) files in the artifact directory"
-                $files | Select-Object FullName, Length | Format-Table -AutoSize
+                $artifactPath = "$(Pipeline.Workspace)/ci-build"
+                Write-Host "Checking artifact path: $artifactPath"
                 
-                # Check for the dist directory
-                if (Test-Path "$(Pipeline.Workspace)/ci-build/$(artifactName)/dist") {
-                  Write-Host "##[info]Dist directory found"
-                  Get-ChildItem "$(Pipeline.Workspace)/ci-build/$(artifactName)/dist" -Recurse | Select-Object FullName, Length | Format-Table -AutoSize
-                } else {
-                  Write-Host "##[warning]Dist directory not found. Checking for other potential dist locations..."
-                  # Look for any directory that might contain the build
-                  Get-ChildItem "$(Pipeline.Workspace)/ci-build/$(artifactName)" -Directory | ForEach-Object {
-                    Write-Host "Checking directory: $($_.FullName)"
-                    Get-ChildItem $_.FullName -Recurse | Select-Object -First 5 | Format-Table Name, Length
+                if (Test-Path $artifactPath) {
+                  $files = Get-ChildItem -Path $artifactPath -Recurse
+                  Write-Host "Found $($files.Count) files in the artifact directory"
+                  $files | Select-Object FullName, Length | Format-Table -AutoSize
+                  
+                  # Check for the dist directory
+                  if (Test-Path "$artifactPath/dist") {
+                    Write-Host "##[info]Dist directory found"
+                    Get-ChildItem "$artifactPath/dist" -Recurse | Select-Object FullName, Length | Format-Table -AutoSize
+                  } else {
+                    Write-Host "##[warning]Dist directory not found. Checking for other potential dist locations..."
+                    # Look for any directory that might contain the build
+                    Get-ChildItem $artifactPath -Directory | ForEach-Object {
+                      Write-Host "Checking directory: $($_.FullName)"
+                      Get-ChildItem $_.FullName -Recurse | Select-Object -First 5 | Format-Table Name, Length
+                    }
                   }
-                }
-
-          # Deploy to Azure Static Web App
+                } else {
+                  Write-Host "##[error]Artifact path not found: $artifactPath"
+                  exit 1
+                }          # Deploy to Azure Static Web App
           - task: AzureStaticWebApp@0
             displayName: 'Deploy to Azure Static Web Apps (Production)'
             inputs:
-              app_location: '$(Pipeline.Workspace)/ci-build/$(artifactName)/dist'
+              app_location: '$(Pipeline.Workspace)/ci-build/dist'
               api_location: '$(apiLocation)'
               output_location: '$(outputLocation)'
               azure_static_web_apps_api_token: '$(AZURE_STATIC_WEB_APPS_API_TOKEN)'
