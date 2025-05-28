@@ -21,7 +21,9 @@ pool:
 
 variables:
   # Reference the variable group containing deployment secrets
-  - group: CV-App-Secrets  # Azure Static Web App configuration  - name: staticWebAppName
+  - group: CV-App-Secrets
+  # Azure Static Web App configuration
+  - name: staticWebAppName
     value: 'delightful-river-007964103'
   # Build configuration
   - name: nodeVersion
