@@ -51,46 +51,50 @@ stages:
         versionSpec: '$(nodeVersion)'
 
     # Display environment info for debugging
-    - script: |
-        echo "Node.js version:"
+    - powershell: |
+        Write-Host "Node.js version:"
         node --version
-        echo "NPM version:"
+        Write-Host "NPM version:"
         npm --version
-        echo "Current directory:"
-        pwd
-        echo "Directory contents:"
-        ls -la
-        echo "Source branch: $(Build.SourceBranch)"
-        echo "Expected branch: refs/heads/${{ parameters.sourceBranch }}"
+        Write-Host "Current directory:"
+        Get-Location
+        Write-Host "Directory contents:"
+        Get-ChildItem -Force | Format-Table Name, LastWriteTime
+        Write-Host "Source branch: $(Build.SourceBranch)"
+        Write-Host "Expected branch: refs/heads/${{ parameters.sourceBranch }}"
 
         # Verify we're on the correct branch
-        if [ "$(Build.SourceBranch)" != "refs/heads/${{ parameters.sourceBranch }}" ]; then
-          echo "##vso[task.logissue type=warning]This pipeline is configured to run from ${{ parameters.sourceBranch }} branch, but is currently running from $(Build.SourceBranch)"
-        else
-          echo "Running from the correct branch: ${{ parameters.sourceBranch }}"
-        fi
+        if ("$(Build.SourceBranch)" -ne "refs/heads/${{ parameters.sourceBranch }}") {
+          Write-Host "##vso[task.logissue type=warning]This pipeline is configured to run from ${{ parameters.sourceBranch }} branch, but is currently running from $(Build.SourceBranch)"
+        } else {
+          Write-Host "Running from the correct branch: ${{ parameters.sourceBranch }}"
+        }
       displayName: 'Display Environment Info'
 
     # Install dependencies
-    - script: npm ci
+    - powershell: npm ci
       displayName: 'Install Dependencies'
 
     # Build Angular application
-    - script: npm run build
+    - powershell: npm run build
       displayName: 'Build Angular Application'
 
     # Verify build output
-    - script: |
-        echo "Checking build output in $(distFolder):"
-        if [ -d "$(distFolder)" ]; then
-          echo "Build output found!"
-          ls -la $(distFolder)
-        else
-          echo "ERROR: Build output directory not found!"
-          echo "Available directories in dist/:"
-          ls -la dist/ || echo "No dist directory found"
+    - powershell: |
+        Write-Host "Checking build output in $(distFolder):"
+        if (Test-Path "$(distFolder)") {
+          Write-Host "Build output found!"
+          Get-ChildItem "$(distFolder)" -Force | Format-Table Name, LastWriteTime
+        } else {
+          Write-Host "ERROR: Build output directory not found!"
+          Write-Host "Available directories in dist/:"
+          if (Test-Path "dist") {
+            Get-ChildItem "dist" -Force | Format-Table Name, LastWriteTime
+          } else {
+            Write-Host "No dist directory found"
+          }
           exit 1
-        fi
+        }
       displayName: 'Verify Build Output'
 
     # Publish build artifacts
