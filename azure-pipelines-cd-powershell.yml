@@ -21,9 +21,8 @@ pool:
 
 variables:
   # Reference the variable group containing deployment secrets
-  - group: CV-App-Secrets  # Azure Static Web App configuration
-  - name: staticWebAppName
-    value: 'delightful-river-007964103.6'
+  - group: CV-App-Secrets  # Azure Static Web App configuration  - name: staticWebAppName
+    value: 'delightful-river-007964103'
   # Build configuration
   - name: nodeVersion
     value: '20.x'
@@ -232,12 +231,18 @@ stages:
                 # Try to access the website
                 $websiteUrl = "https://$(staticWebAppName).azurestaticapps.net"
                 Write-Host "Verifying deployment at: $websiteUrl"
-                
-                try {
-                  $response = Invoke-WebRequest -Uri $websiteUrl -Method Get -TimeoutSec 30
+                  try {
+                  $response = Invoke-WebRequest -Uri $websiteUrl -Method Get -TimeoutSec 30 -UseBasicParsing
                   if ($response.StatusCode -eq 200) {
                     Write-Host "✅ Website is accessible and responding with status code: $($response.StatusCode)"
                     Write-Host "Content length: $($response.Content.Length) characters"
+                    
+                    # Check if it's the Angular app
+                    if ($response.Content -match "ng-version" -or $response.Content -match "angular" -or $response.Content -match "My CV") {
+                      Write-Host "✅ Angular application detected in response"
+                    } else {
+                      Write-Warning "⚠️ Response doesn't appear to contain Angular app content"
+                    }
                   } else {
                     Write-Warning "⚠️ Website responded with status code: $($response.StatusCode)"
                   }

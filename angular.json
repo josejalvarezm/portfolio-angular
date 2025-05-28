@@ -33,7 +33,8 @@
               "node_modules/@clr/ui/clr-ui.min.css"
             ],
             "scripts": []
-          },          "configurations": {
+          },
+          "configurations": {
             "production": {
               "budgets": [
                 {
@@ -47,8 +48,7 @@
                   "maximumError": "8kB"
                 }
               ],
-              "outputHashing": "all",
-              "baseHref": "/"
+              "outputHashing": "all"
             },
             "development": {
               "optimization": false,

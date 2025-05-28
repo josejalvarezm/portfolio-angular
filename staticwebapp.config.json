@@ -1,7 +1,14 @@
 {
+  "routes": [
+    {
+      "route": "/*",
+      "serve": "/index.html",
+      "statusCode": 200
+    }
+  ],
   "navigationFallback": {
     "rewrite": "/index.html",
-    "exclude": ["/favicon.ico", "*.{css,scss,js,png,gif,ico,jpg,svg}"]
+    "exclude": ["/images/*.{png,jpg,gif}", "/css/*", "*.js", "*.css"]
   },
   "mimeTypes": {
     ".json": "application/json",
@@ -10,13 +17,5 @@
   },
   "globalHeaders": {
     "Cache-Control": "public, max-age=31536000, immutable"
-  },
-  "routes": [
-    {
-      "route": "/favicon.ico",
-      "headers": {
-        "Cache-Control": "public, max-age=86400"
-      }
-    }
-  ]
+  }
 }
