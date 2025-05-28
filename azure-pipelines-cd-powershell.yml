@@ -213,9 +213,10 @@ stages:
                 
                 # Execute deployment
                 npx @azure/static-web-apps-cli deploy "$deploymentPath" --deployment-token "$apiToken" --verbose
-                
+
                 if ($LASTEXITCODE -eq 0) {
                   Write-Host "✅ Deployment completed successfully!"
+                  Write-Host "App deployed to: https://$(staticWebAppName).azurestaticapps.net"
                 } else {
                   Write-Error "❌ Deployment failed with exit code: $LASTEXITCODE"
                   exit $LASTEXITCODE
@@ -229,16 +230,17 @@ stages:
               script: |
                 # Wait a moment for deployment to propagate
                 Start-Sleep -Seconds 30
-                
-                # Try to access the website
-                $websiteUrl = "https://$(staticWebAppName).azurestaticapps.net"
+
+                # Set the correct production URL for verification
+                # If you have a custom domain, set it here. Otherwise, use the default Azure Static Web App URL.
+                $websiteUrl = "https://white-forest-0a9e16b03.azurestaticapps.net"
                 Write-Host "Verifying deployment at: $websiteUrl"
-                  try {
+                try {
                   $response = Invoke-WebRequest -Uri $websiteUrl -Method Get -TimeoutSec 30 -UseBasicParsing
                   if ($response.StatusCode -eq 200) {
                     Write-Host "✅ Website is accessible and responding with status code: $($response.StatusCode)"
                     Write-Host "Content length: $($response.Content.Length) characters"
-                    
+
                     # Check if it's the Angular app
                     if ($response.Content -match "ng-version" -or $response.Content -match "angular" -or $response.Content -match "My CV") {
                       Write-Host "✅ Angular application detected in response"
