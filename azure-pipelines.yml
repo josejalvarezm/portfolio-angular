@@ -28,12 +28,29 @@ stages:
               versionSpec: '20.x'
             displayName: 'Install Node.js'
 
+          # Display environment info for debugging
+          - powershell: |
+              Write-Host "##[section]Environment Verification"
+              Write-Host "Node.js version:"
+              node -v
+              Write-Host "NPM version:"
+              npm -v
+              Write-Host "Current directory: $(Get-Location)"
+
+              # Verify package-lock.json exists
+              if (Test-Path "$(workingDirectory)\package-lock.json") {
+                Write-Host "##[info]package-lock.json found"
+              } else {
+                Write-Host "##[warning]package-lock.json not found in $(workingDirectory)"
+                Get-ChildItem "$(workingDirectory)" -Force | Select -First 10 | Format-Table Name, LastWriteTime
+              }
+            displayName: 'Verify Environment'
+
           - task: Npm@1
             displayName: 'npm install'
             inputs:
-              command: 'custom'
+              command: 'ci'
               workingDir: '$(workingDirectory)'
-              customCommand: 'ci'
 
           - task: Npm@1
             displayName: 'npm lint'
