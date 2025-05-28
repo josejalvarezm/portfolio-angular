@@ -8,7 +8,7 @@ trigger: none
 resources:
   pipelines:
   - pipeline: ci-build
-    source: 'azure-pipelines'  # This should match the name of your CI pipeline
+    source: 'CI.Pipeline.CV'  # This should match the name of your CI pipeline in Azure DevOps
     trigger: none      # No automatic trigger
 
 pool:
@@ -50,7 +50,7 @@ stages:
   jobs:
   - deployment: DeployToProduction
     displayName: 'Deploy to Production Environment'
-    environment: 'cv-production'
+    environment: 'Production'  # Changed from 'cv-production' to 'Production'
     strategy:
       runOnce:
         deploy:
