@@ -1,0 +1,289 @@
+# Azure DevOps CD Pipeline for Angular CV Application (PowerShell Deployment)
+# Alternative deployment pipeline using PowerShell/cURL without WSL dependency
+
+# Trigger on changes to main branch
+trigger:
+  branches:
+    include:
+      - main
+  paths:
+    include:
+      - 'src/**'
+      - 'package.json'
+      - 'angular.json'
+    exclude:
+      - '*.md'
+      - 'azure-pipelines-*.yml'
+
+# Use default agent pool
+pool:
+  name: 'Default'
+
+variables:
+  # Reference the variable group containing deployment secrets
+  - group: CV-App-Secrets  # Azure Static Web App configuration
+  - name: staticWebAppName
+    value: 'delightful-river-007964103'
+  # Build configuration
+  - name: nodeVersion
+    value: '20.x'
+  - name: buildConfiguration
+    value: 'production'
+  # Angular build output location (from angular.json)
+  - name: distFolder
+    value: 'dist/my-cv/browser'
+
+stages:
+# Build Stage
+- stage: Build
+  displayName: 'Build Angular Application'
+  jobs:
+  - job: BuildApp
+    displayName: 'Build Angular CV App'
+    steps:
+    # Install Node.js
+    - task: NodeTool@0
+      displayName: 'Install Node.js $(nodeVersion)'
+      inputs:
+        versionSpec: '$(nodeVersion)'
+
+    # Display environment info for debugging
+    - task: PowerShell@2
+      displayName: 'Display Environment Info'
+      inputs:
+        targetType: 'inline'
+        script: |
+          Write-Host "Node.js version:"
+          node --version
+          Write-Host "NPM version:"
+          npm --version
+          Write-Host "Current directory:"
+          Get-Location
+          Write-Host "Directory contents:"
+          Get-ChildItem -Force | Format-Table Name, LastWriteTime
+          Write-Host "Source branch: $(Build.SourceBranch)"
+          Write-Host "Source branch name: $(Build.SourceBranchName)"
+
+    # Install dependencies
+    - task: PowerShell@2
+      displayName: 'Install Dependencies'
+      inputs:
+        targetType: 'inline'
+        script: 'npm ci'
+
+    # Build Angular application
+    - task: PowerShell@2
+      displayName: 'Build Angular Application'
+      inputs:
+        targetType: 'inline'
+        script: 'npm run build'
+
+    # Copy Static Web App configuration
+    - task: PowerShell@2
+      displayName: 'Copy Static Web App Configuration'
+      inputs:
+        targetType: 'inline'
+        script: |
+          $staticWebAppConfig = "staticwebapp.config.json"
+          $targetPath = "$(distFolder)"
+          
+          if (Test-Path $staticWebAppConfig) {
+            Copy-Item -Path $staticWebAppConfig -Destination $targetPath -Force
+            Write-Host "Static Web App configuration copied to: $targetPath"
+          } else {
+            Write-Warning "Static Web App configuration not found: $staticWebAppConfig"
+          }
+
+    # Verify build output
+    - task: PowerShell@2
+      displayName: 'Verify Build Output'
+      inputs:
+        targetType: 'inline'
+        script: |
+          Write-Host "Checking build output in $(distFolder):"
+          if (Test-Path "$(distFolder)") {
+            Write-Host "Build output found!"
+            Get-ChildItem "$(distFolder)" -Force | Format-Table Name, LastWriteTime
+            Write-Host "Total files: $((Get-ChildItem "$(distFolder)" -Recurse -File).Count)"
+          } else {
+            Write-Host "ERROR: Build output directory not found!"
+            Write-Host "Available directories in dist/:"
+            if (Test-Path "dist") {
+              Get-ChildItem "dist" -Force | Format-Table Name, LastWriteTime
+            } else {
+              Write-Host "No dist directory found"
+            }
+            exit 1
+          }
+        failOnStderr: true
+
+    # Create deployment package
+    - task: PowerShell@2
+      displayName: 'Create Deployment Package'
+      inputs:
+        targetType: 'inline'
+        script: |
+          $deploymentPath = "$(distFolder)"
+          $artifactPath = "$(Build.ArtifactStagingDirectory)"
+          
+          Write-Host "Creating deployment package..."
+          Write-Host "Source: $deploymentPath"
+          Write-Host "Destination: $artifactPath"
+          
+          # Copy files to artifact staging directory
+          if (Test-Path $deploymentPath) {
+            Copy-Item -Path "$deploymentPath\*" -Destination $artifactPath -Recurse -Force
+            Write-Host "Files copied successfully"
+            Write-Host "Artifact contents:"
+            Get-ChildItem $artifactPath -Recurse | Select-Object FullName, Length
+          } else {
+            Write-Error "Source directory not found: $deploymentPath"
+            exit 1
+          }
+
+    # Publish build artifacts
+    - task: PublishBuildArtifacts@1
+      displayName: 'Publish Build Artifacts'
+      inputs:
+        PathtoPublish: '$(Build.ArtifactStagingDirectory)'
+        ArtifactName: 'angular-app'
+        publishLocation: 'Container'
+
+# Deploy Stage
+- stage: Deploy
+  displayName: 'Deploy to Azure Static Web App'
+  dependsOn: Build
+  condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/main'))
+  jobs:
+  - deployment: DeployToAzure
+    displayName: 'Deploy to Azure Static Web App'
+    environment: 'cv-production'
+    strategy:
+      runOnce:
+        deploy:
+          steps:
+          # Download build artifacts
+          - task: DownloadBuildArtifacts@1
+            displayName: 'Download Build Artifacts'
+            inputs:
+              buildType: 'current'
+              downloadType: 'single'
+              artifactName: 'angular-app'
+              downloadPath: '$(System.ArtifactsDirectory)'
+
+          # Deploy using PowerShell and Static Web Apps API
+          - task: PowerShell@2
+            displayName: 'Deploy to Azure Static Web App'
+            inputs:
+              targetType: 'inline'
+              script: |
+                # Azure Static Web Apps deployment using REST API
+                $apiToken = "$(AZURE_STATIC_WEB_APPS_API_TOKEN)"
+                $deploymentPath = "$(System.ArtifactsDirectory)/angular-app"
+                
+                Write-Host "Starting deployment to Azure Static Web App..."
+                Write-Host "Deployment path: $deploymentPath"
+                
+                if (-not (Test-Path $deploymentPath)) {
+                  Write-Error "Deployment path not found: $deploymentPath"
+                  exit 1
+                }
+                
+                # List files to be deployed
+                Write-Host "Files to deploy:"
+                Get-ChildItem -Path $deploymentPath -Recurse -File | ForEach-Object {
+                  $relativePath = $_.FullName.Substring($deploymentPath.Length + 1)
+                  Write-Host "  $relativePath ($($_.Length) bytes)"
+                }
+                
+                # Install the Static Web Apps CLI using npm
+                Write-Host "Installing Azure Static Web Apps CLI..."
+                npm install -g @azure/static-web-apps-cli
+                
+                if ($LASTEXITCODE -ne 0) {
+                  Write-Error "Failed to install Azure Static Web Apps CLI"
+                  exit 1
+                }
+                
+                # Find the SWA CLI executable
+                Write-Host "Locating SWA CLI executable..."
+                
+                # Try to find the swa executable in common npm global locations
+                $npmPrefix = npm config get prefix
+                Write-Host "NPM prefix: $npmPrefix"
+                
+                $possiblePaths = @(
+                  "$npmPrefix\swa.cmd",
+                  "$npmPrefix\swa.ps1",
+                  "$npmPrefix\node_modules\.bin\swa.cmd",
+                  "$npmPrefix\node_modules\.bin\swa.ps1",
+                  "$env:APPDATA\npm\swa.cmd",
+                  "$env:APPDATA\npm\swa.ps1"
+                )
+                
+                $swaPath = $null
+                foreach ($path in $possiblePaths) {
+                  Write-Host "Checking: $path"
+                  if (Test-Path $path) {
+                    $swaPath = $path
+                    Write-Host "Found SWA CLI at: $swaPath"
+                    break
+                  }
+                }
+                
+                if (-not $swaPath) {
+                  Write-Host "Could not find SWA CLI executable. Trying direct npx approach..."
+                  
+                  # Deploy using npx as fallback
+                  Write-Host "Deploying using npx @azure/static-web-apps-cli..."
+                  npx @azure/static-web-apps-cli deploy $deploymentPath --deployment-token $apiToken --verbose
+                  
+                  if ($LASTEXITCODE -eq 0) {
+                    Write-Host "Deployment completed successfully!"
+                  } else {
+                    Write-Error "Deployment failed with exit code: $LASTEXITCODE"
+                    exit $LASTEXITCODE
+                  }
+                } else {
+                  # Deploy using the found SWA CLI path
+                  Write-Host "Deploying using SWA CLI at: $swaPath"
+                  
+                  # Set environment variables for the CLI
+                  $env:SWA_CLI_DEPLOYMENT_TOKEN = $apiToken
+                  
+                  # Run the deployment using the full path
+                  & $swaPath deploy $deploymentPath --deployment-token $apiToken --verbose
+                  
+                  if ($LASTEXITCODE -eq 0) {
+                    Write-Host "Deployment completed successfully!"
+                  } else {
+                    Write-Error "Deployment failed with exit code: $LASTEXITCODE"
+                    exit $LASTEXITCODE
+                  }
+                }
+
+          # Verify deployment
+          - task: PowerShell@2
+            displayName: 'Verify Deployment'
+            inputs:
+              targetType: 'inline'
+              script: |
+                # Wait a moment for deployment to propagate
+                Start-Sleep -Seconds 30
+                
+                # Try to access the website
+                $websiteUrl = "https://$(staticWebAppName).azurestaticapps.net"
+                Write-Host "Verifying deployment at: $websiteUrl"
+                
+                try {
+                  $response = Invoke-WebRequest -Uri $websiteUrl -Method Get -TimeoutSec 30
+                  if ($response.StatusCode -eq 200) {
+                    Write-Host "✅ Website is accessible and responding with status code: $($response.StatusCode)"
+                    Write-Host "Content length: $($response.Content.Length) characters"
+                  } else {
+                    Write-Warning "⚠️ Website responded with status code: $($response.StatusCode)"
+                  }
+                } catch {
+                  Write-Warning "⚠️ Could not verify website accessibility: $($_.Exception.Message)"
+                  Write-Host "This might be normal if DNS propagation is still in progress."
+                }
