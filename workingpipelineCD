@@ -1,0 +1,170 @@
+﻿trigger:
+  branches:
+    include:
+      - main
+      - release/*
+  paths:
+    include:
+      - AngularClientPOC/client/**
+
+variables:
+  workingDirectory: 'AngularClientPOC/client'
+  webAppName: 'FennecRecruitment'  # Replace with your Azure Web App name
+  serviceConnectionName: 'FennecRecruitment-ServiceConnection'  # Replace with your Azure DevOps service connection name
+
+stages:
+  - stage: Build
+    displayName: 'Build Angular App'
+    jobs:
+      - job: BuildAngularApp
+        displayName: 'Build Angular App for Release'
+        pool:
+          name: 'Default'
+        steps:
+          - task: NodeTool@0
+            inputs:
+              versionSpec: '20.x'
+            displayName: 'Install Node.js'
+
+          # First diagnostic step - verify environment
+          - powershell: |
+              Write-Host "##[section]Environment Verification"
+              Write-Host "Node.js version:"
+              node -v
+              Write-Host "NPM version:"
+              npm -v
+              Write-Host "Current directory: $(Get-Location)"
+              Write-Host "Target directory: $(System.DefaultWorkingDirectory)\$(workingDirectory)"
+
+              # Verify Angular project directory
+              if (Test-Path "$(System.DefaultWorkingDirectory)\$(workingDirectory)") {
+                Write-Host "##[info]Angular project directory exists"
+                Get-ChildItem "$(System.DefaultWorkingDirectory)\$(workingDirectory)" -Force | Select -First 5 | Format-Table Name, LastWriteTime
+              } else {
+                Write-Host "##[error]Angular project directory not found!"
+                exit 1
+              }
+            displayName: 'Verify Environment'
+
+          # Install dependencies
+          - powershell: |
+              Write-Host "##[section]Installing dependencies"
+              Set-Location "$(System.DefaultWorkingDirectory)\$(workingDirectory)"
+              Write-Host "Installing npm packages..."
+              npm ci
+            displayName: 'Install Dependencies'
+
+          # Build Angular app using powershell script
+          - powershell: |
+              Write-Host "##[section]Building Angular App"
+              Set-Location "$(System.DefaultWorkingDirectory)\$(workingDirectory)"
+
+              # Use npx to run Angular CLI without relying on npm bin
+              Write-Host "##[info]Using npx to run Angular CLI"
+
+              # Run build with npx
+              Write-Host "##[command]Running: npx ng build --configuration=production"
+              npx ng build --configuration=production
+
+              # Check status
+              if ($LASTEXITCODE -ne 0) {
+                Write-Host "##[error]Angular build failed with exit code $LASTEXITCODE"
+                exit $LASTEXITCODE
+              } else {
+                Write-Host "##[info]Angular build completed successfully"
+              }
+            displayName: 'Build Angular App'
+
+          # Verify build output exists
+          - powershell: |
+              Write-Host "##[section]Verifying build output"
+              Set-Location "$(System.DefaultWorkingDirectory)\$(workingDirectory)"
+
+              # Check for both potential output locations
+              $distPaths = @("dist\client", "dist\browser")
+              $distFound = $false
+
+              foreach ($path in $distPaths) {
+                if (Test-Path $path) {
+                  Write-Host "##[info]Build output found at $path"
+                  Get-ChildItem $path -Recurse | Select -First 5 | Format-Table Name, LastWriteTime
+                  $distPath = $path
+                  $distFound = $true
+                  break
+                }
+              }
+
+              if (-not $distFound) {
+                Write-Host "##[error]Build output not found in any expected location!"
+                Write-Host "Checking for any dist directory:"
+                if (Test-Path "dist") {
+                  Get-ChildItem "dist" -Recurse | Select -First 10 | Format-Table Name, LastWriteTime
+                } else {
+                  Write-Host "No dist directory found at all"
+                }
+                exit 1
+              }
+
+              # Set variable for the found dist path
+              Write-Host "##vso[task.setvariable variable=DistPath]$distPath"
+            displayName: 'Verify Build Output'
+
+          # Copy files to staging directory
+          - task: CopyFiles@2
+            displayName: 'Copy dist files to staging directory'
+            inputs:
+              SourceFolder: '$(System.DefaultWorkingDirectory)/$(workingDirectory)/$(DistPath)'
+              Contents: '**'
+              TargetFolder: '$(Build.ArtifactStagingDirectory)'
+
+          # Publish build artifacts
+          - task: PublishBuildArtifacts@1
+            displayName: 'Publish artifacts'
+            inputs:
+              PathtoPublish: '$(Build.ArtifactStagingDirectory)'
+              ArtifactName: 'angular-app'
+
+  - stage: Deploy
+    displayName: 'Deploy to Azure Web App'
+    dependsOn: Build
+    condition: succeeded()
+    jobs:
+      # Add a manual intervention step before deployment
+      - job: WaitForValidation
+        displayName: 'Wait for manual validation'
+        pool: server # Use server pool for manual intervention
+        steps:
+          - task: ManualValidation@0
+            displayName: 'Manual Validation'
+            inputs:
+              notifyUsers: '' # Add email addresses of users to notify, comma separated
+              instructions: 'Please validate the build artifacts before deployment'
+              onTimeout: 'reject'
+              timeoutInMinutes: 1440 # 24 hours
+
+      # Deployment job that depends on manual validation
+      - deployment: DeployAngularApp
+        displayName: 'Deploy Angular Web App'
+        dependsOn: WaitForValidation
+        environment: 'Production'
+        pool:
+          name: 'Default'
+        strategy:
+          runOnce:
+            deploy:
+              steps:
+                - task: DownloadBuildArtifacts@1
+                  displayName: 'Download Build Artifacts'
+                  inputs:
+                    buildType: 'current'
+                    downloadType: 'single'
+                    artifactName: 'angular-app'
+                    downloadPath: '$(System.ArtifactsDirectory)'
+
+                - task: AzureWebApp@1
+                  displayName: 'Deploy to Azure Web App'
+                  inputs:
+                    azureSubscription: '$(serviceConnectionName)'
+                    appName: '$(webAppName)'
+                    package: '$(System.ArtifactsDirectory)/angular-app'
+                    deploymentMethod: 'zipDeploy'

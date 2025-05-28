@@ -1,0 +1,156 @@
+# Azure DevOps CD Pipeline for Angular CV Application
+# Manual deployment pipeline for Azure Static Web Apps
+#
+# HOW TO USE THIS PIPELINE:
+# 1. This pipeline is designed for manual deployments only (no automatic triggers)
+# 2. When running manually, select either 'master' or 'main' as the source branch
+# 3. The pipeline will only deploy if run from the selected branch
+# 4. Recommended: Use 'master' branch for production deployments
+#    (This repository appears to use 'master' as the primary branch based on CI configuration)
+# 5. The pipeline includes a manual validation step before deployment
+
+# Manual trigger only - no automatic triggers
+trigger: none
+
+# Branch filter for manual triggers
+# Only allow manual runs from master/main branch
+parameters:
+  - name: sourceBranch
+    displayName: 'Source Branch'
+    type: string
+    default: 'master'
+    values:
+      - 'master'
+      - 'main'
+
+# Use default agent pool
+pool:
+  name: 'Default'
+
+variables:
+  # Azure Static Web App configuration
+  staticWebAppName: 'josealvarezmunoccv'
+  # Build configuration
+  nodeVersion: '20.x'
+  buildConfiguration: 'production'
+  # Angular build output location (from angular.json)
+  distFolder: 'dist/my-cv'
+
+stages:
+# Build Stage
+- stage: Build
+  displayName: 'Build Angular Application'
+  jobs:
+  - job: BuildApp
+    displayName: 'Build Angular CV App'
+    steps:
+    # Install Node.js
+    - task: NodeTool@0
+      displayName: 'Install Node.js $(nodeVersion)'
+      inputs:
+        versionSpec: '$(nodeVersion)'
+
+    # Display environment info for debugging
+    - powershell: |
+        Write-Host "Node.js version:"
+        node --version
+        Write-Host "NPM version:"
+        npm --version
+        Write-Host "Current directory:"
+        Get-Location
+        Write-Host "Directory contents:"
+        Get-ChildItem -Force | Format-Table Name, LastWriteTime
+        Write-Host "Source branch: $(Build.SourceBranch)"
+        Write-Host "Expected branch: refs/heads/${{ parameters.sourceBranch }}"
+
+        # Verify we're on the correct branch
+        if ("$(Build.SourceBranch)" -ne "refs/heads/${{ parameters.sourceBranch }}") {
+          Write-Host "##vso[task.logissue type=warning]This pipeline is configured to run from ${{ parameters.sourceBranch }} branch, but is currently running from $(Build.SourceBranch)"
+        } else {
+          Write-Host "Running from the correct branch: ${{ parameters.sourceBranch }}"
+        }
+      displayName: 'Display Environment Info'
+
+    # Install dependencies
+    - powershell: npm ci
+      displayName: 'Install Dependencies'
+
+    # Build Angular application
+    - powershell: npm run build
+      displayName: 'Build Angular Application'
+
+    # Verify build output
+    - powershell: |
+        Write-Host "Checking build output in $(distFolder):"
+        if (Test-Path "$(distFolder)") {
+          Write-Host "Build output found!"
+          Get-ChildItem "$(distFolder)" -Force | Format-Table Name, LastWriteTime
+        } else {
+          Write-Host "ERROR: Build output directory not found!"
+          Write-Host "Available directories in dist/:"
+          if (Test-Path "dist") {
+            Get-ChildItem "dist" -Force | Format-Table Name, LastWriteTime
+          } else {
+            Write-Host "No dist directory found"
+          }
+          exit 1
+        }
+      displayName: 'Verify Build Output'
+
+    # Publish build artifacts
+    - task: PublishBuildArtifacts@1
+      displayName: 'Publish Build Artifacts'
+      inputs:
+        PathtoPublish: '$(distFolder)'
+        ArtifactName: 'angular-app'
+        publishLocation: 'Container'
+
+# Manual Validation Stage
+- stage: ManualValidation
+  displayName: 'Manual Validation'
+  dependsOn: Build
+  condition: succeeded()
+  jobs:
+  - job: WaitForValidation
+    displayName: 'Wait for Manual Approval'
+    pool: server
+    timeoutInMinutes: 1440 # 24 hours timeout
+    steps:
+    - task: ManualValidation@0
+      displayName: 'Manual Validation Required'
+      inputs:
+        notifyUsers: '$(Build.RequestedForEmail)'
+        instructions: 'Please review the build artifacts and approve deployment to Azure Static Web App: $(staticWebAppName)'
+        onTimeout: 'reject'
+
+# Deploy Stage
+- stage: Deploy
+  displayName: 'Deploy to Azure Static Web App'
+  dependsOn: ManualValidation
+  condition: and(succeeded(), eq(variables['Build.SourceBranch'], format('refs/heads/{0}', '${{ parameters.sourceBranch }}')))
+  jobs:
+  - deployment: DeployToAzure
+    displayName: 'Deploy to Azure Static Web App'
+    environment: 'cv-production'
+    strategy:
+      runOnce:
+        deploy:
+          steps:
+          # Download build artifacts
+          - task: DownloadBuildArtifacts@1
+            displayName: 'Download Build Artifacts'
+            inputs:
+              buildType: 'current'
+              downloadType: 'single'
+              artifactName: 'angular-app'
+              downloadPath: '$(System.ArtifactsDirectory)'
+
+          # Deploy to Azure Static Web App
+          - task: AzureStaticWebApp@0
+            displayName: 'Deploy to Azure Static Web App'
+            inputs:
+              app_location: '$(System.ArtifactsDirectory)/angular-app'
+              api_location: ''
+              output_location: ''
+              azure_static_web_apps_api_token: '$(AZURE_STATIC_WEB_APPS_API_TOKEN)'
+              action: 'upload'

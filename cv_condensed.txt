@@ -1,0 +1,78 @@
+Jose Joaquín Álvarez Muñoz
+Senior Full-Stack Software Developer
+Email: {YOUR_EMAIL} | Phone: +44 07498 316052
+LinkedIn: https://www.linkedin.com/in/jose-joaquin-alvarez-munoz-5330b72a | Location: Merstham, UK
+UK Indefinite Leave to Remain - Fully authorized to work
+
+Professional Summary
+Senior Full-Stack Developer with 24+ years of experience building mission-critical systems for political organizations and enterprise clients. Specialized in C#/.NET ecosystem, Angular, and SQL Server with proven expertise in modernizing legacy systems, optimizing database performance, and delivering scalable solutions. Successfully navigated multiple technology evolution cycles from VB6 to modern Angular, demonstrating exceptional adaptability in rapidly changing technical landscapes.
+
+Key Achievements:
+• Contributed to 4 major platform migrations (Silverlight → WebForms/MVC → AngularJS → Angular 17+)
+• Modernized 3 major CRM applications, reducing page load times by 40%
+• Optimized 50+ stored procedures, improving query performance by up to 300%
+• Delivered 30+ enterprise applications for Spanish Government ministries
+• Successfully migrated monolithic .NET Framework systems to modular .NET Core architecture
+
+Technical Expertise
+Core Technologies: C#, ASP.NET Core, Angular 17, TypeScript, SQL Server, Azure DevOps
+Frontend: Angular 17 (2+ years), TypeScript (6+ years), AngularJS (4 years), ASP.NET MVC/WebForms (8+ years)
+Backend: ASP.NET Core Web API, .NET 6+, Windows Services, WCF, RESTful APIs
+Database: SQL Server (T-SQL, performance tuning, index optimization - 15+ years), Entity Framework, Dapper
+Cloud/DevOps: Azure DevOps CI/CD, Azure CDN, Git, AppDynamics monitoring
+Legacy: WPF, Silverlight, VB.NET, Oracle, Crystal Reports
+
+Technology Evolution Journey
+2022-Present: Angular 17+ migration, ASP.NET Core, modern CI/CD practices
+2015-2022: AngularJS→Angular migration, .NET Framework→Core transition, TFS→Git migration
+2008-2015: C#, ASP.NET MVC/WebForms, SQL Server performance optimization, WPF/Silverlight
+2000-2008: VB.NET, ASP.NET, foundational SQL Server and Oracle development
+
+Current Research: Microservices with Docker/Kubernetes, RabbitMQ with Akka.NET, Angular 19/React, NgRx state management
+
+Professional Experience
+
+Senior Full-Stack Developer
+Conservative Party (CCHQ) | London, UK • July 2013 - Present
+Senior developer on mission-critical CRM platform serving political campaigns, handling thousands of concurrent users during peak periods.
+
+Technical Leadership & Architecture:
+• Platform Evolution: Led technical evolution through 4 major technology transitions from legacy Silverlight/WebForms to modern Angular 17 + .NET Core
+• Modernization: Spearheaded migration of 3 major CRM applications from AngularJS to Angular, establishing component-based architecture
+• Legacy Migration: Transitioned monolithic .NET Framework applications to modular .NET Core services
+
+Performance & Optimization:
+• Database Excellence: Performance-tuned 50+ stored procedures using execution plan analysis, achieving 200-300% improvements
+• System Scalability: Resolved critical resource contention through parallel processing in Windows services, improving throughput by 60%
+• Monitoring: Integrated AppDynamics for proactive performance bottleneck identification
+
+Development & Integration:
+• API Development: Built secure RESTful APIs and webhooks, automating manual processes while maintaining strict confidentiality
+• Third-party Integration: Integrated payment systems (Braintree, GoCardless), captcha services, and Azure Cognitive Services
+• Team Leadership: Conducted technical interviews and mentored junior developers on ASP.NET Core, Angular, and SQL Server
+
+Technologies: C#, ASP.NET Core, Angular 17, TypeScript, SQL Server, Azure DevOps, WPF, Windows Services
+
+Programmer Analyst
+Wairbut S.A | Madrid, Spain • September 2000 - February 2013
+IT consulting company serving Spanish Government ministries, Siemens, Ericsson, and enterprise clients.
+
+Major Projects:
+• Animal Health Inspection System (2011): Team lead for cattle traceability system (Government of Aragon) using WPF 3.5, C#, NHibernate with MVVM, IoC patterns
+• Einfosagex Platform (2008-2013): Architect for dual-system solution (Government of Extremadura) combining tablet-based WPF tools with web management portal
+• Enterprise Portfolio: Delivered 22 .NET projects across multiple Spanish Government ministries following Métrica 3 methodology and EC compliance
+
+Foundation Skills: Built expertise in VB6, ASP.NET, C#, SQL Server, Oracle, Crystal Reports, and robust RDBMS architectures for high-volume government data processing
+
+Technologies: C#, VB.NET, WPF, ASP.NET, SQL Server, Oracle, NHibernate, WebServices
+
+Education
+Engineering Studies - Chief Engineer of Merchant Navy • University of Oviedo, Spain
+Software Methodology, Mathematical Analysis, Electronics
+
+Professional Differentiators
+• Technology Evolution Specialist: Proven adaptability through 4 major platform transitions over 24 years
+• Government & Enterprise Security: Deep experience with secure, compliant systems for sensitive environments
+• Performance Optimization Expert: Database tuning and system scalability specialist
+• Remote Collaboration Veteran: 5+ years successful remote work with distributed teams
+• Continuous Learning: Active research in microservices, message queuing, and modern architectural patterns

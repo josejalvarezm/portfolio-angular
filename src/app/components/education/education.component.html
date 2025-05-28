@@ -1,0 +1,29 @@
+﻿<div class="clr-row">
+  <div class="clr-col-12">
+    <div class="card">
+      <div class="card-header">
+        Education
+      </div>
+      <div class="card-block">
+        <div class="education-item">
+          <h3 class="institution">{{education.institution}}</h3>
+          <div class="education-details">
+            <span class="degree">{{education.degree}}</span>
+            <span class="location">{{education.location}}</span>
+          </div>
+          
+          <div class="education-description">
+            <p>{{education.description}}</p>
+          </div>
+
+          <div class="focus-areas">
+            <h4>Key Areas of Study</h4>
+            <div class="focus-badges">
+              <span class="badge badge-info" *ngFor="let area of education.focusAreas">{{area}}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

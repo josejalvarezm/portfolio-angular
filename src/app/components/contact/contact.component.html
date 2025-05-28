@@ -1,0 +1,74 @@
+﻿<div class="clr-row">
+  <div class="clr-col-12">
+    <div class="card">
+      <div class="card-header">
+        Contact Information
+      </div>
+      <div class="card-block">
+        <div class="contact-grid">
+          <div class="contact-item">
+            <cds-icon shape="user" class="contact-icon"></cds-icon>
+            <div class="contact-content">
+              <div class="contact-label">Name</div>
+              <div class="contact-value">{{contactInfo.name}}</div>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <cds-icon shape="phone-handset" class="contact-icon"></cds-icon>
+            <div class="contact-content">
+              <div class="contact-label">Phone</div>
+              <div class="contact-value">
+                <a href="tel:{{contactInfo.phone}}">{{contactInfo.phone}}</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <cds-icon shape="envelope" class="contact-icon"></cds-icon>
+            <div class="contact-content">
+              <div class="contact-label">Email</div>
+              <div class="contact-value">
+                <a href="mailto:{{contactInfo.email}}">{{contactInfo.email}}</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <cds-icon shape="network-globe" class="contact-icon"></cds-icon>
+            <div class="contact-content">
+              <div class="contact-label">LinkedIn</div>
+              <div class="contact-value">
+                <a href="{{contactInfo.linkedin}}" target="_blank">View Profile</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <cds-icon shape="clock" class="contact-icon"></cds-icon>
+            <div class="contact-content">
+              <div class="contact-label">Availability</div>
+              <div class="contact-value">{{contactInfo.availability}}</div>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <cds-icon shape="map-marker" class="contact-icon"></cds-icon>
+            <div class="contact-content">
+              <div class="contact-label">Residency Status</div>
+              <div class="contact-value">{{contactInfo.residency}}</div>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <cds-icon shape="map-marker" class="contact-icon"></cds-icon>
+            <div class="contact-content">
+              <div class="contact-label">Address</div>
+              <div class="contact-value">{{contactInfo.address}}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

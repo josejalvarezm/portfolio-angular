@@ -1,0 +1,477 @@
+﻿/* Styles for the welcome card */
+.welcome-card {
+  margin-bottom: 1.5rem;
+}
+
+/* Removed clickable styles as cards are now static */
+
+/* General card link styles following Clarity Design guidelines */
+.card-link {
+  display: block;
+  margin-top: 0.5rem;
+  color: var(--clr-color-action-600) !important;
+  text-decoration: none;
+  font-weight: var(--cds-alias-typography-font-weight-regular);
+  font-size: var(--cds-alias-typography-font-size-3);
+  line-height: var(--cds-global-space-7);
+  letter-spacing: calc(-0.1 * (1rem / var(--cds-global-base)));
+  padding: 0;
+}
+
+.card-link:hover {
+  color: var(--clr-color-action-800, var(--clr-color-action-600)) !important;
+  text-decoration: underline;
+}
+
+/* Styles for the onboarding component */
+.onboarding-wrapper {
+  margin-bottom: 1.5rem;
+  border: 1px solid #ccc;
+  border-radius: 0.125rem;
+}
+
+.onboarding-wrapper .nav {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.5rem;
+  background-color: #fafafa;
+  border-bottom: 1px solid #ccc;
+}
+
+.onboarding-wrapper .nav-item {
+  flex: 1;
+  text-align: center;
+}
+
+.onboarding-wrapper .nav-link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.5rem;
+}
+
+.onboarding-wrapper .nav-link cds-icon {
+  margin-bottom: 0.25rem;
+}
+
+.onboarding-wrapper .nav-link.active {
+  color: var(--clr-color-action-600);
+  font-weight: bold;
+}
+
+.onboarding-content {
+  padding: 1rem;
+}
+
+.onboarding-panel {
+  display: none;
+}
+
+.onboarding-panel.active {
+  display: block;
+}
+
+.onboarding-panel .card {
+  margin-bottom: 0;
+}
+
+.onboarding-panel .card-footer {
+  display: flex;
+  justify-content: space-between;
+}
+
+/* Styles for the call to action section */
+.card-footer .btn {
+  margin-right: 0.5rem;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .onboarding-wrapper .nav {
+    flex-direction: column;
+  }
+
+  .onboarding-wrapper .nav-item {
+    margin-bottom: 0.5rem;
+  }
+}
+
+clr-accordion-content {
+  .content-area {
+    padding: 0.75rem 1.5rem;
+  }
+
+  ul.list {
+    padding-left: 1.5rem;
+    margin-top: 0.5rem;
+
+    li {
+      margin-bottom: 0.5rem;
+    }
+  }
+}
+
+.hero {
+  padding: 1rem 0;
+  background-color: #e1f1f6; /* Clarity's very light blue */
+  color: #333333;
+  text-align: center;
+  margin: 0;
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: -0.05rem; /* Negative margin to remove any small gap at the top */
+}
+
+.hero-content {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+.hero-title {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+  font-weight: 600;
+}
+
+.hero-subtitle {
+  font-size: 1.25rem;
+  margin-bottom: 2rem;
+  font-weight: 300;
+}
+
+.hero-actions {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.features-section {
+  margin: 2rem 0;
+  padding: 1rem 0;
+}
+
+.features-section .card {
+  height: auto;
+  border: 1px solid var(--clr-color-neutral-200);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+  /* Removed clickable styles as cards are now static */
+
+  /* Reduced hover effect for static cards */
+}
+
+.features-section .card:hover {
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.features-section .card-img {
+  display: flex;
+  justify-content: center;
+  padding: 0.75rem 0;
+}
+
+.features-section .card-img clr-icon {
+  color: var(--clr-color-action-600);
+}
+
+.features-section .card-media-block {
+  padding: 0.5rem;
+}
+
+.features-section .card-media-block .card-media {
+  margin-right: 0.5rem;
+}
+
+.features-section .card-media-block .card-media cds-icon {
+  color: var(--clr-color-action-600);
+}
+
+.features-section .card-title {
+  font-size: 1.25rem;
+  color: var(--clr-color-neutral-900);
+  margin-bottom: 0.25rem;
+}
+
+.features-section .card-block {
+  padding: 0.5rem;
+}
+
+/* Card link styles are defined globally */
+
+section {
+  padding: 1rem 1rem 0 1rem;
+  margin-bottom: 3rem;
+}
+
+section .section-title {
+  text-align: center;
+  margin-bottom: 2rem;
+  font-size: 1.8rem;
+  color: var(--clr-color-neutral-900);
+}
+
+/* src/app/components/home/home.component.css */
+.card-media cds-icon {
+  width: 48px;
+  height: 48px;
+}
+
+/* CV Compact View Styles */
+.cv-compact-section {
+  margin-top: 3rem;
+  margin-bottom: 3rem;
+}
+
+.cv-compact-section .card {
+  margin-bottom: 1.5rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  transition: box-shadow 0.3s ease;
+}
+
+.cv-compact-section .card:hover {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.cv-compact-section .card-header {
+  background-color: var(--clr-color-neutral-50);
+  font-weight: 600;
+}
+
+.cv-compact-section .card-header h3 {
+  margin: 0;
+  font-size: 1.2rem;
+  color: var(--clr-color-neutral-900);
+}
+
+.cv-compact-section .card-block {
+  padding: 1.5rem;
+}
+
+.cv-compact-section h4 {
+  font-size: 1.1rem;
+  margin-top: 0;
+  margin-bottom: 0.75rem;
+  color: var(--clr-color-neutral-800);
+}
+
+/* Contact item styles */
+.cv-contact-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 0.75rem;
+}
+
+.cv-contact-item cds-icon {
+  margin-right: 0.75rem;
+  color: var(--clr-color-action-600);
+  min-width: 24px;
+}
+
+/* Contact button styles */
+.contact-btn {
+  padding: 0;
+  color: var(--clr-color-action-600) !important;
+  font-weight: var(--cds-alias-typography-font-weight-regular);
+  text-decoration: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.contact-btn:hover {
+  color: var(--clr-color-action-800) !important;
+  text-decoration: underline;
+}
+
+/* LinkedIn link styles */
+.linkedin-link {
+  color: var(--clr-color-action-600);
+  text-decoration: none;
+  font-weight: var(--cds-alias-typography-font-weight-regular);
+}
+
+.linkedin-link:hover {
+  color: var(--clr-color-action-800);
+  text-decoration: underline;
+}
+
+/* Skills list styles */
+.cv-compact-section .list {
+  padding-left: 1.5rem;
+  margin-top: 0.5rem;
+}
+
+.cv-compact-section .list li {
+  margin-bottom: 0.5rem;
+}
+
+/* Previous experience styles */
+.previous-experience {
+  margin-top: 1rem;
+  font-style: italic;
+  color: var(--clr-color-neutral-700);
+}
+
+/* Accordion styles */
+.cv-compact-section clr-accordion {
+  margin-top: 1rem;
+}
+
+.cv-compact-section clr-accordion-panel {
+  margin-bottom: 0.5rem;
+}
+
+/* Profile highlights styling */
+.profile-highlights {
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+}
+
+.profile-highlights h4 {
+  margin-bottom: 1rem;
+  color: var(--clr-color-action-600);
+  font-weight: 500;
+}
+
+.profile-highlights .list-unstyled {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.profile-highlights .list-unstyled li {
+  margin-bottom: 1rem;
+  padding: 0.75rem;
+  background-color: #f8f9fa;
+  border-radius: 0.25rem;
+  border-left: 3px solid var(--clr-color-action-600);
+  display: flex;
+  align-items: center;
+}
+
+.profile-highlights .list-unstyled li cds-icon {
+  margin-right: 0.75rem;
+  color: var(--clr-color-action-600);
+  min-width: 18px;
+  width: 18px;
+  height: 18px;
+}
+
+.profile-highlights .list-unstyled li:last-child {
+  margin-bottom: 0;
+}
+
+/* Tech note styling */
+.tech-note {
+  margin-top: 2rem;
+  padding: 1.25rem;
+  background-color: #f0f7ff;
+  border-radius: 0.25rem;
+  border-left: 4px solid var(--clr-color-action-600);
+}
+
+.tech-note p {
+  margin: 0;
+  color: #555;
+  font-style: italic;
+}
+
+/* Experience summary styling */
+.experience-summary {
+  padding: 0;
+}
+
+.experience-summary h4 {
+  color: var(--clr-color-action-600);
+  margin-bottom: 0.75rem;
+  font-weight: 500;
+}
+
+.key-achievements {
+  margin: 1.5rem 0;
+  padding: 1rem;
+  background-color: #f8f9fa;
+  border-radius: 0.25rem;
+  border-left: 4px solid var(--clr-color-action-600);
+}
+
+.achievement-item {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 1rem;
+  padding: 0.5rem 0;
+}
+
+.achievement-item:last-child {
+  margin-bottom: 0;
+}
+
+.achievement-item cds-icon {
+  margin-right: 0.75rem;
+  margin-top: 0.125rem;
+  color: var(--clr-color-action-600);
+  min-width: 18px;
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.experience-cta {
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid #e8e8e8;
+}
+
+/* Responsive improvements */
+@media (max-width: 768px) {
+  .hero-actions {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .hero-actions .btn {
+    width: 100%;
+    max-width: 280px;
+  }
+  
+  .achievement-item {
+    padding: 0.75rem 0.5rem;
+  }
+  
+  .cv-compact-section .card-block {
+    padding: 1rem;
+  }
+  
+  .key-achievements {
+    padding: 0.75rem;
+  }
+}
+
+/* Print styles */
+@media print {
+  .cv-compact-section {
+    page-break-inside: avoid;
+  }
+
+  .cv-compact-section .card {
+    border: 1px solid #ddd;
+    box-shadow: none;
+  }
+
+  .cv-compact-section .card-header {
+    background-color: #f5f5f5;
+  }
+
+  /* Ensure accordion content is visible when printing */
+  .cv-compact-section clr-accordion-content {
+    display: block !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  .cv-compact-section clr-accordion-panel {
+    page-break-inside: avoid;
+  }
+}

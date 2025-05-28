@@ -1,0 +1,236 @@
+﻿<div class="hero">
+  <div class="hero-content">
+    <h2>Welcome To Jose Alvarez Professional Profile</h2>
+    <p class="hero-subtitle">15+ years building mission-critical systems for political campaigns, government platforms, and enterprise applications, I deliver reliable, scalable solutions that drive measurable business impact.</p>
+    <div class="hero-actions">
+      <button class="btn btn-primary btn-lg" routerLink="/experience">View My Experience</button>
+      <button class="btn btn-outline btn-lg" (click)="scrollToFeatures()">Learn More</button>
+    </div>
+  </div>
+</div>
+<section class="features-section" id="features">
+  <h2 class="section-title">The Value I Offer</h2>
+  <div class="clr-row">
+    <div class="clr-col-lg-4 clr-col-md-6 clr-col-12">
+      <div class="card">
+        <div class="card-media-block">
+          <div class="card-media">
+            <cds-icon shape="bullseye"></cds-icon>
+          </div>
+          <div class="card-media-description">
+            <span class="card-title">Mission-Critical Results</span>
+            <span class="card-media-text">
+                Reduced system downtime by 95% and improved application performance by 300% for high-stakes political campaigns
+              </span>
+            <a class="card-link" routerLink="/experience">View my impact →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Feature 2 -->
+    <div class="clr-col-lg-4 clr-col-md-6 clr-col-12">
+      <div class="card">
+        <div class="card-media-block">
+          <div class="card-media">
+            <cds-icon shape="library"></cds-icon>
+          </div>
+          <div class="card-media-description">
+            <span class="card-title">Future-Proof Solutions</span>
+            <span class="card-media-text">
+                Transform legacy systems into modern, maintainable platforms that reduce technical debt and accelerate feature delivery
+              </span>
+            <a class="card-link" routerLink="/technologies">See my modernization approach →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Feature 3 -->
+    <div class="clr-col-lg-4 clr-col-md-6 clr-col-12">
+      <div class="card">
+        <div class="card-media-block">
+          <div class="card-media">
+            <cds-icon shape="thin-client"></cds-icon>
+          </div>
+          <div class="card-media-description">
+            <span class="card-title">Seamless Team Integration</span>
+            <span class="card-media-text">
+                Deliver consistent results working autonomously or collaboratively, with proven remote collaboration across time zones
+              </span>
+            <a class="card-link" routerLink="/experience">Learn about my work style →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Call to action section -->
+<!-- CV Compact View Section -->
+<section class="cv-compact-section">
+  <h2 class="section-title">Curriculum Vitae at a Glance</h2>
+
+  <!-- Contact Information -->
+  <div class="clr-row">
+    <div class="clr-col-lg-4 clr-col-md-6 clr-col-12">
+      <div class="card">
+        <div class="card-header">
+          <h3>Contact Information</h3>
+        </div>        <div class="card-block">
+          <div class="cv-contact-item">
+            <cds-icon shape="user"></cds-icon>
+            <span>Jose Joaquin Alvarez Munoz</span>
+          </div>          
+          <div class="cv-contact-item">
+            <cds-icon shape="envelope"></cds-icon>
+            <button class="btn btn-link contact-btn" (click)="openEmailClient()">
+              Get in touch via email
+            </button>
+          </div>
+          <div class="cv-contact-item">
+            <cds-icon shape="network-globe"></cds-icon>
+            <a href="https://www.linkedin.com/in/jose-joaquin-alvarez-munoz-5330b72a" 
+               target="_blank" 
+               class="linkedin-link">
+              View LinkedIn Profile
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Profile Section -->
+    <div class="clr-col-lg-8 clr-col-md-6 clr-col-12">
+      <div class="card">
+        <div class="card-header">
+          <h3>Profile</h3>
+        </div>        <div class="card-block">
+          <p>Senior Full-Stack Developer with 15+ years of experience building mission-critical systems for political organizations and enterprise clients. Specialized in the C#/.NET ecosystem, Angular, and SQL Server with proven expertise in modernizing legacy systems, optimizing database performance, and delivering scalable solutions. Successfully navigated multiple technology evolution cycles, demonstrating exceptional adaptability in rapidly changing technical landscapes while maintaining system reliability for thousands of active users.</p><div class="profile-highlights">
+            <h4>Key Highlights</h4>            <ul class="list-unstyled">
+              <li><cds-icon shape="refresh"></cds-icon> <strong>Platform Migration Expert: </strong> Successfully migrated 4 major platforms (Angular 17 ← AngularJS ← WebForms ← Silverlight)</li>
+              <li><cds-icon shape="shield"></cds-icon> <strong>Security & Compliance Specialist: </strong> Built GDPR-compliant systems handling sensitive voter data and confidential political information</li>
+              <li><cds-icon shape="bolt"></cds-icon> <strong>Database Performance Engineer: </strong> Optimized 50+ stored procedures with 300% performance improvements using advanced T-SQL techniques</li>
+              <li><cds-icon shape="network-globe"></cds-icon> <strong>Distributed Systems Architect: </strong> Designed scalable microservices architecture supporting thousands of concurrent users</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Skills Section -->
+  <div class="clr-row">
+    <div class="clr-col-12">
+      <div class="card">
+        <div class="card-header">
+          <h3>Skills</h3>
+        </div>        <div class="card-block">
+          <div class="clr-row">
+            <div class="clr-col-lg-6 clr-col-md-12">
+              <h4>Current Production Stack</h4>
+              <ul class="list">
+                <li><strong>Frontend:</strong> Angular 17, TypeScript, JavaScript, HTML5/CSS3</li>
+                <li><strong>Backend:</strong> C#, ASP.NET Core (Web API, MVC), .NET Framework</li>
+                <li><strong>Database:</strong> SQL Server (T-SQL, optimization, design)</li>
+                <li><strong>Cloud/DevOps:</strong> Azure DevOps, Azure CDN, CI/CD pipelines</li>
+                <li><strong>Tools:</strong> Git, Visual Studio, SSMS, Postman</li>
+              </ul>
+            </div>
+            <div class="clr-col-lg-6 clr-col-md-12">
+              <h4>Research & Side Projects</h4>
+              <ul class="list">
+                <li><strong>Modern Frontend:</strong> Angular 19, React, NgRx</li>
+                <li><strong>Microservices:</strong> .NET Core, Akka.NET, RabbitMQ</li>
+                <li><strong>Data & Caching:</strong> Redis, Dapper, Entity Framework</li>
+                <li><strong>Containerization:</strong> Docker, Kubernetes</li>
+                <li><strong>Architecture:</strong> Event-driven, CQRS, Domain-driven design</li>
+              </ul>
+            </div>          </div>
+          <div class="tech-note">
+            <p><em>Explore the comprehensive technology timeline and detailed expertise in the Technologies section.</em></p>
+            <a class="card-link" routerLink="/technologies">View detailed technology expertise and timeline →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Experience Section -->
+  <div class="clr-row">
+    <div class="clr-col-12">
+      <div class="card">
+        <div class="card-header">
+          <h3>Career Highlights</h3>
+        </div>
+        <div class="card-block">
+          <div class="experience-summary">
+            <h4>Senior Full-Stack Developer – Major UK Political Organization (2013 - present)</h4>
+            <p>Leading development of mission-critical CRM platform for election campaigns, handling large-scale voter data and campaign management systems.</p>
+            
+            <div class="key-achievements">
+              <div class="achievement-item">
+                <cds-icon shape="refresh"></cds-icon>
+                <span><strong>Platform Evolution:</strong> Guided complete modernization from Web Forms to modern Angular applications</span>
+              </div>
+              <div class="achievement-item">
+                <cds-icon shape="bolt"></cds-icon>
+                <span><strong>Performance Optimization:</strong> Implemented parallel processing and database tuning for enhanced system performance</span>
+              </div>
+              <div class="achievement-item">
+                <cds-icon shape="shield"></cds-icon>
+                <span><strong>API Integration:</strong> Automated confidential processes through secure third-party integrations</span>
+              </div>
+              <div class="achievement-item">
+                <cds-icon shape="organization"></cds-icon>
+                <span><strong>Team Leadership:</strong> Technical interviewing, mentoring junior developers, and architectural guidance</span>
+              </div>
+            </div>
+            
+            <p class="previous-experience">Previous employment: Wairbut S.A (September 2000 - February 2013)</p>
+            
+            <div class="experience-cta">
+              <a class="card-link" routerLink="/experience">View complete professional experience and detailed achievements →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Education Section -->
+  <div class="clr-row">
+    <div class="clr-col-12">
+      <div class="card">
+        <div class="card-header">
+          <h3>Education</h3>
+        </div>
+        <div class="card-block">
+          <p>University of Oviedo - Engineering with focus on Software Methodology, Algebra, Mathematical Analysis, Electronics and Physics.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Call to action section -->
+  <div class="clr-row">
+    <div class="clr-col-12">
+      <div class="card">
+        <div class="card-header">
+          Ready to Learn More?
+        </div>
+        <div class="card-block">
+          <div class="card-text">
+            <p>Explore my professional experience, technical skills, and education by navigating through the sections in the menu.</p>
+            <a class="card-link" routerLink="/experience">See my professional experience →</a>
+            <a class="card-link" routerLink="/technologies">Explore my technical skills →</a>
+            <a class="card-link" routerLink="/education">View my education →</a>
+          </div>
+        </div>
+        <div class="card-footer">
+          <button class="btn btn-primary" routerLink="/profile">View My Profile</button>
+          <button class="btn btn-outline" routerLink="/contact">Contact Me</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

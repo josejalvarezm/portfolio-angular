@@ -1,0 +1,116 @@
+﻿<div class="clr-row">
+  <div class="clr-col-12">
+    <div class="card">
+      <div class="card-header">
+        Technical Expertise
+      </div>
+      <div class="card-block">
+        <clr-tabs>
+          <clr-tab>
+            <button clrTabLink>Core Technologies</button>            <clr-tab-content>
+              <div class="stack-section">
+                <h4><cds-icon shape="rack-server"></cds-icon> Core Technology Stack</h4>
+                <div class="tech-grid">
+                  <div class="tech-item" *ngFor="let tech of coreStack">
+                    <span class="tech-name">{{tech.name}}</span>
+                    <span class="tech-experience">{{tech.experience}}</span>
+                  </div>
+                </div>
+              </div>
+            </clr-tab-content>
+          </clr-tab>
+
+          <clr-tab>
+            <button clrTabLink>Technical Expertise</button>            <clr-tab-content>
+              <div class="stack-section">
+                <h4><cds-icon shape="display"></cds-icon> Frontend</h4>
+                <div class="tech-grid">
+                  <div class="tech-item" *ngFor="let tech of technicalExpertise.frontend">
+                    <span class="tech-name">{{tech.name}}</span>
+                    <span class="tech-experience">{{tech.experience}}</span>
+                  </div>
+                </div>
+
+                <h4><cds-icon shape="nodes"></cds-icon> Backend</h4>
+                <div class="tech-grid">
+                  <div class="tech-item" *ngFor="let tech of technicalExpertise.backend">
+                    <span class="tech-name">{{tech.name}}</span>
+                    <span class="tech-experience">{{tech.experience}}</span>
+                  </div>
+                </div>
+
+                <h4><cds-icon shape="data-cluster"></cds-icon> Database</h4>
+                <div class="tech-grid">
+                  <div class="tech-item" *ngFor="let tech of technicalExpertise.database">
+                    <span class="tech-name">{{tech.name}}</span>
+                    <span class="tech-experience">{{tech.experience}}</span>
+                  </div>
+                </div>
+
+                <h4><cds-icon shape="cloud"></cds-icon> Cloud/DevOps</h4>
+                <div class="tech-grid">
+                  <div class="tech-item" *ngFor="let tech of technicalExpertise.cloudDevOps">
+                    <span class="tech-name">{{tech.name}}</span>
+                    <span class="tech-experience">{{tech.experience}}</span>
+                  </div>
+                </div>
+
+                <h4><cds-icon shape="archive"></cds-icon> Legacy Technologies</h4>
+                <div class="tech-grid">
+                  <div class="tech-item" *ngFor="let tech of technicalExpertise.legacy">
+                    <span class="tech-name">{{tech.name}}</span>
+                    <span class="tech-experience">{{tech.experience}}</span>
+                  </div>
+                </div>
+              </div>
+            </clr-tab-content>
+          </clr-tab>          <clr-tab>
+            <button clrTabLink>Current Research</button>
+            <clr-tab-content>
+              <div class="stack-section">
+                <p class="section-intro">Technologies being researched for microservices architecture, message queuing, and modern architectural patterns:</p>                <div class="research-sections">
+                  <div class="category-section" *ngFor="let category of getResearchCategories()">
+                    <h5>
+                      <cds-icon shape="building" *ngIf="category === 'Architecture'"></cds-icon>
+                      <cds-icon shape="talk-bubbles" *ngIf="category === 'Message Processing'"></cds-icon>
+                      <cds-icon shape="computer" *ngIf="category === 'Frontend'"></cds-icon>
+                      <cds-icon shape="storage" *ngIf="category === 'State Management'"></cds-icon>
+                      {{category}}
+                    </h5>
+                    <div class="tech-grid">
+                      <div class="tech-item" *ngFor="let tech of getResearchByCategory(category)">
+                        <span class="tech-name">{{tech.name}}</span>
+                        <span class="tech-experience">Research & POC</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="proof-of-concept">
+                  <h5><cds-icon shape="flask"></cds-icon> Current Proof of Concept</h5>
+                  <p>Distributed async processing pipeline demonstrating message queuing, actor-based processing, and architectural separation</p>
+                </div>
+              </div>
+            </clr-tab-content>
+          </clr-tab>          <clr-tab>
+            <button clrTabLink>Technology Evolution</button>
+            <clr-tab-content>
+              <div class="stack-section">
+                <h4><cds-icon shape="timeline"></cds-icon> Technology Timeline</h4>
+                <div class="timeline">
+                  <div class="timeline-item" *ngFor="let evolution of technologyEvolution">
+                    <div class="timeline-connector"></div>
+                    <div class="timeline-content">
+                      <h5 class="period">{{evolution.period}}</h5>
+                      <p class="technologies">{{evolution.technologies}}</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </clr-tab-content>
+          </clr-tab>
+        </clr-tabs>
+      </div>
+    </div>
+  </div>
+</div>

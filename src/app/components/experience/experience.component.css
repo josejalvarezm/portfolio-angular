@@ -1,0 +1,172 @@
+﻿.card {
+  margin-top: 1rem;
+  box-shadow: 0 2px 5px 0 rgba(0, 0, 0, 0.16), 0 2px 10px 0 rgba(0, 0, 0, 0.12);
+}
+
+.timeline {
+  position: relative;
+  padding: 1rem 0;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 1rem;
+  height: 100%;
+  width: 2px;
+  background-color: #ccc;
+}
+
+.timeline-item {
+  position: relative;
+  padding-left: 3rem;
+  margin-bottom: 3rem;
+}
+
+.timeline-item-connector {
+  position: absolute;
+  left: 0.7rem;
+  top: 0.5rem;
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50%;
+  background-color: var(--clr-color-action-600);
+  z-index: 1;
+}
+
+.timeline-item-content {
+  padding: 0.5rem 0;
+}
+
+.company-name {
+  margin-top: 0;
+  margin-bottom: 0.5rem;
+  color: var(--clr-color-action-600);
+  font-weight: 600;
+  font-size: 1.3rem;
+}
+
+.role-info {
+  margin-bottom: 0.75rem;
+}
+
+.role {
+  margin: 0 0 0.25rem 0;
+  color: #333;
+  font-weight: 500;
+  font-size: 1.1rem;
+}
+
+.reporting {
+  margin: 0;
+  font-style: italic;
+  color: #666;
+  font-size: 0.9rem;
+}
+
+.company-details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+  color: #666;
+  font-size: 0.9rem;
+}
+
+.description {
+  margin-bottom: 1.5rem;
+  line-height: 1.6;
+  color: #444;
+}
+
+.achievements-container {
+  margin-bottom: 1.5rem;
+}
+
+.category {
+  margin-bottom: 2rem;
+}
+
+.category-title {
+  margin: 0 0 1rem 0;
+  color: var(--clr-color-action-600);
+  font-weight: 500;
+  font-size: 1.1rem;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 0.5rem;
+}
+
+.list {
+  margin-top: 0.5rem;
+  margin-left: 1.5rem;
+}
+
+.list li {
+  margin-bottom: 0.5rem;
+  line-height: 1.4;
+}
+
+.achievement-list {
+  margin-left: 1rem;
+}
+
+.achievement-item {
+  margin-bottom: 1.25rem;
+  padding: 0.75rem;
+  background-color: #f8f9fa;
+  border-radius: 0.25rem;
+  border-left: 3px solid var(--clr-color-action-200);
+}
+
+.achievement-title {
+  margin: 0 0 0.5rem 0;
+  color: var(--clr-color-action-700);
+  font-weight: 500;
+  font-size: 1rem;
+}
+
+.achievement-description {
+  margin: 0;
+  line-height: 1.6;
+  color: #555;
+}
+
+.technologies-section {
+  margin-top: 1.5rem;
+  padding: 1rem;
+  background-color: #e8f4f8;
+  border-radius: 0.25rem;
+  border-left: 4px solid var(--clr-color-action-600);
+}
+
+.technologies-section h5 {
+  margin: 0 0 0.5rem 0;
+  color: var(--clr-color-action-600);
+  font-weight: 500;
+}
+
+.technologies {
+  margin: 0;
+  font-style: italic;
+  color: #555;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .timeline-item {
+    padding-left: 2rem;
+  }
+  
+  .timeline-item-connector {
+    left: 0.5rem;
+  }
+  
+  .timeline::before {
+    left: 0.75rem;
+  }
+  
+  .achievement-item {
+    margin-left: 0;
+  }
+}

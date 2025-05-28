@@ -1,0 +1,56 @@
+﻿
+<div class="main-container">
+  <header class="header header-6">
+    <div class="branding">
+      <a href="javascript:void(0)">
+        <cds-icon shape="user"></cds-icon>
+        <span class="title">Jose Joaquín Álvarez Muñoz</span>
+      </a>
+    </div>
+    <form class="search">
+      <label for="search-input-sidenav-ng">
+        <input id="search-input-sidenav-ng" type="text" placeholder="Search for keywords..." />
+      </label>
+    </form>
+    <div class="header-actions">
+      <a href="javascript:void(0)" class="nav-link nav-icon" aria-label="settings" (click)="toggleTheme()">
+        <!--suppress HtmlUnknownAttribute -->
+        <cds-icon [attr.shape]="isDarkTheme ? 'sun' : 'moon'"></cds-icon>
+      </a>
+      <a href="javascript:void(0)" class="nav-link nav-icon" aria-label="print" (click)="printCV()">
+        <cds-icon shape="printer"></cds-icon>
+      </a>
+    </div>
+  </header>
+  <div class="content-container">
+    <div class="content-area">
+      <router-outlet></router-outlet>
+    </div>
+    <clr-vertical-nav [clrVerticalNavCollapsible]="true">
+      <a clrVerticalNavLink routerLink="/home" routerLinkActive="active">
+        <cds-icon clrVerticalNavIcon shape="home"></cds-icon>
+        Home
+      </a>
+      <a clrVerticalNavLink routerLink="/profile" routerLinkActive="active">
+        <cds-icon clrVerticalNavIcon shape="user"></cds-icon>
+        Profile
+      </a>
+      <a clrVerticalNavLink routerLink="/technologies" routerLinkActive="active">
+        <cds-icon clrVerticalNavIcon shape="code"></cds-icon>
+        Skills
+      </a>
+      <a clrVerticalNavLink routerLink="/experience" routerLinkActive="active">
+        <cds-icon clrVerticalNavIcon shape="briefcase"></cds-icon>
+        Experience
+      </a>
+      <a clrVerticalNavLink routerLink="/education" routerLinkActive="active">
+        <cds-icon clrVerticalNavIcon shape="book"></cds-icon>
+        Education
+      </a>
+      <a clrVerticalNavLink routerLink="/contact" routerLinkActive="active">
+        <cds-icon clrVerticalNavIcon shape="envelope"></cds-icon>
+        Contact
+      </a>
+    </clr-vertical-nav>
+  </div>
+</div>
