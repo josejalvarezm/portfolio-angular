@@ -24,7 +24,7 @@ variables:
   - group: CV-App-Secrets
   # Azure Static Web App configuration
   - name: staticWebAppName
-    value: 'delightful-river-007964103'
+    value: 'white-forest-0a9e16b03'
   # Build configuration
   - name: nodeVersion
     value: '20.x'
