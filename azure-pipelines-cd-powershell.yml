@@ -172,16 +172,61 @@ stages:
               artifactName: 'angular-app'
               downloadPath: '$(System.ArtifactsDirectory)'
           
-          # Deploy to Azure Static Web App using the official task
-          - task: AzureStaticWebApp@0
+          # Deploy using PowerShell and Static Web Apps CLI
+          - task: PowerShell@2
             displayName: 'Deploy to Azure Static Web App'
             inputs:
-              app_location: '$(System.ArtifactsDirectory)/angular-app'
-              api_location: ''
-              output_location: ''
-              skip_app_build: true
-              azure_static_web_apps_api_token: '$(AZURE_STATIC_WEB_APPS_API_TOKEN)'
-              
+              targetType: 'inline'
+              script: |
+                # Azure Static Web Apps deployment using CLI
+                $apiToken = "$(AZURE_STATIC_WEB_APPS_API_TOKEN)"
+                $deploymentPath = "$(System.ArtifactsDirectory)\angular-app"
+                
+                Write-Host "Starting deployment to Azure Static Web App..."
+                Write-Host "Deployment path: $deploymentPath"
+                Write-Host "API Token present: $($apiToken.Length -gt 0)"
+                
+                if (-not (Test-Path $deploymentPath)) {
+                  Write-Error "Deployment path not found: $deploymentPath"
+                  Write-Host "Available paths in ArtifactsDirectory:"
+                  Get-ChildItem "$(System.ArtifactsDirectory)" -Force
+                  exit 1
+                }
+                
+                # Check for index.html
+                $indexPath = Join-Path $deploymentPath "index.html"
+                if (-not (Test-Path $indexPath)) {
+                  Write-Warning "index.html not found at root of deployment path!"
+                  Write-Host "Files in deployment directory:"
+                  Get-ChildItem -Path $deploymentPath -File | Select-Object Name, Length
+                }
+                
+                # Install the Static Web Apps CLI locally in the project
+                Write-Host "Installing Azure Static Web Apps CLI locally..."
+                Set-Location $deploymentPath
+                npm init -y
+                npm install @azure/static-web-apps-cli --save-dev
+                
+                if ($LASTEXITCODE -ne 0) {
+                  Write-Error "Failed to install Azure Static Web Apps CLI"
+                  exit 1
+                }
+                
+                # Deploy using npx to run the locally installed CLI
+                Write-Host "Deploying using Azure Static Web Apps CLI..."
+                $env:SWA_CLI_DEPLOYMENT_TOKEN = $apiToken
+                
+                # Use npx to run the local swa cli
+                npx swa deploy . --deployment-token $apiToken --env production
+                
+                if ($LASTEXITCODE -eq 0) {
+                  Write-Host "✅ Deployment completed successfully!"
+                  Write-Host "App deployed to: https://$(staticWebAppName).azurestaticapps.net"
+                } else {
+                  Write-Error "❌ Deployment failed with exit code: $LASTEXITCODE"
+                  exit $LASTEXITCODE
+                }
+          
           # Verify deployment
           - task: PowerShell@2
             displayName: 'Verify Deployment'
