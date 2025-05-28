@@ -254,15 +254,18 @@ stages:
                   Write-Warning "⚠️ Could not verify website accessibility: $($_.Exception.Message)"
                   Write-Host "This might be normal if DNS propagation is still in progress."
                 }
-          - task: AzureCLI@2
+          # Replace AzureCLI task with PowerShell
+          - task: PowerShell@2
             displayName: 'Show Azure Static Web App URL'
             inputs:
-              azureSubscription: 'josecvappserviceconnection'
-              scriptType: 'ps'
-              scriptLocation: 'inlineScript'
-              inlineScript: |
-                $app = az staticwebapp show --name white-forest-0a9e16b03 --query "defaultHostname" -o tsv
-                Write-Host "Azure Static Web App Default URL: https://$app"
+              targetType: 'inline'
+              script: |
+                $appUrl = "https://$(staticWebAppName).azurestaticapps.net"
+                Write-Host "##[section]Azure Static Web App Information"
+                Write-Host "Static Web App Name: $(staticWebAppName)"
+                Write-Host "Default URL: $appUrl"
+                Write-Host "Portal URL: https://portal.azure.com/#@/resource/subscriptions/{subscription-id}/resourcegroups/{resource-group}/providers/Microsoft.Web/staticSites/$(staticWebAppName)/environments"
+
           - task: PowerShell@2
             displayName: 'List files in deployment directory'
             inputs:
