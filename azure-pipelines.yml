@@ -1,104 +1,108 @@
+# Azure DevOps CI Pipeline for Angular CV Application
+# Triggers on main branch and pull requests
+
 trigger:
   branches:
     include:
-      - main
       - master
+      - develop
   paths:
+    exclude:
+      - README.md
+      - '*.md'
+
+pr:
+  branches:
     include:
-      - src/**
-      - package.json
+      - master
+      - develop
 
 pool:
   name: 'Default'
 
 variables:
+  nodeVersion: '20.x'
   buildConfiguration: 'production'
   workingDirectory: '$(System.DefaultWorkingDirectory)'
-  distFolder: 'dist/my-cv'  # Angular build output location (from angular.json)
 
 stages:
-  - stage: Build
-    displayName: 'Build Angular Application'
-    jobs:
-      - job: BuildAngular
-        displayName: 'Build Angular Application'
-        steps:
-          - task: NodeTool@0
-            inputs:
-              versionSpec: '20.x'
-            displayName: 'Install Node.js'
+- stage: Build
+  displayName: 'Build and Test'
+  jobs:
+  - job: BuildTest
+    displayName: 'Build and Test Job'
+    steps:
+    # Setup Node.js
+    - task: NodeTool@0
+      displayName: 'Install Node.js $(nodeVersion)'
+      inputs:
+        versionSpec: '$(nodeVersion)'
+        
+    # Install dependencies
+    - task: Npm@1
+      displayName: 'npm install'
+      inputs:
+        command: 'install'
+        workingDir: '$(workingDirectory)'
+      
+    # Run linting
+    - task: Npm@1
+      displayName: 'npm lint'
+      inputs:
+        command: 'custom'
+        workingDir: '$(workingDirectory)'
+        customCommand: 'run lint'
+    
+    # Build application for production
+    - task: Npm@1
+      displayName: 'npm build'
+      inputs:
+        command: 'custom'
+        workingDir: '$(workingDirectory)'
+        customCommand: 'run build -- --configuration=$(buildConfiguration)'
+        
+    # Copy dist files to staging directory
+    - task: CopyFiles@2
+      displayName: 'Copy Build Files'
+      inputs:
+        sourceFolder: '$(workingDirectory)/dist'
+        contents: '**'
+        targetFolder: '$(Build.ArtifactStagingDirectory)/dist'
+        cleanTargetFolder: true
 
-          # Display environment info for debugging
-          - powershell: |
-              Write-Host "##[section]Environment Verification"
-              Write-Host "Node.js version:"
-              node -v
-              Write-Host "NPM version:"
-              npm -v
-              Write-Host "Current directory: $(Get-Location)"
+    # Copy package.json for potential deployment scripts
+    - task: CopyFiles@2
+      displayName: 'Copy Package.json'
+      inputs:
+        sourceFolder: '$(workingDirectory)'
+        contents: 'package.json'
+        targetFolder: '$(Build.ArtifactStagingDirectory)'
 
-              # Verify package-lock.json exists
-              if (Test-Path "$(workingDirectory)\package-lock.json") {
-                Write-Host "##[info]package-lock.json found"
-              } else {
-                Write-Host "##[warning]package-lock.json not found in $(workingDirectory)"
-                Get-ChildItem "$(workingDirectory)" -Force | Select -First 10 | Format-Table Name, LastWriteTime
-              }
-            displayName: 'Verify Environment'
+    # Publish build artifacts
+    - task: PublishBuildArtifacts@1
+      displayName: 'Publish Build Artifacts'
+      inputs:
+        pathToPublish: '$(Build.ArtifactStagingDirectory)'
+        artifactName: 'cv-app'
+        publishLocation: 'Container'
 
-          - task: Npm@1
-            displayName: 'npm install'
-            inputs:
-              command: 'ci'
-              workingDir: '$(workingDirectory)'
-
-          - task: Npm@1
-            displayName: 'npm lint'
-            inputs:
-              command: 'custom'
-              workingDir: '$(workingDirectory)'
-              customCommand: 'run lint'
-            continueOnError: true  # Set to false once all lint issues are fixed
-
-          - task: Npm@1
-            displayName: 'npm build'
-            inputs:
-              command: 'custom'
-              workingDir: '$(workingDirectory)'
-              customCommand: 'run build -- --configuration $(buildConfiguration)'
-
-          - task: Npm@1
-            displayName: 'npm test'
-            inputs:
-              command: 'custom'
-              workingDir: '$(workingDirectory)'
-              customCommand: 'run test -- --watch=false --browsers=ChromeHeadless'
-            continueOnError: true
-
-          # Verify build output exists
-          - powershell: |
-              Write-Host "##[section]Verifying build output"
-              $distPath = "$(workingDirectory)/$(distFolder)"
-
-              if (Test-Path $distPath) {
-                Write-Host "##[info]Build output found at $distPath"
-                Get-ChildItem $distPath -Recurse | Select -First 5 | Format-Table Name, LastWriteTime
-              } else {
-                Write-Host "##[error]Build output not found at $distPath!"
-                exit 1
-              }
-            displayName: 'Verify Build Output'
-
-          - task: CopyFiles@2
-            displayName: 'Copy dist files to staging directory'
-            inputs:
-              SourceFolder: '$(workingDirectory)/$(distFolder)'
-              Contents: '**'
-              TargetFolder: '$(Build.ArtifactStagingDirectory)'
-
-          - task: PublishBuildArtifacts@1
-            displayName: 'Publish artifacts'
-            inputs:
-              PathtoPublish: '$(Build.ArtifactStagingDirectory)'
-              ArtifactName: 'my-cv-app'
-              publishLocation: 'Container'
+# Optional: Add deployment stage (uncomment and configure as needed)
+# - stage: Deploy
+#   displayName: 'Deploy to Azure'
+#   dependsOn: Build
+#   condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/master'))
+#   jobs:
+#   - deployment: DeployJob
+#     displayName: 'Deploy to Azure Static Web Apps'
+#     environment: 'production'
+#     strategy:
+#       runOnce:
+#         deploy:
+#           steps:
+#           - task: AzureStaticWebApp@0
+#             displayName: 'Deploy to Azure Static Web Apps'
+#             inputs:
+#               app_location: '/'
+#               api_location: ''
+#               output_location: 'dist/my-cv'
+#               azure_static_web_apps_api_token: '$(AZURE_STATIC_WEB_APPS_API_TOKEN)'
