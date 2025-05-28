@@ -23,7 +23,7 @@ variables:
   # Reference the variable group containing deployment secrets
   - group: CV-App-Secrets  # Azure Static Web App configuration
   - name: staticWebAppName
-    value: 'delightful-river-007964103'
+    value: 'delightful-river-007964103.6'
   # Build configuration
   - name: nodeVersion
     value: '20.x'
@@ -171,95 +171,54 @@ stages:
               artifactName: 'angular-app'
               downloadPath: '$(System.ArtifactsDirectory)'
 
-          # Deploy using PowerShell and Static Web Apps API
-          - task: PowerShell@2
+          # Deploy using PowerShell and Static Web Apps API          - task: PowerShell@2
             displayName: 'Deploy to Azure Static Web App'
             inputs:
               targetType: 'inline'
               script: |
                 # Azure Static Web Apps deployment using REST API
                 $apiToken = "$(AZURE_STATIC_WEB_APPS_API_TOKEN)"
-                $deploymentPath = "$(System.ArtifactsDirectory)/angular-app"
+                $deploymentPath = "$(System.ArtifactsDirectory)\angular-app"
                 
                 Write-Host "Starting deployment to Azure Static Web App..."
                 Write-Host "Deployment path: $deploymentPath"
+                Write-Host "API Token present: $($apiToken.Length -gt 0)"
                 
                 if (-not (Test-Path $deploymentPath)) {
                   Write-Error "Deployment path not found: $deploymentPath"
+                  Write-Host "Available paths in ArtifactsDirectory:"
+                  Get-ChildItem "$(System.ArtifactsDirectory)" -Force
                   exit 1
                 }
                 
-                # List files to be deployed
-                Write-Host "Files to deploy:"
-                Get-ChildItem -Path $deploymentPath -Recurse -File | ForEach-Object {
+                # List sample files to be deployed (first 10)
+                Write-Host "Sample files to deploy (first 10):"
+                Get-ChildItem -Path $deploymentPath -Recurse -File | Select-Object -First 10 | ForEach-Object {
                   $relativePath = $_.FullName.Substring($deploymentPath.Length + 1)
                   Write-Host "  $relativePath ($($_.Length) bytes)"
                 }
                 
                 # Install the Static Web Apps CLI using npm
                 Write-Host "Installing Azure Static Web Apps CLI..."
-                npm install -g @azure/static-web-apps-cli
+                npm install -g @azure/static-web-apps-cli --timeout=300000
                 
                 if ($LASTEXITCODE -ne 0) {
                   Write-Error "Failed to install Azure Static Web Apps CLI"
                   exit 1
                 }
                 
-                # Find the SWA CLI executable
-                Write-Host "Locating SWA CLI executable..."
+                # Deploy using npx with better error handling
+                Write-Host "Deploying using Azure Static Web Apps CLI..."
+                Write-Host "Command: npx @azure/static-web-apps-cli deploy `"$deploymentPath`" --deployment-token [REDACTED] --verbose"
                 
-                # Try to find the swa executable in common npm global locations
-                $npmPrefix = npm config get prefix
-                Write-Host "NPM prefix: $npmPrefix"
+                # Execute deployment
+                npx @azure/static-web-apps-cli deploy "$deploymentPath" --deployment-token "$apiToken" --verbose
                 
-                $possiblePaths = @(
-                  "$npmPrefix\swa.cmd",
-                  "$npmPrefix\swa.ps1",
-                  "$npmPrefix\node_modules\.bin\swa.cmd",
-                  "$npmPrefix\node_modules\.bin\swa.ps1",
-                  "$env:APPDATA\npm\swa.cmd",
-                  "$env:APPDATA\npm\swa.ps1"
-                )
-                
-                $swaPath = $null
-                foreach ($path in $possiblePaths) {
-                  Write-Host "Checking: $path"
-                  if (Test-Path $path) {
-                    $swaPath = $path
-                    Write-Host "Found SWA CLI at: $swaPath"
-                    break
-                  }
-                }
-                
-                if (-not $swaPath) {
-                  Write-Host "Could not find SWA CLI executable. Trying direct npx approach..."
-                  
-                  # Deploy using npx as fallback
-                  Write-Host "Deploying using npx @azure/static-web-apps-cli..."
-                  npx @azure/static-web-apps-cli deploy $deploymentPath --deployment-token $apiToken --verbose
-                  
-                  if ($LASTEXITCODE -eq 0) {
-                    Write-Host "Deployment completed successfully!"
-                  } else {
-                    Write-Error "Deployment failed with exit code: $LASTEXITCODE"
-                    exit $LASTEXITCODE
-                  }
+                if ($LASTEXITCODE -eq 0) {
+                  Write-Host "✅ Deployment completed successfully!"
                 } else {
-                  # Deploy using the found SWA CLI path
-                  Write-Host "Deploying using SWA CLI at: $swaPath"
-                  
-                  # Set environment variables for the CLI
-                  $env:SWA_CLI_DEPLOYMENT_TOKEN = $apiToken
-                  
-                  # Run the deployment using the full path
-                  & $swaPath deploy $deploymentPath --deployment-token $apiToken --verbose
-                  
-                  if ($LASTEXITCODE -eq 0) {
-                    Write-Host "Deployment completed successfully!"
-                  } else {
-                    Write-Error "Deployment failed with exit code: $LASTEXITCODE"
-                    exit $LASTEXITCODE
-                  }
+                  Write-Error "❌ Deployment failed with exit code: $LASTEXITCODE"
+                  exit $LASTEXITCODE
                 }
 
           # Verify deployment
