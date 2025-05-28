@@ -13,7 +13,7 @@ pool:
 
 variables:
   buildConfiguration: 'production'
-  workingDirectory: '.'
+  workingDirectory: '$(System.DefaultWorkingDirectory)'
 
 stages:
   - stage: Build
