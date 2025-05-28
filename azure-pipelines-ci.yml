@@ -30,15 +30,15 @@ stages:
           - task: NodeTool@0
             inputs:
               versionSpec: '$(nodeVersion)'
-            displayName: 'Install Node.js $(nodeVersion)'
-
-          - task: Cache@2
+            displayName: 'Install Node.js $(nodeVersion)'          - task: Cache@2
             displayName: 'Cache node_modules'
             inputs:
-              key: 'npm | "$(Agent.OS)" | package-lock.json'
+              key: 'npm | "$(Agent.OS)" | $(workingDirectory)/package-lock.json'
               restoreKeys: |
                 npm | "$(Agent.OS)"
-              path: 'node_modules'
+                npm
+              path: '$(workingDirectory)/node_modules'
+            condition: and(succeeded(), exists('package-lock.json'))
 
           - task: Npm@1
             displayName: 'npm ci'
