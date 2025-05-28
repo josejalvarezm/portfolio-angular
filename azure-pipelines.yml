@@ -1,5 +1,5 @@
 # Azure DevOps CI Pipeline for Angular CV Application
-# Triggers on main branch and pull requests this
+# Triggers on main branch and pull requests
 
 trigger:
   branches:
@@ -38,35 +38,29 @@ stages:
       inputs:
         versionSpec: '$(nodeVersion)'
         
-    # Cache npm cache directory (much faster than node_modules)
-    - task: Cache@2
-      displayName: 'Cache npm cache'
+    # Install dependencies
+    - task: Npm@1
+      displayName: 'npm install'
       inputs:
-        key: 'npm-cache-v3 | "$(Agent.OS)" | package-lock.json'
-        restoreKeys: |
-          npm-cache-v3 | "$(Agent.OS)"
-          npm-cache-v2 | "$(Agent.OS)"
-        path: '~/.npm'
-        cacheHitVar: 'NpmCacheRestored'
-        
-    # Install dependencies (always run since npm cache speeds this up)
-    - script: |
-        npm ci
-      displayName: 'Install Dependencies'
-      workingDirectory: '$(workingDirectory)'
+        command: 'install'
+        workingDir: '$(workingDirectory)'
       
     # Run linting
-    - script: |
-        npm run lint
-      displayName: 'Run Linting'
-      workingDirectory: '$(workingDirectory)'
+    - task: Npm@1
+      displayName: 'npm lint'
+      inputs:
+        command: 'custom'
+        workingDir: '$(workingDirectory)'
+        customCommand: 'run lint'
     
     # Build application for production
-    - script: |
-        npm run build -- --configuration=$(buildConfiguration)
-      displayName: 'Build Application'
-      workingDirectory: '$(workingDirectory)'
-    
+    - task: Npm@1
+      displayName: 'npm build'
+      inputs:
+        command: 'custom'
+        workingDir: '$(workingDirectory)'
+        customCommand: 'run build -- --configuration=$(buildConfiguration)'
+        
     # Copy dist files to staging directory
     - task: CopyFiles@2
       displayName: 'Copy Build Files'
@@ -75,7 +69,7 @@ stages:
         contents: '**'
         targetFolder: '$(Build.ArtifactStagingDirectory)/dist'
         cleanTargetFolder: true
-    
+
     # Copy package.json for potential deployment scripts
     - task: CopyFiles@2
       displayName: 'Copy Package.json'
@@ -83,7 +77,7 @@ stages:
         sourceFolder: '$(workingDirectory)'
         contents: 'package.json'
         targetFolder: '$(Build.ArtifactStagingDirectory)'
-    
+
     # Publish build artifacts
     - task: PublishBuildArtifacts@1
       displayName: 'Publish Build Artifacts'
@@ -91,24 +85,3 @@ stages:
         pathToPublish: '$(Build.ArtifactStagingDirectory)'
         artifactName: 'cv-app'
         publishLocation: 'Container'
-
-# Optional: Add deployment stage (uncomment and configure as needed)
-# - stage: Deploy
-#   displayName: 'Deploy to Azure'
-#   dependsOn: Build
-#   condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/master'))
-#   jobs:
-#   - deployment: DeployJob
-#     displayName: 'Deploy to Azure Static Web Apps'
-#     environment: 'production'
-#     strategy:
-#       runOnce:
-#         deploy:
-#           steps:
-#           - task: AzureStaticWebApp@0
-#             displayName: 'Deploy to Azure Static Web Apps'
-#             inputs:
-#               app_location: '/'
-#               api_location: ''
-#               output_location: 'dist/my-cv'
-#               azure_static_web_apps_api_token: '$(AZURE_STATIC_WEB_APPS_API_TOKEN)'
