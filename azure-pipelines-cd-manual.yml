@@ -1,12 +1,31 @@
 # Azure DevOps CD Pipeline for Angular CV Application
 # Manual deployment pipeline for Azure Static Web Apps
+#
+# HOW TO USE THIS PIPELINE:
+# 1. This pipeline is designed for manual deployments only (no automatic triggers)
+# 2. When running manually, select either 'master' or 'main' as the source branch
+# 3. The pipeline will only deploy if run from the selected branch
+# 4. Recommended: Use 'master' branch for production deployments
+#    (This repository appears to use 'master' as the primary branch based on CI configuration)
+# 5. The pipeline includes a manual validation step before deployment
 
 # Manual trigger only - no automatic triggers
 trigger: none
 
+# Branch filter for manual triggers
+# Only allow manual runs from master/main branch
+parameters:
+  - name: sourceBranch
+    displayName: 'Source Branch'
+    type: string
+    default: 'master'
+    values:
+      - 'master'
+      - 'main'
+
 # Use default agent pool
 pool:
-  vmImage: 'ubuntu-latest'
+  name: 'Default'
 
 variables:
   # Azure Static Web App configuration
@@ -41,6 +60,15 @@ stages:
         pwd
         echo "Directory contents:"
         ls -la
+        echo "Source branch: $(Build.SourceBranch)"
+        echo "Expected branch: refs/heads/${{ parameters.sourceBranch }}"
+
+        # Verify we're on the correct branch
+        if [ "$(Build.SourceBranch)" != "refs/heads/${{ parameters.sourceBranch }}" ]; then
+          echo "##vso[task.logissue type=warning]This pipeline is configured to run from ${{ parameters.sourceBranch }} branch, but is currently running from $(Build.SourceBranch)"
+        else
+          echo "Running from the correct branch: ${{ parameters.sourceBranch }}"
+        fi
       displayName: 'Display Environment Info'
 
     # Install dependencies
@@ -95,7 +123,7 @@ stages:
 - stage: Deploy
   displayName: 'Deploy to Azure Static Web App'
   dependsOn: ManualValidation
-  condition: succeeded()
+  condition: and(succeeded(), eq(variables['Build.SourceBranch'], format('refs/heads/{0}', '${{ parameters.sourceBranch }}')))
   jobs:
   - deployment: DeployToAzure
     displayName: 'Deploy to Azure Static Web App'
