@@ -8,7 +8,7 @@ trigger: none
 resources:
   pipelines:
   - pipeline: ci-build
-    source: 'MyCV-CI'  # Replace with your actual CI pipeline name
+    source: 'azure-pipelines'  # This should match the name of your CI pipeline
     trigger: none      # No automatic trigger
 
 pool:
@@ -21,7 +21,7 @@ variables:
   apiLocation: ''       # No API for static Angular app
   outputLocation: ''    # Use root of dist folder
   # Use variable group for secure storage of tokens
-  - group: CV-App-Secrets
+  group: CV-App-Secrets
 
 stages:
 # Validation Stage
@@ -57,18 +57,19 @@ stages:
           - download: ci-build
             artifact: $(artifactName)
             displayName: 'Download build artifacts'
-            
+
           # Display what's being deployed (optional)
           - task: PowerShell@2
             displayName: 'List Deployment Files'
             inputs:
               targetType: 'inline'
               script: 'Get-ChildItem -Path $(Pipeline.Workspace)/ci-build/$(artifactName) -Recurse | Select-Object FullName, Length'
-              
+
           # Deploy to Azure Static Web App
           - task: AzureStaticWebApp@0
             displayName: 'Deploy to Azure Static Web Apps (Production)'
-            inputs:              app_location: '$(Pipeline.Workspace)/ci-build/$(artifactName)/dist'
+            inputs:
+              app_location: '$(Pipeline.Workspace)/ci-build/$(artifactName)/dist'
               api_location: '$(apiLocation)'
               output_location: '$(outputLocation)'
               azure_static_web_apps_api_token: '$(AZURE_STATIC_WEB_APPS_API_TOKEN)'
@@ -86,7 +87,8 @@ stages:
     displayName: 'Verify Deployment'
     steps:
     - task: PowerShell@2
-      displayName: 'Check Website Availability'      inputs:
+      displayName: 'Check Website Availability'
+      inputs:
         targetType: 'inline'
         script: |
           $staticWebAppUrl = "https://REPLACE-WITH-YOUR-STATIC-WEB-APP-URL"

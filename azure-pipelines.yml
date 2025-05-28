@@ -85,30 +85,3 @@ stages:
         pathToPublish: '$(Build.ArtifactStagingDirectory)'
         artifactName: 'cv-app'
         publishLocation: 'Container'
-
-- stage: Deploy
-  displayName: 'Deploy to Azure'
-  dependsOn: Build
-  condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/master'))
-  jobs:
-  - deployment: DeployJob
-    displayName: 'Deploy to Azure Static Web Apps'
-    environment: 'production'
-    strategy:
-      runOnce:
-        deploy:
-          steps:
-          - download: current
-            artifact: 'cv-app'
-            displayName: 'Download build artifacts'
-            
-          - task: AzureStaticWebApp@0
-            displayName: 'Deploy to Azure Static Web Apps'
-            inputs:
-              app_location: '$(Pipeline.Workspace)/cv-app/dist'
-              api_location: ''
-              output_location: ''
-              azure_static_web_apps_api_token: '$(AZURE_STATIC_WEB_APPS_API_TOKEN)'
-              branch: '$(Build.SourceBranchName)'
-              production_branch: 'master'
-              action: 'upload'
