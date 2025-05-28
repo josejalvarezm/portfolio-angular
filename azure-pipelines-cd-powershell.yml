@@ -170,58 +170,18 @@ stages:
               buildType: 'current'
               downloadType: 'single'
               artifactName: 'angular-app'
-              downloadPath: '$(System.ArtifactsDirectory)'          # Deploy using PowerShell and Static Web Apps API
-          - task: PowerShell@2
+              downloadPath: '$(System.ArtifactsDirectory)'
+          
+          # Deploy to Azure Static Web App using the official task
+          - task: AzureStaticWebApp@0
             displayName: 'Deploy to Azure Static Web App'
             inputs:
-              targetType: 'inline'
-              script: |
-                # Azure Static Web Apps deployment using REST API
-                $apiToken = "$(AZURE_STATIC_WEB_APPS_API_TOKEN)"
-                $deploymentPath = "$(System.ArtifactsDirectory)\angular-app"
-                
-                Write-Host "Starting deployment to Azure Static Web App..."
-                Write-Host "Deployment path: $deploymentPath"
-                Write-Host "API Token present: $($apiToken.Length -gt 0)"
-                
-                if (-not (Test-Path $deploymentPath)) {
-                  Write-Error "Deployment path not found: $deploymentPath"
-                  Write-Host "Available paths in ArtifactsDirectory:"
-                  Get-ChildItem "$(System.ArtifactsDirectory)" -Force
-                  exit 1
-                }
-                
-                # List sample files to be deployed (first 10)
-                Write-Host "Sample files to deploy (first 10):"
-                Get-ChildItem -Path $deploymentPath -Recurse -File | Select-Object -First 10 | ForEach-Object {
-                  $relativePath = $_.FullName.Substring($deploymentPath.Length + 1)
-                  Write-Host "  $relativePath ($($_.Length) bytes)"
-                }
-                
-                # Install the Static Web Apps CLI using npm
-                Write-Host "Installing Azure Static Web Apps CLI..."
-                npm install -g @azure/static-web-apps-cli --timeout=300000
-                
-                if ($LASTEXITCODE -ne 0) {
-                  Write-Error "Failed to install Azure Static Web Apps CLI"
-                  exit 1
-                }
-                
-                # Deploy using npx with better error handling
-                Write-Host "Deploying using Azure Static Web Apps CLI..."
-                Write-Host "Command: npx @azure/static-web-apps-cli deploy `"$deploymentPath`" --deployment-token [REDACTED] --verbose"
-                
-                # Execute deployment
-                npx @azure/static-web-apps-cli deploy "$deploymentPath" --deployment-token "$apiToken" --verbose
-
-                if ($LASTEXITCODE -eq 0) {
-                  Write-Host "✅ Deployment completed successfully!"
-                  Write-Host "App deployed to: https://$(staticWebAppName).azurestaticapps.net"
-                } else {
-                  Write-Error "❌ Deployment failed with exit code: $LASTEXITCODE"
-                  exit $LASTEXITCODE
-                }
-
+              app_location: '$(System.ArtifactsDirectory)/angular-app'
+              api_location: ''
+              output_location: ''
+              skip_app_build: true
+              azure_static_web_apps_api_token: '$(AZURE_STATIC_WEB_APPS_API_TOKEN)'
+              
           # Verify deployment
           - task: PowerShell@2
             displayName: 'Verify Deployment'
@@ -230,9 +190,8 @@ stages:
               script: |
                 # Wait a moment for deployment to propagate
                 Start-Sleep -Seconds 30
-
+                
                 # Set the correct production URL for verification
-                # If you have a custom domain, set it here. Otherwise, use the default Azure Static Web App URL.
                 $websiteUrl = "https://white-forest-0a9e16b03.azurestaticapps.net"
                 Write-Host "Verifying deployment at: $websiteUrl"
                 try {
@@ -240,7 +199,7 @@ stages:
                   if ($response.StatusCode -eq 200) {
                     Write-Host "✅ Website is accessible and responding with status code: $($response.StatusCode)"
                     Write-Host "Content length: $($response.Content.Length) characters"
-
+                    
                     # Check if it's the Angular app
                     if ($response.Content -match "ng-version" -or $response.Content -match "angular" -or $response.Content -match "My CV") {
                       Write-Host "✅ Angular application detected in response"
