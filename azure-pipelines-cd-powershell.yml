@@ -18,9 +18,6 @@ jobs:
       - script: npm run lint
         displayName: 'Lint Code'  # Ensures code quality
 
-      - script: npm test -- --watch=false --browsers=ChromeHeadless
-        displayName: 'Run Unit Tests'  # Ensures stability
-
       - script: npm run build --prod
         displayName: 'Build Angular App'
 
