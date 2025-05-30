@@ -70,14 +70,26 @@ stages:
       displayName: 'Install Dependencies'
       inputs:
         targetType: 'inline'
-        script: 'npm ci'
-
-    # Build Angular application
+        script: 'npm ci'    # Build Angular application for production
     - task: PowerShell@2
       displayName: 'Build Angular Application'
       inputs:
         targetType: 'inline'
-        script: 'npm run build'
+        script: |
+          Write-Host "Building Angular application for production..."
+          npm run build -- --configuration production
+          
+          Write-Host "Build completed. Checking output..."
+          if (Test-Path "$(distFolder)") {
+            $fileCount = (Get-ChildItem "$(distFolder)" -Recurse -File).Count
+            Write-Host "Total files in build output: $fileCount"
+            
+            Write-Host "Build output structure:"
+            Get-ChildItem "$(distFolder)" -Recurse | Where-Object { $_.PSIsContainer } | Select-Object FullName
+            
+            Write-Host "Main files in output:"
+            Get-ChildItem "$(distFolder)" -File | Select-Object Name, Length
+          }
 
     # Copy Static Web App configuration
     - task: PowerShell@2
@@ -116,30 +128,81 @@ stages:
             }
             exit 1
           }
-        failOnStderr: true
-
-    # Create deployment package
+        failOnStderr: true    # Create optimized deployment package
     - task: PowerShell@2
-      displayName: 'Create Deployment Package'
+      displayName: 'Create Optimized Deployment Package'
       inputs:
         targetType: 'inline'
         script: |
           $deploymentPath = "$(distFolder)"
           $artifactPath = "$(Build.ArtifactStagingDirectory)"
           
-          Write-Host "Creating deployment package..."
+          Write-Host "Creating optimized deployment package..."
           Write-Host "Source: $deploymentPath"
           Write-Host "Destination: $artifactPath"
           
-          # Copy files to artifact staging directory
-          if (Test-Path $deploymentPath) {
-            Copy-Item -Path "$deploymentPath\*" -Destination $artifactPath -Recurse -Force
-            Write-Host "Files copied successfully"
-            Write-Host "Artifact contents:"
-            Get-ChildItem $artifactPath -Recurse | Select-Object FullName, Length
-          } else {
+          if (-not (Test-Path $deploymentPath)) {
             Write-Error "Source directory not found: $deploymentPath"
             exit 1
+          }
+          
+          # Count files before copying
+          $sourceFileCount = (Get-ChildItem $deploymentPath -Recurse -File).Count
+          Write-Host "Files to copy: $sourceFileCount"
+          
+          # Copy only production files (exclude unnecessary files)
+          $excludePatterns = @(
+            "*.map",           # Source maps
+            "*.txt",           # License files
+            "*.md",            # Markdown files
+            "node_modules",    # Should not be in dist but just in case
+            ".git*",           # Git files
+            "test*",           # Test files
+            "*.log"            # Log files
+          )
+          
+          # Copy files with exclusions
+          Get-ChildItem -Path $deploymentPath -Recurse | Where-Object {
+            $file = $_
+            $shouldExclude = $false
+            foreach ($pattern in $excludePatterns) {
+              if ($file.Name -like $pattern) {
+                $shouldExclude = $true
+                break
+              }
+            }
+            -not $shouldExclude
+          } | ForEach-Object {
+            $destination = $_.FullName.Replace($deploymentPath, $artifactPath)
+            $destinationDir = Split-Path $destination -Parent
+            
+            if (-not (Test-Path $destinationDir)) {
+              New-Item -ItemType Directory -Path $destinationDir -Force | Out-Null
+            }
+            
+            if (-not $_.PSIsContainer) {
+              Copy-Item $_.FullName -Destination $destination -Force
+            }
+          }
+          
+          # Verify the copy
+          $copiedFileCount = (Get-ChildItem $artifactPath -Recurse -File).Count
+          Write-Host "Files copied: $copiedFileCount"
+          Write-Host "Size reduction: $($sourceFileCount - $copiedFileCount) files removed"
+          
+          Write-Host "Final artifact contents:"
+          Get-ChildItem $artifactPath -File | Select-Object Name, @{Name="Size(KB)";Expression={[math]::Round($_.Length/1KB,2)}}
+          
+          # Verify essential files exist
+          $essentialFiles = @("index.html")
+          foreach ($file in $essentialFiles) {
+            $filePath = Join-Path $artifactPath $file
+            if (-not (Test-Path $filePath)) {
+              Write-Error "Essential file missing: $file"
+              exit 1
+            } else {
+              Write-Host "✅ Essential file found: $file"
+            }
           }
 
     # Publish build artifacts
@@ -162,8 +225,7 @@ stages:
     strategy:
       runOnce:
         deploy:
-          steps:
-          # Download build artifacts
+          steps:          # Download build artifacts
           - task: DownloadBuildArtifacts@1
             displayName: 'Download Build Artifacts'
             inputs:
@@ -171,6 +233,60 @@ stages:
               downloadType: 'single'
               artifactName: 'angular-app'
               downloadPath: '$(System.ArtifactsDirectory)'
+          
+          # Verify deployment package size
+          - task: PowerShell@2
+            displayName: 'Verify Deployment Package Size'
+            inputs:
+              targetType: 'inline'
+              script: |
+                $deploymentPath = "$(System.ArtifactsDirectory)\angular-app"
+                
+                Write-Host "Verifying deployment package..."
+                Write-Host "Deployment path: $deploymentPath"
+                
+                if (-not (Test-Path $deploymentPath)) {
+                  Write-Error "Deployment path not found: $deploymentPath"
+                  Write-Host "Available paths in ArtifactsDirectory:"
+                  Get-ChildItem "$(System.ArtifactsDirectory)" -Force
+                  exit 1
+                }
+                
+                # Count and list files
+                $allFiles = Get-ChildItem -Path $deploymentPath -Recurse -File
+                $fileCount = $allFiles.Count
+                $totalSize = ($allFiles | Measure-Object Length -Sum).Sum
+                
+                Write-Host "📊 Deployment Package Statistics:"
+                Write-Host "Total files: $fileCount"
+                Write-Host "Total size: $([math]::Round($totalSize/1MB,2)) MB"
+                
+                # Show file breakdown by type
+                $fileTypes = $allFiles | Group-Object Extension | Sort-Object Count -Descending
+                Write-Host "File types breakdown:"
+                foreach ($type in $fileTypes) {
+                  $typeSize = ($type.Group | Measure-Object Length -Sum).Sum
+                  Write-Host "  $($type.Name): $($type.Count) files ($([math]::Round($typeSize/1KB,2)) KB)"
+                }
+                
+                # Check for index.html
+                $indexPath = Join-Path $deploymentPath "index.html"
+                if (Test-Path $indexPath) {
+                  Write-Host "✅ index.html found"
+                } else {
+                  Write-Warning "⚠️ index.html not found at root!"
+                }
+                
+                # Warn if file count is still too high
+                if ($fileCount -gt 100) {
+                  Write-Warning "⚠️ File count ($fileCount) is still high for an Angular app. Expected < 100 files."
+                  Write-Host "Top 10 largest files:"
+                  $allFiles | Sort-Object Length -Descending | Select-Object -First 10 | ForEach-Object {
+                    Write-Host "  $($_.Name): $([math]::Round($_.Length/1KB,2)) KB"
+                  }
+                } else {
+                  Write-Host "✅ File count looks good for production deployment"
+                }
           
           # Deploy using PowerShell and Static Web Apps CLI
           - task: PowerShell@2
@@ -185,21 +301,6 @@ stages:
                 Write-Host "Starting deployment to Azure Static Web App..."
                 Write-Host "Deployment path: $deploymentPath"
                 Write-Host "API Token present: $($apiToken.Length -gt 0)"
-                
-                if (-not (Test-Path $deploymentPath)) {
-                  Write-Error "Deployment path not found: $deploymentPath"
-                  Write-Host "Available paths in ArtifactsDirectory:"
-                  Get-ChildItem "$(System.ArtifactsDirectory)" -Force
-                  exit 1
-                }
-                
-                # Check for index.html
-                $indexPath = Join-Path $deploymentPath "index.html"
-                if (-not (Test-Path $indexPath)) {
-                  Write-Warning "index.html not found at root of deployment path!"
-                  Write-Host "Files in deployment directory:"
-                  Get-ChildItem -Path $deploymentPath -File | Select-Object Name, Length
-                }
                 
                 # Install the Static Web Apps CLI locally in the project
                 Write-Host "Installing Azure Static Web Apps CLI locally..."
@@ -268,13 +369,58 @@ stages:
                 Write-Host "##[section]Azure Static Web App Information"
                 Write-Host "Static Web App Name: $(staticWebAppName)"
                 Write-Host "Default URL: $appUrl"
-                Write-Host "Portal URL: https://portal.azure.com/#@/resource/subscriptions/{subscription-id}/resourcegroups/{resource-group}/providers/Microsoft.Web/staticSites/$(staticWebAppName)/environments"
-
-          - task: PowerShell@2
-            displayName: 'List files in deployment directory'
+                Write-Host "Portal URL: https://portal.azure.com/#@/resource/subscriptions/{subscription-id}/resourcegroups/{resource-group}/providers/Microsoft.Web/staticSites/$(staticWebAppName)/environments"          - task: PowerShell@2
+            displayName: 'List files in deployment directory (Detailed)'
             inputs:
               targetType: 'inline'
               script: |
                 $deploymentPath = "$(System.ArtifactsDirectory)\angular-app"
-                Write-Host "Listing files in deployment directory:"
-                Get-ChildItem -Path $deploymentPath -Recurse | Select-Object FullName, Length
+                Write-Host "📋 Detailed file listing for deployment directory:"
+                
+                if (Test-Path $deploymentPath) {
+                  $allFiles = Get-ChildItem -Path $deploymentPath -Recurse -File
+                  $fileCount = $allFiles.Count
+                  $totalSize = ($allFiles | Measure-Object Length -Sum).Sum
+                  
+                  Write-Host "📊 Summary: $fileCount files, Total size: $([math]::Round($totalSize/1MB,2)) MB"
+                  
+                  # Group by file extension
+                  $fileTypes = $allFiles | Group-Object Extension | Sort-Object Count -Descending
+                  Write-Host "`n📁 File types:"
+                  foreach ($type in $fileTypes | Select-Object -First 10) {
+                    $typeSize = ($type.Group | Measure-Object Length -Sum).Sum
+                    Write-Host "  $($type.Name): $($type.Count) files ($([math]::Round($typeSize/1KB,2)) KB)"
+                  }
+                  
+                  # Show directory structure
+                  Write-Host "`n📂 Directory structure:"
+                  Get-ChildItem -Path $deploymentPath -Recurse -Directory | Select-Object -First 20 | ForEach-Object {
+                    $relativePath = $_.FullName.Replace("$deploymentPath\", "")
+                    Write-Host "  📁 $relativePath"
+                  }
+                  
+                  # List largest files
+                  Write-Host "`n📄 Largest files (Top 15):"
+                  $allFiles | Sort-Object Length -Descending | Select-Object -First 15 | ForEach-Object {
+                    $relativePath = $_.FullName.Replace("$deploymentPath\", "")
+                    Write-Host "  $relativePath ($([math]::Round($_.Length/1KB,2)) KB)"
+                  }
+                  
+                  # Check for unexpected files
+                  $unexpectedPatterns = @("*.map", "node_modules", "*.log", "*.tmp", "test*")
+                  Write-Host "`n🔍 Checking for unexpected files:"
+                  $foundUnexpected = $false
+                  foreach ($pattern in $unexpectedPatterns) {
+                    $matches = $allFiles | Where-Object { $_.Name -like $pattern }
+                    if ($matches) {
+                      $foundUnexpected = $true
+                      Write-Host "  ⚠️ Found $($matches.Count) files matching '$pattern'"
+                    }
+                  }
+                  if (-not $foundUnexpected) {
+                    Write-Host "  ✅ No unexpected file types found"
+                  }
+                } else {
+                  Write-Error "Deployment path not found: $deploymentPath"
+                }
+            condition: always()
