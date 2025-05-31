@@ -1,5 +1,5 @@
-# Azure DevOps CD Pipeline for Angular CV Application (PowerShell Deployment)
-# Alternative deployment pipeline using PowerShell/cURL without WSL dependency
+# Azure DevOps CI Pipeline for Angular CV Application
+# CI-only pipeline for building and testing without deployment
 
 # Trigger on changes to main branch
 trigger:
@@ -20,14 +20,8 @@ pool:
   name: 'Default'
 
 variables:
-  # Reference the variable group containing deployment secrets
+  # Reference the variable group containing secrets (if needed for CI)
   - group: CV-App-Secrets
-  # Azure Static Web App configuration
-  - name: staticWebAppName
-    value: 'mycv-webapp'
-  # The actual deployed URL from Azure
-  - name: staticWebAppUrl
-    value: 'https://delightful-grass-043534e03.6.azurestaticapps.net'
   # Build configuration
   - name: nodeVersion
     value: '20.x'
@@ -38,7 +32,7 @@ variables:
     value: 'dist/my-cv/browser'
 
 stages:
-# Build Stage
+# Build Stage (CI only)
 - stage: Build
   displayName: 'Build Angular Application'
   jobs:
@@ -121,16 +115,16 @@ stages:
           }
         failOnStderr: true
 
-    # Create deployment package
+    # Create deployment package (still useful for artifacts)
     - task: PowerShell@2
-      displayName: 'Create Deployment Package'
+      displayName: 'Create Artifact Package'
       inputs:
         targetType: 'inline'
         script: |
           $deploymentPath = "$(distFolder)"
           $artifactPath = "$(Build.ArtifactStagingDirectory)"
           
-          Write-Host "Creating deployment package..."
+          Write-Host "Creating artifact package..."
           Write-Host "Source: $deploymentPath"
           Write-Host "Destination: $artifactPath"
           
@@ -153,130 +147,4 @@ stages:
         ArtifactName: 'angular-app'
         publishLocation: 'Container'
 
-# Deploy Stage
-- stage: Deploy
-  displayName: 'Deploy to Azure Static Web App'
-  dependsOn: Build
-  condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/main'))
-  jobs:
-  - deployment: DeployToAzure
-    displayName: 'Deploy to Azure Static Web App'
-    environment: 'cv-production'
-    strategy:
-      runOnce:
-        deploy:
-          steps:
-          # Download build artifacts
-          - task: DownloadBuildArtifacts@1
-            displayName: 'Download Build Artifacts'
-            inputs:
-              buildType: 'current'
-              downloadType: 'single'
-              artifactName: 'angular-app'
-              downloadPath: '$(System.ArtifactsDirectory)'
-          
-          # Deploy using PowerShell and Static Web Apps CLI
-          - task: PowerShell@2
-            displayName: 'Deploy to Azure Static Web App'
-            inputs:
-              targetType: 'inline'
-              script: |
-                # Azure Static Web Apps deployment using CLI
-                $apiToken = "$(AZURE_STATIC_WEB_APPS_API_TOKEN)"
-                $deploymentPath = "$(System.ArtifactsDirectory)\angular-app"
-                
-                Write-Host "Starting deployment to Azure Static Web App..."
-                Write-Host "Deployment path: $deploymentPath"
-                Write-Host "API Token present: $($apiToken.Length -gt 0)"
-                
-                if (-not (Test-Path $deploymentPath)) {
-                  Write-Error "Deployment path not found: $deploymentPath"
-                  Write-Host "Available paths in ArtifactsDirectory:"
-                  Get-ChildItem "$(System.ArtifactsDirectory)" -Force
-                  exit 1
-                }
-                
-                # Check for index.html
-                $indexPath = Join-Path $deploymentPath "index.html"
-                if (-not (Test-Path $indexPath)) {
-                  Write-Warning "index.html not found at root of deployment path!"
-                  Write-Host "Files in deployment directory:"
-                  Get-ChildItem -Path $deploymentPath -File | Select-Object Name, Length
-                }
-                
-                # Install the Static Web Apps CLI locally in the project
-                Write-Host "Installing Azure Static Web Apps CLI locally..."
-                Set-Location $deploymentPath
-                npm init -y
-                npm install @azure/static-web-apps-cli --save-dev
-                
-                if ($LASTEXITCODE -ne 0) {
-                  Write-Error "Failed to install Azure Static Web Apps CLI"
-                  exit 1
-                }
-                
-                # Deploy using npx to run the locally installed CLI
-                Write-Host "Deploying using Azure Static Web Apps CLI..."
-                $env:SWA_CLI_DEPLOYMENT_TOKEN = $apiToken
-                
-                # Use npx to run the local swa cli
-                npx swa deploy . --deployment-token $apiToken --env production
-                  if ($LASTEXITCODE -eq 0) {
-                  Write-Host "✅ Deployment completed successfully!"
-                  Write-Host "App deployed to: $(staticWebAppUrl)"
-                } else {
-                  Write-Error "❌ Deployment failed with exit code: $LASTEXITCODE"
-                  exit $LASTEXITCODE
-                }
-          
-          # Verify deployment
-          - task: PowerShell@2
-            displayName: 'Verify Deployment'
-            inputs:
-              targetType: 'inline'
-              script: |
-                # Wait a moment for deployment to propagate
-                Start-Sleep -Seconds 30
-                
-                # Set the correct production URL for verification
-                $websiteUrl = "https://mycv-webapp.azurestaticapps.net"
-                Write-Host "Verifying deployment at: $websiteUrl"
-                try {
-                  $response = Invoke-WebRequest -Uri $websiteUrl -Method Get -TimeoutSec 30 -UseBasicParsing
-                  if ($response.StatusCode -eq 200) {
-                    Write-Host "✅ Website is accessible and responding with status code: $($response.StatusCode)"
-                    Write-Host "Content length: $($response.Content.Length) characters"
-                    
-                    # Check if it's the Angular app
-                    if ($response.Content -match "ng-version" -or $response.Content -match "angular" -or $response.Content -match "My CV") {
-                      Write-Host "✅ Angular application detected in response"
-                    } else {
-                      Write-Warning "⚠️ Response doesn't appear to contain Angular app content"
-                    }
-                  } else {
-                    Write-Warning "⚠️ Website responded with status code: $($response.StatusCode)"
-                  }
-                } catch {
-                  Write-Warning "⚠️ Could not verify website accessibility: $($_.Exception.Message)"
-                  Write-Host "This might be normal if DNS propagation is still in progress."
-                }
-          # Replace AzureCLI task with PowerShell
-          - task: PowerShell@2
-            displayName: 'Show Azure Static Web App URL'
-            inputs:
-              targetType: 'inline'
-              script: |
-                $appUrl = "https://$(staticWebAppName).azurestaticapps.net"
-                Write-Host "##[section]Azure Static Web App Information"
-                Write-Host "Static Web App Name: $(staticWebAppName)"
-                Write-Host "Default URL: $appUrl"
-                Write-Host "Portal URL: https://portal.azure.com/#@/resource/subscriptions/{subscription-id}/resourcegroups/{resource-group}/providers/Microsoft.Web/staticSites/$(staticWebAppName)/environments"
-
-          - task: PowerShell@2
-            displayName: 'List files in deployment directory'
-            inputs:
-              targetType: 'inline'
-              script: |
-                $deploymentPath = "$(System.ArtifactsDirectory)\angular-app"
-                Write-Host "Listing files in deployment directory:"
-                Get-ChildItem -Path $deploymentPath -Recurse | Select-Object FullName, Length
+# The Deploy stage has been removed to make this a CI-only pipeline
