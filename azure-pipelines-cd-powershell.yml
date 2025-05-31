@@ -202,19 +202,32 @@ stages:
                     echo "Listing System.ArtifactsDirectory content:"
                     ls -la $(System.ArtifactsDirectory)
                     echo ""
-                    echo "Listing static-web-app directory content:"
-                    ls -la $(System.ArtifactsDirectory)/static-web-app || echo "Directory not found"
+                    echo "Checking parent directory of artifacts:"
+                    ls -la $(System.ArtifactsDirectory)/..
+                    echo ""
+                    echo "Checking static-web-app directory:"
+                    ls -la $(System.ArtifactsDirectory)/static-web-app || echo "static-web-app directory not found"
+                    echo ""
+                    echo "Checking 'app' subdirectory:"
+                    ls -la $(System.ArtifactsDirectory)/app || echo "app directory not found"
+                    
+                    # Find and set the right artifact directory
+                    if [ -d "$(System.ArtifactsDirectory)/app" ]; then
+                      echo "##vso[task.setvariable variable=AppDir]$(System.ArtifactsDirectory)/app"
+                    elif [ -d "$(System.ArtifactsDirectory)/static-web-app" ]; then
+                      echo "##vso[task.setvariable variable=AppDir]$(System.ArtifactsDirectory)/static-web-app"
+                    else
+                      echo "##vso[task.setvariable variable=AppDir]$(System.ArtifactsDirectory)"
+                    fi
                   displayName: 'Verify Artifact Structure'
 
                 - task: AzureStaticWebApp@0
                   displayName: 'Deploy to Azure Static Web Apps'
                   inputs:
-                    app_location: '$(System.ArtifactsDirectory)/static-web-app'
-                    # If the above diagnostic shows the content is directly in the artifacts directory:
-                    # app_location: '$(System.ArtifactsDirectory)'
+                    app_location: '$(AppDir)'
                     api_location: ''
                     output_location: ''
                     azure_static_web_apps_api_token: '$(AZURE_STATIC_WEB_APPS_API_TOKEN)'
                     skip_app_build: true
                     skip_api_build: true
-                    verbose: true  # Add verbose logging
+                    verbose: true
