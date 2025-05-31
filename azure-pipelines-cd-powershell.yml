@@ -196,13 +196,25 @@ stages:
                     downloadType: 'single'
                     artifactName: 'static-web-app'
                     downloadPath: '$(System.ArtifactsDirectory)'
+                
+                # Add diagnostic step to check the downloaded artifacts
+                - bash: |
+                    echo "Listing System.ArtifactsDirectory content:"
+                    ls -la $(System.ArtifactsDirectory)
+                    echo ""
+                    echo "Listing static-web-app directory content:"
+                    ls -la $(System.ArtifactsDirectory)/static-web-app || echo "Directory not found"
+                  displayName: 'Verify Artifact Structure'
 
                 - task: AzureStaticWebApp@0
                   displayName: 'Deploy to Azure Static Web Apps'
                   inputs:
                     app_location: '$(System.ArtifactsDirectory)/static-web-app'
+                    # If the above diagnostic shows the content is directly in the artifacts directory:
+                    # app_location: '$(System.ArtifactsDirectory)'
                     api_location: ''
                     output_location: ''
                     azure_static_web_apps_api_token: '$(AZURE_STATIC_WEB_APPS_API_TOKEN)'
                     skip_app_build: true
                     skip_api_build: true
+                    verbose: true  # Add verbose logging
