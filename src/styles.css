@@ -3,7 +3,6 @@
 /* Global styles for CV application */
 body {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
-  color: var(--clr-color-neutral-1000);
   line-height: 1.5;
 }
 
@@ -58,6 +57,13 @@ body {
   transition: background-color 0.3s ease, color 0.3s ease;
 }
 
+
+/* Heading styles to ensure proper theming */
+/*
+h1, h2, h3, h4, h5, h6 {
+  !*color: var(--clr-color-neutral-1000);*!
+}
+*/
 
 /* Responsive adjustments */
 @media (max-width: 768px) {

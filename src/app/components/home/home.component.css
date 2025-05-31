@@ -9,8 +9,8 @@
 .card-link {
   display: block;
   margin-top: 0.5rem;
-  color: var(--clr-color-action-600) !important;
-  text-decoration: none;
+  /*color: var(--clr-color-action-600) !important;*/
+  /*text-decoration: none;*/
   font-weight: var(--cds-alias-typography-font-weight-regular);
   font-size: var(--cds-alias-typography-font-size-3);
   line-height: var(--cds-global-space-7);
@@ -19,7 +19,7 @@
 }
 
 .card-link:hover {
-  color: var(--clr-color-action-800, var(--clr-color-action-600)) !important;
+  /*color: var(--clr-color-action-800, var(--clr-color-action-600)) !important;*/
   text-decoration: underline;
 }
 
@@ -34,7 +34,7 @@
   display: flex;
   justify-content: space-between;
   padding: 0.5rem;
-  background-color: var(--clr-color-neutral-50);
+  /*background-color: var(--clr-color-neutral-50);*/
   border-bottom: 1px solid var(--clr-color-neutral-400);
 }
 
@@ -120,6 +120,11 @@ clr-accordion-content {
   width: 100%;
   box-sizing: border-box;
   margin-top: -0.05rem; /* Negative margin to remove any small gap at the top */
+}
+
+/* Override background color for dark theme */
+body[cds-theme="dark"] .hero {
+  background-color: transparent; /* Remove background color in dark theme */
 }
 
 .hero-content {
@@ -252,7 +257,7 @@ section .section-title {
   font-size: 1.1rem;
   margin-top: 0;
   margin-bottom: 0.75rem;
-  color: var(--clr-color-neutral-900);
+  /*color: var(--clr-color-neutral-900);*/
 }
 
 /* Contact item styles */
@@ -266,33 +271,35 @@ section .section-title {
   margin-right: 0.75rem;
   color: var(--clr-color-action-600);
   min-width: 24px;
+  width: 24px;
+  height: 24px;
 }
 
 /* Contact button styles */
 .contact-btn {
-  padding: 0;
-  color: var(--clr-color-action-600) !important;
-  font-weight: var(--cds-alias-typography-font-weight-regular);
-  text-decoration: none;
-  background: none;
-  border: none;
-  cursor: pointer;
+  /*padding: 0;*/
+  /*!*color: var(--clr-color-action-600) !important;*!*/
+  /*font-weight: var(--cds-alias-typography-font-weight-regular);*/
+  /*text-decoration: none;*/
+  /*background: none;*/
+  /*border: none;*/
+  /*cursor: pointer;*/
 }
 
 .contact-btn:hover {
-  color: var(--clr-color-action-800) !important;
+  /*color: var(--clr-color-action-800) !important;*/
   text-decoration: underline;
 }
 
 /* LinkedIn link styles */
 .linkedin-link {
-  color: var(--clr-color-action-600);
-  text-decoration: none;
+  /*color: var(--clr-color-action-600);*/
+  /*text-decoration: none;*/
   font-weight: var(--cds-alias-typography-font-weight-regular);
 }
 
 .linkedin-link:hover {
-  color: var(--clr-color-action-800);
+  /*color: var(--clr-color-action-800);*/
   text-decoration: underline;
 }
 
@@ -310,7 +317,7 @@ section .section-title {
 .previous-experience {
   margin-top: 1rem;
   font-style: italic;
-  color: var(--clr-color-neutral-700);
+  /*color: var(--clr-color-neutral-700);*/
 }
 
 /* Accordion styles */
@@ -330,12 +337,12 @@ section .section-title {
 
 .profile-highlights h4 {
   margin-bottom: 1rem;
-  color: var(--clr-color-action-600);
+  /*color: var(--clr-color-action-600);*/
   font-weight: 500;
 }
 
 .profile-highlights .list-unstyled {
-  list-style: none;
+  /*list-style: none;*/
   padding: 0;
   margin: 0;
 }
@@ -343,7 +350,6 @@ section .section-title {
 .profile-highlights .list-unstyled li {
   margin-bottom: 1rem;
   padding: 0.75rem;
-  background-color: var(--clr-color-neutral-50);
   border-radius: 0.25rem;
   border-left: 3px solid var(--clr-color-action-600);
   display: flex;
@@ -353,9 +359,9 @@ section .section-title {
 .profile-highlights .list-unstyled li cds-icon {
   margin-right: 0.75rem;
   color: var(--clr-color-action-600);
-  min-width: 18px;
-  width: 18px;
-  height: 18px;
+  min-width: 24px;
+  width: 24px;
+  height: 24px;
 }
 
 .profile-highlights .list-unstyled li:last-child {
@@ -371,6 +377,11 @@ section .section-title {
   border-left: 4px solid var(--clr-color-action-600);
 }
 
+/* Override background color for dark theme */
+body[cds-theme="dark"] .tech-note {
+  background-color: transparent; /* Remove background color in dark theme */
+}
+
 .tech-note p {
   margin: 0;
   color: var(--clr-color-neutral-700);
@@ -383,7 +394,7 @@ section .section-title {
 }
 
 .experience-summary h4 {
-  color: var(--clr-color-action-600);
+  /*color: var(--clr-color-action-600);*/
   margin-bottom: 0.75rem;
   font-weight: 500;
 }
@@ -391,7 +402,7 @@ section .section-title {
 .key-achievements {
   margin: 1.5rem 0;
   padding: 1rem;
-  background-color: var(--clr-color-neutral-50);
+  /*background-color: var(--clr-color-neutral-50);*/
   border-radius: 0.25rem;
   border-left: 4px solid var(--clr-color-action-600);
 }
@@ -411,9 +422,9 @@ section .section-title {
   margin-right: 0.75rem;
   margin-top: 0.125rem;
   color: var(--clr-color-action-600);
-  min-width: 18px;
-  width: 18px;
-  height: 18px;
+  min-width: 24px;
+  width: 24px;
+  height: 24px;
   flex-shrink: 0;
 }
 
@@ -460,7 +471,7 @@ section .section-title {
   }
 
   .cv-compact-section .card-header {
-    background-color: var(--clr-color-neutral-100);
+    /*background-color: var(--clr-color-neutral-100);*/
   }
 
   /* Ensure accordion content is visible when printing */
