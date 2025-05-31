@@ -197,26 +197,34 @@ stages:
                 
                 # Enhanced diagnostic step
                 - bash: |
-                    echo "Listing working directory:"
+                    echo "=== Diagnostic Information ==="
+                    echo "Current working directory:"
                     pwd
                     echo ""
-                    echo "Listing Pipeline.Workspace:"
-                    ls -la $(Pipeline.Workspace)
+                    echo "Pipeline.Workspace contents:"
+                    find $(Pipeline.Workspace) -type d -name "*" | head -20
                     echo ""
-                    echo "Listing Pipeline.Workspace/static-web-app:"
-                    ls -la $(Pipeline.Workspace)/static-web-app || echo "Directory not found"
+                    echo "Looking for index.html:"
+                    find $(Pipeline.Workspace) -name "index.html" -type f | head -5
+                    echo ""
                     
-                    # Create deployment folder with the right structure
-                    mkdir -p $(Pipeline.Workspace)/deploy
-                    cp -R $(Pipeline.Workspace)/static-web-app/* $(Pipeline.Workspace)/deploy/ || echo "Copy failed"
-                    echo "Created deployment folder with content:"
-                    ls -la $(Pipeline.Workspace)/deploy
-                  displayName: 'Prepare Deployment Files'
+                    # Check if the artifacts were downloaded correctly
+                    if [ -d "$(Pipeline.Workspace)/static-web-app" ]; then
+                      echo "Found static-web-app directory, contents:"
+                      ls -la $(Pipeline.Workspace)/static-web-app/
+                      
+                      # The deployment path should be where the actual app files are
+                      echo "##vso[task.setvariable variable=DeployPath]$(Pipeline.Workspace)/static-web-app"
+                    else
+                      echo "ERROR: static-web-app directory not found!"
+                      echo "##vso[task.setvariable variable=DeployPath]$(Pipeline.Workspace)"
+                    fi
+                  displayName: 'Diagnose and Set Deployment Path'
 
                 - task: AzureStaticWebApp@0
                   displayName: 'Deploy to Azure Static Web Apps'
                   inputs:
-                    app_location: '$(Pipeline.Workspace)/deploy'
+                    app_location: '$(DeployPath)'
                     api_location: ''
                     output_location: ''
                     azure_static_web_apps_api_token: '$(AZURE_STATIC_WEB_APPS_API_TOKEN)'
