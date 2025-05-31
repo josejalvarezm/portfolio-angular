@@ -177,14 +177,12 @@ stages:
               timeoutInMinutes: 1440 # 24 hours
 
       # Static Web Apps deployment
-      # Using a Microsoft-hosted Ubuntu agent to ensure WSL compatibility.
-      # This eliminates the need for WSL setup on local Windows agents.
       - deployment: DeployStaticWebApp
         displayName: 'Deploy to Azure Static Web Apps'
         dependsOn: WaitForValidation
         environment: 'Production'
         pool:
-          vmImage: 'ubuntu-latest' # This is the recommended approach
+          vmImage: 'ubuntu-latest'
         strategy:
           runOnce:
             deploy:
@@ -195,36 +193,30 @@ stages:
                     buildType: 'current'
                     downloadType: 'single'
                     artifactName: 'static-web-app'
-                    downloadPath: '$(System.ArtifactsDirectory)'
+                    downloadPath: '$(Pipeline.Workspace)'
                 
-                # Add diagnostic step to check the downloaded artifacts
+                # Enhanced diagnostic step
                 - bash: |
-                    echo "Listing System.ArtifactsDirectory content:"
-                    ls -la $(System.ArtifactsDirectory)
+                    echo "Listing working directory:"
+                    pwd
                     echo ""
-                    echo "Checking parent directory of artifacts:"
-                    ls -la $(System.ArtifactsDirectory)/..
+                    echo "Listing Pipeline.Workspace:"
+                    ls -la $(Pipeline.Workspace)
                     echo ""
-                    echo "Checking static-web-app directory:"
-                    ls -la $(System.ArtifactsDirectory)/static-web-app || echo "static-web-app directory not found"
-                    echo ""
-                    echo "Checking 'app' subdirectory:"
-                    ls -la $(System.ArtifactsDirectory)/app || echo "app directory not found"
+                    echo "Listing Pipeline.Workspace/static-web-app:"
+                    ls -la $(Pipeline.Workspace)/static-web-app || echo "Directory not found"
                     
-                    # Find and set the right artifact directory
-                    if [ -d "$(System.ArtifactsDirectory)/app" ]; then
-                      echo "##vso[task.setvariable variable=AppDir]$(System.ArtifactsDirectory)/app"
-                    elif [ -d "$(System.ArtifactsDirectory)/static-web-app" ]; then
-                      echo "##vso[task.setvariable variable=AppDir]$(System.ArtifactsDirectory)/static-web-app"
-                    else
-                      echo "##vso[task.setvariable variable=AppDir]$(System.ArtifactsDirectory)"
-                    fi
-                  displayName: 'Verify Artifact Structure'
+                    # Create deployment folder with the right structure
+                    mkdir -p $(Pipeline.Workspace)/deploy
+                    cp -R $(Pipeline.Workspace)/static-web-app/* $(Pipeline.Workspace)/deploy/ || echo "Copy failed"
+                    echo "Created deployment folder with content:"
+                    ls -la $(Pipeline.Workspace)/deploy
+                  displayName: 'Prepare Deployment Files'
 
                 - task: AzureStaticWebApp@0
                   displayName: 'Deploy to Azure Static Web Apps'
                   inputs:
-                    app_location: '$(AppDir)'
+                    app_location: '$(Pipeline.Workspace)/deploy'
                     api_location: ''
                     output_location: ''
                     azure_static_web_apps_api_token: '$(AZURE_STATIC_WEB_APPS_API_TOKEN)'
