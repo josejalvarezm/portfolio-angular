@@ -3,13 +3,15 @@
     "rewrite": "/index.html",
     "exclude": [
       "/assets/*",
-      "*.js",
-      "*.css",
-      "*.ico",
-      "*.png",
-      "*.svg",
-      "*.woff",
-      "*.woff2"
+      "/*.css",
+      "/*.js",
+      "/*.ico",
+      "/*.png",
+      "/*.jpg",
+      "/*.jpeg",
+      "/*.gif",
+      "/*.svg",
+      "/*.webp"
     ]
   },
   "mimeTypes": {
