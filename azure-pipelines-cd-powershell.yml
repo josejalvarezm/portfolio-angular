@@ -161,7 +161,7 @@ stages:
             "*.log"            # Log files
           )
           
-          # Copy files with exclusions
+          # Copy files with exclusions and preserve directory structure
           Get-ChildItem -Path $deploymentPath -Recurse | Where-Object {
             $file = $_
             $shouldExclude = $false
@@ -173,12 +173,13 @@ stages:
             }
             -not $shouldExclude
           } | ForEach-Object {
-            $destination = $_.FullName.Replace($deploymentPath, $artifactPath)
+            $relativePath = $_.FullName.Substring($deploymentPath.Length).TrimStart('\','/')
+            $destination = Join-Path $artifactPath $relativePath
             $destinationDir = Split-Path $destination -Parent
             if (-not (Test-Path $destinationDir)) {
               New-Item -ItemType Directory -Path $destinationDir -Force | Out-Null
             }
-            if (-not $_.PSIsContainer -and ($_.FullName -ne $destination)) {
+            if (-not $_.PSIsContainer) {
               Copy-Item $_.FullName -Destination $destination -Force
             }
           }
