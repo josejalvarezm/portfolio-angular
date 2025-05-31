@@ -195,37 +195,33 @@ stages:
                     artifactName: 'static-web-app'
                     downloadPath: '$(Pipeline.Workspace)'
                 
-                # Enhanced diagnostic step
+                # Prepare deployment by copying files to a location the Docker container can access
                 - bash: |
-                    echo "=== Diagnostic Information ==="
-                    echo "Current working directory:"
-                    pwd
-                    echo ""
-                    echo "Pipeline.Workspace contents:"
-                    find $(Pipeline.Workspace) -type d -name "*" | head -20
-                    echo ""
-                    echo "Looking for index.html:"
-                    find $(Pipeline.Workspace) -name "index.html" -type f | head -5
-                    echo ""
+                    echo "=== Preparing for containerized deployment ==="
+                    cd $(Pipeline.Workspace)
+                    echo "Current directory: $(pwd)"
+                    echo "Contents:"
+                    ls -la
                     
-                    # Find the directory containing index.html
-                    INDEX_PATH=$(find $(Pipeline.Workspace) -name "index.html" -type f | head -1)
-                    if [ -n "$INDEX_PATH" ]; then
-                      APP_DIR=$(dirname "$INDEX_PATH")
-                      echo "Found app files at: $APP_DIR"
-                      echo "Contents of app directory:"
-                      ls -la "$APP_DIR" | head -10
-                      echo "##vso[task.setvariable variable=DeployPath]$APP_DIR"
+                    # The task expects the app files to be relative to the working directory
+                    # Let's ensure our structure is correct
+                    if [ -d "static-web-app/my-cv/browser" ]; then
+                      echo "Found Angular app at: static-web-app/my-cv/browser"
+                      echo "Contents of browser directory:"
+                      ls -la static-web-app/my-cv/browser/ | head -10
                     else
-                      echo "ERROR: Could not find index.html!"
+                      echo "ERROR: Expected directory structure not found!"
+                      find . -name "index.html" -type f
                       exit 1
                     fi
-                  displayName: 'Diagnose and Set Deployment Path'
-
+                  displayName: 'Verify Deployment Structure'
+                  workingDirectory: '$(Pipeline.Workspace)'
+                  
                 - task: AzureStaticWebApp@0
                   displayName: 'Deploy to Azure Static Web Apps'
                   inputs:
-                    app_location: '$(DeployPath)'
+                    workingDirectory: '$(Pipeline.Workspace)'
+                    app_location: 'static-web-app/my-cv/browser'
                     api_location: ''
                     output_location: ''
                     azure_static_web_apps_api_token: '$(AZURE_STATIC_WEB_APPS_API_TOKEN)'
