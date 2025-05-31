@@ -17,7 +17,7 @@ trigger:
       - '**/*.log'
 
 variables:
-  workingDirectory: 'MyCV'
+  workingDirectory: '.'  # Change to root directory first, then detect Angular app
   staticWebAppName: 'kind-tree-02a566703'
   resourceGroup: 'mycv-rg'
   subscriptionId: '562b400a-e80f-4a01-a1b5-3c110a23e3fc'
@@ -36,35 +36,63 @@ stages:
               versionSpec: '20.x'
             displayName: 'Install Node.js'
 
-          # Verify environment
+          # Verify environment and detect Angular project
           - powershell: |
-              Write-Host "##[section]Environment Verification"
+              Write-Host "##[section]Environment Verification and Path Detection"
               Write-Host "Node.js version:"
               node -v
               Write-Host "NPM version:"
               npm -v
-              Write-Host "Working directory: $(System.DefaultWorkingDirectory)\$(workingDirectory)"
+              Write-Host "Repository root: $(System.DefaultWorkingDirectory)"
               
-              if (Test-Path "$(System.DefaultWorkingDirectory)\$(workingDirectory)") {
-                Write-Host "##[info]Angular project directory exists"
-                Get-ChildItem "$(System.DefaultWorkingDirectory)\$(workingDirectory)" -Force | Select -First 5 | Format-Table Name, LastWriteTime
-              } else {
-                Write-Host "##[error]Angular project directory not found!"
-                exit 1
+              # List repository structure
+              Write-Host "##[info]Repository structure:"
+              Get-ChildItem "$(System.DefaultWorkingDirectory)" -Force | Format-Table Name, LastWriteTime
+              
+              # Look for Angular project indicators
+              $angularPaths = @(".", "MyCV", "client", "src", "angular-app")
+              $foundPath = $null
+              
+              foreach ($path in $angularPaths) {
+                $testPath = Join-Path "$(System.DefaultWorkingDirectory)" $path
+                if (Test-Path $testPath) {
+                  $packageJsonPath = Join-Path $testPath "package.json"
+                  $angularJsonPath = Join-Path $testPath "angular.json"
+                  
+                  if ((Test-Path $packageJsonPath) -and (Test-Path $angularJsonPath)) {
+                    Write-Host "##[info]Angular project found at: $path"
+                    $foundPath = $path
+                    break
+                  }
+                }
               }
-            displayName: 'Verify Environment'
+              
+              if ($foundPath -eq $null) {
+                Write-Host "##[error]No Angular project found! Looking for package.json and angular.json files."
+                # Search recursively for Angular projects
+                Write-Host "Searching for angular.json files:"
+                Get-ChildItem "$(System.DefaultWorkingDirectory)" -Recurse -Name "angular.json" -ErrorAction SilentlyContinue
+                exit 1
+              } else {
+                Write-Host "##vso[task.setvariable variable=AngularProjectPath]$foundPath"
+                Write-Host "##[info]Set AngularProjectPath to: $foundPath"
+              }
+            displayName: 'Verify Environment and Detect Angular Project'
 
           # Install dependencies
           - powershell: |
               Write-Host "##[section]Installing dependencies"
-              Set-Location "$(System.DefaultWorkingDirectory)\$(workingDirectory)"
+              $projectPath = "$(System.DefaultWorkingDirectory)\$(AngularProjectPath)"
+              Write-Host "Installing dependencies in: $projectPath"
+              Set-Location $projectPath
               npm ci
             displayName: 'Install Dependencies'
 
           # Build Angular app for production
           - powershell: |
               Write-Host "##[section]Building Angular App for Static Web Apps"
-              Set-Location "$(System.DefaultWorkingDirectory)\$(workingDirectory)"
+              $projectPath = "$(System.DefaultWorkingDirectory)\$(AngularProjectPath)"
+              Set-Location $projectPath
               
               Write-Host "##[command]Running: npx ng build --configuration=production"
               npx ng build --configuration=production
@@ -80,9 +108,10 @@ stages:
           # Verify build output
           - powershell: |
               Write-Host "##[section]Verifying build output"
-              Set-Location "$(System.DefaultWorkingDirectory)\$(workingDirectory)"
+              $projectPath = "$(System.DefaultWorkingDirectory)\$(AngularProjectPath)"
+              Set-Location $projectPath
               
-              $distPaths = @("dist\client", "dist\browser")
+              $distPaths = @("dist", "dist\client", "dist\browser")
               $distFound = $false
               
               foreach ($path in $distPaths) {
@@ -107,7 +136,7 @@ stages:
           - task: CopyFiles@2
             displayName: 'Copy build files excluding unnecessary content'
             inputs:
-              SourceFolder: '$(System.DefaultWorkingDirectory)/$(workingDirectory)/$(DistPath)'
+              SourceFolder: '$(System.DefaultWorkingDirectory)/$(AngularProjectPath)/$(DistPath)'
               Contents: |
                 **/*
                 !**/*.map
