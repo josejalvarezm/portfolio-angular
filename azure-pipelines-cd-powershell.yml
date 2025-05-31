@@ -172,18 +172,14 @@ stages:
               timeoutInMinutes: 1440 # 24 hours
 
       # Static Web Apps deployment
-      # For local Windows agents in the 'Default' pool:
-      # 1. Ensure WSL (Windows Subsystem for Linux) is installed with a running Linux distribution
-      #    (e.g., Ubuntu, as confirmed by 'wsl -l -v' showing a distribution in the 'Running' state).
-      # 2. If not set up, 'wsl --install' can be used, which prompts for a Linux user/password.
-      #    A machine restart may or may not be explicitly prompted but is good practice if issues arise.
-      # Alternatively, use a Microsoft-hosted Linux agent (e.g., pool: vmImage: 'ubuntu-latest').
+      # Using a Microsoft-hosted Ubuntu agent to ensure WSL compatibility.
+      # This eliminates the need for WSL setup on local Windows agents.
       - deployment: DeployStaticWebApp
         displayName: 'Deploy to Azure Static Web Apps'
         dependsOn: WaitForValidation
         environment: 'Production'
         pool:
-          name: 'Default' # Using your local agent pool
+          vmImage: 'ubuntu-latest' # This is the recommended approach
         strategy:
           runOnce:
             deploy:
