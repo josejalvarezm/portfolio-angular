@@ -17,10 +17,15 @@ trigger:
       - '**/*.log'
 
 variables:
-  workingDirectory: '.'  # Change to root directory first, then detect Angular app
-  staticWebAppName: 'kind-tree-02a566703'
-  resourceGroup: 'mycv-rg'
-  subscriptionId: '562b400a-e80f-4a01-a1b5-3c110a23e3fc'
+  - group: CV-App-Secrets  # Reference your variable group containing AZURE_STATIC_WEB_APPS_API_TOKEN
+  - name: workingDirectory
+    value: '.'
+  - name: staticWebAppName
+    value: 'kind-tree-02a566703'
+  - name: resourceGroup
+    value: 'mycv-rg'
+  - name: subscriptionId
+    value: '562b400a-e80f-4a01-a1b5-3c110a23e3fc'
 
 stages:
   - stage: Build
