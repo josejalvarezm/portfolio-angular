@@ -208,16 +208,17 @@ stages:
                     find $(Pipeline.Workspace) -name "index.html" -type f | head -5
                     echo ""
                     
-                    # Check if the artifacts were downloaded correctly
-                    if [ -d "$(Pipeline.Workspace)/static-web-app" ]; then
-                      echo "Found static-web-app directory, contents:"
-                      ls -la $(Pipeline.Workspace)/static-web-app/
-                      
-                      # The deployment path should be where the actual app files are
-                      echo "##vso[task.setvariable variable=DeployPath]$(Pipeline.Workspace)/static-web-app"
+                    # Find the directory containing index.html
+                    INDEX_PATH=$(find $(Pipeline.Workspace) -name "index.html" -type f | head -1)
+                    if [ -n "$INDEX_PATH" ]; then
+                      APP_DIR=$(dirname "$INDEX_PATH")
+                      echo "Found app files at: $APP_DIR"
+                      echo "Contents of app directory:"
+                      ls -la "$APP_DIR" | head -10
+                      echo "##vso[task.setvariable variable=DeployPath]$APP_DIR"
                     else
-                      echo "ERROR: static-web-app directory not found!"
-                      echo "##vso[task.setvariable variable=DeployPath]$(Pipeline.Workspace)"
+                      echo "ERROR: Could not find index.html!"
+                      exit 1
                     fi
                   displayName: 'Diagnose and Set Deployment Path'
 
