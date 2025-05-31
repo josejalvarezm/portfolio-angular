@@ -175,12 +175,10 @@ stages:
           } | ForEach-Object {
             $destination = $_.FullName.Replace($deploymentPath, $artifactPath)
             $destinationDir = Split-Path $destination -Parent
-            
             if (-not (Test-Path $destinationDir)) {
               New-Item -ItemType Directory -Path $destinationDir -Force | Out-Null
             }
-            
-            if (-not $_.PSIsContainer) {
+            if (-not $_.PSIsContainer -and ($_.FullName -ne $destination)) {
               Copy-Item $_.FullName -Destination $destination -Force
             }
           }
@@ -375,11 +373,15 @@ stages:
             inputs:
               targetType: 'inline'
               script: |
-                $appUrl = "https://$(staticWebAppName).azurestaticapps.net"
+                $appUrl = "https://kind-tree-02a566703.6.azurestaticapps.net"
+                $resourceGroup = "mycv-rg"
+                $subscriptionId = "562b400a-e80f-4a01-a1b5-3c110a23e3fc"
                 Write-Host "##[section]Azure Static Web App Information"
                 Write-Host "Static Web App Name: $(staticWebAppName)"
-                Write-Host "Default URL: $appUrl"
-                Write-Host "Portal URL: https://portal.azure.com/#@/resource/subscriptions/{subscription-id}/resourcegroups/{resource-group}/providers/Microsoft.Web/staticSites/$(staticWebAppName)/environments"
+                Write-Host "Resource Group: $resourceGroup"
+                Write-Host "Subscription ID: $subscriptionId"
+                Write-Host "Production URL: $appUrl"
+                Write-Host "Portal URL: https://portal.azure.com/#@/resource/subscriptions/$subscriptionId/resourceGroups/$resourceGroup/providers/Microsoft.Web/staticSites/$(staticWebAppName)/environments"
 
           # List files in deployment directory (Detailed)
           - task: PowerShell@2
