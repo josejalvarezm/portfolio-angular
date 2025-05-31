@@ -53,7 +53,7 @@
 
 .role {
   margin: 0 0 0.25rem 0;
-  color: #333;
+  /*color: #333;*/
   font-weight: 500;
   font-size: 1.1rem;
 }
@@ -61,7 +61,7 @@
 .reporting {
   margin: 0;
   font-style: italic;
-  color: #666;
+
   font-size: 0.9rem;
 }
 
@@ -70,7 +70,7 @@
   flex-wrap: wrap;
   gap: 1rem;
   margin-bottom: 0.75rem;
-  color: #666;
+
   font-size: 0.9rem;
 }
 
@@ -157,15 +157,15 @@
   .timeline-item {
     padding-left: 2rem;
   }
-  
+
   .timeline-item-connector {
     left: 0.5rem;
   }
-  
+
   .timeline::before {
     left: 0.75rem;
   }
-  
+
   .achievement-item {
     margin-left: 0;
   }

@@ -3,7 +3,7 @@
 /* Global styles for CV application */
 body {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
-  color: #333;
+  color: var(--clr-color-neutral-1000);
   line-height: 1.5;
 }
 
@@ -26,7 +26,7 @@ body {
 
   .card {
     box-shadow: none !important;
-    border: 1px solid #ddd !important;
+    border: 1px solid var(--clr-color-neutral-400) !important;
     margin-bottom: 1rem !important;
   }
 
@@ -50,7 +50,7 @@ body {
 }
 
 .card:hover {
-  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1) !important;
+  box-shadow: 0 5px 15px var(--clr-color-neutral-200) !important;
 }
 
 /* Smooth transitions for theme switching */

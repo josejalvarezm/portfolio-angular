@@ -42,7 +42,7 @@ h4:first-child, h5:first-child {
 
 .tech-experience {
   font-size: 0.85rem;
-  color: #666;
+
 }
 
 .tech-badges {
@@ -79,7 +79,7 @@ h4:first-child, h5:first-child {
 .section-intro {
   margin-bottom: 1.5rem;
   font-style: italic;
-  color: #666;
+  /**/
 }
 
 .proof-of-concept {
@@ -92,7 +92,7 @@ h4:first-child, h5:first-child {
 
 .proof-of-concept h5 {
   margin-top: 0;
-  color: var(--clr-color-action-600);
+  /*color: var(--clr-color-action-600);*/
 }
 
 .timeline {
@@ -152,7 +152,7 @@ clr-tab-content {
   .tech-grid {
     grid-template-columns: 1fr;
   }
-  
+
   .tech-badges {
     justify-content: center;
   }

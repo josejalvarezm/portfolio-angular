@@ -19,7 +19,7 @@
   flex-wrap: wrap;
   gap: 1rem;
   margin-bottom: 1rem;
-  color: #666;
+
   font-size: 0.9rem;
 }
 
@@ -67,7 +67,7 @@
     flex-direction: column;
     gap: 0.5rem;
   }
-  
+
   .focus-badges {
     justify-content: center;
   }

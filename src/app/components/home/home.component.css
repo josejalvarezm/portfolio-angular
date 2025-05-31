@@ -26,7 +26,7 @@
 /* Styles for the onboarding component */
 .onboarding-wrapper {
   margin-bottom: 1.5rem;
-  border: 1px solid #ccc;
+  border: 1px solid var(--clr-color-neutral-400);
   border-radius: 0.125rem;
 }
 
@@ -34,8 +34,8 @@
   display: flex;
   justify-content: space-between;
   padding: 0.5rem;
-  background-color: #fafafa;
-  border-bottom: 1px solid #ccc;
+  background-color: var(--clr-color-neutral-50);
+  border-bottom: 1px solid var(--clr-color-neutral-400);
 }
 
 .onboarding-wrapper .nav-item {
@@ -113,8 +113,8 @@ clr-accordion-content {
 
 .hero {
   padding: 1rem 0;
-  background-color: #e1f1f6; /* Clarity's very light blue */
-  color: #333333;
+  background-color: var(--clr-color-action-50); /* Using Clarity's theme variable */
+  /*color: var(--clr-color-neutral-1000);*/
   text-align: center;
   margin: 0;
   width: 100%;
@@ -163,7 +163,7 @@ clr-accordion-content {
 }
 
 .features-section .card:hover {
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+  box-shadow: 0 2px 5px var(--clr-color-neutral-200);
 }
 
 .features-section .card-img {
@@ -187,10 +187,9 @@ clr-accordion-content {
 .features-section .card-media-block .card-media cds-icon {
   color: var(--clr-color-action-600);
 }
-
 .features-section .card-title {
   font-size: 1.25rem;
-  color: var(--clr-color-neutral-900);
+  /*color: var(--clr-color-neutral-1000);*/
   margin-bottom: 0.25rem;
 }
 
@@ -209,7 +208,7 @@ section .section-title {
   text-align: center;
   margin-bottom: 2rem;
   font-size: 1.8rem;
-  color: var(--clr-color-neutral-900);
+  /*color: var(--clr-color-neutral-1000);*/
 }
 
 /* src/app/components/home/home.component.css */
@@ -226,23 +225,23 @@ section .section-title {
 
 .cv-compact-section .card {
   margin-bottom: 1.5rem;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 1px 3px var(--clr-color-neutral-300);
   transition: box-shadow 0.3s ease;
 }
 
 .cv-compact-section .card:hover {
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  box-shadow: 0 2px 8px var(--clr-color-neutral-400);
 }
 
 .cv-compact-section .card-header {
-  background-color: var(--clr-color-neutral-50);
+  /*background-color: var(--clr-color-neutral-50);*/
   font-weight: 600;
 }
 
 .cv-compact-section .card-header h3 {
   margin: 0;
   font-size: 1.2rem;
-  color: var(--clr-color-neutral-900);
+  /*color: var(--clr-color-neutral-1000);*/
 }
 
 .cv-compact-section .card-block {
@@ -253,7 +252,7 @@ section .section-title {
   font-size: 1.1rem;
   margin-top: 0;
   margin-bottom: 0.75rem;
-  color: var(--clr-color-neutral-800);
+  color: var(--clr-color-neutral-900);
 }
 
 /* Contact item styles */
@@ -344,7 +343,7 @@ section .section-title {
 .profile-highlights .list-unstyled li {
   margin-bottom: 1rem;
   padding: 0.75rem;
-  background-color: #f8f9fa;
+  background-color: var(--clr-color-neutral-50);
   border-radius: 0.25rem;
   border-left: 3px solid var(--clr-color-action-600);
   display: flex;
@@ -367,14 +366,14 @@ section .section-title {
 .tech-note {
   margin-top: 2rem;
   padding: 1.25rem;
-  background-color: #f0f7ff;
+  background-color: var(--clr-color-action-50);
   border-radius: 0.25rem;
   border-left: 4px solid var(--clr-color-action-600);
 }
 
 .tech-note p {
   margin: 0;
-  color: #555;
+  color: var(--clr-color-neutral-700);
   font-style: italic;
 }
 
@@ -392,7 +391,7 @@ section .section-title {
 .key-achievements {
   margin: 1.5rem 0;
   padding: 1rem;
-  background-color: #f8f9fa;
+  background-color: var(--clr-color-neutral-50);
   border-radius: 0.25rem;
   border-left: 4px solid var(--clr-color-action-600);
 }
@@ -421,7 +420,7 @@ section .section-title {
 .experience-cta {
   margin-top: 1.5rem;
   padding-top: 1rem;
-  border-top: 1px solid #e8e8e8;
+  border-top: 1px solid var(--clr-color-neutral-300);
 }
 
 /* Responsive improvements */
@@ -430,20 +429,20 @@ section .section-title {
     flex-direction: column;
     align-items: center;
   }
-  
+
   .hero-actions .btn {
     width: 100%;
     max-width: 280px;
   }
-  
+
   .achievement-item {
     padding: 0.75rem 0.5rem;
   }
-  
+
   .cv-compact-section .card-block {
     padding: 1rem;
   }
-  
+
   .key-achievements {
     padding: 0.75rem;
   }
@@ -456,12 +455,12 @@ section .section-title {
   }
 
   .cv-compact-section .card {
-    border: 1px solid #ddd;
+    border: 1px solid var(--clr-color-neutral-400);
     box-shadow: none;
   }
 
   .cv-compact-section .card-header {
-    background-color: #f5f5f5;
+    background-color: var(--clr-color-neutral-100);
   }
 
   /* Ensure accordion content is visible when printing */
