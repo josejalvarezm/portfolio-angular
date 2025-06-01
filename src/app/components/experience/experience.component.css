@@ -83,9 +83,17 @@
   border-left: 3px solid var(--clr-color-action-200);
 }
 
+/* Theme-aware background switching for profile highlights */
+:host-context(body[cds-theme="dark"]) .achievement-item {
+  background-color: var(--cds-alias-object-interaction-info-secondary-hover)
+}
+
+:host-context(body[cds-theme="light"]) .achievement-item {
+  background-color: #f8f9fa;
+}
+
 .achievement-title {
   margin: 0 0 0.5rem 0;
-  color: var(--clr-color-action-700);
   font-weight: 500;
   font-size: 1rem;
 }
@@ -93,7 +101,6 @@
 .achievement-description {
   margin: 0;
   line-height: 1.6;
-  color: #555;
 }
 
 .technologies-section {
@@ -102,6 +109,15 @@
   background-color: #e8f4f8;
   border-radius: 0.25rem;
   border-left: 4px solid var(--clr-color-action-600);
+}
+
+/* Theme-aware background switching for profile highlights */
+:host-context(body[cds-theme="dark"]) .technologies-section {
+  background-color: var(--cds-alias-object-interaction-info-secondary-hover)
+}
+
+:host-context(body[cds-theme="light"]) .technologies-section {
+  background-color: #e8f4f8;
 }
 
 .technologies-section h5 {
@@ -113,7 +129,7 @@
 .technologies {
   margin: 0;
   font-style: italic;
-  color: #555;
+  
 }
 
 /* Responsive adjustments */

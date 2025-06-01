@@ -34,15 +34,22 @@ h4:first-child, h5:first-child {
   border-left: 3px solid var(--clr-color-action-600);
 }
 
+/* Theme-aware background switching for profile highlights */
+:host-context(body[cds-theme="dark"]) .tech-item {
+  background-color: var(--cds-alias-object-interaction-info-secondary-hover)
+}
+
+:host-context(body[cds-theme="light"]) .tech-item {
+  background-color: #f8f9fa;
+}
+
 .tech-name {
   font-weight: 500;
-  color: #333;
   margin-bottom: 0.25rem;
 }
 
 .tech-experience {
   font-size: 0.85rem;
-  color: #333;
 }
 
 .tech-badges {

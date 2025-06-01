@@ -35,10 +35,10 @@
   margin-bottom: 1.5rem;
 }
 
-.education-description p {
-  line-height: 1.6;
-  color: #444;
-}
+/*.education-description p {*/
+/*  line-height: 1.6;*/
+/*  color: #444;*/
+/*}*/
 
 .focus-areas h4 {
   margin: 0 0 0.75rem 0;
@@ -58,7 +58,7 @@
   color: var(--clr-color-action-700);
   border: 1px solid var(--clr-color-action-200);
   font-size: 0.85rem;
-  padding: 0.25rem 0.75rem;
+  padding: 0.75rem 0.75rem;
 }
 
 /* Responsive adjustments */

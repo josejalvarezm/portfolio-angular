@@ -37,12 +37,12 @@
 }
 
 .contact-value a {
-  color: var(--clr-color-action-600) !important;
-  text-decoration: none;
+  /*color: var(--clr-color-action-600) !important;*/
+  /*text-decoration: none;*/
 }
 
 .contact-value a:hover {
-  color: var(--clr-color-action-800, var(--clr-color-action-600)) !important;
+  /*color: var(--clr-color-action-800, var(--clr-color-action-600)) !important;*/
   text-decoration: underline;
 }
 
