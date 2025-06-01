@@ -65,6 +65,25 @@ h1, h2, h3, h4, h5, h6 {
 }
 */
 
+/* Override visited link styles to match non-visited links */
+a:not(.btn, .nav-link, .dropdown-item, .label, .alert-action, .badge, .clr-treenode-link):visited {
+  color: var(--clr-link-color) !important;
+}
+
+a:not(.btn, .nav-link, .dropdown-item, .label, .alert-action, .badge, .clr-treenode-link):visited cds-icon,
+a:not(.btn, .nav-link, .dropdown-item, .label, .alert-action, .badge, .clr-treenode-link):visited clr-icon {
+  color: var(--clr-link-color) !important;
+}
+
+a:not(.btn, .nav-link, .dropdown-item, .label, .alert-action, .badge, .clr-treenode-link):visited:hover {
+  color: var(--clr-link-hover-color) !important;
+}
+
+a:not(.btn, .nav-link, .dropdown-item, .label, .alert-action, .badge, .clr-treenode-link):visited:hover cds-icon,
+a:not(.btn, .nav-link, .dropdown-item, .label, .alert-action, .badge, .clr-treenode-link):visited:hover clr-icon {
+  color: var(--clr-link-hover-color) !important;
+}
+
 /* Responsive adjustments */
 @media (max-width: 768px) {
   .clr-vertical-nav {

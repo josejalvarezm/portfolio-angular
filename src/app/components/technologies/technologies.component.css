@@ -42,7 +42,7 @@ h4:first-child, h5:first-child {
 
 .tech-experience {
   font-size: 0.85rem;
-
+  color: #333;
 }
 
 .tech-badges {
@@ -85,7 +85,7 @@ h4:first-child, h5:first-child {
 .proof-of-concept {
   margin-top: 2rem;
   padding: 1rem;
-  background-color: #e8f4f8;
+  /*background-color: #e8f4f8;*/
   border-radius: 0.25rem;
   border-left: 4px solid var(--clr-color-action-600);
 }
@@ -95,48 +95,35 @@ h4:first-child, h5:first-child {
   /*color: var(--clr-color-action-600);*/
 }
 
-.timeline {
-  position: relative;
-  padding: 1rem 0;
+/* Clarity Timeline Customization */
+.clr-timeline {
+  margin-top: 1rem;
 }
 
-.timeline::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 1rem;
-  height: 100%;
-  width: 2px;
-  background-color: #ddd;
+.clr-timeline-step {
+  margin-bottom: 2rem;
 }
 
-.timeline-item {
-  position: relative;
-  padding-left: 3rem;
-  margin-bottom: 1.5rem;
-}
-
-.timeline-connector {
-  position: absolute;
-  left: 0.7rem;
-  top: 0.5rem;
-  width: 1rem;
-  height: 1rem;
-  border-radius: 50%;
-  background-color: var(--clr-color-action-600);
-  z-index: 1;
-}
-
-.timeline-content .period {
-  margin: 0 0 0.5rem 0;
+.clr-timeline-step-title {
   font-weight: 600;
+  font-size: 1.3rem;
   color: var(--clr-color-action-600);
+  display: block;
+  margin-bottom: 0.5rem;
 }
 
-.timeline-content .technologies {
+.clr-timeline-step-description {
+  display: block;
+}
+
+.clr-timeline-step-header {
+  width: 100px !important;
+  min-width: 100px !important;
+}
+
+.technologies {
   margin: 0;
   line-height: 1.6;
-  color: #555;
 }
 
 clr-tabs {
@@ -155,5 +142,18 @@ clr-tab-content {
 
   .tech-badges {
     justify-content: center;
+  }
+
+  .clr-timeline-step-title {
+    font-size: 1.1rem;
+  }
+
+  .clr-timeline-step-description {
+    font-size: 0.9rem;
+  }
+
+  .clr-timeline-step-header {
+    width: 80px !important;
+    min-width: 80px !important;
   }
 }

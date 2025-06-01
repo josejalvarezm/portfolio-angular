@@ -5,40 +5,37 @@
         Professional Experience
       </div>
       <div class="card-block">
-        <div class="timeline">
-          <div class="timeline-item" *ngFor="let exp of experiences">
-            <div class="timeline-item-connector"></div>
-            <div class="timeline-item-content">
-              <h3 class="company-name">{{exp.company}}</h3>
-              <div class="role-info">
-                <h4 class="role">{{exp.role}}</h4>
+        <ul class="clr-timeline clr-timeline-vertical">
+          <li class="clr-timeline-step" *ngFor="let exp of experiences">
+            <div class="clr-timeline-step-header">{{exp.period}}</div>
+            <cds-icon role="img" shape="success-standard" aria-label="Completed"></cds-icon>
+            <div class="clr-timeline-step-body">
+              <span class="clr-timeline-step-title">{{exp.company}} - {{exp.role}}</span>
+              <span class="clr-timeline-step-description">
+                <div class="company-location">{{exp.location}}</div>
                 <p class="reporting" *ngIf="exp.reporting">{{exp.reporting}}</p>
-              </div>
-              <div class="company-details">
-                <span class="location">{{exp.location}}</span>
-                <span class="period">{{exp.period}}</span>
-              </div>
-              <p class="description">{{exp.description}}</p>
+                <p class="description">{{exp.description}}</p>
 
-              <div class="achievements-container" *ngIf="exp.categories && exp.categories.length > 0">
-                <div class="category" *ngFor="let category of exp.categories">
-                  <h5 class="category-title">{{category.title}}</h5>
-                  <div class="achievement-list">
-                    <div class="achievement-item" *ngFor="let achievement of category.achievements">
-                      <h6 class="achievement-title">{{achievement.title}}</h6>
-                      <p class="achievement-description">{{achievement.description}}</p>
+                <div class="achievements-container" *ngIf="exp.categories && exp.categories.length > 0">
+                  <div class="category" *ngFor="let category of exp.categories">
+                    <h5 class="category-title">{{category.title}}</h5>
+                    <div class="achievement-list">
+                      <div class="achievement-item" *ngFor="let achievement of category.achievements">
+                        <h6 class="achievement-title">{{achievement.title}}</h6>
+                        <p class="achievement-description">{{achievement.description}}</p>
+                      </div>
                     </div>
                   </div>
                 </div>
-              </div>
 
-              <div class="technologies-section" *ngIf="exp.technologies">
-                <h5>Technologies</h5>
-                <p class="technologies">{{exp.technologies}}</p>
-              </div>
+                <div class="technologies-section" *ngIf="exp.technologies">
+                  <h5>Technologies</h5>
+                  <p class="technologies">{{exp.technologies}}</p>
+                </div>
+              </span>
             </div>
-          </div>
-        </div>
+          </li>
+        </ul>
       </div>
     </div>
   </div>

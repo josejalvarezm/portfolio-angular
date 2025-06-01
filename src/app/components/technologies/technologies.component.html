@@ -97,15 +97,17 @@
             <clr-tab-content>
               <div class="stack-section">
                 <h4><cds-icon shape="timeline"></cds-icon> Technology Timeline</h4>
-                <div class="timeline">
-                  <div class="timeline-item" *ngFor="let evolution of technologyEvolution">
-                    <div class="timeline-connector"></div>
-                    <div class="timeline-content">
-                      <h5 class="period">{{evolution.period}}</h5>
-                      <p class="technologies">{{evolution.technologies}}</p>
+                <ul class="clr-timeline clr-timeline-vertical">
+                  <li class="clr-timeline-step" *ngFor="let evolution of technologyEvolution">
+                    <div class="clr-timeline-step-header">{{evolution.period}}</div>
+                    <cds-icon role="img" shape="success-standard" aria-label="Completed"></cds-icon>
+                    <div class="clr-timeline-step-body">
+                      <span class="clr-timeline-step-description">
+                        <p class="technologies">{{evolution.technologies}}</p>
+                      </span>
                     </div>
-                  </div>
-                </div>
+                  </li>
+                </ul>
               </div>
             </clr-tab-content>
           </clr-tab>

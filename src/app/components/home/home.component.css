@@ -6,22 +6,22 @@
 /* Removed clickable styles as cards are now static */
 
 /* General card link styles following Clarity Design guidelines */
-.card-link {
-  display: block;
-  margin-top: 0.5rem;
-  /*color: var(--clr-color-action-600) !important;*/
-  /*text-decoration: none;*/
-  font-weight: var(--cds-alias-typography-font-weight-regular);
-  font-size: var(--cds-alias-typography-font-size-3);
-  line-height: var(--cds-global-space-7);
-  letter-spacing: calc(-0.1 * (1rem / var(--cds-global-base)));
-  padding: 0;
-}
+/*.card-link {*/
+/*  display: block;*/
+/*  margin-top: 0.5rem;*/
+/*  color: var(--clr-color-action-600) !important;*/
+/*  !*text-decoration: none;*!*/
+/*  font-weight: var(--cds-alias-typography-font-weight-regular);*/
+/*  font-size: var(--cds-alias-typography-font-size-3);*/
+/*  line-height: var(--cds-global-space-7);*/
+/*  letter-spacing: calc(-0.1 * (1rem / var(--cds-global-base)));*/
+/*  padding: 0;*/
+/*}*/
 
-.card-link:hover {
-  /*color: var(--clr-color-action-800, var(--clr-color-action-600)) !important;*/
-  text-decoration: underline;
-}
+/*.card-link:hover {*/
+/*  !*color: var(--clr-color-action-800, var(--clr-color-action-600)) !important;*!*/
+/*  text-decoration: underline;*/
+/*}*/
 
 /* Styles for the onboarding component */
 .onboarding-wrapper {
@@ -113,7 +113,7 @@ clr-accordion-content {
 
 .hero {
   padding: 1rem 0;
-  background-color: var(--clr-color-action-50); /* Using Clarity's theme variable */
+  /*background-color: var(--clr-color-action-50); !* Using Clarity's theme variable *!*/
   /*color: var(--clr-color-neutral-1000);*/
   text-align: center;
   margin: 0;
@@ -124,7 +124,11 @@ clr-accordion-content {
 
 /* Override background color for dark theme */
 body[cds-theme="dark"] .hero {
-  background-color: transparent; /* Remove background color in dark theme */
+  background-color: transparent !important; /* Remove background color in dark theme */
+}
+
+body[cds-theme="light"] .hero {
+  background-color: var(--clr-color-action-50); /* Remove background color in dark theme */
 }
 
 .hero-content {
@@ -379,7 +383,11 @@ section .section-title {
 
 /* Override background color for dark theme */
 body[cds-theme="dark"] .tech-note {
-  background-color: transparent; /* Remove background color in dark theme */
+  background-color: transparent !important; /* Remove background color in dark theme */
+}
+
+body[cds-theme="light"] .tech-note {
+  background-color: var(--clr-color-action-50); /* Set background color in light theme */
 }
 
 .tech-note p {
