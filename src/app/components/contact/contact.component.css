@@ -37,8 +37,7 @@
 }
 
 .contact-value a {
-  /*color: var(--clr-color-action-600) !important;*/
-  /*text-decoration: none;*/
+    font-size: var(--cds-global-typography-font-size-5);
 }
 
 .contact-value a:hover {
