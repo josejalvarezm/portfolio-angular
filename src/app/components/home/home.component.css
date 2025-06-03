@@ -60,6 +60,7 @@
 }
 
 /* Styles for the call to action section */
+
 .card-footer .btn {
   margin-right: 0.5rem;
 }
@@ -69,34 +70,10 @@
   .onboarding-wrapper .nav {
     flex-direction: column;
   }
-
+  
   .onboarding-wrapper .nav-item {
     margin-bottom: 0.5rem;
   }
-}
-
-clr-accordion-content {
-  .content-area {
-    padding: 0.75rem 1.5rem;
-  }
-
-  ul.list {
-    padding-left: 1.5rem;
-    margin-top: 0.5rem;
-
-    li {
-      margin-bottom: 0.5rem;
-    }
-  }
-}
-
-.hero {
-  padding: 1rem 0;
-  text-align: center;
-  margin: 0;
-  width: 100%;
-  box-sizing: border-box;
-  margin-top: -0.05rem; /* Negative margin to remove any small gap at the top */
 }
 
 /* Use :host-context() to detect theme from body */

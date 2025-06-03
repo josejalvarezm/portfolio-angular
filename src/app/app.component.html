@@ -1,4 +1,12 @@
 ﻿
+<!-- Loading overlay -->
+<div class="loading-overlay" [class.fade-out]="!isLoading" *ngIf="isLoading">
+  <div class="loading-content">
+    <clr-spinner class="loading-spinner" clrMedium>Loading CV...</clr-spinner>
+    <p>Loading Jose Joaquin Alvarez professional profile...</p>
+  </div>
+</div>
+
 <div class="main-container">
   <header class="header header-6">
     <div class="branding">
@@ -23,7 +31,7 @@
     </div>
   </header>
   <div class="content-container">
-    <div class="content-area">
+    <div class="content-area" [class.loaded]="isContentLoaded">
       <router-outlet></router-outlet>
     </div>
     <clr-vertical-nav [clrVerticalNavCollapsible]="true">

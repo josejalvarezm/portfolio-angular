@@ -1,18 +1,30 @@
 import { Routes } from '@angular/router';
-import { ProfileComponent } from './components/profile/profile.component';
-import { TechnologiesComponent } from './components/technologies/technologies.component';
-import { ExperienceComponent } from './components/experience/experience.component';
-import { EducationComponent } from './components/education/education.component';
-import { ContactComponent } from './components/contact/contact.component';
-import { HomeComponent } from './components/home/home.component';
 
 export const routes: Routes = [
   { path: '', redirectTo: 'home', pathMatch: 'full' },
-  { path: 'home', component: HomeComponent },
-  { path: 'profile', component: ProfileComponent },
-  { path: 'technologies', component: TechnologiesComponent },
-  { path: 'experience', component: ExperienceComponent },
-  { path: 'education', component: EducationComponent },
-  { path: 'contact', component: ContactComponent },
+  { 
+    path: 'home', 
+    loadComponent: () => import('./components/home/home.component').then(m => m.HomeComponent)
+  },
+  { 
+    path: 'profile', 
+    loadComponent: () => import('./components/profile/profile.component').then(m => m.ProfileComponent)
+  },
+  { 
+    path: 'technologies', 
+    loadComponent: () => import('./components/technologies/technologies.component').then(m => m.TechnologiesComponent)
+  },
+  { 
+    path: 'experience', 
+    loadComponent: () => import('./components/experience/experience.component').then(m => m.ExperienceComponent)
+  },
+  { 
+    path: 'education', 
+    loadComponent: () => import('./components/education/education.component').then(m => m.EducationComponent)
+  },
+  { 
+    path: 'contact', 
+    loadComponent: () => import('./components/contact/contact.component').then(m => m.ContactComponent)
+  },
   { path: '**', redirectTo: 'home' }
 ];

@@ -1,7 +1,8 @@
-import { Component } from '@angular/core';
+import { Component, OnInit, AfterViewInit } from '@angular/core';
 import { ClarityModule } from '@clr/angular';
-import { RouterModule } from '@angular/router';
+import { RouterModule, Router, NavigationEnd } from '@angular/router';
 import { CommonModule } from '@angular/common';
+import { filter } from 'rxjs/operators';
 import {
   ClarityIcons,
   userIcon,
@@ -46,9 +47,34 @@ ClarityIcons.addIcons(
   templateUrl: './app.component.html',
   styleUrl: './app.component.css'
 })
-export class AppComponent {
+export class AppComponent implements OnInit, AfterViewInit {
   title = 'Jose Joaquín Álvarez Muñoz - CV';
   isDarkTheme = false;
+  isLoading = true;
+  isContentLoaded = false;
+
+  constructor(private router: Router) {}
+
+  ngOnInit() {
+    // Listen for navigation end events
+    this.router.events.pipe(
+      filter(event => event instanceof NavigationEnd)
+    ).subscribe(() => {
+      // Small delay to ensure component is fully rendered
+      setTimeout(() => {
+        this.isContentLoaded = true;
+        this.isLoading = false;
+      }, 150);
+    });
+  }
+
+  ngAfterViewInit() {
+    // Hide initial loading after view is initialized
+    setTimeout(() => {
+      this.isLoading = false;
+      this.isContentLoaded = true;
+    }, 300);
+  }
 
   toggleTheme() {
     this.isDarkTheme = !this.isDarkTheme;
