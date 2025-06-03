@@ -11,7 +11,7 @@ import { ClarityModule } from '@clr/angular';
 })
 export class EducationComponent {  education = {
     institution: 'University of Oviedo',
-    degree: 'Engineering Studies - Chief Engineer of Merchant Navy',
+    degree: 'Engineering Studies - Merchant Fleet Chief Engineer',
     location: 'Oviedo, Spain',
     focusAreas: [
       'Software Methodology',
