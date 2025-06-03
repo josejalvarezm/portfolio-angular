@@ -1,12 +1,8 @@
-/* You can add global styles to this file, and also import other style files */
-
-/* Global styles for CV application */
 body {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
   line-height: 1.5;
 }
 
-/* Print styles */
 @media print {
   .header, clr-vertical-nav {
     display: none !important;
@@ -42,7 +38,6 @@ body {
   }
 }
 
-/* Common card styles */
 .card {
   margin-bottom: 1.5rem;
   transition: box-shadow 0.3s ease;
@@ -52,20 +47,10 @@ body {
   box-shadow: 0 5px 15px var(--clr-color-neutral-200) !important;
 }
 
-/* Smooth transitions for theme switching */
 body {
   transition: background-color 0.3s ease, color 0.3s ease;
 }
 
-
-/* Heading styles to ensure proper theming */
-/*
-h1, h2, h3, h4, h5, h6 {
-  !*color: var(--clr-color-neutral-1000);*!
-}
-*/
-
-/* Override visited link styles to match non-visited links */
 a:not(.btn, .nav-link, .dropdown-item, .label, .alert-action, .badge, .clr-treenode-link):visited {
   color: var(--clr-link-color) !important;
 }
@@ -84,7 +69,6 @@ a:not(.btn, .nav-link, .dropdown-item, .label, .alert-action, .badge, .clr-treen
   color: var(--clr-link-hover-color) !important;
 }
 
-/* Responsive adjustments */
 @media (max-width: 768px) {
   .clr-vertical-nav {
     width: 100% !important;
