@@ -76,3 +76,36 @@ a:not(.btn, .nav-link, .dropdown-item, .label, .alert-action, .badge, .clr-treen
     width: 100% !important;
   }
 }
+
+/* Utility for grid layouts */
+.grid-auto {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+
+/* Utility for highlight color */
+.text-highlight {
+  color: var(--clr-color-action-600);
+  font-weight: 500;
+}
+
+/* Utility for section intro */
+.section-intro {
+  margin-bottom: 1.5rem;
+  font-style: italic;
+}
+
+/* Utility for badge */
+.badge {
+  font-size: 0.8rem;
+  padding: 0.3rem 0.6rem;
+  border-radius: 0.2rem;
+  font-weight: 500;
+}
+
+/* Utility for left border highlight */
+.left-border-highlight {
+  border-left: 4px solid var(--clr-color-action-600);
+  border-radius: 0.25rem;
+}
