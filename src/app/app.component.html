@@ -7,15 +7,16 @@
   </div>
 </div>
 
-<div class="main-container">
-  <header class="header header-6">
+<div class="main-container">  <header class="header header-6">
     <div class="branding">
+      <button class="nav-link nav-icon hamburger-trigger" aria-label="toggle navigation" (click)="toggleVerticalNav()">
+        <cds-icon shape="bars"></cds-icon>
+      </button>
       <a href="javascript:void(0)">
         <cds-icon shape="user"></cds-icon>
         <span class="title">Jose Joaquín Álvarez Muñoz</span>
       </a>
-    </div>
-    <div class="header-actions">
+    </div>    <div class="header-actions">
       <a href="javascript:void(0)" class="nav-link nav-icon" aria-label="settings" (click)="toggleTheme()">
         <!--suppress HtmlUnknownAttribute -->
         <cds-icon [attr.shape]="isDarkTheme ? 'sun' : 'moon'"></cds-icon>
@@ -28,8 +29,7 @@
   <div class="content-container">
     <div class="content-area" [class.loaded]="isContentLoaded">
       <router-outlet></router-outlet>
-    </div>
-    <clr-vertical-nav [clrVerticalNavCollapsible]="true">
+    </div>    <clr-vertical-nav [clrVerticalNavCollapsible]="true" [clrVerticalNavCollapsed]="isNavCollapsed">
       <a clrVerticalNavLink routerLink="/home" routerLinkActive="active">
         <cds-icon clrVerticalNavIcon shape="home"></cds-icon>
         Home

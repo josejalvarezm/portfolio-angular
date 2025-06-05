@@ -19,7 +19,8 @@ import {
   phoneHandsetIcon,
   networkGlobeIcon,
   clockIcon,
-  mapMarkerIcon
+  mapMarkerIcon,
+  barsIcon
 } from '@cds/core/icon';
 
 // Register the icons
@@ -38,7 +39,8 @@ ClarityIcons.addIcons(
   phoneHandsetIcon,
   networkGlobeIcon,
   clockIcon,
-  mapMarkerIcon
+  mapMarkerIcon,
+  barsIcon
 );
 
 @Component({
@@ -52,8 +54,14 @@ export class AppComponent implements OnInit, AfterViewInit {
   isDarkTheme = true;
   isLoading = true;
   isContentLoaded = false;
+  isNavCollapsed = false;
 
-  constructor(private router: Router) {}
+  constructor(private router: Router) {
+    // Initialize navigation state based on screen size
+    this.checkScreenSize();
+    // Listen for window resize events
+    window.addEventListener('resize', () => this.checkScreenSize());
+  }
 
   ngOnInit() {
     // Listen for navigation end events
@@ -75,10 +83,17 @@ export class AppComponent implements OnInit, AfterViewInit {
       this.isContentLoaded = true;
     }, 300);
   }
-
   toggleTheme() {
     this.isDarkTheme = !this.isDarkTheme;
     document.body.setAttribute('cds-theme', this.isDarkTheme ? 'dark' : 'light');
+  }
+  toggleVerticalNav() {
+    this.isNavCollapsed = !this.isNavCollapsed;
+  }
+
+  checkScreenSize() {
+    // Collapse navigation on mobile screens
+    this.isNavCollapsed = window.innerWidth <= 768;
   }
 
   printCV() {

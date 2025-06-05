@@ -51,3 +51,37 @@
   background-color: var(--clr-color-neutral-0);
   color: var(--clr-color-neutral-1000);
 }
+
+/* Hamburger menu styles */
+.hamburger-trigger {
+  display: none !important;
+  background: none;
+  border: none;
+  padding: 0.5rem;
+  margin-right: 0.5rem;
+  cursor: pointer;
+  color: var(--clr-header-font-color, var(--clr-color-neutral-0));
+  transition: color 0.2s ease;
+}
+
+.hamburger-trigger:hover {
+  color: var(--clr-color-action-600);
+}
+
+.hamburger-trigger cds-icon {
+  width: 1.2rem;
+  height: 1.2rem;
+}
+
+.branding {
+  display: flex;
+  align-items: center;
+}
+
+@media (max-width: 768px) {
+  .hamburger-trigger {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+  }
+}
