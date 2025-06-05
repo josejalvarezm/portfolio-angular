@@ -42,6 +42,7 @@
       <router-outlet></router-outlet>
     </div>    <clr-vertical-nav [clrVerticalNavCollapsible]="true" 
                       [clrVerticalNavCollapsed]="isNavCollapsed"
+                      (clrVerticalNavCollapsedChange)="onNavCollapsedChange($event)"
                       *ngIf="!isMobile || !isNavCollapsed">
       <a clrVerticalNavLink routerLink="/home" routerLinkActive="active" (click)="closeNavOnMobile()">
         <cds-icon clrVerticalNavIcon shape="home"></cds-icon>

@@ -98,6 +98,27 @@ export class AppComponent implements OnInit, AfterViewInit {  title = 'Jose Joaq
       }
     }
   }
+
+  onNavCollapsedChange(collapsed: boolean) {
+    this.isNavCollapsed = collapsed;
+    
+    // Handle mobile-specific behavior when nav is collapsed/expanded
+    if (this.isMobile) {
+      if (!collapsed) {
+        // Navigation opened on mobile
+        document.body.classList.add('nav-open');
+      } else {
+        // Navigation collapsed on mobile - show hamburger again
+        document.body.classList.remove('nav-open');
+      }
+    }
+    
+    console.log('Navigation collapsed state changed:', {
+      collapsed,
+      isMobile: this.isMobile,
+      isNavCollapsed: this.isNavCollapsed
+    });
+  }
   checkScreenSize() {
     const isMobileScreen = window.innerWidth <= 768;
     this.isMobile = isMobileScreen;
