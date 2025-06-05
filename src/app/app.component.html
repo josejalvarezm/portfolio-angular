@@ -25,32 +25,35 @@
         <cds-icon shape="printer"></cds-icon>
       </a>
     </div>
-  </header>
-  <div class="content-container">
+  </header>  <div class="content-container">
+    <!-- Mobile navigation overlay -->
+    <div class="nav-overlay" 
+         [class.active]="isMobile && !isNavCollapsed" 
+         (click)="closeNavOnMobile()"></div>
+    
     <div class="content-area" [class.loaded]="isContentLoaded">
       <router-outlet></router-outlet>
-    </div>    <clr-vertical-nav [clrVerticalNavCollapsible]="true" [clrVerticalNavCollapsed]="isNavCollapsed">
-      <a clrVerticalNavLink routerLink="/home" routerLinkActive="active">
+    </div>    <clr-vertical-nav [clrVerticalNavCollapsible]="true" [clrVerticalNavCollapsed]="isNavCollapsed">      <a clrVerticalNavLink routerLink="/home" routerLinkActive="active" (click)="closeNavOnMobile()">
         <cds-icon clrVerticalNavIcon shape="home"></cds-icon>
         Home
       </a>
-      <a clrVerticalNavLink routerLink="/profile" routerLinkActive="active">
+      <a clrVerticalNavLink routerLink="/profile" routerLinkActive="active" (click)="closeNavOnMobile()">
         <cds-icon clrVerticalNavIcon shape="user"></cds-icon>
         Profile
       </a>
-      <a clrVerticalNavLink routerLink="/technologies" routerLinkActive="active">
+      <a clrVerticalNavLink routerLink="/technologies" routerLinkActive="active" (click)="closeNavOnMobile()">
         <cds-icon clrVerticalNavIcon shape="code"></cds-icon>
         Skills
       </a>
-      <a clrVerticalNavLink routerLink="/experience" routerLinkActive="active">
+      <a clrVerticalNavLink routerLink="/experience" routerLinkActive="active" (click)="closeNavOnMobile()">
         <cds-icon clrVerticalNavIcon shape="briefcase"></cds-icon>
         Experience
       </a>
-      <a clrVerticalNavLink routerLink="/education" routerLinkActive="active">
+      <a clrVerticalNavLink routerLink="/education" routerLinkActive="active" (click)="closeNavOnMobile()">
         <cds-icon clrVerticalNavIcon shape="book"></cds-icon>
         Education
       </a>
-      <a clrVerticalNavLink routerLink="/contact" routerLinkActive="active">
+      <a clrVerticalNavLink routerLink="/contact" routerLinkActive="active" (click)="closeNavOnMobile()">
         <cds-icon clrVerticalNavIcon shape="envelope"></cds-icon>
         Contact
       </a>

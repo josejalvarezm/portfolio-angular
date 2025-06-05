@@ -78,10 +78,85 @@
   align-items: center;
 }
 
+/* Responsive vertical navigation */
 @media (max-width: 768px) {
   .hamburger-trigger {
     display: flex !important;
     align-items: center;
     justify-content: center;
+  }
+  
+  /* Hide vertical nav on mobile by default - using more specific selectors */
+  .main-container clr-vertical-nav,
+  .content-container clr-vertical-nav {
+    position: fixed !important;
+    top: 60px; /* Below header */
+    left: -280px; /* Hidden off-screen by default */
+    width: 280px !important;
+    height: calc(100vh - 60px) !important;
+    z-index: 1000;
+    transition: left 0.3s ease-in-out;
+    background-color: var(--clr-vertical-nav-bg-color, var(--clr-color-neutral-0));
+    box-shadow: 2px 0 8px rgba(0, 0, 0, 0.15);
+    transform: translateX(0); /* Reset any transforms */
+  }
+  
+  /* Show vertical nav when NOT collapsed (i.e., when hamburger is clicked) */
+  .main-container clr-vertical-nav:not(.clr-vertical-nav-collapsed),
+  .content-container clr-vertical-nav:not(.clr-vertical-nav-collapsed) {
+    left: 0 !important;
+  }
+  
+  /* Additional selectors for Clarity's internal state classes */
+  .main-container clr-vertical-nav.clr-vertical-nav-expanded,
+  .content-container clr-vertical-nav.clr-vertical-nav-expanded {
+    left: 0 !important;
+  }
+  
+  /* Force collapsed state to hide navigation */
+  .main-container clr-vertical-nav.clr-vertical-nav-collapsed,
+  .content-container clr-vertical-nav.clr-vertical-nav-collapsed {
+    left: -280px !important;
+  }
+  
+  /* Ensure content area takes full width on mobile */
+  .content-area {
+    margin-left: 0 !important;
+    width: 100% !important;
+  }    /* Overlay to close menu when clicking outside */
+  .nav-overlay {
+    position: fixed;
+    top: 60px; /* Start below header */
+    left: 0;
+    width: 100%;
+    height: calc(100vh - 60px);
+    background-color: rgba(0, 0, 0, 0.3);
+    z-index: 999;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease-in-out, visibility 0.3s ease-in-out;
+  }
+  
+  .nav-overlay.active {
+    opacity: 1;
+    visibility: visible;
+  }
+  
+  /* Prevent body scroll when navigation is open */
+  body.nav-open {
+    overflow: hidden;
+  }
+  
+  /* Additional styling for navigation links on mobile */
+  .main-container clr-vertical-nav .nav-link,
+  .content-container clr-vertical-nav .nav-link {
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid var(--clr-color-neutral-200);
+  }
+  
+  /* Ensure hamburger button is always visible and clickable */
+  .hamburger-trigger {
+    z-index: 1001;
+    position: relative;
   }
 }

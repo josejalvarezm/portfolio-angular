@@ -49,12 +49,12 @@ ClarityIcons.addIcons(
   templateUrl: './app.component.html',
   styleUrl: './app.component.css'
 })
-export class AppComponent implements OnInit, AfterViewInit {
-  title = 'Jose Joaquín Álvarez Muñoz - CV';
+export class AppComponent implements OnInit, AfterViewInit {  title = 'Jose Joaquín Álvarez Muñoz - CV';
   isDarkTheme = true;
   isLoading = true;
   isContentLoaded = false;
   isNavCollapsed = false;
+  isMobile = false;
 
   constructor(private router: Router) {
     // Initialize navigation state based on screen size
@@ -86,14 +86,37 @@ export class AppComponent implements OnInit, AfterViewInit {
   toggleTheme() {
     this.isDarkTheme = !this.isDarkTheme;
     document.body.setAttribute('cds-theme', this.isDarkTheme ? 'dark' : 'light');
-  }
-  toggleVerticalNav() {
+  }  toggleVerticalNav() {
     this.isNavCollapsed = !this.isNavCollapsed;
+    
+    // Prevent body scroll when navigation is open on mobile
+    if (this.isMobile) {
+      if (!this.isNavCollapsed) {
+        document.body.classList.add('nav-open');
+      } else {
+        document.body.classList.remove('nav-open');
+      }
+    }
   }
 
   checkScreenSize() {
-    // Collapse navigation on mobile screens
-    this.isNavCollapsed = window.innerWidth <= 768;
+    const isMobileScreen = window.innerWidth <= 768;
+    this.isMobile = isMobileScreen;
+    // On mobile, start with navigation collapsed
+    // On desktop, start with navigation expanded
+    this.isNavCollapsed = isMobileScreen;
+    
+    // Remove body scroll lock when switching to desktop
+    if (!isMobileScreen) {
+      document.body.classList.remove('nav-open');
+    }
+  }
+  
+  closeNavOnMobile() {
+    if (this.isMobile) {
+      this.isNavCollapsed = true;
+      document.body.classList.remove('nav-open');
+    }
   }
 
   printCV() {
