@@ -113,44 +113,59 @@
 
 /* Responsive vertical navigation */
 @media (max-width: 768px) {
-  /* Hide vertical nav on mobile by default - using more specific selectors */
+  /* Nuclear approach: Force hide ALL vertical nav on mobile by default */
+  :host ::ng-deep clr-vertical-nav,
+  :host clr-vertical-nav,
   .main-container clr-vertical-nav,
   .content-container clr-vertical-nav {
     position: fixed !important;
-    top: 60px; /* Below header */
-    left: -280px; /* Hidden off-screen by default */
+    top: 60px !important;
+    left: -280px !important; /* Hidden off-screen by default */
     width: 280px !important;
     height: calc(100vh - 60px) !important;
-    z-index: 1000;
-    transition: left 0.3s ease-in-out;
-    background-color: var(--clr-vertical-nav-bg-color, var(--clr-color-neutral-0));
-    box-shadow: 2px 0 8px rgba(0, 0, 0, 0.15);
-    transform: translateX(0); /* Reset any transforms */
+    z-index: 1000 !important;
+    transition: left 0.3s ease-in-out !important;
+    background-color: var(--clr-vertical-nav-bg-color, var(--clr-color-neutral-0)) !important;
+    box-shadow: 2px 0 8px rgba(0, 0, 0, 0.15) !important;
+    transform: translateX(0) !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    display: none !important; /* Ultimate hide */
   }
   
-  /* Show vertical nav when NOT collapsed (i.e., when hamburger is clicked) */
+  /* Show vertical nav ONLY when explicitly NOT collapsed */
+  :host ::ng-deep clr-vertical-nav:not(.clr-vertical-nav-collapsed),
+  :host clr-vertical-nav:not(.clr-vertical-nav-collapsed),
   .main-container clr-vertical-nav:not(.clr-vertical-nav-collapsed),
   .content-container clr-vertical-nav:not(.clr-vertical-nav-collapsed) {
+    display: block !important; /* Re-enable display */
+    visibility: visible !important;
+    opacity: 1 !important;
     left: 0 !important;
   }
-  
-  /* Additional selectors for Clarity's internal state classes */
-  .main-container clr-vertical-nav.clr-vertical-nav-expanded,
-  .content-container clr-vertical-nav.clr-vertical-nav-expanded {
-    left: 0 !important;
-  }
-  
-  /* Force collapsed state to hide navigation */
+    /* Force collapsed state to stay hidden - highest specificity */
   .main-container clr-vertical-nav.clr-vertical-nav-collapsed,
   .content-container clr-vertical-nav.clr-vertical-nav-collapsed {
     left: -280px !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    display: none !important; /* Nuclear option to ensure it's hidden */
+  }
+  
+  /* When navigation should be visible (not collapsed) */
+  .main-container clr-vertical-nav:not(.clr-vertical-nav-collapsed),
+  .content-container clr-vertical-nav:not(.clr-vertical-nav-collapsed) {
+    display: block !important; /* Re-enable display */
+    visibility: visible !important;
+    opacity: 1 !important;
+    left: 0 !important;
   }
   
   /* Ensure content area takes full width on mobile */
   .content-area {
     margin-left: 0 !important;
     width: 100% !important;
-  }    /* Overlay to close menu when clicking outside */
+  }/* Overlay to close menu when clicking outside */
   .nav-overlay {
     position: fixed;
     top: 60px; /* Start below header */

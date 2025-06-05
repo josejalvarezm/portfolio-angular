@@ -40,7 +40,10 @@
     
     <div class="content-area" [class.loaded]="isContentLoaded">
       <router-outlet></router-outlet>
-    </div>    <clr-vertical-nav [clrVerticalNavCollapsible]="true" [clrVerticalNavCollapsed]="isNavCollapsed">      <a clrVerticalNavLink routerLink="/home" routerLinkActive="active" (click)="closeNavOnMobile()">
+    </div>    <clr-vertical-nav [clrVerticalNavCollapsible]="true" 
+                      [clrVerticalNavCollapsed]="isNavCollapsed"
+                      *ngIf="!isMobile || !isNavCollapsed">
+      <a clrVerticalNavLink routerLink="/home" routerLinkActive="active" (click)="closeNavOnMobile()">
         <cds-icon clrVerticalNavIcon shape="home"></cds-icon>
         Home
       </a>

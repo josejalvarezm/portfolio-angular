@@ -98,13 +98,19 @@ export class AppComponent implements OnInit, AfterViewInit {  title = 'Jose Joaq
       }
     }
   }
-
   checkScreenSize() {
     const isMobileScreen = window.innerWidth <= 768;
     this.isMobile = isMobileScreen;
     // On mobile, start with navigation collapsed
     // On desktop, start with navigation expanded
     this.isNavCollapsed = isMobileScreen;
+    
+    // Debug logging
+    console.log('Screen size check:', {
+      windowWidth: window.innerWidth,
+      isMobile: this.isMobile,
+      isNavCollapsed: this.isNavCollapsed
+    });
     
     // Remove body scroll lock when switching to desktop
     if (!isMobileScreen) {
