@@ -49,7 +49,7 @@ ClarityIcons.addIcons(
 })
 export class AppComponent implements OnInit, AfterViewInit {
   title = 'Jose Joaquín Álvarez Muñoz - CV';
-  isDarkTheme = false;
+  isDarkTheme = true;
   isLoading = true;
   isContentLoaded = false;
 
