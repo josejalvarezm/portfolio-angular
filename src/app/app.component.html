@@ -7,16 +7,23 @@
   </div>
 </div>
 
-<div class="main-container">  <header class="header header-6">
-    <div class="branding">
-      <button class="nav-link nav-icon hamburger-trigger" aria-label="toggle navigation" (click)="toggleVerticalNav()">
+<div class="main-container">  <header class="header header-6">    <div class="branding">
+      <!-- Hamburger button for mobile when nav is collapsed -->
+      <button class="nav-link nav-icon hamburger-trigger" 
+              aria-label="toggle navigation" 
+              (click)="toggleVerticalNav()"
+              *ngIf="isMobile && isNavCollapsed">
         <cds-icon shape="bars"></cds-icon>
       </button>
-      <a href="javascript:void(0)">
-        <cds-icon shape="user"></cds-icon>
-        <span class="title">Jose Joaquín Álvarez Muñoz</span>
-      </a>
-    </div>    <div class="header-actions">
+      
+      <!-- User icon (visible on desktop or when mobile nav is open) -->
+      <cds-icon shape="user" 
+                class="branding-icon"
+                *ngIf="!isMobile || !isNavCollapsed"></cds-icon>
+      
+      <!-- Name always visible -->
+      <span class="title">Jose Joaquín Álvarez Muñoz</span>
+    </div><div class="header-actions">
       <a href="javascript:void(0)" class="nav-link nav-icon" aria-label="settings" (click)="toggleTheme()">
         <!--suppress HtmlUnknownAttribute -->
         <cds-icon [attr.shape]="isDarkTheme ? 'sun' : 'moon'"></cds-icon>
