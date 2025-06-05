@@ -1,11 +1,14 @@
-﻿<div class="hero">
-  <div class="hero-content">
-    <div class="hero-text">
-      <h2>Welcome</h2>
-      <p class="hero-subtitle">15+ years building mission-critical systems for political campaigns, government platforms, and enterprise applications, I deliver reliable, scalable solutions that drive measurable business impact.</p>
-      <div class="hero-actions">
-        <button class="btn btn-primary btn-lg" routerLink="/experience">View My Experience</button>
-        <button class="btn btn-outline btn-lg" (click)="scrollToFeatures()">Learn More</button>      </div>    </div>      <div class="hero-image" style="flex:0 0 40%; max-width:40%; display:flex; align-items:center; justify-content:center; position:relative; overflow:hidden;">      <!-- Large polygon wrapper with gradient background -->
+﻿<div cds-layout="p-l:xl" class="home-page-banner">
+  <div cds-layout="p-t:xl" class="home-page-banner-headings">
+    <div role="heading" aria-level="1" cds-text="display">Welcome</div>
+    <p cds-layout="m-t:xl" cds-text="section">15+ years building mission-critical systems for political campaigns, government platforms, and enterprise applications, I deliver reliable, scalable solutions that drive measurable business impact.</p>
+    <div cds-layout="m-t:xl">
+      <button class="btn btn-primary" routerLink="/experience">View My Experience</button>
+      <button class="btn btn-outline" (click)="scrollToFeatures()">Learn More</button>
+    </div>
+  </div>
+  <div class="banner-large" style="position:relative; overflow:hidden;">
+    <!-- Large polygon wrapper with gradient background -->
       <div style="position:absolute; width:140%; height:120%; background:linear-gradient(135deg, rgba(115, 182, 231, 0.1), rgba(93, 193, 185, 0.15), rgba(163, 137, 212, 0.1)); clip-path:polygon(20% 0%, 100% 15%, 85% 100%, 0% 85%); top:-10%; left:-20%; transform:rotate(5deg); z-index:0;"></div>
       
       <!-- Abstract tech-oriented background -->
@@ -70,9 +73,7 @@
       
       <!-- API badge -->
       <div style="position:absolute; width:45px; height:20px; background:linear-gradient(135deg, rgba(74, 144, 226, 0.3), rgba(74, 144, 226, 0.2)); border:2px solid rgba(74, 144, 226, 0.4); border-radius:10px; top:75%; left:55%; z-index:1; display:flex; justify-content:center; align-items:center; font-family:monospace; font-size:10px; font-weight:bold; color:rgba(74, 144, 226, 0.8); box-shadow:0 2px 8px rgba(74, 144, 226, 0.15);">API</div>
-      
-      <img src="assets/developer-isometric.svg" alt="Developer with laptop - isometric view" style="width:100%; height:auto; min-width:250px; position:relative; z-index:2;" />
-    </div>
+          <img src="assets/developer-isometric.svg" alt="Developer with laptop - isometric view" style="width:100%; height:auto; min-width:250px; position:relative; z-index:2;" />
   </div>
 </div>
 <section class="features-section" id="features">
