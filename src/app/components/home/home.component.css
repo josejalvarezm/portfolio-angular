@@ -141,7 +141,7 @@ clr-accordion-content {
 
 /* Background polygon theme-aware styles */
 :host-context(body[cds-theme="dark"]) #background-polygon {
-    background: rgba(64, 127, 186, 0.8); /* Nice blue color for dark mode */
+    background: hsla(211, 63%, 14%, 1); /* Very dark blue color for dark mode */
 }
 
 :host-context(body[cds-theme="light"]) #background-polygon {
