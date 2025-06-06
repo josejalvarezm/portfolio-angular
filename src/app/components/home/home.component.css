@@ -139,6 +139,15 @@ clr-accordion-content {
     margin-top: -.05rem;
 }
 
+/* Background polygon theme-aware styles */
+:host-context(body[cds-theme="dark"]) #background-polygon {
+    background: rgba(64, 127, 186, 0.8); /* Nice blue color for dark mode */
+}
+
+:host-context(body[cds-theme="light"]) #background-polygon {
+    background: rgba(255, 255, 255, 0.8); /* White for light mode */
+}
+
 :host-context(body[cds-theme="dark"]) .hero {
     background-color: var(--cds-alias-object-interaction-info-secondary-hover);
 }
@@ -183,29 +192,29 @@ clr-accordion-content {
         flex-direction: column;
         gap: 1rem;
     }
-    
+
     .home-page-banner-headings {
         padding-right: 0;
         margin-bottom: 20px;
         text-align: left;
     }
-    
+
     .banner-large {
         flex: 0 0 100%;
         max-width: 100%;
         height: auto;
     }
-    
+
     /* Legacy mobile styles */
     .hero-content {
         flex-direction: column;
     }
-    
+
     .hero-text {
         padding-right: 0;
         margin-bottom: 20px;
     }
-    
+
     .hero-image {
         flex: 0 0 100%;
         max-width: 100%;

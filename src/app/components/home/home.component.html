@@ -8,9 +8,9 @@
     </div>
   </div>
   <div class="banner-large" style="position:relative; overflow:hidden;">
-    <!-- Large polygon wrapper with gradient background -->
-      <div style="position:absolute; width:140%; height:120%; background:linear-gradient(135deg, rgba(115, 182, 231, 0.1), rgba(93, 193, 185, 0.15), rgba(163, 137, 212, 0.1)); clip-path:polygon(20% 0%, 100% 15%, 85% 100%, 0% 85%); top:-10%; left:-20%; transform:rotate(5deg); z-index:0;"></div>
-      
+    <!-- Isometric polygon that changes color based on theme - white in light mode, blue in dark mode -->
+      <div id="background-polygon" style="position:absolute; width:100%; height:66.7%; clip-path:polygon(25% 0%, 75% 0%, 100% 50%, 50% 100%, 0% 50%); bottom:0; left:0; z-index:0;"></div>
+
       <!-- Abstract tech-oriented background -->
       <div style="position:absolute; width:100%; height:100%; background-color:transparent; z-index:0;"></div>
         <!-- Enhanced Code bracket { with connection points -->
@@ -54,7 +54,7 @@
       </div>
         <!-- Enhanced HTML/XML tags with background and border -->
       <div style="position:absolute; width:50px; height:50px; font-family:monospace; font-size:20px; font-weight:bold; color:rgba(232, 126, 152, 0.7); background:rgba(232, 126, 152, 0.1); border:2px solid rgba(232, 126, 152, 0.3); border-radius:8px; top:62%; left:32%; transform:rotate(15deg); z-index:1; display:flex; justify-content:center; align-items:center; box-shadow:0 3px 10px rgba(232, 126, 152, 0.15);">&lt;/&gt;</div>
-      
+
       <!-- Enhanced Network connections with gradients and glowing nodes -->
       <div style="position:absolute; width:130px; height:2px; background:linear-gradient(90deg, rgba(93, 193, 185, 0.6), rgba(93, 193, 185, 0.2)); top:38%; left:18%; transform:rotate(45deg); z-index:1; border-radius:1px;"></div>
       <div style="position:absolute; width:110px; height:2px; background:linear-gradient(90deg, rgba(93, 193, 185, 0.5), rgba(93, 193, 185, 0.3)); top:58%; left:18%; transform:rotate(-30deg); z-index:1; border-radius:1px;"></div>
@@ -70,7 +70,7 @@
         <div style="position:absolute; width:8px; height:8px; background-color:rgba(255, 107, 107, 0.6); border-radius:50%; right:0; top:6px;"></div>
         <div style="position:absolute; width:8px; height:8px; background-color:rgba(255, 107, 107, 0.6); border-radius:50%; left:5px; bottom:0;"></div>
       </div>
-      
+
       <!-- API badge -->
       <div style="position:absolute; width:45px; height:20px; background:linear-gradient(135deg, rgba(74, 144, 226, 0.3), rgba(74, 144, 226, 0.2)); border:2px solid rgba(74, 144, 226, 0.4); border-radius:10px; top:75%; left:55%; z-index:1; display:flex; justify-content:center; align-items:center; font-family:monospace; font-size:10px; font-weight:bold; color:rgba(74, 144, 226, 0.8); box-shadow:0 2px 8px rgba(74, 144, 226, 0.15);">API</div>
           <img src="assets/developer-isometric.svg" alt="Developer with laptop - isometric view" style="width:100%; height:auto; min-width:250px; position:relative; z-index:2;" />
