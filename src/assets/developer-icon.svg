@@ -1,45 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
-  <!-- Background elements -->
-  <circle cx="80" cy="70" r="20" fill="#3498db"/>
-  <circle cx="140" cy="50" r="5" fill="#2980b9"/>
-  <circle cx="180" cy="40" r="3" fill="#f39c12"/>
-  <circle cx="120" cy="120" r="4" fill="#e67e22"/>
-  <circle cx="90" cy="200" r="5" fill="#1abc9c"/>
-  <circle cx="170" cy="230" r="4" fill="#f39c12"/>
-  <circle cx="350" cy="170" r="5" fill="#3498db"/>
-  <circle cx="320" cy="70" r="4" fill="#e67e22"/>
-  <circle cx="380" cy="290" r="3" fill="#2980b9"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- Abstract geometric design -->
+  <defs>
+    <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0066cc;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#1a365d;stop-opacity:1" />
+    </linearGradient>
+  </defs>
   
-  <!-- Decorative lines -->
-  <path d="M330 40 L380 40 L380 90" stroke="#3498db" stroke-width="10" fill="none"/>
-  <path d="M310 50 L350 50 L350 90" stroke="#2980b9" stroke-width="10" fill="none"/>
-  <path d="M290 60 L320 60 L320 90" stroke="#1abc9c" stroke-width="10" fill="none"/>
+  <!-- Main geometric shape - angular diamond -->
+  <polygon points="16,4 26,12 20,20 16,28 12,20 6,12" fill="url(#grad1)" stroke="#1a365d" stroke-width="1"/>
   
-  <!-- Exclamation mark -->
-  <line x1="350" y1="200" x2="350" y2="260" stroke="#e67e22" stroke-width="10"/>
-  <circle cx="350" cy="280" r="5" fill="#f39c12"/>
-    <!-- Person head -->
-  <circle cx="200" cy="120" r="40" stroke="#3498db" stroke-width="8" fill="#a0d2db"/>
+  <!-- Inner abstract elements -->
+  <circle cx="16" cy="12" r="3" fill="none" stroke="#ffffff" stroke-width="1.5" opacity="0.8"/>
+  <path d="M12 18 L20 18 M14 22 L18 22" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.9"/>
   
-  <!-- Eyes -->
-  <circle cx="180" cy="120" r="8" fill="#f39c12"/>
-  <circle cx="220" cy="120" r="8" fill="#f39c12"/>
-  
-  <!-- Laptop -->
-  <rect x="135" y="170" width="130" height="80" rx="5" stroke="#3498db" stroke-width="8" fill="#a0d2db"/>
-  
-  <!-- Screen -->
-  <rect x="145" y="180" width="110" height="60" rx="3" fill="#f39c12"/>
-  <circle cx="200" cy="210" r="10" fill="#e67e22"/>
-  
-  <!-- Body -->
-  <line x1="200" y1="160" x2="200" y2="170" stroke="#2980b9" stroke-width="8"/>
-  
-  <!-- Legs -->
-  <line x1="150" y1="320" x2="150" y2="250" stroke="#3498db" stroke-width="8"/>
-  <line x1="250" y1="320" x2="250" y2="250" stroke="#3498db" stroke-width="8"/>
-  
-  <!-- Arms -->
-  <line x1="135" y1="210" x2="100" y2="210" stroke="#2980b9" stroke-width="8"/>
-  <line x1="265" y1="210" x2="300" y2="210" stroke="#2980b9" stroke-width="8"/>
+  <!-- Small accent dots -->
+  <circle cx="10" cy="14" r="1" fill="#ffffff" opacity="0.6"/>
+  <circle cx="22" cy="14" r="1" fill="#ffffff" opacity="0.6"/>
 </svg>
