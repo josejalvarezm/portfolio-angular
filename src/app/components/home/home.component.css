@@ -1,54 +1,54 @@
-﻿/* Tech decoration color variables */
+﻿/* Tech decoration colors using Clarity Design Tokens */
 :host {
   /* Blue theme - used for code brackets and connection points */
-  --tech-blue-primary: rgba(115, 182, 231, 0.4);
-  --tech-blue-secondary: rgba(115, 182, 231, 0.6);
-  --tech-blue-glow: rgba(115, 182, 231, 0.2);
+  --tech-blue-primary: var(--cds-global-color-blue-300);
+  --tech-blue-secondary: var(--cds-global-color-blue-400);
+  --tech-blue-glow: var(--cds-global-color-blue-100);
   
   /* Green theme - used for code brackets and connection points */
-  --tech-green-primary: rgba(118, 200, 147, 0.4);
-  --tech-green-secondary: rgba(118, 200, 147, 0.6);
-  --tech-green-glow: rgba(118, 200, 147, 0.2);
+  --tech-green-primary: var(--cds-global-color-green-300);
+  --tech-green-secondary: var(--cds-global-color-green-400);
+  --tech-green-glow: var(--cds-global-color-green-100);
   
   /* Orange theme - used for database server */
-  --tech-orange-primary: rgba(255, 180, 95, 0.3);
-  --tech-orange-secondary: rgba(255, 180, 95, 0.4);
-  --tech-orange-light: rgba(255, 180, 95, 0.25);
-  --tech-orange-lightest: rgba(255, 180, 95, 0.15);
+  --tech-orange-primary: var(--cds-global-color-tangerine-200);
+  --tech-orange-secondary: var(--cds-global-color-tangerine-300);
+  --tech-orange-light: var(--cds-global-color-tangerine-100);
+  --tech-orange-lightest: var(--cds-global-color-tangerine-50);
   
   /* Purple theme - used for CPU/microprocessor */
-  --tech-purple-primary: rgba(163, 137, 212, 0.4);
-  --tech-purple-secondary: rgba(163, 137, 212, 0.5);
-  --tech-purple-light: rgba(163, 137, 212, 0.3);
-  --tech-purple-lightest: rgba(163, 137, 212, 0.2);
+  --tech-purple-primary: var(--cds-global-color-violet-300);
+  --tech-purple-secondary: var(--cds-global-color-violet-400);
+  --tech-purple-light: var(--cds-global-color-violet-200);
+  --tech-purple-lightest: var(--cds-global-color-violet-100);
   
   /* Teal theme - used for network connections */
-  --tech-teal-primary: rgba(93, 193, 185, 0.6);
-  --tech-teal-secondary: rgba(93, 193, 185, 0.5);
-  --tech-teal-light: rgba(93, 193, 185, 0.4);
-  --tech-teal-lightest: rgba(93, 193, 185, 0.2);
-  --tech-teal-glow: rgba(93, 193, 185, 0.8);
+  --tech-teal-primary: var(--cds-global-color-aqua-400);
+  --tech-teal-secondary: var(--cds-global-color-aqua-300);
+  --tech-teal-light: var(--cds-global-color-aqua-200);
+  --tech-teal-lightest: var(--cds-global-color-aqua-100);
+  --tech-teal-glow: var(--cds-global-color-aqua-600);
   
   /* Pink theme - used for HTML tags */
-  --tech-pink-primary: rgba(232, 126, 152, 0.7);
-  --tech-pink-secondary: rgba(232, 126, 152, 0.3);
-  --tech-pink-light: rgba(232, 126, 152, 0.1);
-  --tech-pink-glow: rgba(232, 126, 152, 0.15);
+  --tech-pink-primary: var(--cds-global-color-pink-400);
+  --tech-pink-secondary: var(--cds-global-color-pink-200);
+  --tech-pink-light: var(--cds-global-color-pink-100);
+  --tech-pink-glow: var(--cds-global-color-pink-50);
   
   /* Red theme - used for Git symbols */
-  --tech-red-primary: rgba(255, 107, 107, 0.5);
-  --tech-red-secondary: rgba(255, 107, 107, 0.6);
+  --tech-red-primary: var(--cds-global-color-red-300);
+  --tech-red-secondary: var(--cds-global-color-red-400);
   
   /* Dark Blue theme - used for API badge */
-  --tech-dark-blue-primary: rgba(74, 144, 226, 0.4);
-  --tech-dark-blue-secondary: rgba(74, 144, 226, 0.8);
-  --tech-dark-blue-light: rgba(74, 144, 226, 0.3);
-  --tech-dark-blue-lightest: rgba(74, 144, 226, 0.2);
-  --tech-dark-blue-glow: rgba(74, 144, 226, 0.15);
+  --tech-dark-blue-primary: var(--cds-global-color-azure-300);
+  --tech-dark-blue-secondary: var(--cds-global-color-azure-500);
+  --tech-dark-blue-light: var(--cds-global-color-azure-200);
+  --tech-dark-blue-lightest: var(--cds-global-color-azure-100);
+  --tech-dark-blue-glow: var(--cds-global-color-azure-50);
   
   /* Status indicator colors */
-  --tech-status-green: rgba(46, 204, 113, 0.8);
-  --tech-status-yellow: rgba(255, 193, 7, 0.8);
+  --tech-status-green: var(--cds-alias-status-success);
+  --tech-status-yellow: var(--cds-alias-status-warning);
 }
 
 .welcome-card {
