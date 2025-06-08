@@ -4,51 +4,350 @@
   --tech-blue-primary: var(--cds-global-color-blue-300);
   --tech-blue-secondary: var(--cds-global-color-blue-400);
   --tech-blue-glow: var(--cds-global-color-blue-100);
-  
+
   /* Green theme - used for code brackets and connection points */
   --tech-green-primary: var(--cds-global-color-green-300);
   --tech-green-secondary: var(--cds-global-color-green-400);
   --tech-green-glow: var(--cds-global-color-green-100);
-  
+
   /* Orange theme - used for database server */
   --tech-orange-primary: var(--cds-global-color-tangerine-200);
   --tech-orange-secondary: var(--cds-global-color-tangerine-300);
   --tech-orange-light: var(--cds-global-color-tangerine-100);
   --tech-orange-lightest: var(--cds-global-color-tangerine-50);
-  
+
   /* Purple theme - used for CPU/microprocessor */
   --tech-purple-primary: var(--cds-global-color-violet-300);
   --tech-purple-secondary: var(--cds-global-color-violet-400);
   --tech-purple-light: var(--cds-global-color-violet-200);
   --tech-purple-lightest: var(--cds-global-color-violet-100);
-  
+
   /* Teal theme - used for network connections */
   --tech-teal-primary: var(--cds-global-color-aqua-400);
   --tech-teal-secondary: var(--cds-global-color-aqua-300);
   --tech-teal-light: var(--cds-global-color-aqua-200);
   --tech-teal-lightest: var(--cds-global-color-aqua-100);
   --tech-teal-glow: var(--cds-global-color-aqua-600);
-  
+
   /* Pink theme - used for HTML tags */
   --tech-pink-primary: var(--cds-global-color-pink-400);
   --tech-pink-secondary: var(--cds-global-color-pink-200);
   --tech-pink-light: var(--cds-global-color-pink-100);
   --tech-pink-glow: var(--cds-global-color-pink-50);
-  
+
   /* Red theme - used for Git symbols */
   --tech-red-primary: var(--cds-global-color-red-300);
   --tech-red-secondary: var(--cds-global-color-red-400);
-  
+
   /* Dark Blue theme - used for API badge */
   --tech-dark-blue-primary: var(--cds-global-color-azure-300);
   --tech-dark-blue-secondary: var(--cds-global-color-azure-500);
   --tech-dark-blue-light: var(--cds-global-color-azure-200);
   --tech-dark-blue-lightest: var(--cds-global-color-azure-100);
   --tech-dark-blue-glow: var(--cds-global-color-azure-50);
-  
+
   /* Status indicator colors */
   --tech-status-green: var(--cds-alias-status-success);
   --tech-status-yellow: var(--cds-alias-status-warning);
+}
+
+/* Banner tech decoration styles */
+.banner-large {
+  position: relative;
+  overflow: hidden;
+}
+
+.background-polygon {
+  position: absolute;
+  width: 100%;
+  height: 66.7%;
+  clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 50% 100%, 0% 50%);
+  bottom: 0;
+  left: 0;
+  z-index: 0;
+}
+
+.tech-background {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background-color: transparent;
+  z-index: 0;
+}
+
+/* Code bracket styles */
+.code-bracket-left {
+  position: absolute;
+  width: 45px;
+  height: 80px;
+  border: 4px solid var(--tech-blue-primary);
+  border-right: none;
+  border-radius: 12px 0 0 12px;
+  top: 12%;
+  left: 12%;
+  z-index: 1;
+  box-shadow: 0 0 15px var(--tech-blue-glow);
+}
+
+.code-bracket-right {
+  position: absolute;
+  width: 45px;
+  height: 80px;
+  border: 4px solid var(--tech-green-primary);
+  border-left: none;
+  border-radius: 0 12px 12px 0;
+  bottom: 15%;
+  right: 12%;
+  z-index: 1;
+  box-shadow: 0 0 15px var(--tech-green-glow);
+}
+
+.connection-point {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background-color: var(--tech-blue-secondary);
+  border-radius: 50%;
+}
+
+.connection-point-top-right {
+  top: 20%;
+  right: -4px;
+}
+
+.connection-point-bottom-right {
+  bottom: 20%;
+  right: -4px;
+}
+
+.connection-point-top-left {
+  top: 20%;
+  left: -4px;
+}
+
+.connection-point-bottom-left {
+  bottom: 20%;
+  left: -4px;
+}
+
+/* Database server styles */
+.database-server {
+  position: absolute;
+  width: 70px;
+  height: 50px;
+  background: linear-gradient(135deg, var(--tech-orange-light), var(--tech-orange-lightest));
+  border-radius: 8px;
+  border: 2px solid var(--tech-orange-primary);
+  top: 45%;
+  left: 8%;
+  z-index: 1;
+  box-shadow: 0 4px 12px var(--tech-orange-lightest);
+}
+
+.server-layer {
+  width: 100%;
+  height: 12px;
+  border-bottom: 2px solid var(--tech-orange-secondary);
+  margin-bottom: 2px;
+}
+
+.status-light {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+
+.status-light-green {
+  top: 5px;
+  right: 8px;
+  background-color: var(--tech-status-green);
+}
+
+.status-light-yellow {
+  top: 5px;
+  right: 18px;
+  background-color: var(--tech-status-yellow);
+}
+
+/* CPU/Microprocessor styles */
+.cpu {
+  position: absolute;
+  width: 70px;
+  height: 70px;
+  background: linear-gradient(135deg, var(--tech-purple-light), var(--tech-purple-lightest));
+  top: 20%;
+  right: 10%;
+  z-index: 1;
+  border: 3px solid var(--tech-purple-primary);
+  border-radius: 6px;
+  box-shadow: 0 4px 15px var(--tech-purple-lightest);
+}
+
+.cpu-pin {
+  position: absolute;
+  width: 6px;
+  height: 2px;
+  background-color: var(--tech-purple-secondary);
+}
+
+.cpu-grid {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  grid-template-rows: 1fr 1fr 1fr;
+  padding: 8px;
+  gap: 2px;
+}
+
+.cpu-grid-cell {
+  background-color: var(--tech-purple-light);
+  border-radius: 2px;
+}
+
+.cpu-grid-cell-primary {
+  background-color: var(--tech-purple-primary);
+}
+
+.cpu-grid-cell-secondary {
+  background-color: var(--tech-purple-secondary);
+}
+
+/* HTML/XML tag styles */
+.html-tag {
+  position: absolute;
+  width: 50px;
+  height: 50px;
+  font-family: monospace;
+  font-size: 20px;
+  font-weight: bold;
+  color: var(--tech-pink-primary);
+  background: var(--tech-pink-light);
+  border: 2px solid var(--tech-pink-secondary);
+  border-radius: 8px;
+  top: 62%;
+  left: 32%;
+  transform: rotate(15deg);
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 3px 10px var(--tech-pink-glow);
+}
+
+/* Network connection styles */
+.network-connection {
+  position: absolute;
+  background: linear-gradient(90deg, var(--tech-teal-primary), var(--tech-teal-lightest));
+  height: 2px;
+  border-radius: 1px;
+  z-index: 1;
+}
+
+.network-connection-1 {
+  width: 130px;
+  top: 38%;
+  left: 18%;
+  transform: rotate(45deg);
+}
+
+.network-connection-2 {
+  width: 110px;
+  top: 58%;
+  left: 18%;
+  transform: rotate(-30deg);
+  background: linear-gradient(90deg, var(--tech-teal-secondary), var(--tech-teal-light));
+}
+
+.network-node {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--tech-teal-glow), var(--tech-teal-light));
+  transform: translate(-50%, -50%);
+  z-index: 1;
+  box-shadow: 0 0 8px var(--tech-teal-primary);
+}
+
+/* Git branch symbol styles */
+.git-branch {
+  position: absolute;
+  width: 35px;
+  height: 35px;
+  top: 72%;
+  right: 25%;
+  z-index: 1;
+  transform: rotate(-10deg);
+}
+
+.git-branch-line {
+  position: absolute;
+  background-color: var(--tech-red-primary);
+  border-radius: 2px;
+}
+
+.git-branch-vertical {
+  width: 3px;
+  height: 20px;
+  left: 8px;
+  top: 0;
+}
+
+.git-branch-horizontal {
+  width: 15px;
+  height: 3px;
+  left: 8px;
+  top: 8px;
+}
+
+.git-branch-node {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background-color: var(--tech-red-secondary);
+  border-radius: 50%;
+}
+
+.git-branch-node-right {
+  right: 0;
+  top: 6px;
+}
+
+.git-branch-node-bottom {
+  left: 5px;
+  bottom: 0;
+}
+
+/* API badge styles */
+.api-badge {
+  position: absolute;
+  width: 45px;
+  height: 20px;
+  background: linear-gradient(135deg, var(--tech-dark-blue-light), var(--tech-dark-blue-lightest));
+  border: 2px solid var(--tech-dark-blue-primary);
+  border-radius: 10px;
+  top: 75%;
+  left: 55%;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: monospace;
+  font-size: 10px;
+  font-weight: bold;
+  color: var(--tech-dark-blue-secondary);
+  box-shadow: 0 2px 8px var(--tech-dark-blue-glow);
+}
+
+/* Developer image styles */
+.developer-image {
+  width: 100%;
+  height: auto;
+  min-width: 250px;
+  position: relative;
+  z-index: 2;
 }
 
 .welcome-card {
