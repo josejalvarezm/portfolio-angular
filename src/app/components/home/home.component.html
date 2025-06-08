@@ -141,9 +141,6 @@
     </div>
   </div>
 </section>
-
-<!-- Call to action section -->
-<!-- CV Compact View Section -->
 <section class="cv-compact-section">
   <h2 class="section-title">Curriculum Vitae at a Glance</h2>
 
@@ -152,7 +149,7 @@
     <div class="clr-col-lg-4 clr-col-md-6 clr-col-12">
       <div class="card">
         <div class="card-header">
-          <h3>Contact Information</h3>
+          Contact Information
         </div>
         <div class="card-block">
           <div class="cv-contact-item">
@@ -181,7 +178,7 @@
     <div class="clr-col-lg-8 clr-col-md-6 clr-col-12">
       <div class="card">
         <div class="card-header">
-          <h3>Profile</h3>
+          Profile
         </div>
         <div class="card-block">
           <p>Senior Full-Stack Developer with 15+ years of experience building mission-critical systems for political organizations and enterprise clients. Specialized in the C#/.NET ecosystem, Angular, and SQL Server with proven expertise in modernizing legacy systems, optimizing database performance, and delivering scalable solutions. Successfully navigated multiple technology evolution cycles, demonstrating exceptional adaptability in rapidly changing technical landscapes while maintaining system reliability for thousands of active users.</p><div class="profile-highlights">
@@ -205,7 +202,7 @@
     <div class="clr-col-12">
       <div class="card">
         <div class="card-header">
-          <h3>Skills</h3>
+          Skills
         </div>        <div class="card-block">
           <div class="clr-row">
             <div class="clr-col-lg-6 clr-col-md-12">
@@ -241,7 +238,7 @@
     <div class="clr-col-12">
       <div class="card">
         <div class="card-header">
-          <h3>Career Highlights</h3>
+          Career Highlights
         </div>
         <div class="card-block">
           <div class="experience-summary">
@@ -283,10 +280,11 @@
     <div class="clr-col-12">
       <div class="card">
         <div class="card-header">
-          <h3>Education</h3>
+          Education
         </div>
         <div class="card-block">
-          <p>University of Oviedo - Engineering with focus on Software Methodology, Algebra, Mathematical Analysis, Electronics and Physics.</p>
+          <div class="card-text">University of Oviedo</div>
+          <div>Engineering with focus on Software Methodology, Algebra, Mathematical Analysis, Electronics and Physics.</div>
         </div>
       </div>
     </div>
@@ -302,9 +300,32 @@
         <div class="card-block">
           <div class="card-text">
             <p>Explore my professional experience, technical skills, and education by navigating through the sections in the menu.</p>
-            <a class="card-link" routerLink="/experience">See my professional experience →</a>
-            <a class="card-link" routerLink="/technologies">Explore my technical skills →</a>
-            <a class="card-link" routerLink="/education">View my education →</a>
+
+            <div class="learn-more-links">
+              <div class="learn-more-item">
+                <cds-icon shape="briefcase"></cds-icon>
+                <div class="learn-more-content">
+                  <span><strong>Professional Experience:</strong> Discover my career journey and key achievements</span>
+                  <a class="card-link" routerLink="/experience">View experience →</a>
+                </div>
+              </div>
+
+              <div class="learn-more-item">
+                <cds-icon shape="code"></cds-icon>
+                <div class="learn-more-content">
+                  <span><strong>Technical Skills:</strong> Explore my technology stack and expertise</span>
+                  <a class="card-link" routerLink="/technologies">View skills →</a>
+                </div>
+              </div>
+
+              <div class="learn-more-item">
+                <cds-icon shape="library"></cds-icon>
+                <div class="learn-more-content">
+                  <span><strong>Education:</strong> Learn about my academic background and qualifications</span>
+                  <a class="card-link" routerLink="/education">View education →</a>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
         <div class="card-footer">

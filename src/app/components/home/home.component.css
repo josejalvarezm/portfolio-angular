@@ -448,7 +448,6 @@ clr-accordion-content {
     align-items: center;
     justify-content: flex-start;
     gap: 2rem;
-    max-width: 1200px;
     margin: 0 auto;
     padding: 0 1rem;
 }
@@ -673,18 +672,10 @@ section .section-title {
     box-shadow: 0 2px 8px var(--clr-color-neutral-400);
 }
 
-.cv-compact-section .card-header {
-    font-weight: 600;
-}
 
-.cv-compact-section .card-header h3 {
-    margin: 0;
-    font-size: 1.2rem;
-}
-
-.cv-compact-section .card-block {
+/*.cv-compact-section .card-block {
     padding: 1.5rem;
-}
+}*/
 
 .cv-compact-section h4 {
     font-size: 1.1rem;
@@ -849,6 +840,59 @@ section .section-title {
     border-top: 1px solid var(--clr-color-neutral-300);
 }
 
+/* Learn More section styles */
+.learn-more-links {
+    margin: 1.5rem 0;
+    padding: 0.5rem;
+}
+
+.learn-more-item {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    margin-bottom: 1.5rem;
+    padding: 1rem;
+    border-radius: .25rem;
+    background-color: var(--clr-color-action-50);
+    border-left: 3px solid var(--clr-color-action-600);
+    position: relative;
+}
+
+.learn-more-item:last-child {
+    margin-bottom: 0;
+}
+
+.learn-more-item cds-icon {
+    margin-right: .75rem;
+    margin-top: .125rem;
+    color: var(--clr-color-action-600);
+    min-width: 24px;
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+}
+
+.learn-more-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.learn-more-item span {
+    line-height: 1.5;
+    margin-bottom: .5rem;
+}
+
+.learn-more-item .card-link {
+    display: block;
+    align-self: flex-start;
+}
+
+/* Dark mode styles for learn more items */
+:host-context(body[cds-theme="dark"]) .learn-more-item {
+    background-color: var(--cds-alias-object-interaction-info-secondary-hover);
+}
+
 @media (max-width: 768px) {
     .hero-actions {
         flex-direction: column;
@@ -866,6 +910,13 @@ section .section-title {
     }
     .key-achievements {
         padding: .75rem;
+    }
+    .learn-more-item {
+        padding: .75rem .5rem;
+    }
+    .learn-more-item .card-link {
+        align-self: flex-start;
+        margin-top: 1rem;
     }
 }
 
