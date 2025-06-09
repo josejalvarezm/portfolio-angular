@@ -13,17 +13,22 @@ h4:first-child, h5:first-child {
   padding: 1rem 0;
 }
 
-/* .tech-grid {
-  replaced by .grid-auto utility class
-} */
+/* Tech grid layout */
+.tech-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  width: 100%;
+}
 
 .tech-item {
   display: flex;
-  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
   padding: 0.75rem;
   background-color: #f8f9fa;
   border-radius: 0.25rem;
   border-left: 3px solid var(--clr-color-action-600);
+  width: 100%;
 }
 
 /* Theme-aware background switching for profile highlights */
@@ -50,11 +55,6 @@ h4:first-child, h5:first-child {
   gap: 0.5rem;
   margin-bottom: 1rem;
 }
-
-/* .badge {
-  replaced by .badge utility class in global styles
-} */
-
 .badge-blue {
   background-color: #0079b8;
 }
@@ -77,15 +77,6 @@ h4:first-child, h5:first-child {
   font-style: italic;
   /**/
 }
-
-/* .proof-of-concept {
-  margin-top: 2rem;
-  padding: 1rem;
-  background-color: #e8f4f8;
-  border-radius: 0.25rem;
-  border-left: 4px solid var(--clr-color-action-600);
-} */
-
 .proof-of-concept h5 {
   margin-top: 0;
   /*color: var(--clr-color-action-600);*/
@@ -129,6 +120,8 @@ clr-tabs {
 
 clr-tab-content {
   padding-top: 1rem;
+  width: 100%;
+  display: block;
 }
 
 /* Ensure tabs don't overlap with card frame */
@@ -179,6 +172,18 @@ clr-tab-content {
   position: relative;
 }
 
+/* Styles for dropdown overflow handler */
+.card .card-block > clr-tabs[clrtabsoverflowhandler="dropdown"] {
+  overflow: visible;
+  position: relative;
+}
+
+/* Ensure dropdown menu is visible when open */
+.card .card-block > clr-tabs[clrtabsoverflowhandler="dropdown"] .dropdown-menu {
+  position: absolute;
+  z-index: 1000;
+}
+
 /* Ensure tab content has proper spacing */
 .card .card-block > clr-tabs > clr-tab-content {
   margin-top: 0.5rem;
@@ -190,8 +195,9 @@ clr-tab-content {
   margin: 0;
   padding: 0;
   position: relative;
-  overflow: hidden; /* Changed from visible to hidden to prevent overflow */
+  overflow: visible; /* Changed back to visible to allow content to use full width */
   width: 100%;
+  display: block;
 }
 
 /* Ensure tabs inside container don't have additional margin */
@@ -199,7 +205,7 @@ clr-tab-content {
   margin: 0 !important;
   padding: 0 !important;
   width: 100%;
-  overflow-x: auto; /* Allow horizontal scrolling if needed */
+  overflow: visible; /* Changed to visible to allow dropdown overflow to be visible */
 }
 
 /* Responsive adjustments */
@@ -228,21 +234,37 @@ clr-tab-content {
   /* Additional mobile adjustments for tabs */
   .tabs-container {
     max-width: 100%;
-    overflow-x: hidden;
+    overflow: visible; /* Allow dropdown to be visible */
   }
 
   .tabs-container clr-tabs {
     max-width: 100%;
+    width: 100%;
+    overflow: visible; /* Allow dropdown to be visible */
   }
 
   .tabs-container clr-tab-content {
     padding: 0.5rem;
-    overflow-x: hidden;
+    overflow: visible; /* Allow content to be fully visible */
+    width: 100%;
+  }
+
+  /* Ensure dropdown menu is visible and properly positioned */
+  .tabs-container .dropdown-menu {
+    position: absolute;
+    z-index: 1000;
   }
 
   /* Ensure tab content doesn't overflow */
   .tech-item {
     max-width: 100%;
+    width: 100%;
     word-break: break-word;
+  }
+
+  /* Adjust grid for mobile */
+  .tech-grid {
+    grid-template-columns: 1fr; /* Single column on mobile */
+    width: 100%;
   }
 }
