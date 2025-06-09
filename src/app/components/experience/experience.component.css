@@ -17,11 +17,22 @@
 
 .clr-timeline-step-description {
   display: block;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  word-break: break-word;
+  max-width: 100%;
 }
 
 .clr-timeline-step-header {
   width: 100px !important;
   min-width: 100px !important;
+}
+
+.clr-timeline-step-body {
+  max-width: calc(100% - 140px); /* Adjust based on the width of the timeline step header */
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  padding-right: 10px; /* Add padding to prevent content from touching the edge */
 }
 
 .company-location {
@@ -33,11 +44,17 @@
   margin: 0;
   font-style: italic;
   font-size: 0.9rem;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  word-break: break-word;
 }
 
 .description {
   margin-bottom: 1.5rem;
   line-height: 1.6;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  word-break: break-word;
 }
 
 .achievements-container {
@@ -54,6 +71,9 @@
   font-size: 1.1rem;
   border-bottom: 1px solid #eee;
   padding-bottom: 0.5rem;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  word-break: break-word;
 }
 
 .list {
@@ -91,11 +111,17 @@
   margin: 0 0 0.5rem 0;
   font-weight: 500;
   font-size: 1rem;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  word-break: break-word;
 }
 
 .achievement-description {
   margin: 0;
   line-height: 1.6;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  word-break: break-word;
 }
 
 .technologies-section {
@@ -124,7 +150,9 @@
 .technologies {
   margin: 0;
   font-style: italic;
-  
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  word-break: break-word;
 }
 
 /* Responsive adjustments */
@@ -144,5 +172,10 @@
   .clr-timeline-step-header {
     width: 80px !important;
     min-width: 80px !important;
+  }
+
+  .clr-timeline-step-body {
+    max-width: calc(100% - 110px); /* Adjusted for smaller header width on mobile */
+    padding-right: 10px; /* Add padding to prevent content from touching the edge */
   }
 }
