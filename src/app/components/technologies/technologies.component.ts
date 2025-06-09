@@ -1,6 +1,8 @@
 ﻿import {Component, CUSTOM_ELEMENTS_SCHEMA} from '@angular/core';
 import {CommonModule} from '@angular/common';
 import {ClarityModule, ClrIconModule} from '@clr/angular';
+import { CdsCardModule } from '@cds/angular/card';
+import { CdsDividerModule } from '@cds/angular/divider';
 import {
   ClarityIcons,
   rackServerIcon,
@@ -19,7 +21,7 @@ import {
 @Component({
   selector: 'app-technologies',
   standalone: true,
-  imports: [CommonModule, ClarityModule, ClrIconModule],
+  imports: [CommonModule, ClarityModule, ClrIconModule, CdsCardModule, CdsDividerModule],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   templateUrl: './technologies.component.html',
   styleUrl: './technologies.component.css'
@@ -44,7 +46,7 @@ export class TechnologiesComponent {
   coreStack = [
     { name: 'C#', experience: '20+ years' },
     { name: 'ASP.NET Core', experience: '5+ years' },
-    { name: 'Angular 17', experience: '2+ years Angular 17, 6+ years TypeScript' },
+    { name: 'Angular 17', experience: '2+ years' },
     { name: 'TypeScript', experience: '6+ years' },
     { name: 'SQL Server', experience: '15+ years' },
     { name: 'Azure DevOps', experience: '5+ years' }
@@ -52,7 +54,8 @@ export class TechnologiesComponent {
 
   technicalExpertise = {
     frontend: [
-      { name: 'Angular 17', experience: '2+ years Angular 17, 6+ years TypeScript' },
+      { name: 'Angular 17', experience: '2+ years' },
+      { name: 'TypeScript', experience: '6+ years' },
       { name: 'AngularJS', experience: '4 years' },
       { name: 'ASP.NET MVC/WebForms', experience: '8+ years' }
     ],

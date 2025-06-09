@@ -187,16 +187,19 @@ clr-tab-content {
 
 /* Tabs container wrapper for proper spacing */
 .tabs-container {
-  margin: 0.75rem 0 0 0;
+  margin: 0;
   padding: 0;
   position: relative;
-  overflow: visible;
+  overflow: hidden; /* Changed from visible to hidden to prevent overflow */
+  width: 100%;
 }
 
 /* Ensure tabs inside container don't have additional margin */
 .tabs-container clr-tabs {
   margin: 0 !important;
   padding: 0 !important;
+  width: 100%;
+  overflow-x: auto; /* Allow horizontal scrolling if needed */
 }
 
 /* Responsive adjustments */
@@ -220,5 +223,26 @@ clr-tab-content {
   .clr-timeline-step-header {
     width: 80px !important;
     min-width: 80px !important;
+  }
+
+  /* Additional mobile adjustments for tabs */
+  .tabs-container {
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+
+  .tabs-container clr-tabs {
+    max-width: 100%;
+  }
+
+  .tabs-container clr-tab-content {
+    padding: 0.5rem;
+    overflow-x: hidden;
+  }
+
+  /* Ensure tab content doesn't overflow */
+  .tech-item {
+    max-width: 100%;
+    word-break: break-word;
   }
 }
