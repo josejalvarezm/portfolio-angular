@@ -42,11 +42,14 @@ h4:first-child, h5:first-child {
 
 .tech-name {
   font-weight: 500;
-  margin-bottom: 0.25rem;
+  margin: 0;
+  line-height: 1.2;
 }
 
 .tech-experience {
   font-size: 0.85rem;
+  margin: 0;
+  line-height: 1.2;
 }
 
 .tech-badges {
