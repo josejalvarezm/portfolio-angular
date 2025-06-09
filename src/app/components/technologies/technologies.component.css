@@ -86,34 +86,30 @@ h4:first-child, h5:first-child {
 }
 
 /* Clarity Timeline Customization */
-.clr-timeline {
+clr-timeline {
   margin-top: 1rem;
+  width: 100%;
 }
 
-.clr-timeline-step {
-  margin-bottom: 2rem;
+/* Ensure timeline step descriptions wrap properly */
+clr-timeline-step-description {
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  word-break: break-word;
+  hyphens: auto;
+  white-space: normal;
+  max-width: 100%;
+  /* Override Clarity's caption typography with body text size */
+  font-size: var(--cds-alias-typography-body-font-size) !important;
+  font-weight: var(--cds-alias-typography-body-font-weight) !important;
+  line-height: var(--cds-alias-typography-body-line-height) !important;
+  letter-spacing: var(--cds-alias-typography-body-letter-spacing) !important;
 }
 
-.clr-timeline-step-title {
+/* Ensure timeline headers have consistent styling */
+clr-timeline-step-header {
   font-weight: 600;
-  font-size: 1.3rem;
   color: var(--clr-color-action-600);
-  display: block;
-  margin-bottom: 0.5rem;
-}
-
-.clr-timeline-step-description {
-  display: block;
-}
-
-.clr-timeline-step-header {
-  width: 100px !important;
-  min-width: 100px !important;
-}
-
-.technologies {
-  margin: 0;
-  line-height: 1.6;
 }
 
 clr-tabs {

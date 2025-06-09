@@ -1,6 +1,6 @@
 ﻿import {Component, CUSTOM_ELEMENTS_SCHEMA, HostListener, OnInit} from '@angular/core';
 import {CommonModule} from '@angular/common';
-import {ClarityModule, ClrIconModule} from '@clr/angular';
+import {ClarityModule, ClrIconModule, ClrTimelineLayout, ClrTimelineStepState} from '@clr/angular';
 import { CdsCardModule } from '@cds/angular/card';
 import { CdsDividerModule } from '@cds/angular/divider';
 import {
@@ -28,6 +28,10 @@ import {
 })
 export class TechnologiesComponent implements OnInit {
   isMobile = false;
+  
+  // Timeline enums for template
+  ClrTimelineLayout = ClrTimelineLayout;
+  ClrTimelineStepState = ClrTimelineStepState;
   
   constructor() {
     ClarityIcons.addIcons(
