@@ -1,11 +1,13 @@
 ﻿import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ClarityModule } from '@clr/angular';
+import { CdsCardModule } from '@cds/angular/card';
+import { CdsDividerModule } from '@cds/angular/divider';
 
 @Component({
   selector: 'app-profile',
   standalone: true,
-  imports: [CommonModule, ClarityModule],
+  imports: [CommonModule, ClarityModule, CdsCardModule, CdsDividerModule],
   templateUrl: './profile.component.html',
   styleUrl: './profile.component.css'
 })
