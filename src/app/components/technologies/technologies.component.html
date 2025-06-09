@@ -19,10 +19,8 @@
                 </div>
               </div>
             </clr-tab-content>
-          </clr-tab>
-
-          <clr-tab>
-            <button clrTabLink>Technical Expertise</button>            <clr-tab-content>
+          </clr-tab>          <clr-tab>
+            <button clrTabLink [clrTabLinkInOverflow]="isMobile">Technical Expertise</button>            <clr-tab-content>
               <div cds-layout="vertical gap:lg p-t:md">
                 <div cds-layout="vertical gap:md">
                   <div cds-text="subsection"><cds-icon shape="display"></cds-icon> Frontend</div>

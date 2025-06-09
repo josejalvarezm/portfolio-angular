@@ -1,4 +1,4 @@
-﻿import {Component, CUSTOM_ELEMENTS_SCHEMA} from '@angular/core';
+﻿import {Component, CUSTOM_ELEMENTS_SCHEMA, HostListener, OnInit} from '@angular/core';
 import {CommonModule} from '@angular/common';
 import {ClarityModule, ClrIconModule} from '@clr/angular';
 import { CdsCardModule } from '@cds/angular/card';
@@ -26,7 +26,9 @@ import {
   templateUrl: './technologies.component.html',
   styleUrl: './technologies.component.css'
 })
-export class TechnologiesComponent {
+export class TechnologiesComponent implements OnInit {
+  isMobile = false;
+  
   constructor() {
     ClarityIcons.addIcons(
       rackServerIcon,
@@ -42,6 +44,18 @@ export class TechnologiesComponent {
       flaskIcon,
       timelineIcon
     );
+  }
+
+  ngOnInit(): void {
+    this.checkScreenSize();
+  }
+
+  @HostListener('window:resize', ['$event'])
+  onResize(event: any): void {
+    this.checkScreenSize();
+  }
+  private checkScreenSize(): void {
+    this.isMobile = window.innerWidth <= 575; // Bootstrap's small breakpoint, covers mobile devices including 375px
   }
   coreStack = [
     { name: 'C#', experience: '20+ years' },
