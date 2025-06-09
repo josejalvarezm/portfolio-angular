@@ -123,11 +123,80 @@ h4:first-child, h5:first-child {
 }
 
 clr-tabs {
-  margin-top: 1rem;
+  margin-top: 0;
+  padding-top: 0.5rem;
 }
 
 clr-tab-content {
   padding-top: 1rem;
+}
+
+/* Ensure tabs don't overlap with card frame */
+.card-block clr-tabs {
+  margin: 0.75rem 0 0 0;
+  padding: 0.5rem 0 0 0;
+}
+
+.card-block clr-tabs .nav-tabs {
+  border-bottom: 1px solid var(--clr-color-neutral-400);
+  margin-bottom: 0;
+}
+
+/* Additional spacing for tab navigation */
+.card-block clr-tabs .nav {
+  margin-top: 0.25rem;
+  margin-bottom: 0.5rem;
+}
+
+/* Ensure proper spacing for overflow buttons */
+.card-block clr-tabs .btn-group-overflow {
+  margin-top: 0.25rem;
+}
+
+/* Debug styles to ensure proper card-block padding */
+.card .card-block {
+  padding: 1.2rem !important;
+}
+
+/* Specific styling for tabs container within card */
+.card .card-block > clr-tabs {
+  margin: 0 !important;
+  padding: 0 !important;
+  position: relative;
+  top: 0;
+}
+
+/* Ensure tab navigation has proper spacing from card edges */
+.card .card-block > clr-tabs > .nav,
+.card .card-block > clr-tabs > .nav-tabs {
+  margin: 0.5rem 0 1rem 0;
+  border-bottom: 1px solid var(--clr-color-neutral-300);
+}
+
+/* Fix for overflow handler positioning */
+.card .card-block > clr-tabs[clrtabsoverflowhandler] {
+  overflow: visible;
+  position: relative;
+}
+
+/* Ensure tab content has proper spacing */
+.card .card-block > clr-tabs > clr-tab-content {
+  margin-top: 0.5rem;
+  padding-top: 0.75rem;
+}
+
+/* Tabs container wrapper for proper spacing */
+.tabs-container {
+  margin: 0.75rem 0 0 0;
+  padding: 0;
+  position: relative;
+  overflow: visible;
+}
+
+/* Ensure tabs inside container don't have additional margin */
+.tabs-container clr-tabs {
+  margin: 0 !important;
+  padding: 0 !important;
 }
 
 /* Responsive adjustments */
