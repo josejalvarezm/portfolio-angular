@@ -24,11 +24,8 @@
   </header>
   <div class="content-container">
     <!-- Overlay for mobile navigation -->
-
-    <div class="content-area" cds-layout="m-t:md" [class.loaded]="isContentLoaded">
-      <router-outlet></router-outlet>
-    </div>
     <div class="nav-overlay" [class.active]="!isNavCollapsed && isMobile" (click)="closeNavOnMobile()" (keydown.enter)="closeNavOnMobile()" tabindex="0" role="button" aria-label="Close navigation menu">
+
     <clr-vertical-nav [clrVerticalNavCollapsed]="isNavCollapsed" (clrVerticalNavCollapsedChange)="onNavCollapsedChange($event)" [class.mobile-nav]="isMobile">
       <a clrVerticalNavLink routerLink="/home" routerLinkActive="active" (click)="closeNavOnMobile()" (keydown.enter)="closeNavOnMobile()">
         <cds-icon clrVerticalNavIcon shape="home"></cds-icon>
@@ -55,6 +52,9 @@
         Contact
       </a>
     </clr-vertical-nav>
+    </div>
+    <div class="content-area" cds-layout="m-t:md" [class.loaded]="isContentLoaded">
+      <router-outlet></router-outlet>
     </div>
   </div>
 </div>

@@ -218,7 +218,7 @@
     left: 0 !important;
     width: 100% !important;
     height: calc(100vh - 60px) !important;
-    background-color: rgba(0, 0, 0, 0.3) !important;
+   /* background-color: rgba(0, 0, 0, 0.3) !important;*/
     z-index: 999 !important;
     opacity: 0 !important;
     visibility: hidden !important;
