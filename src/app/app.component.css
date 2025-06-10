@@ -41,6 +41,22 @@
   min-height: 100vh;
 }
 
+.app-theme-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: transparent;
+  border: none;
+  padding: 0.5rem;
+  cursor: pointer;
+  color: var(--clr-header-font-color, var(--clr-color-neutral-0));
+  transition: color 0.2s ease;
+}
+
+.theme-toggle-icon{
+  margin-right: 0.3rem; /* Add margin to prevent overlap */
+}
+
 /* Theme-aware loading background */
 :host-context(body[cds-theme="dark"]) .loading-overlay {
   background-color: var(--clr-color-neutral-1000);

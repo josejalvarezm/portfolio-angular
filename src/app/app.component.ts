@@ -1,5 +1,5 @@
 import { Component, OnInit, AfterViewInit } from '@angular/core';
-import { ClarityModule } from '@clr/angular';
+import { ClarityModule, ClrIconModule } from '@clr/angular';
 import { RouterModule, Router, NavigationEnd } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { filter } from 'rxjs/operators';
@@ -45,7 +45,7 @@ ClarityIcons.addIcons(
 
 @Component({
   selector: 'app-root',
-  imports: [ClarityModule, RouterModule, CommonModule],
+  imports: [ClarityModule, RouterModule, CommonModule, ClrIconModule],
   templateUrl: './app.component.html',
   styleUrl: './app.component.css'
 })
@@ -64,6 +64,9 @@ export class AppComponent implements OnInit, AfterViewInit {  title = 'Jose Joaq
   }
 
   ngOnInit() {
+    // Set initial theme
+    document.body.setAttribute('cds-theme', this.isDarkTheme ? 'dark' : 'light');
+
     // Listen for navigation end events
     this.router.events.pipe(
       filter(event => event instanceof NavigationEnd)
