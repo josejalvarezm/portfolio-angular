@@ -88,7 +88,7 @@ export class AppComponent implements OnInit, AfterViewInit {  title = 'Jose Joaq
     document.body.setAttribute('cds-theme', this.isDarkTheme ? 'dark' : 'light');
   }  toggleVerticalNav() {
     this.isNavCollapsed = !this.isNavCollapsed;
-    
+
     // Prevent body scroll when navigation is open on mobile
     if (this.isMobile) {
       if (!this.isNavCollapsed) {
@@ -101,7 +101,7 @@ export class AppComponent implements OnInit, AfterViewInit {  title = 'Jose Joaq
 
   onNavCollapsedChange(collapsed: boolean) {
     this.isNavCollapsed = collapsed;
-    
+
     // Handle mobile-specific behavior when nav is collapsed/expanded
     if (this.isMobile) {
       if (!collapsed) {
@@ -112,7 +112,7 @@ export class AppComponent implements OnInit, AfterViewInit {  title = 'Jose Joaq
         document.body.classList.remove('nav-open');
       }
     }
-    
+
     console.log('Navigation collapsed state changed:', {
       collapsed,
       isMobile: this.isMobile,
@@ -125,20 +125,20 @@ export class AppComponent implements OnInit, AfterViewInit {  title = 'Jose Joaq
     // On mobile, start with navigation collapsed
     // On desktop, start with navigation expanded
     this.isNavCollapsed = isMobileScreen;
-    
+
     // Debug logging
     console.log('Screen size check:', {
       windowWidth: window.innerWidth,
       isMobile: this.isMobile,
       isNavCollapsed: this.isNavCollapsed
     });
-    
+
     // Remove body scroll lock when switching to desktop
     if (!isMobileScreen) {
       document.body.classList.remove('nav-open');
     }
   }
-  
+
   closeNavOnMobile() {
     if (this.isMobile) {
       this.isNavCollapsed = true;

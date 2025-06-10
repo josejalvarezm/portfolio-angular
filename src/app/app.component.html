@@ -1,49 +1,42 @@
 ﻿
-<!-- Loading overlay -->
-<div class="loading-overlay" [class.fade-out]="!isLoading" *ngIf="isLoading">
-  <div class="loading-content">
-    <clr-spinner class="loading-spinner" clrMedium>Loading CV...</clr-spinner>
-    <p>Loading Jose Joaquin Alvarez professional profile...</p>
+<div class="main-container">
+  <div class="alert alert-app-level alert-info">
+    <div class="alert-items">
+      <div class="alert-item static">
+        <div class="alert-icon-wrapper">
+          <cds-icon class="alert-icon" shape="info-circle"></cds-icon>
+        </div>
+        <div class="alert-text">App Level Alert</div>
+        <div class="alert-actions">
+          <button class="btn btn-sm alert-action">Action</button>
+        </div>
+      </div>
+    </div>
+    <button type="button" class="close" aria-label="Close">
+      <cds-icon shape="close"></cds-icon>
+    </button>
   </div>
-</div>
-
-<div class="main-container">  <header class="header header-6">    <div class="branding">
-      <!-- Hamburger button for mobile when nav is collapsed -->
-      <button class="nav-link nav-icon hamburger-trigger" 
-              aria-label="toggle navigation" 
-              (click)="toggleVerticalNav()"
-              *ngIf="isMobile && isNavCollapsed">
-        <cds-icon shape="bars"></cds-icon>
-      </button>
-      
-      <!-- User icon (visible on desktop or when mobile nav is open) -->
-      <cds-icon shape="user" 
-                class="branding-icon"
-                *ngIf="!isMobile || !isNavCollapsed"></cds-icon>
-      
-      <!-- Name always visible -->
-      <span class="title">Jose Joaquín Álvarez Muñoz</span>
-    </div><div class="header-actions">
-      <a href="javascript:void(0)" class="nav-link nav-icon" aria-label="settings" (click)="toggleTheme()">
-        <!--suppress HtmlUnknownAttribute -->
-        <cds-icon [attr.shape]="isDarkTheme ? 'sun' : 'moon'"></cds-icon>
-      </a>
-      <a href="javascript:void(0)" class="nav-link nav-icon" aria-label="print" (click)="printCV()">
-        <cds-icon shape="printer"></cds-icon>
+  <header class="header header-6">
+    <div class="branding">
+      <a href="javascript://">
+        <cds-icon shape="vm-bug"></cds-icon>
+        <span class="title">Jose Alvarez Professional Profile</span>
       </a>
     </div>
-  </header>  <div class="content-container">
-    <!-- Mobile navigation overlay -->
-    <div class="nav-overlay" 
-         [class.active]="isMobile && !isNavCollapsed" 
-         (click)="closeNavOnMobile()"></div>
-    
-    <div class="content-area" [class.loaded]="isContentLoaded">
+    <div class="header-nav">
+      <a href="javascript://" class="nav-link nav-icon" aria-label="cloud service">
+        <cds-icon shape="cloud"></cds-icon>
+      </a>
+      <a href="javascript://" class="active nav-link nav-icon" aria-label="storage service">
+        <cds-icon shape="folder"></cds-icon>
+      </a>
+    </div>
+  </header>
+  <div class="content-container">
+    <div class="content-area" cds-layout="m-t:md" [class.loaded]="isContentLoaded">
       <router-outlet></router-outlet>
-    </div>    <clr-vertical-nav [clrVerticalNavCollapsible]="true" 
-                      [clrVerticalNavCollapsed]="isNavCollapsed"
-                      (clrVerticalNavCollapsedChange)="onNavCollapsedChange($event)"
-                      *ngIf="!isMobile || !isNavCollapsed">
+    </div>
+    <clr-vertical-nav>
       <a clrVerticalNavLink routerLink="/home" routerLinkActive="active" (click)="closeNavOnMobile()">
         <cds-icon clrVerticalNavIcon shape="home"></cds-icon>
         Home
