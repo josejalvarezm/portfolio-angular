@@ -102,19 +102,22 @@
                 </div>
               </div>
             </clr-tab-content>
-          </clr-tab>          <clr-tab>
+          </clr-tab>
+            <clr-tab>
             <button clrTabLink [clrTabLinkInOverflow]="isMobile">Technology Evolution</button>
             <clr-tab-content>
-              <div cds-layout="vertical gap:md p-t:md">                <div cds-text="subsection" cds-layout="m-b:md"><cds-icon shape="timeline"></cds-icon> Technology Timeline</div>
-                <clr-timeline [clrLayout]="ClrTimelineLayout.VERTICAL">
-                  <clr-timeline-step [clrState]="ClrTimelineStepState.SUCCESS" *ngFor="let evolution of technologyEvolution">
-                    <clr-timeline-step-header>{{evolution.period}}</clr-timeline-step-header>
-                    <clr-timeline-step-description>{{evolution.technologies}}</clr-timeline-step-description>
-                  </clr-timeline-step>
-                </clr-timeline>
+              <div cds-layout="vertical gap:md p-t:md">
+                <div cds-text="subsection" cds-layout="m-b:md"><cds-icon shape="timeline"></cds-icon> Technology Timeline</div>
+                  <clr-timeline [clrLayout]="ClrTimelineLayout.VERTICAL">
+                    <clr-timeline-step [clrState]="ClrTimelineStepState.SUCCESS" *ngFor="let evolution of technologyEvolution">
+                      <clr-timeline-step-header>{{evolution.period}}</clr-timeline-step-header>
+                      <clr-timeline-step-description>{{evolution.technologies}}</clr-timeline-step-description>
+                    </clr-timeline-step>
+                  </clr-timeline>
               </div>
             </clr-tab-content>
-          </clr-tab>        </clr-tabs>
+            </clr-tab>
+          </clr-tabs>
         </div>
       </div>
     </div>

@@ -89,13 +89,25 @@ h4:first-child, h5:first-child {
 clr-timeline {
   margin-top: 1rem;
   width: 100%;
+  display: block;
+  box-sizing: border-box;
+  padding-right: 1rem;
+}
+
+/* Fix timeline connectors */
+:host ::ng-deep .clr-timeline-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 12px;
+  border-left: 3px solid var(--clr-color-neutral-300);
+  height: 100% !important;
 }
 
 /* Ensure timeline step descriptions wrap properly */
 clr-timeline-step-description {
   word-wrap: break-word;
   overflow-wrap: break-word;
-  word-break: break-word;
   hyphens: auto;
   white-space: normal;
   max-width: 100%;
@@ -106,10 +118,27 @@ clr-timeline-step-description {
   letter-spacing: var(--cds-alias-typography-body-letter-spacing) !important;
 }
 
+
 /* Ensure timeline headers have consistent styling */
 clr-timeline-step-header {
   font-weight: 600;
   color: var(--clr-color-action-600);
+}
+
+/* Properly style timeline for all screen sizes */
+:host ::ng-deep .clr-timeline {
+  margin-top: 1rem;
+  width: 100%;
+  box-sizing: border-box;
+  padding-right: 1rem;
+}
+
+:host ::ng-deep .clr-timeline-step-body {
+  max-width: 100%;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  white-space: normal;
+  box-sizing: border-box;
 }
 
 clr-tabs {
@@ -228,6 +257,18 @@ clr-tab-content {
   .clr-timeline-step-header {
     width: 80px !important;
     min-width: 80px !important;
+    margin-right: 10px !important;
+  }
+
+  /* Ensure timeline has enough horizontal space */
+  :host ::ng-deep clr-timeline {
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+
+  /* Ensure timeline step content has proper spacing */
+  :host ::ng-deep .clr-timeline-step {
+    margin-left: 6px !important;
   }
 
   /* Additional mobile adjustments for tabs */
@@ -265,5 +306,30 @@ clr-tab-content {
   .tech-grid {
     grid-template-columns: 1fr; /* Single column on mobile */
     width: 100%;
+  }
+}
+
+/* Extra small screen adjustments (phone-sized) */
+@media (max-width: 400px) {
+  clr-timeline-step-description {
+    font-size: 0.875rem;
+    line-height: 1.4;
+  }
+
+  /* Make headers more compact but maintain timeline connections */
+  :host ::ng-deep .clr-timeline-step-header {
+    min-width: 70px !important;
+    width: 70px !important;
+  }
+
+  /* Proper padding for timeline content */
+  :host ::ng-deep .clr-timeline-step-body {
+    padding-right: 8px;
+  }
+
+  /* Ensure description text wraps properly */
+  :host ::ng-deep clr-timeline-step-description {
+    display: block;
+    max-width: calc(100% - 16px);
   }
 }
