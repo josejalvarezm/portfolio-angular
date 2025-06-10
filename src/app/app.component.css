@@ -83,8 +83,8 @@
 .hamburger-trigger {
   background: none;
   border: none;
-  padding: 0.5rem;
-  margin-right: 0.25rem; /* Add extra margin to prevent overlap */
+  padding: 0.5rem 0 0.5rem 0.5rem; /* Set padding-right to 0 */
+  margin-right: 0; /* Removed margin-right as requested */
   cursor: pointer;
   color: var(--clr-header-font-color, var(--clr-color-neutral-0));
   transition: color 0.2s ease;
@@ -109,6 +109,7 @@
   flex-wrap: nowrap; /* Prevent wrapping */
   flex: 1 1 auto; /* Allow branding to grow and take available space */
   max-width: calc(100% - 120px); /* Reserve space for header actions */
+  padding-left: 0; /* Override default padding-left */
 }
 
 .branding a {
@@ -144,11 +145,12 @@
   .branding {
     gap: 1rem; /* Larger gap on mobile for better touch targets */
     max-width: calc(100% - 100px); /* Reserve space for header actions on mobile */
+    padding-left: 0; /* Override default padding-left on mobile */
   }
 
   .hamburger-trigger {
-    margin-right: 0.5rem; /* Extra margin on mobile */
-    padding: 0.75rem; /* Larger touch target */
+    margin-right: 0; /* Removed margin-right as requested */
+    padding: 0.75rem 0 0.75rem 0.75rem; /* Larger touch target with padding-right set to 0 */
   }
 
   .title {
