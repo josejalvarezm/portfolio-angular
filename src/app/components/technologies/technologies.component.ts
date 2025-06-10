@@ -1,6 +1,6 @@
-﻿import {Component, CUSTOM_ELEMENTS_SCHEMA, HostListener, OnInit} from '@angular/core';
-import {CommonModule} from '@angular/common';
-import {ClarityModule, ClrIconModule, ClrTimelineLayout, ClrTimelineStepState} from '@clr/angular';
+﻿import { Component, CUSTOM_ELEMENTS_SCHEMA, HostListener, OnInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { ClarityModule, ClrIconModule, ClrTimelineLayout, ClrTimelineStepState } from '@clr/angular';
 import { CdsCardModule } from '@cds/angular/card';
 import { CdsDividerModule } from '@cds/angular/divider';
 import {
@@ -18,6 +18,53 @@ import {
   flaskIcon,
   timelineIcon
 } from '@cds/core/icon';
+
+/**
+ * Interface for technology items with name and experience
+ */
+interface TechnologyItem {
+  name: string;
+  experience: string;
+}
+
+/**
+ * Interface for research items with name and category
+ */
+interface ResearchItem {
+  name: string;
+  category: string;
+}
+
+/**
+ * Interface for technology evolution timeline items
+ */
+interface TechnologyEvolution {
+  period: string;
+  technologies: string;
+}
+
+/**
+ * Interface for technical expertise categories
+ */
+interface TechnicalExpertise {
+  frontend: TechnologyItem[];
+  backend: TechnologyItem[];
+  database: TechnologyItem[];
+  cloudDevOps: TechnologyItem[];
+  legacy: TechnologyItem[];
+}
+/**
+ * Technologies Component
+ *
+ * Displays the developer's technical skills, expertise, and technology evolution over time.
+ * Features:
+ * - Core technology stack with experience levels
+ * - Detailed technical expertise by category (frontend, backend, database, etc.)
+ * - Technology evolution timeline
+ * - Current research and proof of concept projects
+ *
+ * Uses Clarity Design System components for UI presentation.
+ */
 @Component({
   selector: 'app-technologies',
   standalone: true,
@@ -27,12 +74,16 @@ import {
   styleUrl: './technologies.component.css'
 })
 export class TechnologiesComponent implements OnInit {
+  /** Flag to track if the current view is on a mobile device */
   isMobile = false;
-  
+
   // Timeline enums for template
   ClrTimelineLayout = ClrTimelineLayout;
   ClrTimelineStepState = ClrTimelineStepState;
-  
+
+  /**
+   * Constructor - registers Clarity icons used in the component
+   */
   constructor() {
     ClarityIcons.addIcons(
       rackServerIcon,
@@ -50,18 +101,31 @@ export class TechnologiesComponent implements OnInit {
     );
   }
 
+  /**
+   * Initialize component - check screen size on init
+   */
   ngOnInit(): void {
     this.checkScreenSize();
   }
 
+  /**
+   * Listen for window resize events to update mobile status
+   * @param event Window resize event
+   */
   @HostListener('window:resize', ['$event'])
-  onResize(event: any): void {
+  onResize(event: Event): void {
     this.checkScreenSize();
   }
+
+  /**
+   * Check if the current screen size is mobile
+   * Uses Bootstrap's small breakpoint (575px)
+   */
   private checkScreenSize(): void {
     this.isMobile = window.innerWidth <= 575; // Bootstrap's small breakpoint, covers mobile devices including 375px
   }
-  coreStack = [
+  /** Core technology stack with experience levels */
+  coreStack: TechnologyItem[] = [
     { name: 'C#', experience: '20+ years' },
     { name: 'ASP.NET Core', experience: '5+ years' },
     { name: 'Angular 17', experience: '2+ years' },
@@ -70,7 +134,8 @@ export class TechnologiesComponent implements OnInit {
     { name: 'Azure DevOps', experience: '5+ years' }
   ];
 
-  technicalExpertise = {
+  /** Detailed technical expertise by category */
+  technicalExpertise: TechnicalExpertise = {
     frontend: [
       { name: 'Angular 17', experience: '2+ years' },
       { name: 'TypeScript', experience: '6+ years' },
@@ -106,23 +171,35 @@ export class TechnologiesComponent implements OnInit {
     ]
   };
 
-  technologyEvolution = [
+  /** Technology evolution timeline */
+  technologyEvolution: TechnologyEvolution[] = [
     { period: '2022-Present', technologies: 'Angular 17+ migration, ASP.NET Core, modern CI/CD practices' },
     { period: '2015-2022', technologies: 'AngularJS→Angular migration, .NET Framework→Core transition, TFS→Git migration' },
     { period: '2008-2015', technologies: 'C#, ASP.NET MVC/WebForms, SQL Server performance optimization, WPF/Silverlight' },
     { period: '2000-2008', technologies: 'VB.NET, ASP.NET, foundational SQL Server and Oracle development' }
   ];
 
-  currentResearch = [
+  /** Current research and proof of concept projects */
+  currentResearch: ResearchItem[] = [
     { name: 'Microservices with Docker/Kubernetes', category: 'Architecture' },
     { name: 'RabbitMQ with Akka.NET', category: 'Message Processing' },
     { name: 'Angular 19/React', category: 'Frontend' },
     { name: 'NgRx state management', category: 'State Management' }
   ];
+  /**
+   * Get unique research categories from the currentResearch array
+   * @returns Array of unique category names
+   */
   getResearchCategories(): string[] {
     return [...new Set(this.currentResearch.map(tech => tech.category))];
   }
-  getResearchByCategory(category: string) {
+
+  /**
+   * Filter research items by category
+   * @param category The category to filter by
+   * @returns Array of research items in the specified category
+   */
+  getResearchByCategory(category: string): ResearchItem[] {
     return this.currentResearch.filter(tech => tech.category === category);
   }
 }
