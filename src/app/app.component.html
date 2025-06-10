@@ -17,10 +17,7 @@
 <!--    </button>-->
 <!--  </div>-->
   <header>
-    <button *ngIf="isMobile" class="hamburger-trigger" aria-label="Toggle menu"
-            (click)="toggleVerticalNav()"
-            (keydown.enter)="toggleVerticalNav()"
-            (keydown.space)="toggleVerticalNav()">
+    <button class="hamburger-trigger" aria-label="Toggle navigation menu" (click)="toggleVerticalNav()" (keydown.enter)="toggleVerticalNav()" (keydown.space)="toggleVerticalNav()">
       <cds-icon shape="bars"></cds-icon>
     </button>
     <div class="branding">
@@ -30,10 +27,7 @@
       </a>
     </div>
     <div class="header-actions" cds-layout="align:vertical-center">
-      <button class="nav-link app-theme-button" aria-label="Toggle theme"
-              (click)="toggleTheme()"
-              (keydown.enter)="toggleTheme()"
-              (keydown.space)="toggleTheme()">
+      <button class="nav-link app-theme-button" aria-label="Toggle theme" (click)="toggleTheme()" (keydown.enter)="toggleTheme()" (keydown.space)="toggleTheme()">
         <cds-icon [attr.shape]="isDarkTheme ? 'sun' : 'moon'"
                   [attr.inverse]="!isDarkTheme"
                   [attr.solid]="isDarkTheme"
@@ -46,53 +40,32 @@
   </header>
   <div class="content-container">
     <!-- Overlay for mobile navigation -->
-    <div *ngIf="isMobile && !isNavCollapsed"
-         class="nav-overlay active"
-         tabindex="0"
-         (click)="closeNavOnMobile()"
-         (keydown.enter)="closeNavOnMobile()"
-         (keydown.space)="closeNavOnMobile()"></div>
-
+    <div class="nav-overlay" [class.active]="!isNavCollapsed && isMobile" (click)="closeNavOnMobile()" (keydown.enter)="closeNavOnMobile()" tabindex="0" role="button" aria-label="Close navigation menu"></div>
     <div class="content-area" cds-layout="m-t:md" [class.loaded]="isContentLoaded">
       <router-outlet></router-outlet>
     </div>
-
-    <clr-vertical-nav [clrVerticalNavCollapsible]="true"
-                      [clrVerticalNavCollapsed]="isNavCollapsed"
-                      (clrVerticalNavCollapsedChange)="onNavCollapsedChange($event)">
-      <a clrVerticalNavLink routerLink="/home" routerLinkActive="active"
-         (click)="closeNavOnMobile()"
-         (keydown.enter)="closeNavOnMobile()">
+    <clr-vertical-nav [clrVerticalNavCollapsed]="isNavCollapsed" (clrVerticalNavCollapsedChange)="onNavCollapsedChange($event)">
+      <a clrVerticalNavLink routerLink="/home" routerLinkActive="active" (click)="closeNavOnMobile()" (keydown.enter)="closeNavOnMobile()">
         <cds-icon clrVerticalNavIcon shape="home"></cds-icon>
         Home
       </a>
-      <a clrVerticalNavLink routerLink="/profile" routerLinkActive="active"
-         (click)="closeNavOnMobile()"
-         (keydown.enter)="closeNavOnMobile()">
+      <a clrVerticalNavLink routerLink="/profile" routerLinkActive="active" (click)="closeNavOnMobile()" (keydown.enter)="closeNavOnMobile()">
         <cds-icon clrVerticalNavIcon shape="user"></cds-icon>
         Profile
       </a>
-      <a clrVerticalNavLink routerLink="/technologies" routerLinkActive="active"
-         (click)="closeNavOnMobile()"
-         (keydown.enter)="closeNavOnMobile()">
+      <a clrVerticalNavLink routerLink="/technologies" routerLinkActive="active" (click)="closeNavOnMobile()" (keydown.enter)="closeNavOnMobile()">
         <cds-icon clrVerticalNavIcon shape="code"></cds-icon>
         Skills
       </a>
-      <a clrVerticalNavLink routerLink="/experience" routerLinkActive="active"
-         (click)="closeNavOnMobile()"
-         (keydown.enter)="closeNavOnMobile()">
+      <a clrVerticalNavLink routerLink="/experience" routerLinkActive="active" (click)="closeNavOnMobile()" (keydown.enter)="closeNavOnMobile()">
         <cds-icon clrVerticalNavIcon shape="briefcase"></cds-icon>
         Experience
       </a>
-      <a clrVerticalNavLink routerLink="/education" routerLinkActive="active"
-         (click)="closeNavOnMobile()"
-         (keydown.enter)="closeNavOnMobile()">
+      <a clrVerticalNavLink routerLink="/education" routerLinkActive="active" (click)="closeNavOnMobile()" (keydown.enter)="closeNavOnMobile()">
         <cds-icon clrVerticalNavIcon shape="book"></cds-icon>
         Education
       </a>
-      <a clrVerticalNavLink routerLink="/contact" routerLinkActive="active"
-         (click)="closeNavOnMobile()"
-         (keydown.enter)="closeNavOnMobile()">
+      <a clrVerticalNavLink routerLink="/contact" routerLinkActive="active" (click)="closeNavOnMobile()" (keydown.enter)="closeNavOnMobile()">
         <cds-icon clrVerticalNavIcon shape="envelope"></cds-icon>
         Contact
       </a>

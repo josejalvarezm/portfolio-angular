@@ -90,6 +90,7 @@
   transition: color 0.2s ease;
   z-index: 1001;
   flex-shrink: 0; /* Prevent shrinking */
+  display: none; /* Hide by default on desktop */
 }
 
 .hamburger-trigger:hover {
@@ -254,8 +255,9 @@
     border-bottom: 1px solid var(--clr-color-neutral-200);
   }
 
-  /* Ensure hamburger button is always visible and clickable */
+  /* Ensure hamburger button is always visible and clickable on mobile */
   .hamburger-trigger {
+    display: block; /* Show on mobile */
     z-index: 1001;
     position: relative;
   }
