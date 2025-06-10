@@ -120,6 +120,16 @@
   overflow: hidden; /* Hide overflow */
 }
 
+/* Style for clickable developer icon */
+.branding img.clickable {
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.branding img.clickable:hover {
+  transform: scale(1.1);
+}
+
 .branding a cds-icon {
   flex: 0 0 auto; /* Don't grow, don't shrink */
 }

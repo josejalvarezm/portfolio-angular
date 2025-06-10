@@ -5,7 +5,18 @@
     </button>
     <div class="branding">
       <a href="javascript://">
-        <img *ngIf="!isMobile || (isMobile && !isNavCollapsed)" src="assets/developer-miro-minimal.svg" width="24" height="24" alt="Developer Icon" />
+        <img *ngIf="!isMobile || (isMobile && !isNavCollapsed)"
+             src="assets/developer-miro-minimal.svg"
+             width="24"
+             height="24"
+             alt="Developer Icon"
+             [class.clickable]="isMobile && !isNavCollapsed"
+             (click)="isMobile && !isNavCollapsed ? toggleVerticalNav() : null"
+             (keydown.enter)="isMobile && !isNavCollapsed ? toggleVerticalNav() : null"
+             (keydown.space)="isMobile && !isNavCollapsed ? toggleVerticalNav() : null"
+             [attr.tabindex]="isMobile && !isNavCollapsed ? '0' : null"
+             [attr.role]="isMobile && !isNavCollapsed ? 'button' : null"
+             [attr.aria-label]="isMobile && !isNavCollapsed ? 'Toggle navigation menu' : null" />
         <span class="title">Jose Alvarez Professional Profile</span>
       </a>
     </div>
