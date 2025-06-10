@@ -1,5 +1,20 @@
 ﻿/* Tech decoration colors using Clarity Design Tokens */
 :host {
+  /* Ensure the Welcome heading uses Metropolis font */
+  [cds-text="display"] {
+    font-family: var(--font-family-primary) !important;
+  }
+
+  /* Ensure the section paragraph uses Metropolis font */
+  [cds-text="section"] {
+    font-family: var(--font-family-primary) !important;
+  }
+
+  /* Ensure the buttons use Metropolis font */
+  .btn {
+    font-family: var(--font-family-primary) !important;
+  }
+
   /* Blue theme - used for code brackets and connection points */
   --tech-blue-primary: var(--cds-global-color-blue-300);
   --tech-blue-secondary: var(--cds-global-color-blue-400);
