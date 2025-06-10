@@ -17,6 +17,9 @@
 <!--    </button>-->
 <!--  </div>-->
   <header>
+    <button *ngIf="isMobile" class="hamburger-trigger" aria-label="Toggle menu" (click)="toggleVerticalNav()">
+      <cds-icon shape="bars"></cds-icon>
+    </button>
     <div class="branding">
       <a href="javascript://">
         <cds-icon shape="vm-bug"></cds-icon>
@@ -36,10 +39,16 @@
     </div>
   </header>
   <div class="content-container">
+    <!-- Overlay for mobile navigation -->
+    <div *ngIf="isMobile && !isNavCollapsed" class="nav-overlay active" (click)="closeNavOnMobile()"></div>
+
     <div class="content-area" cds-layout="m-t:md" [class.loaded]="isContentLoaded">
       <router-outlet></router-outlet>
     </div>
-    <clr-vertical-nav>
+
+    <clr-vertical-nav [clrVerticalNavCollapsible]="true"
+                      [clrVerticalNavCollapsed]="isNavCollapsed"
+                      (clrVerticalNavCollapsedChange)="onNavCollapsedChange($event)">
       <a clrVerticalNavLink routerLink="/home" routerLinkActive="active" (click)="closeNavOnMobile()">
         <cds-icon clrVerticalNavIcon shape="home"></cds-icon>
         Home
