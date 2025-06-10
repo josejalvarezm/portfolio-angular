@@ -172,93 +172,87 @@
 
 /* Responsive vertical navigation */
 @media (max-width: 768px) {
-  /* Nuclear approach: Force hide ALL vertical nav on mobile by default */
-  :host ::ng-deep clr-vertical-nav,
-  :host clr-vertical-nav,
-  .main-container clr-vertical-nav,
-  .content-container clr-vertical-nav {
+  /* Mobile navigation styling */
+  :host ::ng-deep clr-vertical-nav.mobile-nav,
+  :host clr-vertical-nav.mobile-nav,
+  .main-container clr-vertical-nav.mobile-nav,
+  .content-container clr-vertical-nav.mobile-nav {
     position: fixed !important;
     top: 60px !important;
-    left: -280px !important; /* Hidden off-screen by default */
+    left: 0 !important; /* Ensure it's positioned from the left edge */
     width: 280px !important;
     height: calc(100vh - 60px) !important;
     z-index: 1000 !important;
-    transition: left 0.3s ease-in-out !important;
+    transition: transform 0.3s ease-in-out !important;
     background-color: var(--clr-vertical-nav-bg-color, var(--clr-color-neutral-0)) !important;
     box-shadow: 2px 0 8px rgba(0, 0, 0, 0.15) !important;
+    display: block !important; /* Ensure it's always displayed */
+    visibility: visible !important; /* Ensure it's always visible */
+    opacity: 1 !important; /* Ensure it's always opaque */
+  }
+
+  /* Collapsed state - slide off-screen */
+  .main-container clr-vertical-nav.mobile-nav.clr-vertical-nav-collapsed,
+  .content-container clr-vertical-nav.mobile-nav.clr-vertical-nav-collapsed {
+    transform: translateX(-100%) !important;
+  }
+
+  /* Expanded state - slide on-screen */
+  .main-container clr-vertical-nav.mobile-nav:not(.clr-vertical-nav-collapsed),
+  .content-container clr-vertical-nav.mobile-nav:not(.clr-vertical-nav-collapsed) {
     transform: translateX(0) !important;
-    visibility: hidden !important;
-    opacity: 0 !important;
-    display: none !important; /* Ultimate hide */
-  }
-
-  /* Show vertical nav ONLY when explicitly NOT collapsed */
-  :host ::ng-deep clr-vertical-nav:not(.clr-vertical-nav-collapsed),
-  :host clr-vertical-nav:not(.clr-vertical-nav-collapsed),
-  .main-container clr-vertical-nav:not(.clr-vertical-nav-collapsed),
-  .content-container clr-vertical-nav:not(.clr-vertical-nav-collapsed) {
-    display: block !important; /* Re-enable display */
-    visibility: visible !important;
-    opacity: 1 !important;
-    left: 0 !important;
-  }
-    /* Force collapsed state to stay hidden - highest specificity */
-  .main-container clr-vertical-nav.clr-vertical-nav-collapsed,
-  .content-container clr-vertical-nav.clr-vertical-nav-collapsed {
-    left: -280px !important;
-    visibility: hidden !important;
-    opacity: 0 !important;
-    display: none !important; /* Nuclear option to ensure it's hidden */
-  }
-
-  /* When navigation should be visible (not collapsed) */
-  .main-container clr-vertical-nav:not(.clr-vertical-nav-collapsed),
-  .content-container clr-vertical-nav:not(.clr-vertical-nav-collapsed) {
-    display: block !important; /* Re-enable display */
-    visibility: visible !important;
-    opacity: 1 !important;
-    left: 0 !important;
   }
 
   /* Ensure content area takes full width on mobile */
   .content-area {
     margin-left: 0 !important;
     width: 100% !important;
-  }/* Overlay to close menu when clicking outside */
+  }
+
+  /* Overlay to close menu when clicking outside */
   .nav-overlay {
-    position: fixed;
-    top: 60px; /* Start below header */
-    left: 0;
-    width: 100%;
-    height: calc(100vh - 60px);
-    background-color: rgba(0, 0, 0, 0.3);
-    z-index: 999;
-    opacity: 0;
-    visibility: hidden;
-    transition: opacity 0.3s ease-in-out, visibility 0.3s ease-in-out;
+    position: fixed !important;
+    top: 60px !important; /* Start below header */
+    left: 0 !important;
+    width: 100% !important;
+    height: calc(100vh - 60px) !important;
+    background-color: rgba(0, 0, 0, 0.3) !important;
+    z-index: 999 !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    transition: opacity 0.3s ease-in-out, visibility 0.3s ease-in-out !important;
+    pointer-events: none !important;
   }
 
   .nav-overlay.active {
-    opacity: 1;
-    visibility: visible;
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
   }
 
   /* Prevent body scroll when navigation is open */
   body.nav-open {
-    overflow: hidden;
+    overflow: hidden !important;
+    position: fixed !important;
+    width: 100% !important;
+    height: 100% !important;
   }
 
   /* Additional styling for navigation links on mobile */
   .main-container clr-vertical-nav .nav-link,
   .content-container clr-vertical-nav .nav-link {
-    padding: 0.75rem 1rem;
-    border-bottom: 1px solid var(--clr-color-neutral-200);
+    padding: 0.75rem 1rem !important;
+    border-bottom: 1px solid var(--clr-color-neutral-200) !important;
+    display: flex !important;
+    align-items: center !important;
   }
 
   /* Ensure hamburger button is always visible and clickable on mobile */
   .hamburger-trigger {
-    display: block; /* Show on mobile */
-    z-index: 1001;
-    position: relative;
+    display: block !important; /* Show on mobile */
+    z-index: 1001 !important;
+    position: relative !important;
+    visibility: visible !important;
+    opacity: 1 !important;
   }
 }

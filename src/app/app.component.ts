@@ -100,6 +100,13 @@ export class AppComponent implements OnInit, AfterViewInit {  title = 'Jose Joaq
         document.body.classList.remove('nav-open');
       }
     }
+
+    // Debug logging
+    console.log('Navigation toggled:', {
+      isNavCollapsed: this.isNavCollapsed,
+      isMobile: this.isMobile,
+      bodyClasses: document.body.className
+    });
   }
 
   onNavCollapsedChange(collapsed: boolean) {
@@ -116,10 +123,13 @@ export class AppComponent implements OnInit, AfterViewInit {  title = 'Jose Joaq
       }
     }
 
+    // Enhanced debug logging
     console.log('Navigation collapsed state changed:', {
       collapsed,
       isMobile: this.isMobile,
-      isNavCollapsed: this.isNavCollapsed
+      isNavCollapsed: this.isNavCollapsed,
+      bodyClasses: document.body.className,
+      navElement: document.querySelector('clr-vertical-nav')?.className || 'Not found'
     });
   }
   checkScreenSize() {
@@ -129,11 +139,13 @@ export class AppComponent implements OnInit, AfterViewInit {  title = 'Jose Joaq
     // On desktop, start with navigation expanded
     this.isNavCollapsed = isMobileScreen;
 
-    // Debug logging
+    // Enhanced debug logging
     console.log('Screen size check:', {
       windowWidth: window.innerWidth,
       isMobile: this.isMobile,
-      isNavCollapsed: this.isNavCollapsed
+      isNavCollapsed: this.isNavCollapsed,
+      bodyClasses: document.body.className,
+      navElement: document.querySelector('clr-vertical-nav')?.className || 'Not found'
     });
 
     // Remove body scroll lock when switching to desktop
@@ -146,6 +158,14 @@ export class AppComponent implements OnInit, AfterViewInit {  title = 'Jose Joaq
     if (this.isMobile) {
       this.isNavCollapsed = true;
       document.body.classList.remove('nav-open');
+
+      // Debug logging
+      console.log('Closing nav on mobile:', {
+        isNavCollapsed: this.isNavCollapsed,
+        isMobile: this.isMobile,
+        bodyClasses: document.body.className,
+        navElement: document.querySelector('clr-vertical-nav')?.className || 'Not found'
+      });
     }
   }
 

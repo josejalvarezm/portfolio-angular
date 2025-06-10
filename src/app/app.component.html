@@ -44,7 +44,7 @@
     <div class="content-area" cds-layout="m-t:md" [class.loaded]="isContentLoaded">
       <router-outlet></router-outlet>
     </div>
-    <clr-vertical-nav [clrVerticalNavCollapsed]="isNavCollapsed" (clrVerticalNavCollapsedChange)="onNavCollapsedChange($event)">
+    <clr-vertical-nav [clrVerticalNavCollapsed]="isNavCollapsed" (clrVerticalNavCollapsedChange)="onNavCollapsedChange($event)" [class.mobile-nav]="isMobile">
       <a clrVerticalNavLink routerLink="/home" routerLinkActive="active" (click)="closeNavOnMobile()" (keydown.enter)="closeNavOnMobile()">
         <cds-icon clrVerticalNavIcon shape="home"></cds-icon>
         Home
