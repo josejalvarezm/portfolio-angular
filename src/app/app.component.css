@@ -41,6 +41,14 @@
   min-height: 100vh;
 }
 
+.header {
+  position: relative; /* Ensure absolutely positioned children are relative to this */
+}
+
+.header-actions {
+  white-space: nowrap; /* Keep button text on one line */
+}
+
 .app-theme-button {
   display: flex;
   align-items: center;
@@ -95,6 +103,19 @@
   align-items: center;
   gap: 0.75rem; /* Increased gap for better spacing */
   flex-wrap: nowrap; /* Prevent wrapping */
+  flex: 1 1 auto; /* Allow branding to grow and take available space */
+}
+
+.branding a {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%; /* Use full width of branding container */
+  overflow: hidden; /* Hide overflow */
+}
+
+.branding a cds-icon {
+  flex: 0 0 auto; /* Don't grow, don't shrink */
 }
 
 .branding-icon {
@@ -109,6 +130,7 @@
   white-space: nowrap; /* Prevent text wrapping */
   overflow: hidden;
   text-overflow: ellipsis; /* Add ellipsis if text is too long */
+  max-width: 100%; /* Ensure title can use all available space */
 }
 
 /* Mobile-specific spacing adjustments */
@@ -124,6 +146,18 @@
 
   .title {
     font-size: 0.9rem; /* Slightly smaller on mobile if needed */
+  }
+
+  .header-actions {
+    position: absolute;
+    right: 1rem;
+    display: flex;
+    align-items: center;
+  }
+
+  .app-theme-button {
+    padding: 0.5rem;
+    font-size: 0.9rem;
   }
 }
 
