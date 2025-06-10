@@ -1,28 +1,12 @@
 ﻿
 <div class="main-container">
-<!--  <div class="alert alert-app-level alert-info">-->
-<!--    <div class="alert-items">-->
-<!--      <div class="alert-item static">-->
-<!--        <div class="alert-icon-wrapper">-->
-<!--          <cds-icon class="alert-icon" shape="info-circle"></cds-icon>-->
-<!--        </div>-->
-<!--        <div class="alert-text">App Level Alert</div>-->
-<!--        <div class="alert-actions">-->
-<!--          <button class="btn btn-sm alert-action">Action</button>-->
-<!--        </div>-->
-<!--      </div>-->
-<!--    </div>-->
-<!--    <button type="button" class="close" aria-label="Close">-->
-<!--      <cds-icon shape="close"></cds-icon>-->
-<!--    </button>-->
-<!--  </div>-->
   <header>
     <button class="hamburger-trigger" aria-label="Toggle navigation menu" (click)="toggleVerticalNav()" (keydown.enter)="toggleVerticalNav()" (keydown.space)="toggleVerticalNav()">
       <cds-icon shape="bars"></cds-icon>
     </button>
     <div class="branding">
       <a href="javascript://">
-        <cds-icon shape="vm-bug"></cds-icon>
+        <cds-icon shape="vm-bug" *ngIf="!isMobile"></cds-icon>
         <span class="title">Jose Alvarez Professional Profile</span>
       </a>
     </div>
