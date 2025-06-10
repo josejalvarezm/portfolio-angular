@@ -110,10 +110,9 @@ export class TechnologiesComponent implements OnInit {
 
   /**
    * Listen for window resize events to update mobile status
-   * @param event Window resize event
    */
   @HostListener('window:resize', ['$event'])
-  onResize(event: Event): void {
+  onResize(): void {
     this.checkScreenSize();
   }
 
