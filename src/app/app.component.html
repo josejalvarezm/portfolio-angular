@@ -1,11 +1,11 @@
 ﻿<div class="main-container">
   <header>
-    <button class="hamburger-trigger" aria-label="Toggle navigation menu" (click)="toggleVerticalNav()" (keydown.enter)="toggleVerticalNav()" (keydown.space)="toggleVerticalNav()">
+    <button class="hamburger-trigger" aria-label="Toggle navigation menu" (click)="toggleVerticalNav()" (keydown.enter)="toggleVerticalNav()" (keydown.space)="toggleVerticalNav()" *ngIf="isMobile && isNavCollapsed">
       <cds-icon shape="bars"></cds-icon>
     </button>
     <div class="branding">
       <a href="javascript://">
-        <img *ngIf="!isMobile" src="assets/developer-miro-minimal.svg" width="24" height="24" alt="Developer Icon" />
+        <img *ngIf="!isMobile || (isMobile && !isNavCollapsed)" src="assets/developer-miro-minimal.svg" width="24" height="24" alt="Developer Icon" />
         <span class="title">Jose Alvarez Professional Profile</span>
       </a>
     </div>
