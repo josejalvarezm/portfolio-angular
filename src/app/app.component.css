@@ -47,6 +47,8 @@
 
 .header-actions {
   white-space: nowrap; /* Keep button text on one line */
+  flex: 0 0 auto; /* Don't grow, don't shrink, use only needed space */
+  min-width: 80px; /* Minimum width to ensure visibility */
 }
 
 .app-theme-button {
@@ -58,7 +60,8 @@
   padding: 0.5rem;
   cursor: pointer;
   color: var(--clr-header-font-color, var(--clr-color-neutral-0));
-  transition: color 0.2s ease;
+  transition: color 0.2s ease, font-size 0.2s ease;
+  font-size: 0.75rem; /* Even smaller font size */
 }
 
 .theme-toggle-icon{
@@ -104,6 +107,7 @@
   gap: 0.75rem; /* Increased gap for better spacing */
   flex-wrap: nowrap; /* Prevent wrapping */
   flex: 1 1 auto; /* Allow branding to grow and take available space */
+  max-width: calc(100% - 120px); /* Reserve space for header actions */
 }
 
 .branding a {
@@ -131,12 +135,14 @@
   overflow: hidden;
   text-overflow: ellipsis; /* Add ellipsis if text is too long */
   max-width: 100%; /* Ensure title can use all available space */
+  display: inline-block; /* Needed for text-overflow to work properly */
 }
 
 /* Mobile-specific spacing adjustments */
 @media (max-width: 768px) {
   .branding {
     gap: 1rem; /* Larger gap on mobile for better touch targets */
+    max-width: calc(100% - 100px); /* Reserve space for header actions on mobile */
   }
 
   .hamburger-trigger {
@@ -146,18 +152,20 @@
 
   .title {
     font-size: 0.9rem; /* Slightly smaller on mobile if needed */
+    max-width: calc(100% - 30px); /* Reserve space for icon */
   }
 
   .header-actions {
-    position: absolute;
-    right: 1rem;
+    position: relative; /* Changed from absolute to allow natural flow */
+    right: 0;
     display: flex;
     align-items: center;
+    flex: 0 0 auto; /* Don't grow or shrink */
   }
 
   .app-theme-button {
     padding: 0.5rem;
-    font-size: 0.9rem;
+    /* Removed font-size override to maintain consistent size */
   }
 }
 
