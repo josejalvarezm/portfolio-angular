@@ -2,6 +2,23 @@
 import { CommonModule } from '@angular/common';
 import { ClarityModule } from '@clr/angular';
 import { ClrTimelineLayout, ClrTimelineStepState } from '@clr/angular';
+import {
+  ClarityIcons,
+  briefcaseIcon,
+  mapMarkerIcon,
+  userIcon,
+  bullseyeIcon,
+  thinClientIcon
+} from '@cds/core/icon';
+
+// Register the icons
+ClarityIcons.addIcons(
+  briefcaseIcon,
+  mapMarkerIcon,
+  userIcon,
+  bullseyeIcon,
+  thinClientIcon
+);
 
 @Component({
   selector: 'app-experience',

@@ -1,28 +1,26 @@
-﻿<div class="experience-section">
-  <h2 class="section-title">
+﻿<div class="experience-section">  
+  <h3 class="section-title">
     <cds-icon shape="briefcase" size="24"></cds-icon>
     Professional Experience
-  </h2>
+  </h3>
     <clr-timeline [clrLayout]="ClrTimelineLayout.VERTICAL">
     <clr-timeline-step [clrState]="ClrTimelineStepState.SUCCESS" *ngFor="let exp of experiences">
       <clr-timeline-step-header>{{exp.period}}</clr-timeline-step-header>
       <clr-timeline-step-title>{{exp.company}} - {{exp.role}}</clr-timeline-step-title>
-      <clr-timeline-step-description>
-        <div class="location-info">
-          <cds-icon shape="map-marker" size="14"></cds-icon>
+      <clr-timeline-step-description>        <div class="location-info">
+          <cds-icon shape="map-marker" size="18"></cds-icon>
           {{exp.location}}
         </div>
         <div class="reporting-info" *ngIf="exp.reporting">
-          <cds-icon shape="organization" size="14"></cds-icon>
+          <cds-icon shape="user" size="18"></cds-icon>
           {{exp.reporting}}
         </div>
         
         <p class="job-description">{{exp.description}}</p>
 
         <div class="achievements-section" *ngIf="exp.categories && exp.categories.length > 0">
-          <div class="category-section" *ngFor="let category of exp.categories">
-            <h6 class="category-title">
-              <cds-icon shape="bullseye" size="14"></cds-icon>
+          <div class="category-section" *ngFor="let category of exp.categories">            <h6 class="category-title">
+              <cds-icon shape="bullseye" size="18"></cds-icon>
               {{category.title}}
             </h6>
             <ul class="achievement-list">
@@ -34,9 +32,8 @@
           </div>
         </div>
 
-        <div class="technologies-section" *ngIf="exp.technologies">
-          <h6 class="tech-title">
-            <cds-icon shape="code" size="14"></cds-icon>
+        <div class="technologies-section" *ngIf="exp.technologies">          <h6 class="tech-title">
+            <cds-icon shape="thin-client" size="18"></cds-icon>
             Technologies:
           </h6>
           <div class="tech-list">
