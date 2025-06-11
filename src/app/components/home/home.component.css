@@ -70,24 +70,41 @@
 .banner-large {
   position: relative;
   overflow: hidden;
+  min-height: 320px;
+  flex: 0 0 40%;
+  max-width: 40%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .background-polygon {
   position: absolute;
   width: 100%;
-  height: 66.7%;
-  clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 50% 100%, 0% 50%);
-  bottom: 0;
+  height: 100%;
+  top: 0;
   left: 0;
   z-index: 0;
+  opacity: 1;
+  transition: filter 0.3s, opacity 0.3s;
+}
+
+.background-polygon img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+:host-context(body[cds-theme="dark"]) .background-polygon img {
+  filter: hue-rotate(180deg) brightness(1.1) saturate(1.2);
+}
+
+:host-context(body[cds-theme="light"]) .background-polygon img {
+  filter: none;
 }
 
 .tech-background {
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  background-color: transparent;
-  z-index: 0;
+  display: none;
 }
 
 /* Code bracket styles */
@@ -507,11 +524,11 @@ clr-accordion-content {
 
 /* Background polygon theme-aware styles */
 :host-context(body[cds-theme="dark"]) #background-polygon {
-    background: hsla(211, 63%, 14%, 1); /* Very dark blue color for dark mode */
+  background: transparent;
 }
 
 :host-context(body[cds-theme="light"]) #background-polygon {
-    background: rgba(255, 255, 255, 0.8); /* White for light mode */
+  background: transparent;
 }
 
 :host-context(body[cds-theme="dark"]) .hero {

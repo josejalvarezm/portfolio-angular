@@ -1,0 +1,58 @@
+<svg width="800" height="600" viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">  <!-- Abstract polygons with gradient -->  <defs>
+    <linearGradient id="techGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e88e5" stop-opacity="0.9" />
+      <stop offset="100%" stop-color="#0d47a1" stop-opacity="0.7" />
+    </linearGradient>
+    <linearGradient id="accentGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2979ff" stop-opacity="0.6" />
+      <stop offset="100%" stop-color="#0d47a1" stop-opacity="0.4" />
+    </linearGradient>
+  </defs>
+  <!-- Background base -->
+  <rect width="800" height="600" fill="#ffffff" fill-opacity="0.01" />
+  <!-- Main polygon structure -->
+  <polygon points="0,150 300,50 500,200 700,100 800,300 600,400 400,350 200,450 0,400" 
+          fill="url(#techGradient)" stroke="#64b5f6" stroke-width="1" />
+    <!-- Secondary polygon -->
+  <polygon points="100,200 250,150 450,250 650,150 750,350 550,450 350,400 150,500 50,450" 
+          fill="url(#accentGradient)" stroke="#2196f3" stroke-width="0.5" />
+    <!-- Tech pattern elements -->
+  <g stroke="#64b5f6" stroke-width="0.5">
+    <!-- Grid lines -->
+    <line x1="100" y1="0" x2="100" y2="600" />
+    <line x1="300" y1="0" x2="300" y2="600" />
+    <line x1="500" y1="0" x2="500" y2="600" />
+    <line x1="700" y1="0" x2="700" y2="600" />
+    
+    <line x1="0" y1="100" x2="800" y2="100" />
+    <line x1="0" y1="300" x2="800" y2="300" />
+    <line x1="0" y1="500" x2="800" y2="500" />
+  </g>
+    <!-- Connection dots -->
+  <g fill="#1e88e5">
+    <circle cx="100" cy="100" r="3" />
+    <circle cx="300" cy="100" r="3" />
+    <circle cx="500" cy="100" r="3" />
+    <circle cx="700" cy="100" r="3" />
+    
+    <circle cx="100" cy="300" r="3" />
+    <circle cx="300" cy="300" r="3" />
+    <circle cx="500" cy="300" r="3" />
+    <circle cx="700" cy="300" r="3" />
+    
+    <circle cx="100" cy="500" r="3" />
+    <circle cx="300" cy="500" r="3" />
+    <circle cx="500" cy="500" r="3" />
+    <circle cx="700" cy="500" r="3" />
+  </g>
+    <!-- Accent elements -->
+  <circle cx="200" cy="200" r="80" fill="none" stroke="#2979ff" stroke-width="0.5" stroke-opacity="0.4" />
+  <circle cx="600" cy="400" r="100" fill="none" stroke="#2979ff" stroke-width="0.5" stroke-opacity="0.4" />
+    <!-- Binary pattern -->
+  <g fill="#64b5f6" font-family="monospace" font-size="10" opacity="0.2">
+    <text x="50" y="150">01001</text>
+    <text x="150" y="250">10110</text>
+    <text x="450" y="150">11001</text>
+    <text x="650" y="350">01010</text>
+  </g>
+</svg>
