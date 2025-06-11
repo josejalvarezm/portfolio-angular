@@ -3,53 +3,49 @@
     <cds-icon shape="briefcase" size="24"></cds-icon>
     Professional Experience
   </h2>
-  
-  <ul class="clr-timeline clr-timeline-vertical">
-    <li class="clr-timeline-step" *ngFor="let exp of experiences">
-      <div class="clr-timeline-step-header">{{exp.period}}</div>
-      <cds-icon role="img" shape="check-circle" aria-label="Completed"></cds-icon>
-      <div class="clr-timeline-step-body">
-        <span class="clr-timeline-step-title">{{exp.company}} - {{exp.role}}</span>
-        <span class="clr-timeline-step-description">
-          <div class="location-info">
-            <cds-icon shape="map-marker" size="14"></cds-icon>
-            {{exp.location}}
-          </div>
-          <div class="reporting-info" *ngIf="exp.reporting">
-            <cds-icon shape="organization" size="14"></cds-icon>
-            {{exp.reporting}}
-          </div>
-          
-          <p class="job-description">{{exp.description}}</p>
+    <clr-timeline [clrLayout]="ClrTimelineLayout.VERTICAL">
+    <clr-timeline-step [clrState]="ClrTimelineStepState.SUCCESS" *ngFor="let exp of experiences">
+      <clr-timeline-step-header>{{exp.period}}</clr-timeline-step-header>
+      <clr-timeline-step-title>{{exp.company}} - {{exp.role}}</clr-timeline-step-title>
+      <clr-timeline-step-description>
+        <div class="location-info">
+          <cds-icon shape="map-marker" size="14"></cds-icon>
+          {{exp.location}}
+        </div>
+        <div class="reporting-info" *ngIf="exp.reporting">
+          <cds-icon shape="organization" size="14"></cds-icon>
+          {{exp.reporting}}
+        </div>
+        
+        <p class="job-description">{{exp.description}}</p>
 
-          <div class="achievements-section" *ngIf="exp.categories && exp.categories.length > 0">
-            <div class="category-section" *ngFor="let category of exp.categories">
-              <h6 class="category-title">
-                <cds-icon shape="bullseye" size="14"></cds-icon>
-                {{category.title}}
-              </h6>
-              <ul class="achievement-list">
-                <li class="achievement-item" *ngFor="let achievement of category.achievements">
-                  <strong class="achievement-name">{{achievement.title}}:</strong>
-                  <span class="achievement-detail">{{achievement.description}}</span>
-                </li>
-              </ul>
-            </div>
-          </div>
-
-          <div class="technologies-section" *ngIf="exp.technologies">
-            <h6 class="tech-title">
-              <cds-icon shape="code" size="14"></cds-icon>
-              Technologies:
+        <div class="achievements-section" *ngIf="exp.categories && exp.categories.length > 0">
+          <div class="category-section" *ngFor="let category of exp.categories">
+            <h6 class="category-title">
+              <cds-icon shape="bullseye" size="14"></cds-icon>
+              {{category.title}}
             </h6>
-            <div class="tech-list">
-              <span class="tech-item" *ngFor="let tech of exp.technologies.split(', '); let last = last">
-                {{tech}}<span *ngIf="!last">, </span>
-              </span>
-            </div>
+            <ul class="achievement-list">
+              <li class="achievement-item" *ngFor="let achievement of category.achievements">
+                <strong class="achievement-name">{{achievement.title}}:</strong>
+                <span class="achievement-detail">{{achievement.description}}</span>
+              </li>
+            </ul>
           </div>
-        </span>
-      </div>
-    </li>
-  </ul>
+        </div>
+
+        <div class="technologies-section" *ngIf="exp.technologies">
+          <h6 class="tech-title">
+            <cds-icon shape="code" size="14"></cds-icon>
+            Technologies:
+          </h6>
+          <div class="tech-list">
+            <span class="tech-item" *ngFor="let tech of exp.technologies.split(', '); let last = last">
+              {{tech}}<span *ngIf="!last">, </span>
+            </span>
+          </div>
+        </div>
+      </clr-timeline-step-description>
+    </clr-timeline-step>
+  </clr-timeline>
 </div>

@@ -1,15 +1,19 @@
 ﻿import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ClarityModule } from '@clr/angular';
+import { ClrTimelineLayout, ClrTimelineStepState } from '@clr/angular';
 
 @Component({
   selector: 'app-experience',
   standalone: true,
   imports: [CommonModule, ClarityModule],
   templateUrl: './experience.component.html',
-  styleUrl: './experience.component.css'
+  styleUrls: ['./experience.component.css']
 })
 export class ExperienceComponent {
+  ClrTimelineLayout = ClrTimelineLayout;
+  ClrTimelineStepState = ClrTimelineStepState;
+  
   experiences = [
     {
       company: 'Conservative Party (CCHQ)',
