@@ -78,6 +78,9 @@
   justify-content: center;
 }
 
+/* ===== BACKGROUND POLYGON SECTION ===== */
+/* Tech-themed SVG backgrounds that switch based on theme */
+
 .background-polygon {
   position: absolute;
   width: 100%;
@@ -86,7 +89,6 @@
   left: 0;
   z-index: 0;
   opacity: 1;
-  transition: filter 0.3s, opacity 0.3s;
 }
 
 .background-polygon img {
@@ -96,6 +98,7 @@
   position: absolute;
   top: 0;
   left: 0;
+  transition: opacity 0.3s ease-in-out;
 }
 
 /* Light theme - show light background, hide dark background */
@@ -114,10 +117,6 @@
 
 :host-context(body[cds-theme="dark"]) .background-polygon .dark-theme-bg {
   display: block;
-}
-
-.tech-background {
-  display: none;
 }
 
 /* Code bracket styles */

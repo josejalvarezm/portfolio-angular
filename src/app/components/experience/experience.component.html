@@ -1,49 +1,55 @@
-﻿<div class="clr-row">
-  <div class="clr-col-12">
-    <div class="card">
-      <div class="card-header">
-        Professional Experience
+﻿<div class="experience-section">
+  <h2 class="section-title">
+    <cds-icon shape="briefcase" size="24"></cds-icon>
+    Professional Experience
+  </h2>
+  
+  <ul class="clr-timeline clr-timeline-vertical">
+    <li class="clr-timeline-step" *ngFor="let exp of experiences">
+      <div class="clr-timeline-step-header">{{exp.period}}</div>
+      <cds-icon role="img" shape="check-circle" aria-label="Completed"></cds-icon>
+      <div class="clr-timeline-step-body">
+        <span class="clr-timeline-step-title">{{exp.company}} - {{exp.role}}</span>
+        <span class="clr-timeline-step-description">
+          <div class="location-info">
+            <cds-icon shape="map-marker" size="14"></cds-icon>
+            {{exp.location}}
+          </div>
+          <div class="reporting-info" *ngIf="exp.reporting">
+            <cds-icon shape="organization" size="14"></cds-icon>
+            {{exp.reporting}}
+          </div>
+          
+          <p class="job-description">{{exp.description}}</p>
+
+          <div class="achievements-section" *ngIf="exp.categories && exp.categories.length > 0">
+            <div class="category-section" *ngFor="let category of exp.categories">
+              <h6 class="category-title">
+                <cds-icon shape="bullseye" size="14"></cds-icon>
+                {{category.title}}
+              </h6>
+              <ul class="achievement-list">
+                <li class="achievement-item" *ngFor="let achievement of category.achievements">
+                  <strong class="achievement-name">{{achievement.title}}:</strong>
+                  <span class="achievement-detail">{{achievement.description}}</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="technologies-section" *ngIf="exp.technologies">
+            <h6 class="tech-title">
+              <cds-icon shape="code" size="14"></cds-icon>
+              Technologies:
+            </h6>
+            <div class="tech-list">
+              <span class="tech-item" *ngFor="let tech of exp.technologies.split(', '); let last = last">
+                {{tech}}<span *ngIf="!last">, </span>
+              </span>
+            </div>
+          </div>
+        </span>
       </div>
-      <div class="card-block">
-        <div class="card-title">Work History</div>
-        <div class="card-text">
-          <ul class="clr-timeline clr-timeline-vertical">
-            <li class="clr-timeline-step" *ngFor="let exp of experiences">
-              <div class="clr-timeline-step-header">{{exp.period}}</div>
-              <cds-icon role="img" shape="success-standard" aria-label="Completed"></cds-icon>
-              <div class="clr-timeline-step-body">
-                <span class="clr-timeline-step-title">{{exp.company}} - {{exp.role}}</span>
-                <span class="clr-timeline-step-description">
-                  <div class="company-location">{{exp.location}}</div>
-                  <p class="reporting" *ngIf="exp.reporting">{{exp.reporting}}</p>
-                  <p class="description">{{exp.description}}</p>
-
-                  <hr class="card-divider" *ngIf="exp.categories && exp.categories.length > 0">
-
-                  <div class="achievements-container" *ngIf="exp.categories && exp.categories.length > 0">
-                    <div class="category" *ngFor="let category of exp.categories">
-                      <h5 class="category-title">{{category.title}}</h5>
-                      <div class="achievement-list">
-                        <div class="achievement-item" *ngFor="let achievement of category.achievements">
-                          <h6 class="achievement-title">{{achievement.title}}</h6>
-                          <p class="achievement-description">{{achievement.description}}</p>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-                  <hr class="card-divider" *ngIf="exp.technologies">
-
-                  <div class="technologies-section" *ngIf="exp.technologies">
-                    <h5>Technologies</h5>
-                    <p class="technologies">{{exp.technologies}}</p>
-                  </div>
-                </span>
-              </div>
-            </li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </div>
+    </li>
+  </ul>
 </div>
