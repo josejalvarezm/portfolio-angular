@@ -159,7 +159,7 @@
 /* Mobile-specific spacing adjustments */
 @media (max-width: 768px) {
   .branding {
-    gap: 1rem; /* Larger gap on mobile for better touch targets */
+    gap: 0.5rem; /* Reduced gap from 16px to 8px on mobile */
     max-width: calc(100% - 100px); /* Reserve space for header actions on mobile */
     padding-left: 0; /* Override default padding-left on mobile */
     margin-left: 0; /* Ensure consistent positioning when switching between hamburger and image */

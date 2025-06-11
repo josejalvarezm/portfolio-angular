@@ -1,14 +1,14 @@
 ﻿<div class="main-container">
   <header>
-    <!--<button class="hamburger-trigger" aria-label="Toggle navigation menu" (click)="toggleVerticalNav()" (keydown.enter)="toggleVerticalNav()" (keydown.space)="toggleVerticalNav()" *ngIf="isMobile && isNavCollapsed">
-      <cds-icon shape="bars"></cds-icon>
-    </button>-->
-
     <div class="branding">
       <button type="button" class="header-hamburger-trigger ng-star-inserted" aria-label="Open navigation menu"
-              (click)="toggleVerticalNav()" (keydown.enter)="toggleVerticalNav()" (keydown.space)="toggleVerticalNav()" *ngIf="isMobile && isNavCollapsed"><span></span></button>
-      <a href="javascript://">
-        <img *ngIf="!isMobile || (isMobile && !isNavCollapsed)"
+              (click)="toggleVerticalNav()" (keydown.enter)="toggleVerticalNav()" (keydown.space)="toggleVerticalNav()"
+              *ngIf="isMobile && isNavCollapsed">
+        <span></span>
+      </button>
+      <span class="title" *ngIf="isMobile && isNavCollapsed">Jose Alvarez Professional Profile</span>
+      <a href="javascript://" *ngIf="!isMobile || (isMobile && !isNavCollapsed)">
+        <img
              src="assets/developer-miro-minimal.svg"
              alt="Developer Icon"
              [class.clickable]="isMobile && !isNavCollapsed"
