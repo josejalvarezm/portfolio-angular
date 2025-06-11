@@ -93,14 +93,27 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  position: absolute;
+  top: 0;
+  left: 0;
 }
 
-:host-context(body[cds-theme="dark"]) .background-polygon img {
-  filter: hue-rotate(180deg) brightness(1.1) saturate(1.2);
+/* Light theme - show light background, hide dark background */
+:host-context(body[cds-theme="light"]) .background-polygon .light-theme-bg {
+  display: block;
 }
 
-:host-context(body[cds-theme="light"]) .background-polygon img {
-  filter: none;
+:host-context(body[cds-theme="light"]) .background-polygon .dark-theme-bg {
+  display: none;
+}
+
+/* Dark theme - show dark background, hide light background */
+:host-context(body[cds-theme="dark"]) .background-polygon .light-theme-bg {
+  display: none;
+}
+
+:host-context(body[cds-theme="dark"]) .background-polygon .dark-theme-bg {
+  display: block;
 }
 
 .tech-background {
