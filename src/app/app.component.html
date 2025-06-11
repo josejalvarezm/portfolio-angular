@@ -1,14 +1,15 @@
 ﻿<div class="main-container">
   <header>
-    <button class="hamburger-trigger" aria-label="Toggle navigation menu" (click)="toggleVerticalNav()" (keydown.enter)="toggleVerticalNav()" (keydown.space)="toggleVerticalNav()" *ngIf="isMobile && isNavCollapsed">
+    <!--<button class="hamburger-trigger" aria-label="Toggle navigation menu" (click)="toggleVerticalNav()" (keydown.enter)="toggleVerticalNav()" (keydown.space)="toggleVerticalNav()" *ngIf="isMobile && isNavCollapsed">
       <cds-icon shape="bars"></cds-icon>
-    </button>
+    </button>-->
+
     <div class="branding">
+      <button type="button" class="header-hamburger-trigger ng-star-inserted" aria-label="Open navigation menu"
+              (click)="toggleVerticalNav()" (keydown.enter)="toggleVerticalNav()" (keydown.space)="toggleVerticalNav()" *ngIf="isMobile && isNavCollapsed"><span></span></button>
       <a href="javascript://">
         <img *ngIf="!isMobile || (isMobile && !isNavCollapsed)"
              src="assets/developer-miro-minimal.svg"
-             width="24"
-             height="24"
              alt="Developer Icon"
              [class.clickable]="isMobile && !isNavCollapsed"
              (click)="isMobile && !isNavCollapsed ? toggleVerticalNav() : null"
@@ -19,8 +20,9 @@
              [attr.aria-label]="isMobile && !isNavCollapsed ? 'Toggle navigation menu' : null" />
         <span class="title">Jose Alvarez Professional Profile</span>
       </a>
+
     </div>
-    <div class="header-actions" cds-layout="align:vertical-center">
+<!--    <div class="header-actions" cds-layout="align:vertical-center">
       <button class="nav-link app-theme-button" aria-label="Toggle theme" (click)="toggleTheme()" (keydown.enter)="toggleTheme()" (keydown.space)="toggleTheme()">
         <cds-icon [attr.shape]="isDarkTheme ? 'sun' : 'moon'"
                   [attr.inverse]="!isDarkTheme"
@@ -30,7 +32,15 @@
         ></cds-icon>
         {{ isDarkTheme ? 'Light' : 'Dark' }}
       </button>
-    </div>
+    </div>-->
+    <app-theme-toggle class="ng-star-inserted">
+      <button cds-layout="m:none" class="btn btn-link nav-link"
+              aria-label="toggle to dark theme">
+        <cds-icon size="md" class="theme-toggle-icon" shape="moon" inverse="false"
+                  solid="false"></cds-icon>
+        Dark
+      </button>
+    </app-theme-toggle>
   </header>
   <div class="content-container">
     <!-- Overlay for mobile navigation -->

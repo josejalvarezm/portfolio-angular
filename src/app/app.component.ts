@@ -22,6 +22,7 @@ import {
   mapMarkerIcon,
   barsIcon
 } from '@cds/core/icon';
+import {ThemeToggleComponent} from './shared/theme-toggle.component';
 
 // Register the icons
 ClarityIcons.addIcons(
@@ -45,7 +46,7 @@ ClarityIcons.addIcons(
 
 @Component({
   selector: 'app-root',
-  imports: [ClarityModule, RouterModule, CommonModule, ClrIconModule],
+  imports: [ClarityModule, RouterModule, CommonModule, ClrIconModule, ThemeToggleComponent],
   templateUrl: './app.component.html',
   styleUrl: './app.component.css'
 })
