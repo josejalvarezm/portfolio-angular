@@ -21,17 +21,6 @@
             </a>
             <span class="title" *ngIf="!isMobile || (isMobile && !isNavCollapsed)">Jose Alvarez Professional Profile</span>
     </div>
-<!--    <div class="header-actions" cds-layout="align:vertical-center">
-      <button class="nav-link app-theme-button" aria-label="Toggle theme" (click)="toggleTheme()" (keydown.enter)="toggleTheme()" (keydown.space)="toggleTheme()">
-        <cds-icon [attr.shape]="isDarkTheme ? 'sun' : 'moon'"
-                  [attr.inverse]="!isDarkTheme"
-                  [attr.solid]="isDarkTheme"
-                  size="md"
-                  class="theme-toggle-icon"
-        ></cds-icon>
-        {{ isDarkTheme ? 'Light' : 'Dark' }}
-      </button>
-    </div>-->
     <app-theme-toggle class="ng-star-inserted">
       <button cds-layout="m:none" class="btn btn-link nav-link"
               aria-label="toggle to dark theme">
