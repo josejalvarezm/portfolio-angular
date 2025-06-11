@@ -83,7 +83,7 @@
 .hamburger-trigger {
   background: none;
   border: none;
-  padding: 0.5rem 0 0.5rem 0.5rem; /* Set padding-right to 0 */
+  padding: 0.5rem 0.5rem 0.5rem 0; /* Right padding for touch target, no left padding */
   margin-right: 0; /* Removed margin-right as requested */
   cursor: pointer;
   color: var(--clr-header-font-color, var(--clr-color-neutral-0));
@@ -125,6 +125,7 @@
   margin-left: 0; /* Ensure consistent positioning with hamburger icon */
   position: relative; /* Enable positioning */
   left: 0; /* Align with left edge */
+  padding: 0.5rem 0.5rem 0.5rem 0; /* Right padding for touch target, no left padding */
 }
 
 .branding img.clickable {
@@ -168,17 +169,15 @@
   header .branding {
     padding-left: 0 !important; /* Override any other padding-left values */
     margin-left: 0 !important; /* Override any other margin-left values */
-  }
-
-  /* Ensure consistent positioning of the image when nav is expanded */
+  }  /* Ensure consistent positioning of the image when nav is expanded */
   .branding img {
     margin-left: 0 !important;
     left: 0 !important;
+    padding: 0.75rem 0.75rem 0.75rem 0 !important; /* Right padding for touch target, no left padding */
   }
-
   .hamburger-trigger {
     margin-right: 0; /* Removed margin-right as requested */
-    padding: 0.75rem 0 0.75rem 0.75rem; /* Larger touch target with padding-right set to 0 */
+    padding: 0.75rem 0.75rem 0.75rem 0; /* Right padding for touch target, no left padding */
   }
 
   .title {
