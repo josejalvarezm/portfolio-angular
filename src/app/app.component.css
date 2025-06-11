@@ -83,7 +83,7 @@
 .hamburger-trigger {
   background: none;
   border: none;
-  padding: 0.5rem 0.5rem 0.5rem 0; /* Right padding for touch target, no left padding */
+  padding: 0.5rem 0 0.5rem 0; /* No right padding - let gap handle spacing */
   margin-right: 0; /* Removed margin-right as requested */
   cursor: pointer;
   color: var(--clr-header-font-color, var(--clr-color-neutral-0));
@@ -110,13 +110,14 @@
   flex: 1 1 auto; /* Allow branding to grow and take available space */
   max-width: calc(100% - 120px); /* Reserve space for header actions */
   padding-left: 0; /* Override default padding-left */
+  justify-content: flex-start; /* Ensure items start from the left */
 }
 
 .branding a {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
-  width: 100%; /* Use full width of branding container */
+  gap: 0.5rem; /* Keep this at 8px */
+  flex-shrink: 0; /* Don't shrink, just take the space needed */
   overflow: hidden; /* Hide overflow */
 }
 
@@ -125,7 +126,7 @@
   margin-left: 0; /* Ensure consistent positioning with hamburger icon */
   position: relative; /* Enable positioning */
   left: 0; /* Align with left edge */
-  padding: 0.5rem 0.5rem 0.5rem 0; /* Right padding for touch target, no left padding */
+  padding: 0.5rem 0 0.5rem 0; /* No right padding - let gap handle spacing */
 }
 
 .branding img.clickable {
@@ -164,20 +165,28 @@
     max-width: calc(100% - 100px); /* Reserve space for header actions on mobile */
     padding-left: 0; /* Override default padding-left on mobile */
     margin-left: 0; /* Ensure consistent positioning when switching between hamburger and image */
+    justify-content: flex-start; /* Ensure items start from the left */
   }
 
+  .branding a {
+    gap: 0.5rem; /* Match the branding gap for consistency */
+    flex-shrink: 0; /* Prevent the anchor from shrinking */
+  }
   header .branding {
     padding-left: 0 !important; /* Override any other padding-left values */
     margin-left: 0 !important; /* Override any other margin-left values */
-  }  /* Ensure consistent positioning of the image when nav is expanded */
+  }
+
+  /* Ensure consistent positioning of the image when nav is expanded */
   .branding img {
     margin-left: 0 !important;
     left: 0 !important;
-    padding: 0.75rem 0.75rem 0.75rem 0 !important; /* Right padding for touch target, no left padding */
+    padding: 0.75rem 0 0.75rem 0 !important; /* No right padding - let gap handle spacing */
   }
+
   .hamburger-trigger {
     margin-right: 0; /* Removed margin-right as requested */
-    padding: 0.75rem 0.75rem 0.75rem 0; /* Right padding for touch target, no left padding */
+    padding: 0.75rem 0 0.75rem 0; /* No right padding - let gap handle spacing */
   }
 
   .title {

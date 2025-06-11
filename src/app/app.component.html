@@ -18,9 +18,8 @@
              [attr.tabindex]="isMobile && !isNavCollapsed ? '0' : null"
              [attr.role]="isMobile && !isNavCollapsed ? 'button' : null"
              [attr.aria-label]="isMobile && !isNavCollapsed ? 'Toggle navigation menu' : null" />
-        <span class="title">Jose Alvarez Professional Profile</span>
-      </a>
-
+            </a>
+            <span class="title" *ngIf="!isMobile || (isMobile && !isNavCollapsed)">Jose Alvarez Professional Profile</span>
     </div>
 <!--    <div class="header-actions" cds-layout="align:vertical-center">
       <button class="nav-link app-theme-button" aria-label="Toggle theme" (click)="toggleTheme()" (keydown.enter)="toggleTheme()" (keydown.space)="toggleTheme()">
