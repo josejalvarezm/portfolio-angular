@@ -8,11 +8,11 @@
       <clr-timeline-step-header>{{exp.period}}</clr-timeline-step-header>
       <clr-timeline-step-title>{{exp.company}} - {{exp.role}}</clr-timeline-step-title>
       <clr-timeline-step-description>        
-      <div class="location-info">
+      <div>
           <cds-icon shape="map-marker" size="18"></cds-icon>
           {{exp.location}}
         </div>
-        <div class="reporting-info" *ngIf="exp.reporting">
+        <div *ngIf="exp.reporting">
           <cds-icon shape="user" size="18"></cds-icon>
           {{exp.reporting}}
         </div>

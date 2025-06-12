@@ -1,1 +1,71 @@
 ﻿/* Experience Section - Following Clarity Timeline Guidelines */
+/* Experience Section - Following Clarity Timeline Guidelines */
+
+/* Timeline Content - Enhanced Readability following Clarity Design principles */
+.clr-timeline-step-header {
+  font-size: 0.75rem !important; /* 12px - slightly larger for better readability */
+  font-weight: 600 !important;
+}
+
+.clr-timeline-step-title {
+  font-size: 0.875rem !important; /* 14px - improved readability for job titles */
+  font-weight: 700 !important;
+}
+
+.clr-timeline-step-description {
+  font-size: 0.75rem !important; /* 12px - consistent with header size */
+  line-height: 1.5 !important; /* Better line spacing for readability */
+}
+
+/* Location and Reporting Info */
+.location-info,
+.reporting-info {
+  font-size: 0.6875rem !important; /* 11px - slightly smaller for metadata */
+  margin-bottom: 0.5rem;
+  color: var(--clr-color-neutral-600);
+}
+
+/* Icons - Clarity Design Blue for visual consistency */
+.location-info cds-icon,
+.reporting-info cds-icon,
+.category-title cds-icon,
+.tech-title cds-icon {
+  color: var(--clr-color-action-600) !important;
+  margin-right: 0.5rem;
+}
+
+/* Job Description */
+.job-description {
+  font-size: 0.75rem !important; /* 12px - main content size */
+  line-height: 1.6 !important;
+  margin-bottom: 1rem;
+}
+
+/* Category and Technology Titles */
+.category-title,
+.tech-title {
+  font-size: 0.7rem !important; /* 11.2px - section headers */
+  font-weight: 600 !important;
+  margin-bottom: 0.5rem;
+}
+
+/* Achievement Items */
+.achievement-item {
+  font-size: 0.6875rem !important; /* 11px - list items */
+  line-height: 1.5 !important;
+  margin-bottom: 0.25rem;
+}
+
+.achievement-name {
+  font-weight: 600 !important;
+}
+
+.achievement-detail {
+  font-weight: 400 !important;
+}
+
+/* Technology Items */
+.tech-item {
+  font-size: 0.6875rem !important; /* 11px - technology tags */
+  font-weight: 500 !important;
+}

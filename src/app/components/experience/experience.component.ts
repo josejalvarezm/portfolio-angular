@@ -111,7 +111,7 @@ export class ExperienceComponent {
       location: 'Madrid, Spain',
       period: 'Sept 2000 - February 2013',
       role: 'Programmer Analyst',
-      description: 'IT consulting company serving Spanish Government ministries, Siemens, Ericsson, and enterprise clients.',
+      description: 'IT consulting company serving Spanish government ministries, including Tragsatec, Indra, SETSI (Secretariat of Telecommunications and Digital Infrastructure), National Statistics Institute (INE), and the Public Health Department of the Community of Madrid, as well as enterprise clients and others',
       categories: [
         {
           title: 'Major Projects',
