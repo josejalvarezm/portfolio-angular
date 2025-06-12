@@ -66,28 +66,7 @@
   --tech-status-yellow: var(--cds-alias-status-warning);
 }
 
-/* Enhanced theme-specific text colors for beautiful transitions */  /* Light theme - authentic Clarity Design blue rgb(0, 121, 173) */
-  :host-context(body[cds-theme="light"]) [cds-text="display"] {
-    color: rgb(0, 121, 173) !important;
-    transition: color 0.3s ease;
-  }
-
-  :host-context(body[cds-theme="light"]) [cds-text="section"] {
-    color: rgb(0, 121, 173) !important;
-    transition: color 0.3s ease;
-  }
-
-/* Dark theme - brilliant, vibrant blues for better visibility and impact */
-:host-context(body[cds-theme="dark"]) [cds-text="display"] {
-  color: var(--cds-global-color-blue-300) !important;
-  transition: color 0.3s ease;
-  text-shadow: 0 0 8px rgba(52, 152, 219, 0.3);
-}
-
-:host-context(body[cds-theme="dark"]) [cds-text="section"] {
-  color: var(--cds-global-color-blue-400) !important;
-  transition: color 0.3s ease;
-}  /* Enhanced button theming */
+/* Enhanced button theming */
   :host-context(body[cds-theme="light"]) .btn-primary {
     background-color: rgb(0, 121, 173);
     border-color: rgb(0, 121, 173);

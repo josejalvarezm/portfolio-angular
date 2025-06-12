@@ -106,29 +106,32 @@ cds-icon {
 }
 
 /* Light theme - authentic Clarity Design blue rgb(0, 121, 173) */
-body[cds-theme="light"] cds-icon:not([status]):not([badge]) {
+/* Exclude theme toggle icons from blue theming - they should stay white */
+body[cds-theme="light"] cds-icon:not([status]):not([badge]):not(.theme-toggle-icon) {
   color: rgb(0, 121, 173);
   filter: drop-shadow(0 1px 2px rgba(0, 121, 173, 0.1));
 }
 
 /* Dark theme - brilliant, vibrant blue with enhanced glow for impact */
-body[cds-theme="dark"] cds-icon:not([status]):not([badge]) {
+/* Exclude theme toggle icons from blue theming - they should stay white */
+body[cds-theme="dark"] cds-icon:not([status]):not([badge]):not(.theme-toggle-icon) {
   color: var(--cds-global-color-blue-300);
   filter: drop-shadow(0 0 4px rgba(52, 152, 219, 0.4));
 }
 
 /* Enhanced hover effects for interactive icons */
-cds-icon:hover:not([status]):not([badge]) {
+/* Exclude theme toggle icons from blue theming */
+cds-icon:hover:not([status]):not([badge]):not(.theme-toggle-icon) {
   transform: scale(1.05);
   transition: all 0.2s ease;
 }
 
-body[cds-theme="light"] cds-icon:hover:not([status]):not([badge]) {
+body[cds-theme="light"] cds-icon:hover:not([status]):not([badge]):not(.theme-toggle-icon) {
   color: rgb(0, 100, 145);
   filter: drop-shadow(0 2px 4px rgba(0, 121, 173, 0.2));
 }
 
-body[cds-theme="dark"] cds-icon:hover:not([status]):not([badge]) {
+body[cds-theme="dark"] cds-icon:hover:not([status]):not([badge]):not(.theme-toggle-icon) {
   color: var(--cds-global-color-blue-200);
   filter: drop-shadow(0 0 8px rgba(52, 152, 219, 0.6));
 }
@@ -191,4 +194,23 @@ body[cds-theme="dark"] cds-icon[status="info"] {
 .left-border-highlight {
   border-left: 4px solid var(--clr-color-action-600);
   border-radius: 0.25rem;
+}
+
+/* Ensure theme toggle icons and text remain white in header */
+app-theme-toggle .theme-toggle-icon,
+app-theme-toggle cds-icon.theme-toggle-icon {
+  color: var(--clr-header-font-color) !important;
+  filter: none !important;
+}
+
+app-theme-toggle .btn {
+  color: var(--clr-header-font-color) !important;
+}
+
+/* Preserve theme toggle hover effects with white color */
+app-theme-toggle .btn:hover .theme-toggle-icon,
+app-theme-toggle .btn:hover cds-icon.theme-toggle-icon {
+  color: var(--clr-header-font-color) !important;
+  filter: none !important;
+  transform: none !important;
 }
