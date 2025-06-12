@@ -92,6 +92,13 @@
   opacity: 1;
 }
 
+/* Hide background polygons on smaller screens to prevent layout issues */
+@media (max-width: 950px) {
+  .background-polygon {
+    display: none;
+  }
+}
+
 .background-polygon img {
   width: 400px;
   height: 320px;
