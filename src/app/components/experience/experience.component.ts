@@ -105,7 +105,7 @@ export class ExperienceComponent {
           ]
         }
       ],
-      technologies: 'C#, ASP.NET Core, Angular 17, TypeScript, SQL Server, Azure DevOps, WPF, Windows Services'
+      technologies: 'C#, ASP.NET Core, ASP.NET MVC, ASP.NET WebForms, Angular 17, AngularJS, TypeScript, JavaScript, SQL Server, Azure DevOps, WPF, Windows Services, Silverlight, AppDynamics, REST APIs, Azure Cognitive Services'
     },    {
       company: 'Wairbut S.A',
       location: 'Madrid, Spain',
