@@ -416,9 +416,40 @@
   .desktop-image {
     display: none;
   }
-  
-  .mobile-image {
+    .mobile-image {
     display: block;
+    width: 60%; /* Much smaller - only 60% of container */
+    height: auto;
+    max-width: 280px; /* Maximum width limit */
+    object-fit: contain;
+    margin: 0 auto; /* Center the image */
+  }
+  
+  /* Hide all tech decorations on mobile/hamburger view */
+  .background-polygon,
+  .code-bracket-left,
+  .code-bracket-right,
+  .database-server,
+  .cpu,
+  .html-tag,
+  .network-connection,
+  .network-node,
+  .git-branch,
+  .api-badge {
+    display: none !important;
+  }
+  
+  /* Ensure banner container is properly sized for mobile image only */
+  .banner-large {
+    flex: 0 0 auto;
+    max-width: 100%;
+    width: 100%;
+    height: auto;
+    min-height: auto;
+    padding: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
 }
 
