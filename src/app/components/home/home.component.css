@@ -66,18 +66,16 @@
   --tech-status-yellow: var(--cds-alias-status-warning);
 }
 
-/* Enhanced theme-specific text colors for beautiful transitions */
+/* Enhanced theme-specific text colors for beautiful transitions */  /* Light theme - authentic Clarity Design blue rgb(0, 121, 173) */
+  :host-context(body[cds-theme="light"]) [cds-text="display"] {
+    color: rgb(0, 121, 173) !important;
+    transition: color 0.3s ease;
+  }
 
-/* Light theme - sophisticated blue tones */
-:host-context(body[cds-theme="light"]) [cds-text="display"] {
-  color: var(--cds-global-color-blue-700) !important;
-  transition: color 0.3s ease;
-}
-
-:host-context(body[cds-theme="light"]) [cds-text="section"] {
-  color: var(--cds-global-color-blue-600) !important;
-  transition: color 0.3s ease;
-}
+  :host-context(body[cds-theme="light"]) [cds-text="section"] {
+    color: rgb(0, 121, 173) !important;
+    transition: color 0.3s ease;
+  }
 
 /* Dark theme - brilliant, vibrant blues for better visibility and impact */
 :host-context(body[cds-theme="dark"]) [cds-text="display"] {
@@ -89,22 +87,20 @@
 :host-context(body[cds-theme="dark"]) [cds-text="section"] {
   color: var(--cds-global-color-blue-400) !important;
   transition: color 0.3s ease;
-}
+}  /* Enhanced button theming */
+  :host-context(body[cds-theme="light"]) .btn-primary {
+    background-color: rgb(0, 121, 173);
+    border-color: rgb(0, 121, 173);
+    color: white;
+    transition: all 0.3s ease;
+  }
 
-/* Enhanced button theming */
-:host-context(body[cds-theme="light"]) .btn-primary {
-  background-color: var(--cds-global-color-blue-600);
-  border-color: var(--cds-global-color-blue-600);
-  color: white;
-  transition: all 0.3s ease;
-}
-
-:host-context(body[cds-theme="light"]) .btn-primary:hover {
-  background-color: var(--cds-global-color-blue-700);
-  border-color: var(--cds-global-color-blue-700);
-  transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(52, 152, 219, 0.3);
-}
+  :host-context(body[cds-theme="light"]) .btn-primary:hover {
+    background-color: rgb(0, 100, 145);
+    border-color: rgb(0, 100, 145);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0, 121, 173, 0.3);
+  }
 
 :host-context(body[cds-theme="dark"]) .btn-primary {
   background-color: var(--cds-global-color-blue-400);
@@ -118,21 +114,19 @@
   border-color: var(--cds-global-color-blue-300);
   transform: translateY(-1px);
   box-shadow: 0 4px 16px rgba(52, 152, 219, 0.4);
-}
+}  /* Enhanced outline button theming */
+  :host-context(body[cds-theme="light"]) .btn-outline {
+    border-color: rgb(0, 121, 173);
+    color: rgb(0, 121, 173);
+    transition: all 0.3s ease;
+  }
 
-/* Enhanced outline button theming */
-:host-context(body[cds-theme="light"]) .btn-outline {
-  border-color: var(--cds-global-color-blue-600);
-  color: var(--cds-global-color-blue-600);
-  transition: all 0.3s ease;
-}
-
-:host-context(body[cds-theme="light"]) .btn-outline:hover {
-  background-color: var(--cds-global-color-blue-600);
-  color: white;
-  transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(52, 152, 219, 0.2);
-}
+  :host-context(body[cds-theme="light"]) .btn-outline:hover {
+    background-color: rgb(0, 121, 173);
+    color: white;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0, 121, 173, 0.2);
+  }
 
 :host-context(body[cds-theme="dark"]) .btn-outline {
   border-color: var(--cds-global-color-blue-400);
@@ -428,7 +422,7 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  box-shadow: 0 3px 10px var(--tech-pink-glow);
+  box-shadow: 0 3px 10  px var(--tech-pink-glow);
 }
 
 /* Network connection styles */
@@ -867,7 +861,20 @@ clr-accordion-content {
 }
 
 .features-section .card-media-block .card-media cds-icon {
-    color: var(--clr-color-action-600);
+    /* Theme-specific colors instead of hardcoded */
+    transition: color 0.3s ease, filter 0.3s ease;
+}
+
+/* Light theme - authentic Clarity blue rgb(0, 121, 173) */
+:host-context(body[cds-theme="light"]) .features-section .card-media-block .card-media cds-icon {
+    color: rgb(0, 121, 173);
+    filter: drop-shadow(0 1px 2px rgba(0, 121, 173, 0.1));
+}
+
+/* Dark theme - brilliant blue */
+:host-context(body[cds-theme="dark"]) .features-section .card-media-block .card-media cds-icon {
+    color: var(--cds-global-color-blue-300);
+    filter: drop-shadow(0 0 4px rgba(52, 152, 219, 0.4));
 }
 
 .features-section .card-title {
@@ -933,10 +940,22 @@ section .section-title {
 
 .cv-contact-item cds-icon {
     margin-right: .75rem;
-    color: var(--clr-color-action-600);
     min-width: 24px;
     width: 24px;
     height: 24px;
+    transition: color 0.3s ease, filter 0.3s ease;
+}
+
+/* Light theme - authentic Clarity blue for contact icons */
+:host-context(body[cds-theme="light"]) .cv-contact-item cds-icon {
+    color: rgb(0, 121, 173);
+    filter: drop-shadow(0 1px 2px rgba(0, 121, 173, 0.1));
+}
+
+/* Dark theme - brilliant blue for contact icons */
+:host-context(body[cds-theme="dark"]) .cv-contact-item cds-icon {
+    color: var(--cds-global-color-blue-300);
+    filter: drop-shadow(0 0 4px rgba(52, 152, 219, 0.4));
 }
 
 .contact-btn:hover {
@@ -1008,10 +1027,22 @@ section .section-title {
 
 .profile-highlights .list-unstyled li cds-icon {
     margin-right: .75rem;
-    color: var(--clr-color-action-600);
     min-width: 24px;
     width: 24px;
     height: 24px;
+    transition: color 0.3s ease, filter 0.3s ease;
+}
+
+/* Light theme - authentic Clarity blue for profile highlight icons */
+:host-context(body[cds-theme="light"]) .profile-highlights .list-unstyled li cds-icon {
+    color: rgb(0, 121, 173);
+    filter: drop-shadow(0 1px 2px rgba(0, 121, 173, 0.1));
+}
+
+/* Dark theme - brilliant blue for profile highlight icons */
+:host-context(body[cds-theme="dark"]) .profile-highlights .list-unstyled li cds-icon {
+    color: var(--cds-global-color-blue-300);
+    filter: drop-shadow(0 0 4px rgba(52, 152, 219, 0.4));
 }
 
 .profile-highlights .list-unstyled li:last-child {
@@ -1069,11 +1100,23 @@ section .section-title {
 .achievement-item cds-icon {
     margin-right: .75rem;
     margin-top: .125rem;
-    color: var(--clr-color-action-600);
     min-width: 24px;
     width: 24px;
     height: 24px;
     flex-shrink: 0;
+    transition: color 0.3s ease, filter 0.3s ease;
+}
+
+/* Light theme - authentic Clarity blue for achievement icons */
+:host-context(body[cds-theme="light"]) .achievement-item cds-icon {
+    color: rgb(0, 121, 173);
+    filter: drop-shadow(0 1px 2px rgba(0, 121, 173, 0.1));
+}
+
+/* Dark theme - brilliant blue for achievement icons */
+:host-context(body[cds-theme="dark"]) .achievement-item cds-icon {
+    color: var(--cds-global-color-blue-300);
+    filter: drop-shadow(0 0 4px rgba(52, 152, 219, 0.4));
 }
 
 .experience-cta {
@@ -1107,11 +1150,23 @@ section .section-title {
 .learn-more-item cds-icon {
     margin-right: .75rem;
     margin-top: .125rem;
-    color: var(--clr-color-action-600);
     min-width: 24px;
     width: 24px;
     height: 24px;
     flex-shrink: 0;
+    transition: color 0.3s ease, filter 0.3s ease;
+}
+
+/* Light theme - authentic Clarity blue for learn more icons */
+:host-context(body[cds-theme="light"]) .learn-more-item cds-icon {
+    color: rgb(0, 121, 173);
+    filter: drop-shadow(0 1px 2px rgba(0, 121, 173, 0.1));
+}
+
+/* Dark theme - brilliant blue for learn more icons */
+:host-context(body[cds-theme="dark"]) .learn-more-item cds-icon {
+    color: var(--cds-global-color-blue-300);
+    filter: drop-shadow(0 0 4px rgba(52, 152, 219, 0.4));
 }
 
 .learn-more-content {
