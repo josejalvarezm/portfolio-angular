@@ -1,1 +1,9 @@
-﻿
+﻿/* Technology Labels - Enhanced Readability following Clarity Design principles */
+.tech-label {
+  font-size: 0.65rem !important; /* 13px - slightly larger than default 12px */
+}
+
+.tech-label .badge {
+  font-size: 0.6875rem !important; /* 11px - proportional to the label */
+    padding: 0.45rem 0.5rem !important; /* 4px top/bottom, 8px left/right */
+}

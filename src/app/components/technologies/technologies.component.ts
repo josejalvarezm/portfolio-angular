@@ -261,9 +261,9 @@ export class TechnologiesComponent implements OnInit {
           name: 'Research',
           icon: 'flask',
           technologies: [
-            { name: 'Docker/Kubernetes', experience: 'Research' },
-            { name: 'RabbitMQ with Akka.NET', experience: 'POC' },
-            { name: 'NgRx', experience: 'Learning' }
+            { name: 'Docker/Kubernetes', experience: '' },
+            { name: 'RabbitMQ with Akka.NET', experience: '' },
+            { name: 'NgRx', experience: '' }
           ]
         }
       ],

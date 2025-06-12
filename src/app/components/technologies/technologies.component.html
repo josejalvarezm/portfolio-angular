@@ -18,7 +18,7 @@
               {{category.name}}
             </h6>            <div class="tech-items">
               <span 
-                class="label label-info" 
+                class="label label-info tech-label" 
                 *ngFor="let tech of category.technologies"
                 [attr.aria-label]="tech.name + (tech.experience ? ' with ' + tech.experience + ' experience' : '')"
                 role="img">
