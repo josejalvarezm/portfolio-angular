@@ -100,19 +100,37 @@ a:not(.btn, .nav-link, .dropdown-item, .label, .alert-action, .badge, .clr-treen
 /* Global Theme-Aware Icon Styling - Applies to all cds-icon elements */
 /* This provides consistent icon coloring across all components */
 
-/* Default icon styling */
+/* Default icon styling with enhanced transitions */
 cds-icon {
-  transition: color 0.3s ease;
+  transition: color 0.3s ease, filter 0.3s ease;
 }
 
-/* Light theme - standard Clarity blue */
+/* Light theme - sophisticated Clarity blue with subtle depth */
 body[cds-theme="light"] cds-icon:not([status]):not([badge]) {
-  color: var(--clr-color-action-600);
+  color: var(--cds-global-color-blue-600);
+  filter: drop-shadow(0 1px 2px rgba(52, 152, 219, 0.1));
 }
 
-/* Dark theme - brighter blue for better visibility */
+/* Dark theme - brilliant, vibrant blue with enhanced glow for impact */
 body[cds-theme="dark"] cds-icon:not([status]):not([badge]) {
-  color: var(--clr-color-action-400);
+  color: var(--cds-global-color-blue-300);
+  filter: drop-shadow(0 0 4px rgba(52, 152, 219, 0.4));
+}
+
+/* Enhanced hover effects for interactive icons */
+cds-icon:hover:not([status]):not([badge]) {
+  transform: scale(1.05);
+  transition: all 0.2s ease;
+}
+
+body[cds-theme="light"] cds-icon:hover:not([status]):not([badge]) {
+  color: var(--cds-global-color-blue-700);
+  filter: drop-shadow(0 2px 4px rgba(52, 152, 219, 0.2));
+}
+
+body[cds-theme="dark"] cds-icon:hover:not([status]):not([badge]) {
+  color: var(--cds-global-color-blue-200);
+  filter: drop-shadow(0 0 8px rgba(52, 152, 219, 0.6));
 }
 
 /* Preserve status and badge icon colors - these should not be overridden */

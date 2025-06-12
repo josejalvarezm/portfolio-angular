@@ -66,6 +66,87 @@
   --tech-status-yellow: var(--cds-alias-status-warning);
 }
 
+/* Enhanced theme-specific text colors for beautiful transitions */
+
+/* Light theme - sophisticated blue tones */
+:host-context(body[cds-theme="light"]) [cds-text="display"] {
+  color: var(--cds-global-color-blue-700) !important;
+  transition: color 0.3s ease;
+}
+
+:host-context(body[cds-theme="light"]) [cds-text="section"] {
+  color: var(--cds-global-color-blue-600) !important;
+  transition: color 0.3s ease;
+}
+
+/* Dark theme - brilliant, vibrant blues for better visibility and impact */
+:host-context(body[cds-theme="dark"]) [cds-text="display"] {
+  color: var(--cds-global-color-blue-300) !important;
+  transition: color 0.3s ease;
+  text-shadow: 0 0 8px rgba(52, 152, 219, 0.3);
+}
+
+:host-context(body[cds-theme="dark"]) [cds-text="section"] {
+  color: var(--cds-global-color-blue-400) !important;
+  transition: color 0.3s ease;
+}
+
+/* Enhanced button theming */
+:host-context(body[cds-theme="light"]) .btn-primary {
+  background-color: var(--cds-global-color-blue-600);
+  border-color: var(--cds-global-color-blue-600);
+  color: white;
+  transition: all 0.3s ease;
+}
+
+:host-context(body[cds-theme="light"]) .btn-primary:hover {
+  background-color: var(--cds-global-color-blue-700);
+  border-color: var(--cds-global-color-blue-700);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(52, 152, 219, 0.3);
+}
+
+:host-context(body[cds-theme="dark"]) .btn-primary {
+  background-color: var(--cds-global-color-blue-400);
+  border-color: var(--cds-global-color-blue-400);
+  color: var(--cds-global-color-gray-900);
+  transition: all 0.3s ease;
+}
+
+:host-context(body[cds-theme="dark"]) .btn-primary:hover {
+  background-color: var(--cds-global-color-blue-300);
+  border-color: var(--cds-global-color-blue-300);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(52, 152, 219, 0.4);
+}
+
+/* Enhanced outline button theming */
+:host-context(body[cds-theme="light"]) .btn-outline {
+  border-color: var(--cds-global-color-blue-600);
+  color: var(--cds-global-color-blue-600);
+  transition: all 0.3s ease;
+}
+
+:host-context(body[cds-theme="light"]) .btn-outline:hover {
+  background-color: var(--cds-global-color-blue-600);
+  color: white;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(52, 152, 219, 0.2);
+}
+
+:host-context(body[cds-theme="dark"]) .btn-outline {
+  border-color: var(--cds-global-color-blue-400);
+  color: var(--cds-global-color-blue-400);
+  transition: all 0.3s ease;
+}
+
+:host-context(body[cds-theme="dark"]) .btn-outline:hover {
+  background-color: var(--cds-global-color-blue-400);
+  color: var(--cds-global-color-gray-900);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(52, 152, 219, 0.3);
+}
+
 /* Banner tech decoration styles */
 .banner-large {
   position: relative;
