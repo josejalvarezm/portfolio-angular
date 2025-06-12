@@ -71,6 +71,7 @@
   position: relative;
   overflow: hidden;
   min-height: 320px;
+  height: 320px;
   flex: 0 0 40%;
   max-width: 100%;
   display: flex;
@@ -83,8 +84,8 @@
 
 .background-polygon {
   position: absolute;
-  width: 800px;
-  height: 1020px;
+  width: 100%;
+  height: 100%;
   top: 0;
   left: 0;
   z-index: 0;
@@ -92,8 +93,8 @@
 }
 
 .background-polygon img {
-  width: 400px;
-  height: 320px;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
   position: absolute;
   top: 0;
@@ -511,9 +512,9 @@ clr-accordion-content {
     flex-direction: row;
     align-items: center;
     justify-content: flex-start;
-    gap: 2rem;
+    gap: 0rem;
     margin: 0 auto;
-    padding: 0 1rem;
+    padding: 0;
 }
 
 :host-context(body[cds-theme="dark"]) .home-page-banner {
@@ -605,19 +606,21 @@ clr-accordion-content {
 @media (max-width: 768px) {
     .home-page-banner {
         flex-direction: column;
-        gap: 1rem;
+        gap: 0; /* Remove gap to eliminate banner spacing */
     }
 
     .home-page-banner-headings {
         padding-right: 0;
-        margin-bottom: 20px;
+        margin-bottom: 0; /* Remove margin to eliminate gap */
         text-align: left;
     }
 
     .banner-large {
-        flex: 0 0 100%;
+        flex: 0 0 auto; /* Allow it to size based on content */
         max-width: 100%;
-        height: auto;
+        height: 280px; /* Slightly smaller on mobile */
+        min-height: 280px; /* Consistent with height */
+        width: 100%; /* Full width on mobile */
     }
 
     /* Legacy mobile styles */
