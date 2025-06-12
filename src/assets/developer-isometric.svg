@@ -105,14 +105,14 @@
   </g>
 
   <!-- Modern Developer Character -->
-  <g transform="translate(160, 120)">
-    <!-- Developer body with futuristic design -->
+  <!--<g transform="translate(160, 120)">
+    &lt;!&ndash; Developer body with futuristic design &ndash;&gt;
     <g>
-      <!-- Head with modern styling -->
+      &lt;!&ndash; Head with modern styling &ndash;&gt;
       <ellipse cx="40" cy="30" rx="18" ry="20" fill="url(#developerGradient)" opacity="0.9"/>
       <ellipse cx="40" cy="28" rx="15" ry="17" fill="#2d4a87" opacity="0.8"/>
 
-      <!-- Face features with cyber glow -->
+      &lt;!&ndash; Face features with cyber glow &ndash;&gt;
       <ellipse cx="35" cy="25" rx="3" ry="3" fill="#00ccff" opacity="0.9">
         <animate attributeName="opacity" values="0.7;1;0.7" dur="3s" repeatCount="indefinite"/>
       </ellipse>
@@ -120,20 +120,20 @@
         <animate attributeName="opacity" values="0.7;1;0.7" dur="3s" repeatCount="indefinite"/>
       </ellipse>
 
-      <!-- Stylized hair/hood -->
+      &lt;!&ndash; Stylized hair/hood &ndash;&gt;
       <path d="M25 15 Q40 5 55 15 Q50 25 40 25 Q30 25 25 15" fill="#1a1a2e" opacity="0.8"/>
 
-      <!-- Body with tech wear -->
+      &lt;!&ndash; Body with tech wear &ndash;&gt;
       <path d="M28 50 L52 50 L55 90 L25 90 Z" fill="url(#developerGradient)" opacity="0.9"/>
       <rect x="30" y="55" width="20" height="25" fill="#00ff88" opacity="0.3" rx="3"/>
 
-      <!-- Arms positioned for typing with cyber enhancement -->
+      &lt;!&ndash; Arms positioned for typing with cyber enhancement &ndash;&gt;
       <path d="M28 55 L15 75 L12 85" stroke="url(#developerGradient)" stroke-width="6"
             stroke-linecap="round" opacity="0.9"/>
       <path d="M52 55 L65 75 L68 85" stroke="url(#developerGradient)" stroke-width="6"
             stroke-linecap="round" opacity="0.9"/>
 
-      <!-- Cyber glove indicators -->
+      &lt;!&ndash; Cyber glove indicators &ndash;&gt;
       <circle cx="12" cy="85" r="3" fill="#00ff88" opacity="0.8">
         <animate attributeName="opacity" values="0.5;1;0.5" dur="2s" repeatCount="indefinite"/>
       </circle>
@@ -141,18 +141,18 @@
         <animate attributeName="opacity" values="0.5;1;0.5" dur="2s" repeatCount="indefinite"/>
       </circle>
     </g>
-  </g>
+  </g>-->
 
   <!-- Futuristic Workstation -->
-  <g transform="translate(190, 180)">
-    <!-- Holographic display -->
+ <!-- <g transform="translate(190, 180)">
+    &lt;!&ndash; Holographic display &ndash;&gt;
     <g>
-      <!-- Main screen with glow effect -->
+      &lt;!&ndash; Main screen with glow effect &ndash;&gt;
       <ellipse cx="15" cy="-20" rx="50" ry="35" fill="url(#screenGlow)" opacity="0.3"/>
       <rect x="-30" y="-45" width="90" height="60" fill="#0a1929" rx="8" opacity="0.9"/>
       <rect x="-25" y="-40" width="80" height="50" fill="url(#screenGlow)" rx="5" opacity="0.8"/>
 
-      <!-- Animated screen content -->
+      &lt;!&ndash; Animated screen content &ndash;&gt;
       <g opacity="0.9">
         <rect x="-20" y="-35" width="70" height="3" fill="#00ff88" rx="1" opacity="0.8">
           <animate attributeName="width" values="70;50;70" dur="2s" repeatCount="indefinite"/>
@@ -167,7 +167,7 @@
           <animate attributeName="width" values="55;35;55" dur="1.5s" repeatCount="indefinite"/>
         </rect>
 
-        <!-- Progress indicators -->
+        &lt;!&ndash; Progress indicators &ndash;&gt;
         <circle cx="-10" cy="-5" r="4" fill="none" stroke="#00ff88" stroke-width="1.5" opacity="0.7">
           <animate attributeName="stroke-dasharray" values="0,25;20,5;0,25" dur="3s" repeatCount="indefinite"/>
         </circle>
@@ -176,7 +176,7 @@
         </circle>
       </g>
 
-      <!-- Keyboard with cyber styling -->
+      &lt;!&ndash; Keyboard with cyber styling &ndash;&gt;
       <rect x="-25" y="20" width="80" height="15" fill="#1a1a2e" rx="4" opacity="0.9"/>
       <g opacity="0.7">
         <rect x="-20" y="23" width="8" height="3" fill="#00ff88" rx="1" opacity="0.6"/>
@@ -193,7 +193,7 @@
       </g>
     </g>
   </g>
-
+-->
   <!-- Floating interface elements -->
   <g opacity="0.7">
     <!-- Data visualization widget -->
