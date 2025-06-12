@@ -25,12 +25,11 @@
   color: var(--clr-color-neutral-600);
 }
 
-/* Icons - Clarity Design Blue for visual consistency */
+/* Icons - Consistent spacing (global coloring handled in styles.css) */
 .location-info cds-icon,
 .reporting-info cds-icon,
 .category-title cds-icon,
 .tech-title cds-icon {
-  color: var(--clr-color-action-600) !important;
   margin-right: 0.5rem;
 }
 

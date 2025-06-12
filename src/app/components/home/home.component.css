@@ -656,9 +656,7 @@ clr-accordion-content {
     padding: .75rem 0;
 }
 
-.features-section .card-img clr-icon {
-    color: var(--clr-color-action-600);
-}
+/* Theme-aware icon coloring is handled by global styles in styles.css */
 
 .features-section .card-media-block {
     padding: .5rem;
@@ -668,9 +666,7 @@ clr-accordion-content {
     margin-right: .5rem;
 }
 
-.features-section .card-media-block .card-media cds-icon {
-    color: var(--clr-color-action-600);
-}
+/* Theme-aware icon coloring is handled by global styles in styles.css */
 
 .features-section .card-title {
     font-size: 1.25rem;
@@ -735,7 +731,7 @@ section .section-title {
 
 .cv-contact-item cds-icon {
     margin-right: .75rem;
-    color: var(--clr-color-action-600);
+    /* Theme-aware coloring handled by global styles */
     min-width: 24px;
     width: 24px;
     height: 24px;
@@ -810,7 +806,7 @@ section .section-title {
 
 .profile-highlights .list-unstyled li cds-icon {
     margin-right: .75rem;
-    color: var(--clr-color-action-600);
+    /* Theme-aware coloring handled by global styles */
     min-width: 24px;
     width: 24px;
     height: 24px;
@@ -871,7 +867,7 @@ section .section-title {
 .achievement-item cds-icon {
     margin-right: .75rem;
     margin-top: .125rem;
-    color: var(--clr-color-action-600);
+    /* Theme-aware coloring handled by global styles */
     min-width: 24px;
     width: 24px;
     height: 24px;
@@ -909,7 +905,7 @@ section .section-title {
 .learn-more-item cds-icon {
     margin-right: .75rem;
     margin-top: .125rem;
-    color: var(--clr-color-action-600);
+    /* Theme-aware coloring handled by global styles */
     min-width: 24px;
     width: 24px;
     height: 24px;

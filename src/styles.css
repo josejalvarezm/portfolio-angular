@@ -97,6 +97,58 @@ a:not(.btn, .nav-link, .dropdown-item, .label, .alert-action, .badge, .clr-treen
   gap: 1.5rem;
 }
 
+/* Global Theme-Aware Icon Styling - Applies to all cds-icon elements */
+/* This provides consistent icon coloring across all components */
+
+/* Default icon styling */
+cds-icon {
+  transition: color 0.3s ease;
+}
+
+/* Light theme - standard Clarity blue */
+body[cds-theme="light"] cds-icon:not([status]):not([badge]) {
+  color: var(--clr-color-action-600);
+}
+
+/* Dark theme - brighter blue for better visibility */
+body[cds-theme="dark"] cds-icon:not([status]):not([badge]) {
+  color: var(--clr-color-action-400);
+}
+
+/* Preserve status and badge icon colors - these should not be overridden */
+cds-icon[status="success"] {
+  color: var(--clr-color-success-700) !important;
+}
+
+cds-icon[status="warning"] {
+  color: var(--clr-color-warning-700) !important;
+}
+
+cds-icon[status="danger"] {
+  color: var(--clr-color-danger-700) !important;
+}
+
+cds-icon[status="info"] {
+  color: var(--clr-color-info-700) !important;
+}
+
+/* Dark theme status colors for better visibility */
+body[cds-theme="dark"] cds-icon[status="success"] {
+  color: var(--clr-color-success-400) !important;
+}
+
+body[cds-theme="dark"] cds-icon[status="warning"] {
+  color: var(--clr-color-warning-400) !important;
+}
+
+body[cds-theme="dark"] cds-icon[status="danger"] {
+  color: var(--clr-color-danger-400) !important;
+}
+
+body[cds-theme="dark"] cds-icon[status="info"] {
+  color: var(--clr-color-info-400) !important;
+}
+
 /* Utility for highlight color */
 .text-highlight {
   color: var(--clr-color-action-600);

@@ -7,3 +7,10 @@
   font-size: 0.6875rem !important; /* 11px - proportional to the label */
     padding: 0.45rem 0.5rem !important; /* 4px top/bottom, 8px left/right */
 }
+
+/* Icons - Consistent spacing (global coloring handled in styles.css) */
+.section-title cds-icon,
+.category-title cds-icon,
+.highlights-title cds-icon {
+  margin-right: 0.5rem;
+}
