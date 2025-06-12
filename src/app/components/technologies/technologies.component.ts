@@ -162,19 +162,17 @@ export class TechnologiesComponent implements OnInit {
       { name: 'TypeScript', experience: '6+ years' },
       { name: 'AngularJS', experience: '4 years' },
       { name: 'ASP.NET MVC/WebForms', experience: '8+ years' }
-    ],
-    backend: [
+    ],    backend: [
       { name: 'ASP.NET Core Web API', experience: '5+ years' },
       { name: '.NET 6+', experience: '3+ years' },
       { name: 'Windows Services', experience: '8+ years' },
-      { name: 'WCF', experience: '6+ years' },
+      { name: 'WCF', experience: '5 years (2014-2019)' },
       { name: '.NET Framework', experience: '10+ years' },
       { name: 'RESTful APIs', experience: '10+ years' }
-    ],
-    database: [
+    ],    database: [
       { name: 'SQL Server (T-SQL, performance tuning, index optimization)', experience: '15+ years' },
-      { name: 'Entity Framework', experience: '8+ years' },
-      { name: 'Dapper', experience: '3+ years' },
+      { name: 'DAAB (Microsoft Enterprise Library)', experience: '11+ years (2014-Present)' },
+      { name: 'Entity Framework', experience: '3 years total (2011-2013, brief 2013)' },
       { name: 'Stored Procedures', experience: '15+ years' }
     ],
     cloudDevOps: [
@@ -204,7 +202,8 @@ export class TechnologiesComponent implements OnInit {
     { name: 'Microservices with Docker/Kubernetes', category: 'Architecture' },
     { name: 'RabbitMQ with Akka.NET', category: 'Message Processing' },
     { name: 'Angular 19/React', category: 'Frontend' },
-    { name: 'NgRx state management', category: 'State Management' }
+    { name: 'NgRx state management', category: 'State Management' },
+    { name: 'Dapper', category: 'Database' },
   ];
 
   /** Technology eras for timeline display */
@@ -245,7 +244,7 @@ export class TechnologiesComponent implements OnInit {
           icon: 'data-cluster',
           technologies: [
             { name: 'SQL Server', experience: '15+ years' },
-            { name: 'Entity Framework', experience: '8+ years' },
+            { name: 'DAAB (Microsoft Enterprise Library)', experience: '11+ years (2014-Present)' },
             { name: 'Dapper', experience: 'Current year' },
             { name: 'Stored Procedures', experience: '15+ years' }
           ]
@@ -261,9 +260,12 @@ export class TechnologiesComponent implements OnInit {
           name: 'Research',
           icon: 'flask',
           technologies: [
-            { name: 'Docker/Kubernetes', experience: '' },
-            { name: 'RabbitMQ with Akka.NET', experience: '' },
-            { name: 'NgRx', experience: '' }
+            { name: 'Docker/Kubernetes', experience: '1 year' },
+            { name: 'RabbitMQ with Akka.NET', experience: '1 year' },
+            { name: 'Redis', experience: '1 year' },
+            { name: 'NgRx', experience: '1 year' },
+            { name: 'Angular 19/React', experience: '1 year' },
+            { name: 'Dapper', experience: '1 year' },
           ]
         }
       ],
@@ -294,14 +296,15 @@ export class TechnologiesComponent implements OnInit {
             { name: 'C#', experience: '20+ years' },
             { name: '.NET Framework', experience: '10+ years' },
             { name: 'Windows Services', experience: '8+ years' },
-            { name: 'WCF', experience: '6+ years' }
+            { name: 'WCF', experience: '5 years (2014-2019)' }
           ]
-        },{
+        },        {
           name: 'Database',
           icon: 'data-cluster',
           technologies: [
             { name: 'SQL Server', experience: '15+ years' },
-            { name: 'Entity Framework', experience: '8+ years' },
+            { name: 'Entity Framework', experience: '2 years (2011-2013)' },
+            { name: 'DAAB (Microsoft Enterprise Library)', experience: '11+ years (2014-Present)' },
             { name: 'Stored Procedures', experience: '15+ years' },
             { name: 'T-SQL Optimization', experience: '10+ years' }
           ]

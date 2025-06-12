@@ -17,10 +17,10 @@ Key Achievements:
 Technical Expertise
 Core Technologies: C#, ASP.NET Core, Angular 17, TypeScript, SQL Server, Azure DevOps
 Frontend: Angular 17 (2+ years), TypeScript (6+ years), AngularJS (4 years), ASP.NET MVC/WebForms (8+ years)
-Backend: ASP.NET Core Web API, .NET 6+, Windows Services, WCF, RESTful APIs
-Database: SQL Server (T-SQL, performance tuning, index optimization - 15+ years), Entity Framework, Dapper
-Cloud/DevOps: Azure DevOps CI/CD, Azure CDN, Git, AppDynamics monitoring
-Legacy: WPF, Silverlight, VB.NET, Oracle, Crystal Reports
+Backend: ASP.NET Core Web API (5+ years), .NET 6+ (3+ years), Windows Services (8+ years), WCF (5 years, 2014-2019), RESTful APIs (10+ years)
+Database: SQL Server (T-SQL, performance tuning, index optimization - 15+ years), Entity Framework (3 years total: 2 years at Wairbut, 1 year at CCHQ), DAAB/Microsoft Enterprise Library (11+ years, 2014-Present), Dapper (3+ years)
+Cloud/DevOps: Azure DevOps CI/CD (5+ years), Azure CDN (3+ years), Git (8+ years), AppDynamics monitoring (9+ years)
+Legacy: WPF (8+ years), Silverlight (5+ years), VB.NET (8+ years), Oracle (5+ years), Crystal Reports (4+ years)
 
 Technology Evolution Journey
 2022-Present: Angular 17+ migration, ASP.NET Core, modern CI/CD practices
@@ -28,7 +28,7 @@ Technology Evolution Journey
 2008-2015: C#, ASP.NET MVC/WebForms, SQL Server performance optimization, WPF/Silverlight
 2000-2008: VB.NET, ASP.NET, foundational SQL Server and Oracle development
 
-Current Research: Microservices with Docker/Kubernetes, RabbitMQ with Akka.NET, Angular 19/React, NgRx state management
+Current Research: Microservices with Docker/Kubernetes, RabbitMQ with Akka.NET, Angular 19/React, NgRx state management, Blazor Server/WASM
 
 Professional Experience
 
@@ -51,7 +51,7 @@ Development & Integration:
 • Third-party Integration: Integrated payment systems (Braintree, GoCardless), captcha services, and Azure Cognitive Services
 • Team Leadership: Conducted technical interviews and mentored junior developers on ASP.NET Core, Angular, and SQL Server
 
-Technologies: C#, ASP.NET Core, Angular 17, TypeScript, SQL Server, Azure DevOps, WPF, Windows Services
+Technologies: C#, ASP.NET Core, ASP.NET MVC, ASP.NET WebForms, Angular 17, AngularJS, TypeScript, JavaScript, SQL Server, DAAB/Microsoft Enterprise Library, WCF, Azure DevOps, WPF, Windows Services, Silverlight, AppDynamics, REST APIs, Azure Cognitive Services
 
 Programmer Analyst
 Wairbut S.A | Madrid, Spain • September 2000 - February 2013
@@ -64,7 +64,7 @@ Major Projects:
 
 Foundation Skills: Built expertise in VB6, ASP.NET, C#, SQL Server, Oracle, Crystal Reports, and robust RDBMS architectures for high-volume government data processing
 
-Technologies: C#, VB.NET, WPF, ASP.NET, SQL Server, Oracle, NHibernate, WebServices
+Technologies: C#, VB.NET, WPF, ASP.NET, SQL Server, Oracle, Entity Framework, NHibernate, WebServices
 
 Education
 Engineering Studies - Merchant Fleet Chief Engineer • University of Oviedo, Spain

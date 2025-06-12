@@ -105,7 +105,7 @@ export class ExperienceComponent {
           ]
         }
       ],
-      technologies: 'C#, ASP.NET Core, ASP.NET MVC, ASP.NET WebForms, Angular 17, AngularJS, TypeScript, JavaScript, SQL Server, Azure DevOps, WPF, Windows Services, Silverlight, AppDynamics, REST APIs, Azure Cognitive Services'
+      technologies: 'C#, ASP.NET Core, ASP.NET MVC, ASP.NET WebForms, Angular 17, AngularJS, TypeScript, JavaScript, SQL Server, DAAB/Microsoft Enterprise Library, WCF (2014-2019), Azure DevOps, WPF, Windows Services, Silverlight, AppDynamics, REST APIs, Azure Cognitive Services'
     },    {
       company: 'Wairbut S.A',
       location: 'Madrid, Spain',
@@ -131,7 +131,7 @@ export class ExperienceComponent {
           ]
         }
       ],
-      technologies: 'C#, VB.NET, WPF, ASP.NET, SQL Server, Oracle, NHibernate, WebServices'
+      technologies: 'C#, VB.NET, WPF, ASP.NET, SQL Server, Oracle, Entity Framework, NHibernate, WebServices'
     }
   ];
 }
