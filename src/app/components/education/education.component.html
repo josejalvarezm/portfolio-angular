@@ -12,16 +12,14 @@
             <span class="location">{{education.location}}</span>
           </div>
 
-          <div class="education-description">
-            <p>{{education.description}}</p>
-          </div>
+          <p>{{education.description}}</p>
 
           <hr class="card-divider">
 
           <div class="focus-areas">
-            <h4>Key Areas of Study</h4>
-            <div class="focus-badges">
-              <span class="badge badge-info" *ngFor="let area of education.focusAreas">{{area}}</span>
+            <div class="card-title">Key Areas of Study</div>
+            <div>
+              <span class="label label-info" *ngFor="let area of education.focusAreas">{{area}}</span>
             </div>
           </div>
         </div>
