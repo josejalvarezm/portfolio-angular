@@ -1,125 +1,44 @@
-﻿<div class="clr-row">
-  <div class="clr-col-12">
-    <div class="card">
-      <div class="card-header">
-        Technical Expertise
-      </div>
-      <div class="card-block">
-        <div class="tabs-container" cds-layout="p:xs">
-          <clr-tabs clrTabsOverflowHandler="dropdown">
-          <clr-tab>
-            <button clrTabLink>Core Technologies</button>            <clr-tab-content>
-              <div cds-layout="vertical gap:md p-t:md">
-                <div cds-text="subsection"><cds-icon shape="rack-server"></cds-icon> Core Technology Stack</div>
-                <div class="tech-grid" cds-layout="grid gap:sm">
-                  <div class="tech-item" *ngFor="let tech of coreStack" cds-layout="horizontal gap:sm align:vertical-center p:sm">
-                    <span class="tech-name" cds-text="body semibold">{{tech.name}}</span>
-                    <span class="tech-experience" cds-text="body">{{tech.experience}}</span>
-                  </div>
-                </div>
-              </div>
-            </clr-tab-content>
-          </clr-tab>          <clr-tab>
-            <button clrTabLink [clrTabLinkInOverflow]="isMobile">Technical Expertise</button>            <clr-tab-content>
-              <div cds-layout="vertical gap:lg p-t:md">
-                <div cds-layout="vertical gap:md">
-                  <div cds-text="subsection"><cds-icon shape="display"></cds-icon> Frontend</div>
-                  <div class="tech-grid" cds-layout="grid gap:sm">
-                    <div class="tech-item" *ngFor="let tech of technicalExpertise.frontend" cds-layout="horizontal gap:sm align:vertical-center p:sm">
-                      <span class="tech-name" cds-text="body semibold">{{tech.name}}</span>
-                      <span class="tech-experience" cds-text="body">{{tech.experience}}</span>
-                    </div>
-                  </div>
-                </div>
-
-                <div cds-layout="vertical gap:md">
-                  <div cds-text="subsection"><cds-icon shape="nodes"></cds-icon> Backend</div>
-                  <div class="tech-grid" cds-layout="grid gap:sm">
-                    <div class="tech-item" *ngFor="let tech of technicalExpertise.backend" cds-layout="horizontal gap:sm align:vertical-center p:sm">
-                      <span class="tech-name" cds-text="body semibold">{{tech.name}}</span>
-                      <span class="tech-experience" cds-text="body">{{tech.experience}}</span>
-                    </div>
-                  </div>
-                </div>
-
-                <div cds-layout="vertical gap:md">
-                  <div cds-text="subsection"><cds-icon shape="data-cluster"></cds-icon> Database</div>
-                  <div class="tech-grid" cds-layout="grid gap:sm">
-                    <div class="tech-item" *ngFor="let tech of technicalExpertise.database" cds-layout="horizontal gap:sm align:vertical-center p:sm">
-                      <span class="tech-name" cds-text="body semibold">{{tech.name}}</span>
-                      <span class="tech-experience" cds-text="body">{{tech.experience}}</span>
-                    </div>
-                  </div>
-                </div>
-
-                <div cds-layout="vertical gap:md">
-                  <div cds-text="subsection"><cds-icon shape="cloud"></cds-icon> Cloud/DevOps</div>
-                  <div class="tech-grid" cds-layout="grid gap:sm">
-                    <div class="tech-item" *ngFor="let tech of technicalExpertise.cloudDevOps" cds-layout="horizontal gap:sm align:vertical-center p:sm">
-                      <span class="tech-name" cds-text="body semibold">{{tech.name}}</span>
-                      <span class="tech-experience" cds-text="body">{{tech.experience}}</span>
-                    </div>
-                  </div>
-                </div>
-
-                <div cds-layout="vertical gap:md">
-                  <div cds-text="subsection"><cds-icon shape="archive"></cds-icon> Legacy Technologies</div>
-                  <div class="tech-grid" cds-layout="grid gap:sm">
-                    <div class="tech-item" *ngFor="let tech of technicalExpertise.legacy" cds-layout="horizontal gap:sm align:vertical-center p:sm">
-                      <span class="tech-name" cds-text="body semibold">{{tech.name}}</span>
-                      <span class="tech-experience" cds-text="body">{{tech.experience}}</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </clr-tab-content>
-          </clr-tab>          <clr-tab>
-            <button clrTabLink [clrTabLinkInOverflow]="isMobile">Current Research</button>
-            <clr-tab-content>
-              <div cds-layout="vertical gap:lg p-t:md">
-                <p cds-text="body" cds-layout="m-b:md">Technologies being researched for microservices architecture, message queuing, and modern architectural patterns:</p>
-                <div cds-layout="vertical gap:lg">
-                  <div cds-layout="vertical gap:md" *ngFor="let category of getResearchCategories()">
-                    <div cds-text="subsection">
-                      <cds-icon shape="building" *ngIf="category === 'Architecture'"></cds-icon>
-                      <cds-icon shape="talk-bubbles" *ngIf="category === 'Message Processing'"></cds-icon>
-                      <cds-icon shape="computer" *ngIf="category === 'Frontend'"></cds-icon>
-                      <cds-icon shape="storage" *ngIf="category === 'State Management'"></cds-icon>
-                      {{category}}
-                    </div>
-                    <div class="tech-grid" cds-layout="grid gap:sm">
-                      <div class="tech-item" *ngFor="let tech of getResearchByCategory(category)" cds-layout="horizontal gap:sm align:vertical-center p:sm">
-                        <span class="tech-name" cds-text="body semibold">{{tech.name}}</span>
-                        <span class="tech-experience" cds-text="body">Research & POC</span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <div cds-layout="vertical gap:md p-t:md">
-                  <div cds-text="subsection"><cds-icon shape="flask"></cds-icon> Current Proof of Concept</div>
-                  <p cds-text="body">Distributed async processing pipeline demonstrating message queuing, actor-based processing, and architectural separation</p>
-                </div>
-              </div>
-            </clr-tab-content>
-          </clr-tab>
-            <clr-tab>
-            <button clrTabLink [clrTabLinkInOverflow]="isMobile">Technology Evolution</button>
-            <clr-tab-content>
-              <div cds-layout="vertical gap:md p-t:md">
-                <div cds-text="subsection" cds-layout="m-b:md"><cds-icon shape="timeline"></cds-icon> Technology Timeline</div>
-                  <clr-timeline [clrLayout]="ClrTimelineLayout.VERTICAL">
-                    <clr-timeline-step [clrState]="ClrTimelineStepState.SUCCESS" *ngFor="let evolution of technologyEvolution">
-                      <clr-timeline-step-header>{{evolution.period}}</clr-timeline-step-header>
-                      <clr-timeline-step-description>{{evolution.technologies}}</clr-timeline-step-description>
-                    </clr-timeline-step>
-                  </clr-timeline>
-              </div>
-            </clr-tab-content>
-            </clr-tab>
-          </clr-tabs>
+﻿<div class="technologies-section">
+  <h3 class="section-title">
+    <cds-icon shape="rack-server" size="24"></cds-icon>
+    Technical Expertise
+  </h3>
+  
+  <clr-timeline [clrLayout]="ClrTimelineLayout.VERTICAL">
+    <clr-timeline-step [clrState]="ClrTimelineStepState.SUCCESS" *ngFor="let era of technologyEras">
+      <clr-timeline-step-header>{{era.period}}</clr-timeline-step-header>
+      <clr-timeline-step-title>{{era.title}}</clr-timeline-step-title>
+      <clr-timeline-step-description>
+        <p class="era-description">{{era.description}}</p>
+        
+        <div class="tech-categories" *ngIf="era.categories && era.categories.length > 0">
+          <div class="tech-category" *ngFor="let category of era.categories">
+            <h6 class="category-title">
+              <cds-icon [shape]="category.icon" size="18"></cds-icon>
+              {{category.name}}
+            </h6>            <div class="tech-items">
+              <span 
+                class="label label-info" 
+                *ngFor="let tech of category.technologies"
+                [attr.aria-label]="tech.name + (tech.experience ? ' with ' + tech.experience + ' experience' : '')"
+                role="img">
+                {{tech.name}}
+                <span class="badge badge-info" *ngIf="tech.experience">{{tech.experience}}</span>
+              </span>
+            </div>
+          </div>
         </div>
-      </div>
-    </div>
-  </div>
+        
+        <div class="highlights" *ngIf="era.highlights && era.highlights.length > 0">
+          <h6 class="highlights-title">
+            <cds-icon shape="bullseye" size="18"></cds-icon>
+            Key Achievements
+          </h6>
+          <ul class="highlights-list">
+            <li *ngFor="let highlight of era.highlights">{{highlight}}</li>
+          </ul>
+        </div>
+      </clr-timeline-step-description>
+    </clr-timeline-step>
+  </clr-timeline>
 </div>

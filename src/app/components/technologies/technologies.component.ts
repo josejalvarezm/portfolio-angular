@@ -16,7 +16,9 @@ import {
   computerIcon,
   storageIcon,
   flaskIcon,
-  timelineIcon
+  timelineIcon,
+  bullseyeIcon,
+  fileGroupIcon
 } from '@cds/core/icon';
 
 /**
@@ -53,6 +55,26 @@ interface TechnicalExpertise {
   cloudDevOps: TechnologyItem[];
   legacy: TechnologyItem[];
 }
+
+/**
+ * Interface for technology category in an era
+ */
+interface TechnologyCategory {
+  name: string;
+  icon: string;
+  technologies: TechnologyItem[];
+}
+
+/**
+ * Interface for technology era timeline items
+ */
+interface TechnologyEra {
+  period: string;
+  title: string;
+  description: string;
+  categories: TechnologyCategory[];
+  highlights?: string[];
+}
 /**
  * Technologies Component
  *
@@ -71,7 +93,7 @@ interface TechnicalExpertise {
   imports: [CommonModule, ClarityModule, ClrIconModule, CdsCardModule, CdsDividerModule],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   templateUrl: './technologies.component.html',
-  styleUrl: './technologies.component.css'
+  styleUrls: ['./technologies.component.css']
 })
 export class TechnologiesComponent implements OnInit {
   /** Flag to track if the current view is on a mobile device */
@@ -80,11 +102,9 @@ export class TechnologiesComponent implements OnInit {
   // Timeline enums for template
   ClrTimelineLayout = ClrTimelineLayout;
   ClrTimelineStepState = ClrTimelineStepState;
-
   /**
    * Constructor - registers Clarity icons used in the component
-   */
-  constructor() {
+   */  constructor() {
     ClarityIcons.addIcons(
       rackServerIcon,
       displayIcon,
@@ -97,7 +117,9 @@ export class TechnologiesComponent implements OnInit {
       computerIcon,
       storageIcon,
       flaskIcon,
-      timelineIcon
+      timelineIcon,
+      bullseyeIcon,
+      fileGroupIcon
     );
   }
 
@@ -159,7 +181,7 @@ export class TechnologiesComponent implements OnInit {
       { name: 'Azure DevOps CI/CD', experience: '5+ years' },
       { name: 'Azure CDN', experience: '3+ years' },
       { name: 'Git', experience: '8+ years' },
-      { name: 'AppDynamics monitoring', experience: '3+ years' }
+      { name: 'AppDynamics monitoring', experience: '9+ years' }
     ],
     legacy: [
       { name: 'WPF', experience: '8+ years' },
@@ -177,13 +199,171 @@ export class TechnologiesComponent implements OnInit {
     { period: '2008-2015', technologies: 'C#, ASP.NET MVC/WebForms, SQL Server performance optimization, WPF/Silverlight' },
     { period: '2000-2008', technologies: 'VB.NET, ASP.NET, foundational SQL Server and Oracle development' }
   ];
-
   /** Current research and proof of concept projects */
   currentResearch: ResearchItem[] = [
     { name: 'Microservices with Docker/Kubernetes', category: 'Architecture' },
     { name: 'RabbitMQ with Akka.NET', category: 'Message Processing' },
     { name: 'Angular 19/React', category: 'Frontend' },
     { name: 'NgRx state management', category: 'State Management' }
+  ];
+
+  /** Technology eras for timeline display */
+  technologyEras: TechnologyEra[] = [
+    {
+      period: '2020-Present',
+      title: 'Modern Full-Stack Era',
+      description: 'Focus on cloud-native development, microservices architecture, and modern frontend frameworks.',      categories: [        {
+          name: 'Frontend',
+          icon: 'display',
+          technologies: [
+            { name: 'Angular 17+', experience: '2+ years' },
+            { name: 'TypeScript', experience: '6+ years' },
+            { name: 'JavaScript', experience: '20+ years' },
+            { name: 'Bootstrap 5', experience: '3+ years' },
+            { name: 'Clarity Design', experience: 'Current project' }
+          ]
+        },{
+          name: 'Backend',
+          icon: 'nodes',
+          technologies: [
+            { name: 'C#', experience: '20+ years' },
+            { name: 'ASP.NET Core', experience: '5+ years' },
+            { name: '.NET 6+', experience: '3+ years' },
+            { name: 'RESTful APIs', experience: '10+ years' }
+          ]
+        },        {
+          name: 'Cloud & DevOps',
+          icon: 'cloud',
+          technologies: [
+            { name: 'Azure DevOps', experience: '5+ years' },
+            { name: 'Azure CDN', experience: '3+ years' },
+            { name: 'Git', experience: '8+ years' },
+            { name: 'AppDynamics', experience: '3+ years' }
+          ]
+        },        {
+          name: 'Database',
+          icon: 'data-cluster',
+          technologies: [
+            { name: 'SQL Server', experience: '15+ years' },
+            { name: 'Entity Framework', experience: '8+ years' },
+            { name: 'Dapper', experience: 'Current year' },
+            { name: 'Stored Procedures', experience: '15+ years' }
+          ]
+        },
+        {
+          name: 'Reporting',
+          icon: 'file-group',
+          technologies: [
+            { name: 'Telerik Reports', experience: '10+ years' }
+          ]
+        },
+        {
+          name: 'Research',
+          icon: 'flask',
+          technologies: [
+            { name: 'Docker/Kubernetes', experience: 'Research' },
+            { name: 'RabbitMQ with Akka.NET', experience: 'POC' },
+            { name: 'NgRx', experience: 'Learning' }
+          ]
+        }
+      ],
+      highlights: [
+        'Successfully migrated 3 major CRM applications from AngularJS to Angular',
+        'Implemented modern CI/CD pipelines with Azure DevOps',
+        'Achieved 300% performance improvements through database optimization'
+      ]
+    },
+    {
+      period: '2013-2020',
+      title: 'Migration & Modernization Era',
+      description: 'Transitioning from legacy technologies to modern web development practices.',
+      categories: [        {
+          name: 'Frontend Evolution',
+          icon: 'display',
+          technologies: [
+            { name: 'AngularJS', experience: '4 years' },
+            { name: 'JavaScript', experience: '20+ years' },
+            { name: 'Bootstrap 3/4', experience: '7+ years' },
+            { name: 'ASP.NET MVC', experience: '8+ years' },
+            { name: 'WebForms', experience: '5+ years' }
+          ]
+        },        {
+          name: 'Backend',
+          icon: 'nodes',
+          technologies: [
+            { name: 'C#', experience: '20+ years' },
+            { name: '.NET Framework', experience: '10+ years' },
+            { name: 'Windows Services', experience: '8+ years' },
+            { name: 'WCF', experience: '6+ years' }
+          ]
+        },{
+          name: 'Database',
+          icon: 'data-cluster',
+          technologies: [
+            { name: 'SQL Server', experience: '15+ years' },
+            { name: 'Entity Framework', experience: '8+ years' },
+            { name: 'Stored Procedures', experience: '15+ years' },
+            { name: 'T-SQL Optimization', experience: '10+ years' }
+          ]
+        },
+        {
+          name: 'Reporting',
+          icon: 'file-group',
+          technologies: [
+            { name: 'Telerik Reports', experience: '10+ years' }
+          ]
+        },
+      ],
+      highlights: [
+        'Led platform evolution through 4 major technology transitions',
+        'Optimized 50+ stored procedures with 200-300% performance gains',
+        'Developed monitoring solutions with AppDynamics'
+      ]
+    },
+    {
+      period: '2000-2013',
+      title: 'Foundation & Enterprise Era',
+      description: 'Building enterprise applications for government and corporate clients.',
+      categories: [        {
+          name: 'Desktop Applications',
+          icon: 'computer',
+          technologies: [
+            { name: 'WPF', experience: '8+ years' },
+            { name: 'Silverlight', experience: '5+ years' },
+            { name: 'WinForms', experience: '6+ years' }
+          ]
+        },        {
+          name: 'Backend',
+          icon: 'nodes',
+          technologies: [
+            { name: 'VB.NET', experience: '8+ years' },
+            { name: 'C#', experience: '20+ years' },
+            { name: 'JavaScript', experience: '20+ years' },
+            { name: 'Web Services', experience: '8+ years' }
+          ]
+        },
+        {
+          name: 'Database',
+          icon: 'data-cluster',
+          technologies: [
+            { name: 'Oracle', experience: '5+ years' },
+            { name: 'SQL Server', experience: '15+ years' }
+          ]
+        },
+        {
+          name: 'Reporting',
+          icon: 'file-group',
+          technologies: [
+            { name: 'Crystal Reports', experience: '4+ years' }
+          ]
+        }
+      ],
+      highlights: [
+        'Delivered 22 .NET projects for Spanish Government ministries',
+        'Led cattle traceability system using WPF and NHibernate',
+        'Architected dual-system solution for Government of Extremadura'
+      ]
+    }
   ];
   /**
    * Get unique research categories from the currentResearch array
