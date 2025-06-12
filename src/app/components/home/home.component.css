@@ -99,6 +99,42 @@
   }
 }
 
+/* Mobile banner image theme switching */
+.mobile-image {
+  transition: opacity 0.3s ease-in-out;
+}
+
+/* Show mobile banner only when viewport is small enough for hamburger menu */
+.mobile-only-banner {
+  display: none;
+}
+
+/* Show mobile banner images only at mobile breakpoints (when hamburger appears) */
+@media (max-width: 768px) {
+  .mobile-only-banner {
+    display: block;
+    position: relative;
+  }
+}
+
+/* Light theme - show light image, hide dark image */
+:host-context(body[cds-theme="light"]) .light-theme-img {
+  display: block;
+}
+
+:host-context(body[cds-theme="light"]) .dark-theme-img {
+  display: none;
+}
+
+/* Dark theme - show dark image, hide light image */
+:host-context(body[cds-theme="dark"]) .light-theme-img {
+  display: none;
+}
+
+:host-context(body[cds-theme="dark"]) .dark-theme-img {
+  display: block;
+}
+
 .background-polygon img {
   width: 400px;
   height: 320px;
@@ -323,6 +359,10 @@
   box-shadow: 0 0 8px var(--tech-teal-primary);
 }
 
+/* Theme-specific image display */
+:host-context(body[cds-theme="light"]) .dark-theme-only { display: none; }
+:host-context(body[cds-theme="dark"]) .light-theme-only { display: none; }
+
 /* Git branch symbol styles */
 .git-branch {
   position: absolute;
@@ -424,7 +464,7 @@
     object-fit: contain;
     margin: 0 auto; /* Center the image */
   }
-  
+
   /* Hide all tech decorations on mobile/hamburger view */
   .background-polygon,
   .code-bracket-left,
@@ -438,7 +478,7 @@
   .api-badge {
     display: none !important;
   }
-  
+
   /* Ensure banner container is properly sized for mobile image only */
   .banner-large {
     flex: 0 0 auto;

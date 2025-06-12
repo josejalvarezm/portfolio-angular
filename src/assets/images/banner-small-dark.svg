@@ -1,0 +1,208 @@
+﻿<svg width="120" height="90" viewBox="0 0 120 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Element 1: Database Storage (left side, main element) -->
+  <g transform="translate(5, 15)">
+    <!-- Database cylinder layers -->
+    <ellipse cx="18" cy="12" rx="12" ry="4" fill="#49AFD9" stroke="#313131" stroke-width="1"/>
+    <rect x="6" y="12" width="24" height="14" fill="#49AFD9"/>
+    <ellipse cx="18" cy="26" rx="12" ry="4" fill="#007CBE" stroke="#313131" stroke-width="1"/>
+    <ellipse cx="18" cy="12" rx="12" ry="4" fill="none" stroke="#313131" stroke-width="1"/>
+
+    <!-- Data indicators -->
+    <rect x="10" y="16" width="16" height="1" fill="#FAFAFA" opacity="0.8"/>
+    <rect x="8" y="19" width="12" height="1" fill="#FAFAFA" opacity="0.6"/>
+    <rect x="12" y="22" width="10" height="1" fill="#FAFAFA" opacity="0.7"/>
+  </g>
+
+  <!-- Element 2: Cloud Infrastructure (top right) -->
+  <g transform="translate(55, 5)">
+    <!-- Cloud shape with flat base -->
+    <path
+      d="M15 20
+         Q17 15 23 15
+         Q25 10 30 12
+         Q35 13 36 18
+         Q40 19 40 23
+         L15 23
+         Q12 22 15 20 Z"
+      fill="#49AFD9"
+      stroke="#313131"
+      stroke-width="0.5"
+    />
+    <circle cx="22" cy="17" r="3" fill="#49AFD9" stroke="#313131" stroke-width="0.5"/>
+    <circle cx="31" cy="16" r="4" fill="#49AFD9" stroke="#313131" stroke-width="0.5"/>
+  </g>
+<svg width="120" height="90" viewBox="0 0 120 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Element 1: Database Storage (left side, main element) -->
+  <g transform="translate(5, 15)">
+    <!-- Database cylinder layers -->
+    <ellipse cx="18" cy="12" rx="12" ry="4" fill="#49AFD9" stroke="#313131" stroke-width="1"/>
+    <rect x="6" y="12" width="24" height="14" fill="#49AFD9"/>
+    <ellipse cx="18" cy="26" rx="12" ry="4" fill="#007CBE" stroke="#313131" stroke-width="1"/>
+    <ellipse cx="18" cy="12" rx="12" ry="4" fill="none" stroke="#313131" stroke-width="1"/>
+
+    <!-- Data indicators -->
+    <rect x="10" y="16" width="16" height="1" fill="#FAFAFA" opacity="0.8"/>
+    <rect x="8" y="19" width="12" height="1" fill="#FAFAFA" opacity="0.6"/>
+    <rect x="12" y="22" width="10" height="1" fill="#FAFAFA" opacity="0.7"/>
+  </g>
+
+  <!-- Element 2: Cloud Infrastructure (top right) -->
+  <g transform="translate(55, 5)">
+    <!-- Cloud shape with flat base -->
+    <path
+      d="M15 20
+         Q17 15 23 15
+         Q25 10 30 12
+         Q35 13 36 18
+         Q40 19 40 23
+         L15 23
+         Q12 22 15 20 Z"
+      fill="#49AFD9"
+      stroke="#313131"
+      stroke-width="0.5"
+    />
+    <circle cx="22" cy="17" r="3" fill="#49AFD9" stroke="#313131" stroke-width="0.5"/>
+    <circle cx="31" cy="16" r="4" fill="#49AFD9" stroke="#313131" stroke-width="0.5"/>
+  </g>
+<svg width="120" height="90" viewBox="0 0 120 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Element 1: Database Storage (left side, main element) -->
+  <g transform="translate(5, 15)">
+    <!-- Database cylinder layers -->
+    <ellipse cx="18" cy="12" rx="12" ry="4" fill="#49AFD9" stroke="#313131" stroke-width="1"/>
+    <rect x="6" y="12" width="24" height="14" fill="#49AFD9"/>
+    <ellipse cx="18" cy="26" rx="12" ry="4" fill="#007CBE" stroke="#313131" stroke-width="1"/>
+    <ellipse cx="18" cy="12" rx="12" ry="4" fill="none" stroke="#313131" stroke-width="1"/>
+
+    <!-- Data indicators -->
+    <rect x="10" y="16" width="16" height="1" fill="#FAFAFA" opacity="0.8"/>
+    <rect x="8" y="19" width="12" height="1" fill="#FAFAFA" opacity="0.6"/>
+    <rect x="12" y="22" width="10" height="1" fill="#FAFAFA" opacity="0.7"/>
+  </g>
+
+  <!-- Element 2: Cloud Infrastructure (top right) -->
+  <g transform="translate(55, 5)">
+    <!-- Cloud shape with flat base -->
+    <path
+      d="M15 20
+         Q17 15 23 15
+         Q25 10 30 12
+         Q35 13 36 18
+         Q40 19 40 23
+         L15 23
+         Q12 22 15 20 Z"
+      fill="#49AFD9"
+      stroke="#313131"
+      stroke-width="0.5"
+    />
+    <circle cx="22" cy="17" r="3" fill="#49AFD9" stroke="#313131" stroke-width="0.5"/>
+    <circle cx="31" cy="16" r="4" fill="#49AFD9" stroke="#313131" stroke-width="0.5"/>
+  </g>
+
+  <!-- Element 3: API/Integration Hub (bottom left) -->
+  <g transform="translate(5, 50)">
+    <!-- Central hub -->
+    <circle cx="15" cy="15" r="8" fill="#F54F47" stroke="#313131" stroke-width="1.5"/>
+
+    <!-- Connection nodes -->
+    <circle cx="6" cy="7" r="2.5" fill="#FF9C94" stroke="#313131" stroke-width="1"/>
+    <circle cx="24" cy="7" r="2.5" fill="#FF9C94" stroke="#313131" stroke-width="1"/>
+    <circle cx="28" cy="20" r="2.5" fill="#FF9C94" stroke="#313131" stroke-width="1"/>
+    <circle cx="6" cy="23" r="2.5" fill="#FF9C94" stroke="#313131" stroke-width="1"/>
+
+    <!-- Connection lines -->
+    <line x1="15" y1="15" x2="8" y2="9" stroke="#F54F47" stroke-width="1"/>
+    <line x1="15" y1="15" x2="22" y2="9" stroke="#F54F47" stroke-width="1"/>
+    <line x1="15" y1="15" x2="26" y2="18" stroke="#F54F47" stroke-width="1"/>
+    <line x1="15" y1="15" x2="8" y2="21" stroke="#F54F47" stroke-width="1"/>
+
+    <!-- API symbol -->
+    <text x="15" y="19" text-anchor="middle" fill="#FAFAFA" font-size="6" font-family="Clarity City, Avenir Next, sans-serif">API</text>
+  </g>
+
+  <!-- Element 4: Analytics/Performance hexagon (bottom right) -->
+  <g transform="translate(70, 45)">
+    <!-- Centered hexagon background -->
+    <polygon
+      points="20,8 30,14 30,26 20,32 10,26 10,14"
+      fill="#21333B"
+      stroke="#313131"
+      stroke-width="1.5"
+    />
+    <!-- Ascending dots -->
+    <circle cx="15" cy="24" r="2" fill="#49AFD9"/>
+    <circle cx="20" cy="19" r="2" fill="#FF9C94"/>
+    <circle cx="25" cy="14" r="2" fill="#F54F47"/>
+  </g>
+</svg>
+  <!-- Element 3: API/Integration Hub (bottom left) -->
+  <g transform="translate(5, 50)">
+    <!-- Central hub -->
+    <circle cx="15" cy="15" r="8" fill="#F54F47" stroke="#313131" stroke-width="1.5"/>
+
+    <!-- Connection nodes -->
+    <circle cx="6" cy="7" r="2.5" fill="#FF9C94" stroke="#313131" stroke-width="1"/>
+    <circle cx="24" cy="7" r="2.5" fill="#FF9C94" stroke="#313131" stroke-width="1"/>
+    <circle cx="28" cy="20" r="2.5" fill="#FF9C94" stroke="#313131" stroke-width="1"/>
+    <circle cx="6" cy="23" r="2.5" fill="#FF9C94" stroke="#313131" stroke-width="1"/>
+
+    <!-- Connection lines -->
+    <line x1="15" y1="15" x2="8" y2="9" stroke="#F54F47" stroke-width="1"/>
+    <line x1="15" y1="15" x2="22" y2="9" stroke="#F54F47" stroke-width="1"/>
+    <line x1="15" y1="15" x2="26" y2="18" stroke="#F54F47" stroke-width="1"/>
+    <line x1="15" y1="15" x2="8" y2="21" stroke="#F54F47" stroke-width="1"/>
+
+    <!-- API symbol -->
+    <text x="15" y="19" text-anchor="middle" fill="#FAFAFA" font-size="6" font-family="Clarity City, Avenir Next, sans-serif">API</text>
+  </g>
+
+  <!-- Element 4: Analytics/Performance hexagon (bottom right) -->
+  <g transform="translate(70, 45)">
+    <!-- Centered hexagon background -->
+    <polygon
+      points="20,8 30,14 30,26 20,32 10,26 10,14"
+      fill="#21333B"
+      stroke="#313131"
+      stroke-width="1.5"
+    />
+    <!-- Ascending dots -->
+    <circle cx="15" cy="24" r="2" fill="#49AFD9"/>
+    <circle cx="20" cy="19" r="2" fill="#FF9C94"/>
+    <circle cx="25" cy="14" r="2" fill="#F54F47"/>
+  </g>
+</svg>
+  <!-- Element 3: API/Integration Hub (bottom left) -->
+  <g transform="translate(5, 50)">
+    <!-- Central hub -->
+    <circle cx="15" cy="15" r="8" fill="#F54F47" stroke="#313131" stroke-width="1.5"/>
+
+    <!-- Connection nodes -->
+    <circle cx="6" cy="7" r="2.5" fill="#FF9C94" stroke="#313131" stroke-width="1"/>
+    <circle cx="24" cy="7" r="2.5" fill="#FF9C94" stroke="#313131" stroke-width="1"/>
+    <circle cx="28" cy="20" r="2.5" fill="#FF9C94" stroke="#313131" stroke-width="1"/>
+    <circle cx="6" cy="23" r="2.5" fill="#FF9C94" stroke="#313131" stroke-width="1"/>
+
+    <!-- Connection lines -->
+    <line x1="15" y1="15" x2="8" y2="9" stroke="#F54F47" stroke-width="1"/>
+    <line x1="15" y1="15" x2="22" y2="9" stroke="#F54F47" stroke-width="1"/>
+    <line x1="15" y1="15" x2="26" y2="18" stroke="#F54F47" stroke-width="1"/>
+    <line x1="15" y1="15" x2="8" y2="21" stroke="#F54F47" stroke-width="1"/>
+
+    <!-- API symbol -->
+    <text x="15" y="19" text-anchor="middle" fill="#FAFAFA" font-size="6" font-family="Clarity City, Avenir Next, sans-serif">API</text>
+  </g>
+
+  <!-- Element 4: Analytics/Performance hexagon (bottom right) -->
+  <g transform="translate(70, 45)">
+    <!-- Centered hexagon background -->
+    <polygon
+      points="20,8 30,14 30,26 20,32 10,26 10,14"
+      fill="lightblue"
+      stroke="#313131"
+      stroke-width="1.5"
+    />
+    <!-- Ascending dots -->
+    <circle cx="15" cy="24" r="2" fill="#49AFD9"/>
+    <circle cx="20" cy="19" r="2" fill="#FF9C94"/>
+    <circle cx="25" cy="14" r="2" fill="#F54F47"/>
+  </g>
+</svg>
