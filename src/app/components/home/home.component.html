@@ -1,12 +1,20 @@
 ﻿<div cds-layout="p-l:xl" class="home-page-banner">
-  <div cds-layout="p-t:xl" class="home-page-banner-headings">
-    <div role="heading" aria-level="1" cds-text="display">Welcome</div>
-    <p cds-layout="m-t:xl" cds-text="section">15+ years building mission-critical systems for political campaigns, government platforms, and enterprise applications, I deliver reliable, scalable solutions that drive measurable business impact.</p>
-    <div cds-layout="m-t:xl">
-      <button class="btn btn-primary" routerLink="/experience">View My Experience</button>
-      <button class="btn btn-outline" (click)="scrollToFeatures()">Learn More</button>
+  <div class="banner-content-wrapper">
+    <div cds-layout="p-t:xl" class="home-page-banner-headings">
+      <div role="heading" aria-level="1" cds-text="display">Welcome</div>
+      <p cds-layout="m-t:xl" cds-text="section">15+ years building mission-critical systems for political campaigns, government platforms, and enterprise applications, I deliver reliable, scalable solutions that drive measurable business impact.</p>
+      <div cds-layout="m-t:xl">
+        <button class="btn btn-primary" routerLink="/experience">View My Experience</button>
+        <button class="btn btn-outline" (click)="scrollToFeatures()">Learn More</button>
+      </div>
     </div>
-  </div>    <div class="banner-large">
+    
+    <!-- Mobile Image positioned to the right of Welcome text -->
+    <div class="mobile-only-banner">
+      <img src="assets/images/banner-small-light.svg" alt="Developer banner - mobile view" class="developer-image mobile-image light-theme-img" />
+      <img src="assets/images/banner-small-dark.svg" alt="Developer banner - mobile view" class="developer-image mobile-image dark-theme-img" />
+    </div>
+  </div><div class="banner-large">
       <!-- Isometric polygon that changes color based on theme - white in light mode, blue in dark mode -->
     <div id="background-polygon" class="background-polygon">
       <img src="assets/images/tech-background.svg" class="light-theme-bg"/>
@@ -79,15 +87,6 @@
       <div class="git-branch-node git-branch-node-bottom"></div>
     </div>    <!-- API badge -->
     <div class="api-badge">API</div>
-
-    <!-- Desktop/Tablet Image -->
-    <!-- <img src="assets/developer-isometric.svg" alt="Developer with laptop - isometric view" class="developer-image desktop-image" /> -->
-
-    <!-- Mobile Image with theme switching - only visible when hamburger menu is shown -->
-    <div class="mobile-only-banner">
-      <img src="assets/images/banner-small-light.svg" alt="Developer banner - mobile view" class="developer-image mobile-image light-theme-img" />
-      <img src="assets/images/banner-small-dark.svg" alt="Developer banner - mobile view" class="developer-image mobile-image dark-theme-img" />
-    </div>
   </div>
 </div>
 <section class="features-section" id="features">
