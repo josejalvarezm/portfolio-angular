@@ -109,7 +109,7 @@ export class ExperienceComponent {
     },    {
       company: 'Wairbut S.A',
       location: 'Madrid, Spain',
-      period: 'September 2000 - February 2013',
+      period: 'Sept 2000 - February 2013',
       role: 'Programmer Analyst',
       description: 'IT consulting company serving Spanish Government ministries, Siemens, Ericsson, and enterprise clients.',
       categories: [
