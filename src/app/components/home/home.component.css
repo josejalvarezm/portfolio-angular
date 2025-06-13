@@ -185,6 +185,7 @@
     align-items: flex-start;
     gap: 1rem;
     width: 100%;
+    overflow: hidden; /* Prevent content from overflowing */
   }
 
   .banner-content-wrapper .home-page-banner-headings {
@@ -194,6 +195,73 @@
     text-align: left;
     padding-top: 1rem;
     padding-left: 1rem;
+    min-width: 0; /* Allow text to truncate */
+    overflow: hidden; /* Prevent content from overflowing */
+  }
+  
+  /* Ensure all text elements can truncate properly */
+  .banner-content-wrapper .home-page-banner-headings [cds-text="display"] {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    width: 100%;
+  }
+  
+  /* Paragraph text should wrap rather than truncate */
+  .banner-content-wrapper .home-page-banner-headings [cds-text="section"] {
+    overflow-wrap: break-word;
+    word-wrap: break-word;
+    hyphens: auto;
+    width: 100%;
+  }
+}
+
+/* Handle very narrow screens to prevent text-image overlap */
+@media (max-width: 500px) {
+  /* Switch to vertical stacking when screen is very narrow */
+  .banner-content-wrapper {
+    flex-direction: column-reverse;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  
+  /* Center the mobile banner at the top */
+  .mobile-only-banner {
+    width: 45%;
+    max-width: 150px;
+    margin: 0.5rem auto;
+  }
+  
+  /* Make text content full width with proper padding */
+  .banner-content-wrapper .home-page-banner-headings {
+    width: 100%;
+    text-align: center;
+    padding: 0.5rem 1rem;
+    overflow: hidden; /* Prevent content from overflowing */
+  }
+  
+  /* Smaller heading size for very small screens */
+  [cds-text="display"] {
+    font-size: 2rem !important;
+    /* Keep truncation behaviors from parent styles */
+  }
+  
+  /* Adjust button layout for smaller screens */
+  .banner-content-wrapper .home-page-banner-headings [cds-layout="m-t:xl"] {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    align-items: center;
+  }
+  
+  .banner-content-wrapper .home-page-banner-headings .btn {
+    width: 100%;
+    max-width: 250px;
+    margin: 0.25rem 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 100%;
   }
 }
 
@@ -1142,7 +1210,7 @@ section .section-title {
     filter: drop-shadow(0 1px 2px rgba(0, 121, 173, 0.1));
 }
 
-/* Dark theme - brilliant blue for learn more icons */
+/* Dark theme - brilliant blue */
 :host-context(body[cds-theme="dark"]) .learn-more-item cds-icon {
     color: var(--cds-global-color-blue-300);
     filter: drop-shadow(0 0 4px rgba(52, 152, 219, 0.4));
