@@ -197,6 +197,8 @@
     padding-left: 1rem;
     min-width: 0; /* Allow text to truncate */
     overflow: hidden; /* Prevent content from overflowing */
+    /* Ensure there's enough height for the content */
+    min-height: fit-content;
   }
   
   /* Ensure all text elements can truncate properly */
@@ -205,6 +207,8 @@
     overflow: hidden;
     text-overflow: ellipsis;
     width: 100%;
+    line-height: 1.2; /* Increase line height to prevent bottom truncation */
+    padding: 0.1rem 0; /* Add padding to ensure full text visibility */
   }
   
   /* Paragraph text should wrap rather than truncate */
@@ -243,7 +247,9 @@
   /* Smaller heading size for very small screens */
   [cds-text="display"] {
     font-size: 2rem !important;
-    /* Keep truncation behaviors from parent styles */
+    line-height: 1.2 !important; /* Ensure consistent line height on small screens */
+    padding: 0.1rem 0; /* Add padding to ensure full text visibility */
+    margin-bottom: 0.2rem; /* Add a small margin at the bottom */
   }
   
   /* Adjust button layout for smaller screens */
@@ -1280,4 +1286,21 @@ section .section-title {
     .cv-compact-section clr-accordion-panel {
         page-break-inside: avoid;
     }
+}
+
+/* Ensure proper display text rendering across all breakpoints */
+[cds-text="display"] {
+  /* Override any default Clarity styles that might cause truncation */
+  max-height: none;
+  line-height: 1.2;
+  overflow: visible; 
+  display: block; /* Ensure full block rendering */
+}
+
+/* Only apply horizontal truncation when needed in narrow layouts */
+@media (max-width: 1200px) {
+  [cds-text="display"] {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
 }
