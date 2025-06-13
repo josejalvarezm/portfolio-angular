@@ -1,25 +1,26 @@
 ﻿<section class="home-page-section">
-  <div  cds-layout="p-l:xl" class="home-page-banner">
-    <div  cds-layout="p-t:xl" class="home-page-banner-headings">      
+  <div cds-layout="p-l:xl" class="home-page-banner">
+    <div class="banner-content-wrapper">
+      <div cds-layout="p-t:xl" class="home-page-banner-headings">      
+        <div role="heading" aria-level="1" cds-text="display">Welcome</div>
+        <p cds-layout="m-t:xl" cds-text="section">15+ years building mission-critical systems for political campaigns, government platforms, and enterprise applications, I deliver reliable, scalable solutions that drive measurable business impact</p>
+        <div cds-layout="m-t:xl">
+          <button class="btn btn-primary" routerLink="/experience" tabindex="0">View My Experience</button>
+          <button class="btn btn-outline" (click)="scrollToFeatures()" tabindex="1">Learn More</button>
+        </div>
+      </div>
       <app-themed-image 
         class="banner-small"
         lightSrc="/assets/images/home/light-theme/banner-small.svg"
         darkSrc="/assets/images/home/dark-theme/banner-small.svg"
-        imageAlt="Clarity home page banner"
-        imageStyle="height: 100%;">
+        imageAlt="Clarity home page banner - mobile">
       </app-themed-image>
-      <div  role="heading" aria-level="1" cds-text="display">Welcome</div>
-      <p  cds-layout="m-t:xl" cds-text="section">15+ years building mission-critical systems for political campaigns, government platforms, and enterprise applications, I deliver reliable, scalable solutions that drive measurable business impact</p>
-      <div  cds-layout="m-t:xl">
-        <button class="btn btn-primary" routerLink="/experience" tabindex="0">View My Experience</button>
-        <button class="btn btn-outline" (click)="scrollToFeatures()" tabindex="1">Learn More</button>
-      </div>
-    </div>    <app-themed-image 
+    </div>
+    <app-themed-image 
       class="banner-large"
       lightSrc="/assets/images/home/light-theme/home-page-banner.svg"
       darkSrc="/assets/images/home/dark-theme/home-page-banner.svg"
-      imageAlt="Clarity home page banner"
-      imageStyle="height: 320px;">
+      imageAlt="Clarity home page banner - desktop">
     </app-themed-image>
   </div>
   <main class="content-area" style="overflow-y: hidden;">

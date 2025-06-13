@@ -4,6 +4,65 @@
 @import "@clr/ui/src/utils/variables/variables.scss";
 @import 'clarity-imports';
 
+// Host-level styles for maximum specificity
+:host {
+  // Large screens: show large banner only with side-by-side layout
+  @media screen and (min-width: 1201px) {
+    ::ng-deep .home-page-banner {
+      display: flex !important;
+      align-items: center !important;
+      gap: 2rem !important;
+    }
+
+    ::ng-deep .banner-content-wrapper {
+      flex: 1 !important;
+      display: block !important;
+    }
+
+    ::ng-deep .banner-large {
+      display: flex !important;
+      visibility: visible !important;
+      flex: 0 0 40% !important;
+      max-width: 500px !important;
+      height: 320px !important;
+      align-items: center !important;
+      justify-content: center !important;
+    }
+
+    ::ng-deep .banner-small {
+      display: none !important;
+      visibility: hidden !important;
+    }
+  }
+
+  // Medium and small screens: show small banner only in flex layout
+  @media screen and (max-width: 1200px) {
+    ::ng-deep .home-page-banner {
+      display: block !important;
+    }
+
+    ::ng-deep .banner-content-wrapper {
+      display: flex !important;
+      align-items: flex-start !important;
+      gap: 1rem !important;
+    }
+
+    ::ng-deep .banner-large {
+      display: none !important;
+      visibility: hidden !important;
+    }
+
+    ::ng-deep .banner-small {
+      display: block !important;
+      visibility: visible !important;
+      width: 35% !important;
+      max-width: 180px !important;
+      margin-left: auto !important;
+      flex-shrink: 0 !important;
+    }
+  }
+}
+
 .home-page-content {
   -ms-flex: 1 1 auto;
   flex: 1 1 auto;
@@ -16,41 +75,17 @@
   @media screen and (min-width: map.get($clr-grid-breakpoints, sm)) {
     overflow-y: scroll;
   }
-
   .home-page-banner {
     position: relative;
-    display: flex;
     background-color: tokens.$cds-alias-object-interaction-info-secondary-hover;
 
     .home-page-banner-headings {
       width: 100%;
-      padding-right: tokens.$cds-global-space-9;
-      position: absolute;
-      @media screen and (max-width: map.get($clr-grid-breakpoints, xl)) {
-        position: static;
-      }
+      padding-right: tokens.$cds-global-space-9;      // Removed absolute positioning that was causing layout issues
+      position: static;
     }
 
-    .banner-small {
-      display: none;
-      margin-left: tokens.$cds-global-space-9;
-      @media screen and (max-width: map.get($clr-grid-breakpoints, sm)) {
-        height: baselinePx(123); // design spec
-      }
-    }
-
-    @media screen and (max-width: map.get($clr-grid-breakpoints, xl)) {
-      padding-bottom: tokens.$cds-global-space-9;
-
-      .banner-large {
-        display: none;
-      }
-
-      .banner-small {
-        display: block;
-        float: right;
-      }
-    }
+    // Old banner rules removed - using host-level rules instead for better specificity
   }
 
   .home-page-content-wrapper {
@@ -284,7 +319,7 @@
   }
   /* Features section */
   .features-section {
-    padding: 2rem 2rem;
+    padding: 2rem 0rem;
 
     .section-title {
       text-align: center;
@@ -305,7 +340,7 @@
 
   /* CV compact section */
   .cv-compact-section {
-    padding: 1rem 2rem;
+    padding: 1rem 0rem;
     .section-title {
       text-align: center;
       margin-bottom: 2rem;
