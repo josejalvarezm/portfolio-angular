@@ -1,8 +1,11 @@
 ﻿<section class="home-page-section">
   <div  cds-layout="p-l:xl" class="home-page-banner">
-    <div  cds-layout="p-t:xl" class="home-page-banner-headings">
-      <app-themed-image  class="banner-small"><img
-        src="/assets/images/home/dark-theme/banner-small.svg" alt="Clarity home page banner" style="height: 100%;">
+    <div  cds-layout="p-t:xl" class="home-page-banner-headings">      <app-themed-image 
+        class="banner-small"
+        lightSrc="/assets/images/home/light-theme/banner-small.svg"
+        darkSrc="/assets/images/home/dark-theme/banner-small.svg"
+        imageAlt="Clarity home page banner"
+        imageStyle="height: 100%;">
       </app-themed-image>
       <div  role="heading" aria-level="1" cds-text="display">Welcome</div>
       <p  cds-layout="m-t:xl" cds-text="section">15+ years building mission-critical systems for political campaigns, government platforms, and enterprise applications, I deliver reliable, scalable solutions that drive measurable business impact</p>
@@ -10,10 +13,12 @@
         <button class="btn btn-primary" routerLink="/experience" tabindex="0">View My Experience</button>
         <button class="btn btn-outline" (click)="scrollToFeatures()" tabindex="1">Learn More</button>
       </div>
-    </div>
-    <app-themed-image  class="banner-large">
-      <img
-        src="/assets/images/home/dark-theme/home-page-banner.svg" alt="Clarity home page banner" style="height: 320px;">
+    </div>    <app-themed-image 
+      class="banner-large"
+      lightSrc="/assets/images/home/light-theme/home-page-banner.svg"
+      darkSrc="/assets/images/home/dark-theme/home-page-banner.svg"
+      imageAlt="Clarity home page banner"
+      imageStyle="height: 320px;">
     </app-themed-image>
   </div>
   <div class="home-page-content-wrapper">
