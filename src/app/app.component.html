@@ -30,7 +30,7 @@
       </button>
     </app-theme-toggle>
   </header>
-  <div class="content-container">
+  <div class="content-container" style="padding: 0!important;">
     <!-- Overlay for mobile navigation -->
     <div class="nav-overlay" [class.active]="!isNavCollapsed && isMobile" (click)="closeNavOnMobile()" (keydown.enter)="closeNavOnMobile()" tabindex="0" role="button" aria-label="Close navigation menu">
 
@@ -60,7 +60,7 @@
         Contact
       </a>
     </clr-vertical-nav>
-    </div>    
+    </div>
     <div class="content-area" [class.loaded]="isContentLoaded">
       <router-outlet></router-outlet>
     </div>

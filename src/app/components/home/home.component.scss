@@ -78,6 +78,16 @@
   .home-page-banner {
     position: relative;
     background-color: tokens.$cds-alias-object-interaction-info-secondary-hover;
+    width: 100vw;
+    margin: 0;
+    margin-left: calc(-50vw + 50%);
+    box-sizing: border-box;
+    padding: 0 2rem;
+
+    .banner-content-wrapper {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
 
     .home-page-banner-headings {
       width: 100%;
