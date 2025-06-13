@@ -262,8 +262,9 @@
   }
 
   .home-page-banner-headings {
+    padding-top: 0rem;
     flex: 1;
-    padding-right: 2rem;
+    padding-right: 1rem;
   }
 
   .banner-large {
@@ -444,3 +445,6 @@
     }
   }
 }
+
+// Remove all padding from .content-area, even inside accordions
+

@@ -214,3 +214,8 @@ app-theme-toggle .btn:hover cds-icon.theme-toggle-icon {
   filter: none !important;
   transform: none !important;
 }
+
+/* Force remove all top padding from .content-area everywhere */
+.content-area {
+  padding-top: 0 !important;
+}
