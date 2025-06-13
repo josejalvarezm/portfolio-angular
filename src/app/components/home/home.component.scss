@@ -378,8 +378,9 @@
       margin-top: 1rem;
 
       h4 {
-        color: var(--clr-color-action-700);
+        color: inherit; /* Use default text color instead of blue */
         margin-bottom: 0.5rem;
+        font-weight: 500;
       }
 
       .list-unstyled {
@@ -402,8 +403,9 @@
 
     .experience-summary {
       h4 {
-        color: var(--clr-color-action-700);
+        color: inherit; /* Use default text color instead of blue */
         margin-bottom: 0.5rem;
+        font-weight: 500;
       }
 
       .key-achievements {
@@ -424,7 +426,6 @@
 
       .previous-experience {
         font-style: italic;
-        color: var(--clr-color-neutral-700);
       }
 
       .experience-cta {
@@ -449,9 +450,6 @@
         .learn-more-content {
           flex: 1;
 
-          strong {
-            color: var(--clr-color-action-800);
-          }
 
           .card-link {
             display: inline-block;
