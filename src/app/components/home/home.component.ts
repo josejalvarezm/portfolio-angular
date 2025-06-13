@@ -1,4 +1,4 @@
-﻿import { Component } from '@angular/core';
+﻿import { Component} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ClarityModule, ClrIconModule } from '@clr/angular';
 import { RouterModule } from '@angular/router';
@@ -21,6 +21,7 @@ import {
   shieldIcon,
   boltIcon
 } from '@cds/core/icon';
+import {ThemedImageComponent} from '../../shared/themed-image/themed-image.component';
 
 // Register the icons
 ClarityIcons.addIcons(
@@ -45,9 +46,10 @@ ClarityIcons.addIcons(
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [CommonModule, ClarityModule, RouterModule, ClrIconModule],
+  imports: [CommonModule, ClarityModule, RouterModule, ClrIconModule, ThemedImageComponent],
   templateUrl: './home.component.html',
-  styleUrl: './home.component.css'
+  styleUrls: ['./home.component.scss'],
+  // encapsulation: ViewEncapsulation.None,
 })
 export class HomeComponent {  profileData = {
     name: 'Jose Joaquín Álvarez Muñoz',

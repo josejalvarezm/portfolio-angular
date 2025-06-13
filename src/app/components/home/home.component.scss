@@ -1,0 +1,411 @@
+﻿/* Import Clarity Design variables */
+@use 'sass:map';
+@use '@cds/core/tokens/tokens.scss';
+@import "@clr/ui/src/utils/variables/variables.scss";
+@import 'clarity-imports';
+
+.home-page-content {
+  -ms-flex: 1 1 auto;
+  flex: 1 1 auto;
+  width: 100%;
+  max-width: 100% !important;
+  border-top: tokens.$cds-alias-object-border-width-100 solid transparent;
+  height: 100%;
+  overflow-x: hidden;
+
+  @media screen and (min-width: map.get($clr-grid-breakpoints, sm)) {
+    overflow-y: scroll;
+  }
+
+  .home-page-banner {
+    position: relative;
+    display: flex;
+    background-color: tokens.$cds-alias-object-interaction-info-secondary-hover;
+
+    .home-page-banner-headings {
+      width: 100%;
+      padding-right: tokens.$cds-global-space-9;
+      position: absolute;
+      @media screen and (max-width: map.get($clr-grid-breakpoints, xl)) {
+        position: static;
+      }
+    }
+
+    .banner-small {
+      display: none;
+      margin-left: tokens.$cds-global-space-9;
+      @media screen and (max-width: map.get($clr-grid-breakpoints, sm)) {
+        height: baselinePx(123); // design spec
+      }
+    }
+
+    @media screen and (max-width: map.get($clr-grid-breakpoints, xl)) {
+      padding-bottom: tokens.$cds-global-space-9;
+
+      .banner-large {
+        display: none;
+      }
+
+      .banner-small {
+        display: block;
+        float: right;
+      }
+    }
+  }
+
+  .home-page-content-wrapper {
+    max-width: baselinePx(1134); // design spec
+
+    .home-panel {
+      padding: tokens.$cds-global-layout-space-lg;
+      background-color: tokens.$cds-alias-object-container-background;
+
+      border: 1px solid tokens.$cds-alias-object-border-color;
+      border-radius: tokens.$cds-alias-object-border-radius-100;
+    }
+
+    .highlights {
+      display: flex;
+
+      @media screen and (max-width: map.get($clr-grid-breakpoints, xl)) {
+        flex-direction: column;
+      }
+
+      .highlight {
+        flex: 1 1;
+        display: flex;
+        gap: tokens.$cds-global-layout-space-lg;
+
+        .highlight-content {
+          display: flex;
+          flex-direction: column;
+
+          gap: tokens.$cds-global-layout-space-xs;
+          h2 {
+            display: inherit;
+          }
+          a {
+            line-height: tokens.$cds-global-space-9;
+            font-size: tokens.$cds-global-typography-font-size-5;
+          }
+        }
+      }
+    }
+
+    .centered-panel {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+
+      .centered-buttons > a {
+        margin: 0;
+      }
+    }
+  }
+}
+
+.home-nested-list {
+  list-style-type: disc;
+}
+
+.home-list {
+  --clr-list-item-margin-left: #{tokens.$cds-global-space-9};
+  display: flex;
+  gap: tokens.$cds-global-layout-space-xl;
+
+  .list-item {
+    flex: 1;
+  }
+
+  @media screen and (max-width: map.get($clr-grid-breakpoints, xl)) {
+    gap: tokens.$cds-global-layout-space-lg;
+    flex-wrap: wrap;
+
+    .list-item {
+      flex: 0 0 100%;
+    }
+  }
+}
+
+:host {
+  /* Ensure the Welcome heading uses Metropolis font */
+  [cds-text="display"] {
+    font-family: var(--font-family-primary) !important;
+  }
+
+  /* Ensure the section paragraph uses Metropolis font */
+  [cds-text="section"] {
+    font-family: var(--font-family-primary) !important;
+  }
+
+  /* Apply font size to all card headers */
+  .card-header {
+    font: 1.5625rem var(--font-family-primary); /* 25px in rem units */
+  }
+
+
+  .onboarding-wrapper {
+    margin-bottom: 1.5rem;
+    border: 1px solid var(--clr-color-neutral-400);
+    border-radius: .125rem;
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      padding: .5rem;
+      border-bottom: 1px solid var(--clr-color-neutral-400);
+    }
+
+    .nav-item {
+      flex: 1;
+      text-align: center;
+    }
+
+    .nav-link {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: .5rem;
+
+      cds-icon {
+        margin-bottom: .25rem;
+      }
+
+      &.active {
+        color: var(--clr-color-action-600);
+        font-weight: 700;
+      }
+    }
+  }
+
+  .onboarding-content {
+    padding: 1rem;
+  }
+
+  .onboarding-panel {
+    display: none;
+
+    &.active {
+      display: block;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .onboarding-wrapper {
+      .nav {
+        flex-direction: column;
+      }
+
+      .nav-item {
+        margin-bottom: .5rem;
+      }
+    }
+  }
+
+  clr-accordion-content {
+    .content-area {
+      padding: .75rem 1.5rem;
+    }
+
+    ul.list {
+      padding-left: 1.5rem;
+      margin-top: .5rem;
+
+      li {
+        margin-bottom: .5rem;
+      }
+    }
+  }
+
+  :host-context(body[cds-theme="dark"]) .home-page-banner {
+    background-color: var(--cds-alias-object-interaction-info-secondary-hover);
+  }
+
+  :host-context(body[cds-theme="light"]) .home-page-banner {
+    background-color: var(--clr-color-action-50);
+  }
+
+  .home-page-banner-headings {
+    flex: 1;
+    padding-right: 2rem;
+  }
+
+  .banner-large {
+    flex: 0 0 40%;
+    max-width: 40%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 320px;
+
+    img {
+      width: 100%;
+      height: auto;
+      min-width: 250px;
+    }
+  }
+
+  /* Legacy hero styles for backward compatibility */
+  .hero {
+    padding: 1rem 0;
+    text-align: left;
+    margin: 0;
+    width: 100%;
+    box-sizing: border-box;
+    margin-top: -.05rem;
+  }
+
+  /* Background polygon theme-aware styles */
+  :host-context(body[cds-theme="dark"]) #background-polygon {
+    background: transparent;
+  }
+
+  :host-context(body[cds-theme="light"]) #background-polygon {
+    background: transparent;
+  }
+
+  :host-context(body[cds-theme="dark"]) .hero {
+    background-color: var(--cds-alias-object-interaction-info-secondary-hover);
+  }
+
+  :host-context(body[cds-theme="light"]) .hero {
+    background-color: var(--clr-color-action-50);
+  }
+
+  .hero-content {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 10px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  /* Features section */
+  .features-section {
+    padding: 2rem 2rem;
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 1rem;
+    }
+
+    /* Card header styling moved to a more general selector */
+    .card-media {
+      cds-icon {
+        width: 48px;
+        height: 48px;
+      }
+    }
+    .card-title {
+      font-size: 1.3rem; /* 25px in rem units */
+    }
+  }
+
+  /* CV compact section */
+  .cv-compact-section {
+    padding: 1rem 2rem;
+    .section-title {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .cv-contact-item {
+      display: flex;
+      align-items: center;
+      margin-bottom: 0.75rem;
+
+      cds-icon {
+        margin-right: 0.5rem;
+      }
+    }
+
+    .profile-highlights {
+      margin-top: 1rem;
+
+      h4 {
+        color: var(--clr-color-action-700);
+        margin-bottom: 0.5rem;
+      }
+
+      .list-unstyled {
+        list-style: none;
+        padding-left: 0;
+
+        li {
+          display: flex;
+          align-items: flex-start;
+          margin-bottom: 0.5rem;
+
+          cds-icon {
+            margin-right: 0.5rem;
+            flex-shrink: 0;
+            margin-top: 0.2rem;
+          }
+        }
+      }
+    }
+
+    .experience-summary {
+      h4 {
+        color: var(--clr-color-action-700);
+        margin-bottom: 0.5rem;
+      }
+
+      .key-achievements {
+        margin: 1rem 0;
+
+        .achievement-item {
+          display: flex;
+          align-items: flex-start;
+          margin-bottom: 0.5rem;
+
+          cds-icon {
+            margin-right: 0.5rem;
+            flex-shrink: 0;
+            margin-top: 0.2rem;
+          }
+        }
+      }
+
+      .previous-experience {
+        font-style: italic;
+        color: var(--clr-color-neutral-700);
+      }
+
+      .experience-cta {
+        margin-top: 1rem;
+      }
+    }
+
+    .learn-more-links {
+      margin-top: 1.5rem;
+
+      .learn-more-item {
+        display: flex;
+        align-items: flex-start;
+        margin-bottom: 1rem;
+
+        cds-icon {
+          margin-right: 0.75rem;
+          flex-shrink: 0;
+          margin-top: 0.2rem;
+        }
+
+        .learn-more-content {
+          flex: 1;
+
+          strong {
+            color: var(--clr-color-action-800);
+          }
+
+          .card-link {
+            display: inline-block;
+            margin-top: 0.25rem;
+          }
+        }
+      }
+    }
+  }
+}

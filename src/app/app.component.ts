@@ -22,7 +22,7 @@ import {
   mapMarkerIcon,
   barsIcon
 } from '@cds/core/icon';
-import {ThemeToggleComponent} from './shared/theme-toggle.component';
+import {ThemeToggleComponent} from './shared/theme-toggle/theme-toggle.component';
 
 // Register the icons
 ClarityIcons.addIcons(
@@ -46,6 +46,7 @@ ClarityIcons.addIcons(
 
 @Component({
   selector: 'app-root',
+  standalone: true,
   imports: [ClarityModule, RouterModule, CommonModule, ClrIconModule, ThemeToggleComponent],
   templateUrl: './app.component.html',
   styleUrl: './app.component.css'
@@ -65,7 +66,6 @@ export class AppComponent implements OnInit, AfterViewInit {  title = 'Jose Joaq
   }
 
   ngOnInit() {
-    // Set initial theme
     document.body.setAttribute('cds-theme', this.isDarkTheme ? 'dark' : 'light');
 
     // Listen for navigation end events
@@ -101,13 +101,6 @@ export class AppComponent implements OnInit, AfterViewInit {  title = 'Jose Joaq
         document.body.classList.remove('nav-open');
       }
     }
-
-    // Debug logging
-    console.log('Navigation toggled:', {
-      isNavCollapsed: this.isNavCollapsed,
-      isMobile: this.isMobile,
-      bodyClasses: document.body.className
-    });
   }
 
   onNavCollapsedChange(collapsed: boolean) {
@@ -123,15 +116,6 @@ export class AppComponent implements OnInit, AfterViewInit {  title = 'Jose Joaq
         document.body.classList.remove('nav-open');
       }
     }
-
-    // Enhanced debug logging
-    console.log('Navigation collapsed state changed:', {
-      collapsed,
-      isMobile: this.isMobile,
-      isNavCollapsed: this.isNavCollapsed,
-      bodyClasses: document.body.className,
-      navElement: document.querySelector('clr-vertical-nav')?.className || 'Not found'
-    });
   }
   checkScreenSize() {
     const isMobileScreen = window.innerWidth <= 768;
@@ -159,14 +143,6 @@ export class AppComponent implements OnInit, AfterViewInit {  title = 'Jose Joaq
     if (this.isMobile) {
       this.isNavCollapsed = true;
       document.body.classList.remove('nav-open');
-
-      // Debug logging
-      console.log('Closing nav on mobile:', {
-        isNavCollapsed: this.isNavCollapsed,
-        isMobile: this.isMobile,
-        bodyClasses: document.body.className,
-        navElement: document.querySelector('clr-vertical-nav')?.className || 'Not found'
-      });
     }
   }
 
