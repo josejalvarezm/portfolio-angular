@@ -147,7 +147,7 @@
 }
 
 /* Hide background polygons on smaller screens to prevent layout issues */
-@media (max-width: 950px) {
+@media (max-width: 1200px) {
   .background-polygon {
     display: none;
   }
@@ -163,8 +163,8 @@
   display: none;
 }
 
-/* Show mobile banner images only at mobile breakpoints (when hamburger appears) */
-@media (max-width: 768px) {
+/* Show mobile banner images at wider breakpoints */
+@media (max-width: 1200px) {
   .mobile-only-banner {
     display: block;
     position: relative;
@@ -758,7 +758,7 @@ clr-accordion-content {
     max-width: 260px;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 1200px) {
     .home-page-banner {
         flex-direction: column;
         gap: 0; /* Remove gap to eliminate banner spacing */
