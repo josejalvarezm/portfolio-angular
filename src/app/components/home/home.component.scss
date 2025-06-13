@@ -59,6 +59,8 @@
       max-width: 180px !important;
       margin-left: auto !important;
       flex-shrink: 0 !important;
+      height: auto !important;
+      overflow: hidden !important;
     }
   }
 }
@@ -83,6 +85,7 @@
     margin-left: calc(-50vw + 50%);
     box-sizing: border-box;
     padding: 0;
+    min-height: 400px;
 
     .banner-content-wrapper {
       max-width: 1200px;
@@ -273,6 +276,7 @@
 
   .home-page-banner-headings {
     padding-top: 3rem;
+    padding-bottom: 3rem;
     flex: 1;
     padding-right: 1rem;
     padding-left: 1.5rem;
@@ -286,12 +290,16 @@
     align-items: flex-start;
     justify-content: center;
     padding-top: 3rem;
-    height: 320px;
+    height: auto;
+    max-height: 380px;
+    overflow: hidden;
 
     img {
       width: 100%;
       height: auto;
       min-width: 250px;
+      max-height: 320px;
+      object-fit: contain;
     }
   }
 
@@ -333,7 +341,7 @@
   }
   /* Features section */
   .features-section {
-    padding: 2rem 0rem;
+    padding: 1rem 0;
 
     .section-title {
       text-align: center;
@@ -354,7 +362,7 @@
 
   /* CV compact section */
   .cv-compact-section {
-    padding: 1rem 0rem;
+    padding: 1rem 0;
     .section-title {
       text-align: center;
       margin-bottom: 2rem;
@@ -457,6 +465,18 @@
       }
     }
   }
+}
+
+// Apply home-panel padding directly
+.home-panel {
+  padding: 2rem;
+  background-color: var(--clr-color-neutral-0);
+  border-radius: 0.25rem;
+}
+
+// Theme-aware panel styling
+:host-context(body[cds-theme="dark"]) .home-panel {
+  background-color: var(--clr-color-neutral-1000);
 }
 
 // Remove all padding from .content-area, even inside accordions
