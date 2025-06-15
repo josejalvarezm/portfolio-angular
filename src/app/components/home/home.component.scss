@@ -362,6 +362,11 @@
       margin-bottom: 1rem;
     }
 
+    /* Card link styling */
+    .card-link {
+      margin-top: 4px;
+    }
+
     /* Card header styling moved to a more general selector */
     .card-media {
       cds-icon {
@@ -482,6 +487,7 @@
 // Apply home-panel padding directly
 .home-panel {
   padding: 1.2rem;
+  margin: 0.1rem;
   background-color: var(--clr-color-neutral-0);
   border-radius: 0.25rem;
 }
@@ -492,4 +498,3 @@
 }
 
 // Remove all padding from .content-area, even inside accordions
-
