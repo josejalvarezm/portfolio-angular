@@ -20,8 +20,15 @@ import {
   successStandardIcon,
   heartIcon,
   worldIcon,
-  popOutIcon,
-  infoCircleIcon
+  popOutIcon,  infoCircleIcon,
+  userIcon,
+  cogIcon,
+  twoWayArrowsIcon,
+  timesCircleIcon,
+  mapIcon,
+  targetIcon,
+  historyIcon,
+  eyeIcon
 } from '@cds/core/icon';
 
 @Component({
@@ -32,8 +39,7 @@ import {
   styleUrl: './about-project.component.css'
 })
 export class AboutProjectComponent {
-  constructor() {
-    // Register the icons
+  constructor() {    // Register the icons
     ClarityIcons.addIcons(
       codeIcon,
       gridViewIcon,
@@ -52,8 +58,15 @@ export class AboutProjectComponent {
       successStandardIcon,
       heartIcon,
       worldIcon,
-      popOutIcon,
-      infoCircleIcon
+      popOutIcon,      infoCircleIcon,
+      userIcon,
+      cogIcon,
+      twoWayArrowsIcon,
+      timesCircleIcon,
+      mapIcon,
+      targetIcon,
+      historyIcon,
+      eyeIcon
     );
   }
 
