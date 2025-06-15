@@ -65,12 +65,18 @@ export class HomeComponent {  profileData = {
     const mailtoLink = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     window.open(mailtoLink, '_self');
   }
-
   // Method to scroll to features section
   scrollToFeatures(): void {
     const featuresElement = document.getElementById('features');
     if (featuresElement) {
       featuresElement.scrollIntoView({ behavior: 'smooth' });
+      // Set focus to the features heading for screen readers
+      setTimeout(() => {
+        const featuresHeading = document.getElementById('features-heading');
+        if (featuresHeading) {
+          featuresHeading.focus();
+        }
+      }, 500); // Wait for smooth scroll to complete
     }
   }
 }
