@@ -1,8 +1,8 @@
 ﻿/* Import Clarity Design variables */
 @use 'sass:map';
 @use '@cds/core/tokens/tokens.scss';
-@import "@clr/ui/src/utils/variables/variables.scss";
-@import 'clarity-imports';
+@use "@clr/ui/src/utils/variables/variables.scss" as clarity-vars;
+@use 'clarity-imports';
 
 // Accessibility styles
 .sr-only {
@@ -92,7 +92,7 @@
   height: 100%;
   overflow-x: hidden;
 
-  @media screen and (min-width: map.get($clr-grid-breakpoints, sm)) {
+  @media screen and (min-width: map.get(clarity-vars.$clr-grid-breakpoints, sm)) {
     overflow-y: scroll;
   }
   .home-page-banner {
@@ -133,7 +133,7 @@
     .highlights {
       display: flex;
 
-      @media screen and (max-width: map.get($clr-grid-breakpoints, xl)) {
+      @media screen and (max-width: map.get(clarity-vars.$clr-grid-breakpoints, xl)) {
         flex-direction: column;
       }
 
@@ -184,7 +184,7 @@
     flex: 1;
   }
 
-  @media screen and (max-width: map.get($clr-grid-breakpoints, xl)) {
+  @media screen and (max-width: map.get(clarity-vars.$clr-grid-breakpoints, xl)) {
     gap: tokens.$cds-global-layout-space-lg;
     flex-wrap: wrap;
 

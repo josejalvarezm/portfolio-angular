@@ -4,6 +4,6 @@
 // The full license information can be found in LICENSE in the root directory of this project.
 
 /* Clarity - Begin Part 1 */
-@import '../../node_modules/@clr/ui/src/utils/mixins';
-@import '../../node_modules/@clr/ui/src/utils/variables/variables';
-@import '../../node_modules/@clr/ui/src/utils/variables.clarity';
+@use '../../node_modules/@clr/ui/src/utils/mixins' as clarity-mixins;
+@use '../../node_modules/@clr/ui/src/utils/variables/variables' as clarity-vars;
+@use '../../node_modules/@clr/ui/src/utils/variables.clarity' as clarity-vars-clarity;

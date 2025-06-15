@@ -1,56 +1,56 @@
 ﻿<div class="clr-row">
   <div class="clr-col-12">
-    <div class="card">
-      <div class="card-header">
+    <section class="card" role="region" aria-labelledby="contact-header contact-title">
+      <header class="card-header" id="contact-header" role="heading" aria-level="2">
         Contact Information
-      </div>
+      </header>
       <div class="card-block">
-        <div class="card-title">Contact Details</div>
+        <h3 class="card-title" id="contact-title">Contact Details</h3>
         <div class="card-text">
-          <div class="contact-grid">
-            <div class="contact-item">
-              <cds-icon shape="user" class="contact-icon"></cds-icon>
+          <dl class="contact-grid" role="list">
+            <div class="contact-item" role="listitem">
+              <cds-icon shape="user" class="contact-icon" aria-hidden="true"></cds-icon>
               <div class="contact-content">
-                <div class="contact-label">Name</div>
-                <div class="contact-value">{{contactInfo.name}}</div>
+                <dt class="contact-label">Name</dt>
+                <dd class="contact-value">{{contactInfo.name}}</dd>
               </div>
             </div>
 
-            <div class="contact-item">
-              <cds-icon shape="envelope" class="contact-icon"></cds-icon>
+            <div class="contact-item" role="listitem">
+              <cds-icon shape="envelope" class="contact-icon" aria-hidden="true"></cds-icon>
               <div class="contact-content">
-                <div class="contact-label">Email</div>
-                <div class="contact-value">
-                  <a href="mailto:{{contactInfo.email}}">{{contactInfo.email}}</a>
-                </div>
+                <dt class="contact-label">Email</dt>
+                <dd class="contact-value">
+                  <a href="mailto:{{contactInfo.email}}" [attr.aria-label]="'Send email to ' + contactInfo.email">{{contactInfo.email}}</a>
+                </dd>
               </div>
             </div>
-            <div class="contact-item">
-              <cds-icon shape="network-globe" class="contact-icon"></cds-icon>
+            <div class="contact-item" role="listitem">
+              <cds-icon shape="network-globe" class="contact-icon" aria-hidden="true"></cds-icon>
               <div class="contact-content">
-                <div class="contact-label">LinkedIn</div>
-                <div class="contact-value">
-                  <a href="{{contactInfo.linkedin}}" target="_blank">View Profile</a>
-                </div>
+                <dt class="contact-label">LinkedIn</dt>
+                <dd class="contact-value">
+                  <a href="{{contactInfo.linkedin}}" target="_blank" [attr.aria-label]="'View LinkedIn profile (opens in new tab)'">View Profile</a>
+                </dd>
               </div>
             </div>
-            <div class="contact-item">
-              <cds-icon shape="clock" class="contact-icon"></cds-icon>
+            <div class="contact-item" role="listitem">
+              <cds-icon shape="clock" class="contact-icon" aria-hidden="true"></cds-icon>
               <div class="contact-content">
-                <div class="contact-label">Availability</div>
-                <div class="contact-value">{{contactInfo.availability}}</div>
+                <dt class="contact-label">Availability</dt>
+                <dd class="contact-value">{{contactInfo.availability}}</dd>
               </div>
             </div>
-            <div class="contact-item">
-              <cds-icon shape="map-marker" class="contact-icon"></cds-icon>
+            <div class="contact-item" role="listitem">
+              <cds-icon shape="map-marker" class="contact-icon" aria-hidden="true"></cds-icon>
               <div class="contact-content">
-                <div class="contact-label">Residency Status</div>
-                <div class="contact-value">{{contactInfo.residency}}</div>
+                <dt class="contact-label">Residency Status</dt>
+                <dd class="contact-value">{{contactInfo.residency}}</dd>
               </div>
             </div>
-          </div>
+          </dl>
         </div>
       </div>
-    </div>
+    </section>
   </div>
 </div>

@@ -183,10 +183,6 @@
   transition: background-color 0.2s ease;
 }
 
-.tech-skill:hover {
-  background: var(--clr-color-neutral-100);
-}
-
 .tech-skill-header {
   display: flex;
   justify-content: space-between;
