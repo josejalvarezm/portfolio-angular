@@ -1,20 +1,23 @@
 ﻿<div class="clr-row">
   <div class="clr-col-12">
-    <div class="card">
+    <div class="card" role="region" aria-labelledby="education-header">
       <div class="card-header">
-        Education
+        <div id="education-header" role="heading" aria-level="2">Education</div>
       </div>
       <div class="card-block">
-        <div class="card-title">{{education.institution}}</div>
+        <div class="card-title" role="heading" aria-level="3">{{education.institution}}</div>
         <div class="card-text">
-          <span class="degree">{{education.degree}}</span>
-            <span class="location">{{education.location}}</span>
-            <p>{{education.description}}</p>
+          <span class="degree" role="text" aria-label="Degree information">{{education.degree}}</span>
+            <span class="location" role="text" aria-label="Institution location">{{education.location}}</span>
+            <p role="text" aria-label="Education description">{{education.description}}</p>
              
         </div>
-        <div class="card-title">Key Areas of Study</div>
-            <div>
-              <span class="label label-info" *ngFor="let area of education.focusAreas">{{area}}</span>
+        <div class="card-title" role="heading" aria-level="3">Key Areas of Study</div>
+            <div role="list" aria-label="Focus areas of study">
+              <span class="label label-info" 
+                    *ngFor="let area of education.focusAreas" 
+                    role="listitem" 
+                    [attr.aria-label]="'Focus area: ' + area">{{area}}</span>
             </div>
         
       </div>
