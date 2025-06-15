@@ -276,7 +276,7 @@
   flex-shrink: 0;
   width: 4rem;
   height: 4rem;
-  background: linear-gradient(135deg, var(--clr-color-primary-500), var(--clr-color-primary-700));
+  background: linear-gradient(135deg, var(--clr-color-primary-200), var(--clr-color-primary-400));
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -288,7 +288,7 @@
 }
 
 .timeline-number {
-  color: white;
+  color: var(--clr-color-primary-900);
   font-weight: 700;
   font-size: 1.25rem;
 }
@@ -304,12 +304,10 @@
 .timeline-phase {
   font-size: 1.5rem;
   font-weight: 700;
-  /*color: var(--clr-color-neutral-700);*/
   margin-bottom: 1rem;
 }
 
 .timeline-description {
-  /*color: var(--clr-color-neutral-700);*/
   line-height: 1.6;
   margin-bottom: 1.5rem;
 }
