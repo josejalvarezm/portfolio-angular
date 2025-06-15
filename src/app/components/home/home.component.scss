@@ -17,6 +17,11 @@
   border: 0 !important;
 }
 
+// Main content styling (moved from inline style)
+.main-content {
+  overflow-y: hidden;
+}
+
 // Host-level styles for maximum specificity
 :host {
   // Large screens: show large banner only with side-by-side layout
