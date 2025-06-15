@@ -1,5 +1,5 @@
 ﻿<div class="main-container">
-  <header>
+  <header role="banner" aria-label="Site header">
     <div class="branding">
       <button type="button" class="header-hamburger-trigger ng-star-inserted" aria-label="Open navigation menu"
               (click)="toggleVerticalNav()" (keydown.enter)="toggleVerticalNav()" (keydown.space)="toggleVerticalNav()"
@@ -25,7 +25,7 @@
       <button cds-layout="m:none" class=""
               aria-label="toggle to dark theme">
         <cds-icon size="md" class="theme-toggle-icon" shape="moon" inverse="false"
-                  solid="false"></cds-icon>
+                  solid="false" aria-hidden="true"></cds-icon>
         Dark
       </button>
     </app-theme-toggle>
@@ -34,34 +34,34 @@
     <!-- Overlay for mobile navigation -->
     <div class="nav-overlay" [class.active]="!isNavCollapsed && isMobile" (click)="closeNavOnMobile()" (keydown.enter)="closeNavOnMobile()" tabindex="0" role="button" aria-label="Close navigation menu">
 
-    <clr-vertical-nav [clrVerticalNavCollapsed]="isNavCollapsed" (clrVerticalNavCollapsedChange)="onNavCollapsedChange($event)" [class.mobile-nav]="isMobile">
-      <a clrVerticalNavLink routerLink="/home" routerLinkActive="active" (click)="closeNavOnMobile()" (keydown.enter)="closeNavOnMobile()">
-        <cds-icon clrVerticalNavIcon shape="home"></cds-icon>
+    <clr-vertical-nav [clrVerticalNavCollapsed]="isNavCollapsed" (clrVerticalNavCollapsedChange)="onNavCollapsedChange($event)" [class.mobile-nav]="isMobile" role="navigation" aria-label="Main navigation">
+      <a clrVerticalNavLink routerLink="/home" routerLinkActive="active" (click)="closeNavOnMobile()" (keydown.enter)="closeNavOnMobile()" aria-label="Navigate to Home page">
+        <cds-icon clrVerticalNavIcon shape="home" aria-hidden="true"></cds-icon>
         Home
       </a>
-      <a clrVerticalNavLink routerLink="/profile" routerLinkActive="active" (click)="closeNavOnMobile()" (keydown.enter)="closeNavOnMobile()">
-        <cds-icon clrVerticalNavIcon shape="user"></cds-icon>
+      <a clrVerticalNavLink routerLink="/profile" routerLinkActive="active" (click)="closeNavOnMobile()" (keydown.enter)="closeNavOnMobile()" aria-label="Navigate to Profile page">
+        <cds-icon clrVerticalNavIcon shape="user" aria-hidden="true"></cds-icon>
         Profile
       </a>
-      <a clrVerticalNavLink routerLink="/technologies" routerLinkActive="active" (click)="closeNavOnMobile()" (keydown.enter)="closeNavOnMobile()">
-        <cds-icon clrVerticalNavIcon shape="code"></cds-icon>
+      <a clrVerticalNavLink routerLink="/technologies" routerLinkActive="active" (click)="closeNavOnMobile()" (keydown.enter)="closeNavOnMobile()" aria-label="Navigate to Skills page">
+        <cds-icon clrVerticalNavIcon shape="code" aria-hidden="true"></cds-icon>
         Skills
       </a>
-      <a clrVerticalNavLink routerLink="/experience" routerLinkActive="active" (click)="closeNavOnMobile()" (keydown.enter)="closeNavOnMobile()">
-        <cds-icon clrVerticalNavIcon shape="briefcase"></cds-icon>
+      <a clrVerticalNavLink routerLink="/experience" routerLinkActive="active" (click)="closeNavOnMobile()" (keydown.enter)="closeNavOnMobile()" aria-label="Navigate to Experience page">
+        <cds-icon clrVerticalNavIcon shape="briefcase" aria-hidden="true"></cds-icon>
         Experience
       </a>
-      <a clrVerticalNavLink routerLink="/education" routerLinkActive="active" (click)="closeNavOnMobile()" (keydown.enter)="closeNavOnMobile()">
-        <cds-icon clrVerticalNavIcon shape="book"></cds-icon>
+      <a clrVerticalNavLink routerLink="/education" routerLinkActive="active" (click)="closeNavOnMobile()" (keydown.enter)="closeNavOnMobile()" aria-label="Navigate to Education page">
+        <cds-icon clrVerticalNavIcon shape="book" aria-hidden="true"></cds-icon>
         Education
       </a>
-      <a clrVerticalNavLink routerLink="/contact" routerLinkActive="active" (click)="closeNavOnMobile()" (keydown.enter)="closeNavOnMobile()">
-        <cds-icon clrVerticalNavIcon shape="envelope"></cds-icon>
+      <a clrVerticalNavLink routerLink="/contact" routerLinkActive="active" (click)="closeNavOnMobile()" (keydown.enter)="closeNavOnMobile()" aria-label="Navigate to Contact page">
+        <cds-icon clrVerticalNavIcon shape="envelope" aria-hidden="true"></cds-icon>
         Contact
       </a>
     </clr-vertical-nav>
     </div>
-    <div class="content-area" [class.loaded]="isContentLoaded">
+    <div class="content-area" [class.loaded]="isContentLoaded" role="main" aria-label="Main content area">
       <router-outlet></router-outlet>
     </div>
   </div>

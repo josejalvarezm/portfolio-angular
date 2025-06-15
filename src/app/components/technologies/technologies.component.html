@@ -1,24 +1,24 @@
-﻿<div class="technologies-section">
-  <h3 class="section-title">
-    <cds-icon shape="rack-server" size="24"></cds-icon>
+﻿<div class="technologies-section" role="region" aria-labelledby="tech-expertise-title">
+  <h3 id="tech-expertise-title" class="section-title">
+    <cds-icon shape="rack-server" size="24" aria-hidden="true"></cds-icon>
     Technical Expertise
   </h3>
-  
+
   <!-- Hero Technologies - Core Skills -->
-  <div class="hero-technologies">
-    <h4 class="subsection-title">
-      <cds-icon shape="star" size="20"></cds-icon>
+  <div class="hero-technologies" role="region" aria-labelledby="core-tech-title">
+    <h4 id="core-tech-title" class="subsection-title">
+      <cds-icon shape="star" size="20" aria-hidden="true"></cds-icon>
       Core Technologies
     </h4>
-    <div class="hero-skills-grid">
-      <div class="hero-skill-card" *ngFor="let skill of heroSkills">
+    <div class="hero-skills-grid" role="list">
+      <div class="hero-skill-card" *ngFor="let skill of heroSkills" role="listitem">
         <div class="skill-header">
-          <cds-icon [shape]="skill.icon" size="32" class="skill-icon"></cds-icon>
+          <cds-icon [shape]="skill.icon" size="32" class="skill-icon" aria-hidden="true"></cds-icon>
           <div class="skill-info">
             <h5 class="skill-name">{{skill.name}}</h5>
             <span class="skill-experience">{{skill.experience}}</span>
           </div>
-        </div>        <div class="skill-meter">
+        </div>        <div class="skill-meter" role="meter" [attr.aria-label]="skill.name + ' proficiency level'" aria-valuemin="0" aria-valuemax="100" [attr.aria-valuenow]="skill.proficiencyPercent">
           <div class="skill-bar">
             <div class="skill-progress" [style.width.%]="skill.proficiencyPercent" [attr.data-level]="skill.level"></div>
           </div>
@@ -29,28 +29,28 @@
   </div>
 
   <!-- Technology Categories -->
-  <div class="tech-categories-section">
-    <h4 class="subsection-title">
-      <cds-icon shape="layers" size="20"></cds-icon>
+  <div class="tech-categories-section" role="region" aria-labelledby="tech-stack-title">
+    <h4 id="tech-stack-title" class="subsection-title">
+      <cds-icon shape="layers" size="20" aria-hidden="true"></cds-icon>
       Technology Stack
     </h4>
-    
-    <div class="categories-grid">
-      <div class="category-card" *ngFor="let category of technologyCategories">        
+
+    <div class="categories-grid" role="list">
+      <div class="category-card" *ngFor="let category of technologyCategories" role="listitem">
         <div class="category-header">
-          <cds-icon [shape]="category.icon" size="24" class="category-icon"></cds-icon>
-          <h5 class="category-name">{{category.name}}</h5>
-          <span class="category-count">{{category.technologies.length}} technologies</span>
+          <cds-icon [shape]="category.icon" size="24" class="category-icon" aria-hidden="true"></cds-icon>
+          <h5 id="category-{{category.name | lowercase}}" class="category-name">{{category.name}}</h5>
+          <span class="category-count" [attr.aria-label]="category.technologies.length + ' technologies in this category'">{{category.technologies.length}} technologies</span>
         </div>
-        
-        <div class="category-technologies">
-          <div class="tech-skill" *ngFor="let tech of category.technologies">            <div class="tech-skill-header">
+
+        <div class="category-technologies" role="list" [attr.aria-labelledby]="'category-' + (category.name | lowercase)">
+          <div class="tech-skill" *ngFor="let tech of category.technologies" role="listitem">            <div class="tech-skill-header">
               <span class="tech-name">{{tech.name}}</span>
-              <span class="tech-years">{{tech.experienceYears}}y</span>
+              <span class="tech-years" [attr.aria-label]="tech.experienceYears + ' years of experience'">{{tech.experienceYears}}y</span>
             </div>
-            <div class="tech-progress-bar">
-              <div class="tech-progress" 
-                   [style.width.%]="tech.proficiencyPercent" 
+            <div class="tech-progress-bar" role="meter" [attr.aria-label]="tech.name + ' proficiency level'" aria-valuemin="0" aria-valuemax="100" [attr.aria-valuenow]="tech.proficiencyPercent">
+              <div class="tech-progress"
+                   [style.width.%]="tech.proficiencyPercent"
                    [attr.data-level]="tech.level"></div>
             </div>
           </div>
@@ -60,41 +60,41 @@
   </div>
 
   <!-- Currently Learning -->
-  <div class="learning-section">
-    <h4 class="subsection-title">
-      <cds-icon shape="flask" size="20"></cds-icon>
+  <div class="learning-section" role="region" aria-labelledby="learning-title">
+    <h4 id="learning-title" class="subsection-title">
+      <cds-icon shape="flask" size="20" aria-hidden="true"></cds-icon>
       Currently Exploring
     </h4>
-    <div class="learning-grid">
-      <div class="learning-item" *ngFor="let item of currentlyLearning">
+    <div class="learning-grid" role="list">
+      <div class="learning-item" *ngFor="let item of currentlyLearning" role="listitem">
         <div class="learning-content">
-          <cds-icon [shape]="item.icon" size="20" class="learning-icon"></cds-icon>
+          <cds-icon [shape]="item.icon" size="20" class="learning-icon" aria-hidden="true"></cds-icon>
           <div class="learning-info">
             <span class="learning-name">{{item.name}}</span>
-            <span class="learning-category">{{item.category}}</span>
+            <span class="learning-category" [attr.aria-label]="'Category: ' + item.category">{{item.category}}</span>
           </div>
         </div>        <div class="learning-status">
-          <span class="status-badge">{{item.status}}</span>
+          <span class="status-badge" [attr.aria-label]="'Learning status: ' + item.status">{{item.status}}</span>
         </div>
       </div>
     </div>
   </div>
 
   <!-- Key Achievements -->
-  <div class="achievements-section">
-    <h4 class="subsection-title">
-      <cds-icon shape="bullseye" size="20"></cds-icon>
+  <div class="achievements-section" role="region" aria-labelledby="achievements-title">
+    <h4 id="achievements-title" class="subsection-title">
+      <cds-icon shape="bullseye" size="20" aria-hidden="true"></cds-icon>
       Key Technical Achievements
     </h4>
-    <div class="achievements-grid">
-      <div class="achievement-card" *ngFor="let achievement of keyAchievements">
+    <div class="achievements-grid" role="list">
+      <div class="achievement-card" *ngFor="let achievement of keyAchievements" role="listitem">
         <div class="achievement-icon">
-          <cds-icon [shape]="achievement.icon" size="28"></cds-icon>
+          <cds-icon [shape]="achievement.icon" size="28" aria-hidden="true"></cds-icon>
         </div>
         <div class="achievement-content">
           <h6 class="achievement-title">{{achievement.title}}</h6>
-          <p class="achievement-description">{{achievement.description}}</p>          <div class="achievement-tags">
-            <cds-tag *ngFor="let tag of achievement.technologies">{{tag}}</cds-tag>
+          <p class="achievement-description">{{achievement.description}}</p>          <div class="achievement-tags" [attr.aria-label]="'Technologies used'">
+            <cds-tag *ngFor="let tag of achievement.technologies" role="listitem" [attr.aria-label]="'Technology: ' + tag">{{tag}}</cds-tag>
           </div>
         </div>
       </div>
