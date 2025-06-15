@@ -36,15 +36,16 @@
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  background: rgba(255, 255, 255, 0.9);
+  background: var(--clr-color-neutral-0);
   backdrop-filter: blur(10px);
   padding: 0.75rem 1.5rem;
   border-radius: 50px;
   font-size: 0.9rem;
   font-weight: 600;
-  color: var(--clr-color-primary-700);
+  color: var(--clr-color-action-700);
   margin-bottom: 2rem;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  border: 1px solid var(--clr-color-neutral-200);
 }
 
 .hero-title {
@@ -75,13 +76,14 @@
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  background: rgba(255, 255, 255, 0.8);
+  background: var(--clr-color-neutral-0);
   backdrop-filter: blur(10px);
   padding: 0.75rem 1.25rem;
   border-radius: 12px;
   font-weight: 500;
   color: var(--clr-color-neutral-800);
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  border: 1px solid var(--clr-color-neutral-200);
 }
 
 /* Section Headers */
@@ -202,7 +204,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--clr-color-primary-700);
+  /*color: var(--clr-color-neutral-700);*/
 }
 
 .feature-content h3 {
@@ -311,7 +313,7 @@
 .timeline-phase {
   font-size: 1.5rem;
   font-weight: 700;
-  color: var(--clr-color-primary-700);
+  /*color: var(--clr-color-neutral-700);*/
   margin-bottom: 1rem;
 }
 
@@ -365,7 +367,7 @@
 
 .insight-signature {
   font-weight: 600;
-  color: var(--clr-color-primary-700);
+  /*color: var(--clr-color-neutral-700);*/
 }
 
 /* Project Links Section */
@@ -520,7 +522,7 @@
 
 .spec-value {
   font-weight: 500;
-  color: var(--clr-color-primary-700);
+  /*color: var(--clr-color-neutral-700);*/
 }
 
 /* Animations */
@@ -535,40 +537,194 @@
   }
 }
 
-/* Dark Theme Adjustments */
-:root[cds-theme="dark"] {
-  .hero-section {
-    background: linear-gradient(135deg, var(--clr-color-neutral-900) 0%, var(--clr-color-neutral-800) 100%);
-  }
-  
-  .hero-badge {
-    background: rgba(0, 0, 0, 0.8);
-    color: var(--clr-color-primary-400);
-  }
-  
-  .stat-item {
-    background: rgba(0, 0, 0, 0.6);
-    color: var(--clr-color-neutral-200);
-  }
-  
-  .ai-collaboration-section {
-    background: linear-gradient(135deg, var(--clr-color-neutral-900) 0%, var(--clr-color-neutral-800) 100%);
-  }
-  
-  .timeline-content,
-  .insight-content,
-  .tech-card,
-  .feature-card,
-  .project-link,
-  .spec-item {
-    background: var(--clr-color-neutral-900);
-    border-color: var(--clr-color-neutral-700);
-  }
-  
-  .specifications-section {
-    background: var(--clr-color-neutral-800);
-    border-color: var(--clr-color-neutral-700);
-  }
+/* Dark Theme Adjustments - Following Clarity Design System conventions */
+:host-context(body[cds-theme="dark"]) .about-project-container {
+  color: var(--clr-color-neutral-0);
+}
+
+:host-context(body[cds-theme="dark"]) .hero-section {
+  background: linear-gradient(135deg, var(--clr-color-neutral-1000) 0%, var(--clr-color-neutral-900) 100%);
+}
+
+:host-context(body[cds-theme="dark"]) .hero-badge {
+  background: var(--clr-color-neutral-800);
+  color: var(--clr-color-neutral-100);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+:host-context(body[cds-theme="dark"]) .hero-title {
+  color: var(--clr-color-neutral-0);
+}
+
+:host-context(body[cds-theme="dark"]) .hero-subtitle {
+  color: var(--clr-color-neutral-300);
+}
+
+:host-context(body[cds-theme="dark"]) .stat-item {
+  background: var(--clr-color-neutral-800);
+  color: var(--clr-color-neutral-100);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+:host-context(body[cds-theme="dark"]) .section-header h2 {
+  color: var(--clr-color-neutral-0);
+}
+
+:host-context(body[cds-theme="dark"]) .section-header p {
+  color: var(--clr-color-neutral-400);
+}
+
+:host-context(body[cds-theme="dark"]) .ai-collaboration-section {
+  background: linear-gradient(135deg, var(--clr-color-neutral-1000) 0%, var(--clr-color-neutral-900) 100%);
+}
+
+:host-context(body[cds-theme="dark"]) .collaboration-intro {
+  color: var(--clr-color-neutral-300);
+}
+
+:host-context(body[cds-theme="dark"]) .tech-card {
+  background: var(--clr-color-neutral-800);
+  border-color: var(--clr-color-neutral-600);
+  color: var(--clr-color-neutral-0);
+}
+
+:host-context(body[cds-theme="dark"]) .tech-card:hover {
+  border-color: var(--clr-color-action-400);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+
+:host-context(body[cds-theme="dark"]) .tech-card h3 {
+  color: var(--clr-color-neutral-0);
+}
+
+:host-context(body[cds-theme="dark"]) .tech-card p {
+  color: var(--clr-color-neutral-400);
+}
+
+:host-context(body[cds-theme="dark"]) .tech-icon {
+  color: var(--clr-color-action-400);
+}
+
+:host-context(body[cds-theme="dark"]) .feature-card {
+  background: var(--clr-color-neutral-800);
+  border-color: var(--clr-color-neutral-600);
+  color: var(--clr-color-neutral-0);
+}
+
+:host-context(body[cds-theme="dark"]) .feature-card:hover {
+  border-color: var(--clr-color-action-400);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+:host-context(body[cds-theme="dark"]) .feature-content h3 {
+  color: var(--clr-color-neutral-0);
+}
+
+:host-context(body[cds-theme="dark"]) .feature-content p {
+  color: var(--clr-color-neutral-400);
+}
+
+:host-context(body[cds-theme="dark"]) .feature-icon {
+  background: linear-gradient(135deg, var(--clr-color-neutral-700), var(--clr-color-neutral-600));
+  color: var(--clr-color-action-400);
+}
+
+:host-context(body[cds-theme="dark"]) .timeline-content {
+  background: var(--clr-color-neutral-800);
+  border-color: var(--clr-color-neutral-600);
+  color: var(--clr-color-neutral-0);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+:host-context(body[cds-theme="dark"]) .timeline-phase {
+  color: var(--clr-color-action-400);
+}
+
+:host-context(body[cds-theme="dark"]) .timeline-description {
+  color: var(--clr-color-neutral-400);
+}
+
+:host-context(body[cds-theme="dark"]) .timeline-achievement {
+  background: var(--clr-color-success-900);
+  border-color: var(--clr-color-success-700);
+  color: var(--clr-color-success-300);
+}
+
+:host-context(body[cds-theme="dark"]) .insight-content {
+  background: var(--clr-color-neutral-800);
+  border-color: var(--clr-color-neutral-600);
+  color: var(--clr-color-neutral-0);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+:host-context(body[cds-theme="dark"]) .insight-content blockquote {
+  color: var(--clr-color-neutral-300);
+}
+
+:host-context(body[cds-theme="dark"]) .insight-signature {
+  color: var(--clr-color-action-400);
+}
+
+:host-context(body[cds-theme="dark"]) .project-link {
+  background: var(--clr-color-neutral-800);
+  border-color: var(--clr-color-neutral-600);
+  color: var(--clr-color-neutral-0);
+}
+
+:host-context(body[cds-theme="dark"]) .project-link:hover {
+  border-color: var(--clr-color-action-400);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+}
+
+:host-context(body[cds-theme="dark"]) .link-content h3 {
+  color: var(--clr-color-neutral-0);
+}
+
+:host-context(body[cds-theme="dark"]) .link-content p {
+  color: var(--clr-color-neutral-400);
+}
+
+:host-context(body[cds-theme="dark"]) .link-icon {
+  background: linear-gradient(135deg, var(--clr-color-neutral-700), var(--clr-color-neutral-600));
+  color: var(--clr-color-neutral-200);
+}
+
+:host-context(body[cds-theme="dark"]) .github-link .link-icon {
+  background: linear-gradient(135deg, var(--clr-color-neutral-600), var(--clr-color-neutral-800));
+  color: var(--clr-color-neutral-100);
+}
+
+:host-context(body[cds-theme="dark"]) .live-link .link-icon {
+  background: linear-gradient(135deg, var(--clr-color-success-600), var(--clr-color-success-700));
+  color: var(--clr-color-neutral-0);
+}
+
+:host-context(body[cds-theme="dark"]) .specifications-section {
+  background: var(--clr-color-neutral-900);
+  border-color: var(--clr-color-neutral-600);
+}
+
+:host-context(body[cds-theme="dark"]) .spec-container h3 {
+  color: var(--clr-color-neutral-0);
+}
+
+:host-context(body[cds-theme="dark"]) .spec-item {
+  background: var(--clr-color-neutral-800);
+  border-color: var(--clr-color-neutral-600);
+  color: var(--clr-color-neutral-0);
+}
+
+:host-context(body[cds-theme="dark"]) .spec-label {
+  color: var(--clr-color-neutral-300);
+}
+
+:host-context(body[cds-theme="dark"]) .spec-value {
+  color: var(--clr-color-action-400);
+}
+
+:host-context(body[cds-theme="dark"]) .collaboration-badge {
+  background: linear-gradient(135deg, var(--clr-color-warning-600), var(--clr-color-warning-700));
+  color: var(--clr-color-neutral-0);
 }
 
 /* Responsive Design */

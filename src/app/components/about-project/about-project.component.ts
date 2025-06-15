@@ -1,6 +1,28 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ClarityModule } from '@clr/angular';
+import {
+  ClarityIcons,
+  codeIcon,
+  gridViewIcon,
+  layersIcon,
+  cloudIcon,
+  buildingIcon,
+  mobileIcon,
+  moonIcon,
+  boltIcon,
+  accessibility1Icon,
+  searchIcon,
+  shieldCheckIcon,
+  calendarIcon,
+  refreshIcon,
+  lightbulbIcon,
+  successStandardIcon,
+  heartIcon,
+  worldIcon,
+  popOutIcon,
+  infoCircleIcon
+} from '@cds/core/icon';
 
 @Component({
   selector: 'app-about-project',
@@ -10,6 +32,31 @@ import { ClarityModule } from '@clr/angular';
   styleUrl: './about-project.component.css'
 })
 export class AboutProjectComponent {
+  constructor() {
+    // Register the icons
+    ClarityIcons.addIcons(
+      codeIcon,
+      gridViewIcon,
+      layersIcon,
+      cloudIcon,
+      buildingIcon,
+      mobileIcon,
+      moonIcon,
+      boltIcon,
+      accessibility1Icon,
+      searchIcon,
+      shieldCheckIcon,
+      calendarIcon,
+      refreshIcon,
+      lightbulbIcon,
+      successStandardIcon,
+      heartIcon,
+      worldIcon,
+      popOutIcon,
+      infoCircleIcon
+    );
+  }
+
   projectStats = {
     createdDate: 'December 2024',
     lastUpdated: 'June 2025',
@@ -19,21 +66,20 @@ export class AboutProjectComponent {
     deployment: 'Azure Static Web Apps',
     cicd: 'Azure DevOps Pipelines'
   };
-
   techStack = [
     { name: 'Angular 19', icon: 'code', description: 'Modern TypeScript framework with standalone components' },
     { name: 'VMware Clarity', icon: 'grid-view', description: 'Enterprise-grade design system for clean, professional UI' },
     { name: 'TypeScript', icon: 'code', description: 'Type-safe JavaScript for robust development' },
-    { name: 'SCSS', icon: 'palette', description: 'Advanced CSS preprocessing for maintainable styles' },
+    { name: 'SCSS', icon: 'layers', description: 'Advanced CSS preprocessing for maintainable styles' },
     { name: 'Azure Static Web Apps', icon: 'cloud', description: 'Serverless hosting with global CDN distribution' },
-    { name: 'Azure DevOps', icon: 'automation', description: 'CI/CD pipelines for automated deployment' }
+    { name: 'Azure DevOps', icon: 'building', description: 'CI/CD pipelines for automated deployment' }
   ];
 
   features = [
     { title: 'Responsive Design', description: 'Optimized for all devices and screen sizes', icon: 'mobile' },
     { title: 'Dark Mode Support', description: 'Seamless theme switching for user preference', icon: 'moon' },
     { title: 'Performance Optimized', description: 'Lazy loading and efficient bundle splitting', icon: 'bolt' },
-    { title: 'Accessibility Ready', description: 'WCAG compliant with semantic HTML structure', icon: 'accessibility-2' },
+    { title: 'Accessibility Ready', description: 'WCAG compliant with semantic HTML structure', icon: 'accessibility-1' },
     { title: 'SEO Friendly', description: 'Meta tags and structured data for search engines', icon: 'search' },
     { title: 'Type Safe', description: 'Full TypeScript coverage for reliability', icon: 'shield-check' }
   ];
