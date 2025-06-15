@@ -26,20 +26,113 @@
       </div>
     </div>
   </section>
-
-  <!-- Technical Stack Section -->
-  <section class="tech-stack-section">
+  <!-- Technical Architecture Section -->
+  <section class="tech-architecture-section">
     <div class="section-header">
       <h2>Technical Architecture</h2>
-      <p>Built with modern technologies for optimal performance and maintainability</p>
+      <p>Strategic technology choices for optimal performance, maintainability, and user experience</p>
     </div>
-      <div class="tech-grid">
+    
+    <!-- Tech Stack Grid -->
+    <div class="tech-grid">
       <div class="tech-card clr-card" *ngFor="let tech of techStack">
-        <div class="tech-icon">
-          <cds-icon [attr.shape]="tech.icon" size="36"></cds-icon>
+        <div class="tech-header">
+          <div class="tech-icon">
+            <cds-icon [attr.shape]="tech.icon" size="36"></cds-icon>
+          </div>
+          <div class="tech-meta">
+            <h3>{{ tech.name }}</h3>
+            <span class="tech-version">{{ tech.details.version }}</span>
+          </div>
         </div>
-        <h3>{{ tech.name }}</h3>
-        <p>{{ tech.description }}</p>
+        <p class="tech-description">{{ tech.description }}</p>
+        <div class="tech-reasoning">
+          <div class="reasoning-label">
+            <cds-icon shape="lightbulb" size="14"></cds-icon>
+            <span>Why this choice:</span>
+          </div>
+          <p class="reasoning-text">{{ tech.details.reasoning }}</p>
+        </div>
+        <div class="tech-features">
+          <div class="feature-tag" *ngFor="let feature of tech.details.features">
+            <cds-icon shape="check" size="12"></cds-icon>
+            <span>{{ feature }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Architecture Decisions -->
+    <div class="architecture-decisions">
+      <h3>Key Architecture Decisions</h3>
+      <p class="decisions-intro">Strategic choices that shape the application's performance, maintainability, and user experience</p>
+      
+      <div class="decisions-grid">
+        <div class="decision-card clr-card" *ngFor="let decision of architectureDecisions">
+          <div class="decision-header">
+            <cds-icon [attr.shape]="decision.icon" size="24"></cds-icon>
+            <h4>{{ decision.decision }}</h4>
+          </div>
+          <div class="decision-content">
+            <div class="decision-reasoning">
+              <span class="decision-label">Reasoning:</span>
+              <p>{{ decision.reasoning }}</p>
+            </div>
+            <div class="decision-impact">
+              <span class="decision-label">Impact:</span>
+              <p>{{ decision.impact }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Technical Highlights -->
+    <div class="technical-highlights clr-card">
+      <h3>Performance & Best Practices</h3>
+      <div class="highlights-grid">
+        <div class="highlight-item">
+          <cds-icon shape="bolt" size="20"></cds-icon>
+          <div class="highlight-content">
+            <strong>Optimized Bundle Size:</strong>
+            <span>Tree-shaking and lazy loading for minimal initial payload</span>
+          </div>
+        </div>
+        <div class="highlight-item">
+          <cds-icon shape="shield-check" size="20"></cds-icon>
+          <div class="highlight-content">
+            <strong>Type Safety:</strong>
+            <span>Strict TypeScript configuration for runtime error prevention</span>
+          </div>
+        </div>
+        <div class="highlight-item">
+          <cds-icon shape="accessibility-1" size="20"></cds-icon>
+          <div class="highlight-content">
+            <strong>Accessibility First:</strong>
+            <span>WCAG compliance through Clarity's accessible components</span>
+          </div>
+        </div>
+        <div class="highlight-item">
+          <cds-icon shape="mobile" size="20"></cds-icon>
+          <div class="highlight-content">
+            <strong>Responsive Design:</strong>
+            <span>Mobile-first approach with CSS Grid and Container Queries</span>
+          </div>
+        </div>
+        <div class="highlight-item">
+          <cds-icon shape="cloud" size="20"></cds-icon>
+          <div class="highlight-content">
+            <strong>Global CDN:</strong>
+            <span>Azure's worldwide distribution for optimal load times</span>
+          </div>
+        </div>
+        <div class="highlight-item">
+          <cds-icon shape="cog" size="20"></cds-icon>
+          <div class="highlight-content">
+            <strong>CI/CD Pipeline:</strong>
+            <span>Automated testing, building, and deployment workflows</span>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -273,35 +366,7 @@
         </div>
         <cds-icon shape="pop-out" size="16" class="external-icon"></cds-icon>
       </a>
-    </div>
-  </section>
-  <!-- Technical Specifications -->
-  <section class="specifications-section clr-card">
-    <div class="spec-container">
-      <h3>Technical Specifications</h3>      <div class="spec-grid">
-        <div class="spec-item clr-card">
-          <span class="spec-label">Framework:</span>
-          <span class="spec-value">{{ projectStats.framework }}</span>
-        </div>
-        <div class="spec-item clr-card">
-          <span class="spec-label">Design System:</span>
-          <span class="spec-value">{{ projectStats.designSystem }}</span>
-        </div>
-        <div class="spec-item clr-card">
-          <span class="spec-label">Language:</span>
-          <span class="spec-value">{{ projectStats.language }}</span>
-        </div>
-        <div class="spec-item clr-card">
-          <span class="spec-label">Deployment:</span>
-          <span class="spec-value">{{ projectStats.deployment }}</span>
-        </div>
-        <div class="spec-item clr-card">
-          <span class="spec-label">CI/CD:</span>
-          <span class="spec-value">{{ projectStats.cicd }}</span>
-        </div>
-      </div>
-    </div>
-  </section>
+    </div>  </section>
 </div>
 <!-- Simple GitHub Modal -->
 <clr-modal [(clrModalOpen)]="showGitHubModal" [clrModalSize]="'md'">

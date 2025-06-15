@@ -86,14 +86,94 @@ export class AboutProjectComponent {
     language: 'TypeScript',
     deployment: 'Azure Static Web Apps',
     cicd: 'Azure DevOps Pipelines'
-  };
-  techStack = [
-    { name: 'Angular 19', icon: 'code', description: 'Modern TypeScript framework with standalone components' },
-    { name: 'VMware Clarity', icon: 'grid-view', description: 'Enterprise-grade design system for clean, professional UI' },
-    { name: 'TypeScript', icon: 'code', description: 'Type-safe JavaScript for robust development' },
-    { name: 'SCSS', icon: 'layers', description: 'Advanced CSS preprocessing for maintainable styles' },
-    { name: 'Azure Static Web Apps', icon: 'cloud', description: 'Serverless hosting with global CDN distribution' },
-    { name: 'Azure DevOps', icon: 'building', description: 'CI/CD pipelines for automated deployment' }
+  };  techStack = [
+    { 
+      name: 'Angular 19', 
+      icon: 'code', 
+      description: 'Modern TypeScript framework with standalone components',
+      details: {
+        version: '19.x',
+        features: ['Standalone Components', 'Signals', 'Control Flow Syntax'],
+        reasoning: 'Latest Angular features for optimal performance and developer experience'
+      }
+    },
+    { 
+      name: 'VMware Clarity', 
+      icon: 'grid-view', 
+      description: 'Enterprise-grade design system for clean, professional UI',
+      details: {
+        version: '17.x',
+        features: ['Accessibility-first', 'Dark/Light Theme', 'Responsive Components'],
+        reasoning: 'Professional design system with built-in accessibility and theming'
+      }
+    },
+    { 
+      name: 'TypeScript', 
+      icon: 'code', 
+      description: 'Type-safe JavaScript for robust development',
+      details: {
+        version: '5.x',
+        features: ['Strict Type Checking', 'Advanced Generics', 'Decorators'],
+        reasoning: 'Enhanced code quality, better IDE support, and reduced runtime errors'
+      }
+    },
+    { 
+      name: 'SCSS/CSS Grid', 
+      icon: 'layers', 
+      description: 'Modern CSS architecture with advanced layout systems',
+      details: {
+        version: 'Latest',
+        features: ['CSS Grid', 'CSS Custom Properties', 'Container Queries'],
+        reasoning: 'Future-proof styling with excellent browser support and maintainability'
+      }
+    },
+    { 
+      name: 'Azure Static Web Apps', 
+      icon: 'cloud', 
+      description: 'Serverless hosting with global CDN distribution',
+      details: {
+        version: 'Latest',
+        features: ['Global CDN', 'Auto-scaling', 'Custom Domains'],
+        reasoning: 'Zero-configuration deployment with enterprise-grade performance'
+      }
+    },
+    { 
+      name: 'Azure DevOps', 
+      icon: 'building', 
+      description: 'Enterprise CI/CD pipelines for automated deployment',
+      details: {
+        version: 'Cloud',
+        features: ['YAML Pipelines', 'Multi-stage Deployment', 'Build Optimization'],
+        reasoning: 'Professional deployment workflow with version control integration'
+      }
+    }
+  ];
+
+  architectureDecisions = [
+    {
+      decision: 'Standalone Components Architecture',
+      reasoning: 'Enables tree-shaking, reduces bundle size, and simplifies testing',
+      impact: 'Faster load times and better developer experience',
+      icon: 'layers'
+    },
+    {
+      decision: 'VMware Clarity Design System',
+      reasoning: 'Enterprise-grade accessibility, consistent UX, and professional appearance',
+      impact: 'WCAG compliance and cohesive user interface',
+      icon: 'grid-view'
+    },
+    {
+      decision: 'Azure Static Web Apps',
+      reasoning: 'Serverless architecture, global CDN, and seamless GitHub integration',
+      impact: 'High performance, low latency, and simplified deployment',
+      icon: 'cloud'
+    },
+    {
+      decision: 'CSS Grid + Flexbox Hybrid',
+      reasoning: 'Modern layout systems for responsive design without framework dependencies',
+      impact: 'Optimal rendering performance and maintainable styles',
+      icon: 'grid-view'
+    }
   ];
 
   features = [
