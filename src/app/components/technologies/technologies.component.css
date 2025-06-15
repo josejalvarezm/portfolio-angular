@@ -1,16 +1,486 @@
-﻿/* Technology Labels - Enhanced Readability following Clarity Design principles */
-.tech-label {
-  font-size: 0.65rem !important; /* 13px - slightly larger than default 12px */
+﻿/* ===== MODERN TECHNOLOGIES COMPONENT STYLING ===== */
+
+/* Section Structure */
+.technologies-section {
+  padding: 1.5rem 0;
 }
 
-.tech-label .badge {
-  font-size: 0.6875rem !important; /* 11px - proportional to the label */
-    padding: 0.45rem 0.5rem !important; /* 4px top/bottom, 8px left/right */
+.section-title {
+  display: flex;
+  align-items: center;
+  font-size: 1.75rem;
+  font-weight: 600;
+  margin-bottom: 2rem;
+  color: var(--clr-color-neutral-800);
 }
 
-/* Icons - Consistent spacing (global coloring handled in styles.css) */
+.subsection-title {
+  display: flex;
+  align-items: center;
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+  color: var(--clr-color-neutral-700);
+  letter-spacing: var(--letter-spacing-relaxed);
+}
+
 .section-title cds-icon,
-.category-title cds-icon,
-.highlights-title cds-icon {
-  margin-right: 0.5rem;
+.subsection-title cds-icon {
+  margin-right: 0.75rem;
+}
+
+/* ===== HERO TECHNOLOGIES SECTION ===== */
+.hero-technologies {
+  margin-bottom: 3rem;
+}
+
+.hero-skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 1.5rem;
+  margin-top: 1rem;
+}
+
+.hero-skill-card {
+  background: linear-gradient(135deg, var(--clr-color-neutral-50) 0%, white 100%);
+  border: 2px solid var(--clr-color-neutral-200);
+  border-radius: 12px;
+  padding: 1.5rem;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-skill-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--clr-color-action-600), var(--clr-color-action-400));
+}
+
+.hero-skill-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 25px rgba(0, 121, 173, 0.15);
+  border-color: var(--clr-color-action-400);
+}
+
+.skill-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.skill-icon {
+  margin-right: 1rem;
+  color: var(--clr-color-action-600);
+}
+
+.skill-info h5 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--clr-color-neutral-800);
+}
+
+.skill-experience {
+  font-size: 0.875rem;
+  color: var(--clr-color-neutral-600);
+  font-weight: 500;
+}
+
+.skill-meter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.skill-bar {
+  flex: 1;
+  height: 8px;
+  background: var(--clr-color-neutral-200);
+  border-radius: 6px;
+  overflow: hidden;
+  margin-right: 1rem;
+}
+
+.skill-progress {
+  height: 100%;
+  border-radius: 6px;
+  transition: width 0.8s ease;
+  position: relative;
+}
+
+.skill-progress[data-level="Expert"] {
+  background: linear-gradient(90deg, #28a745, #20c997);
+}
+
+.skill-progress[data-level="Advanced"] {
+  background: linear-gradient(90deg, #007bff, #17a2b8);
+}
+
+.skill-progress[data-level="Intermediate"] {
+  background: linear-gradient(90deg, #ffc107, #fd7e14);
+}
+
+.skill-level {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.25rem 0.5rem;
+  border-radius: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.skill-level {
+  background: var(--clr-color-neutral-100);
+  color: var(--clr-color-neutral-700);
+}
+
+/* ===== TECHNOLOGY CATEGORIES SECTION ===== */
+.tech-categories-section {
+  margin-bottom: 3rem;
+}
+
+.categories-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+  gap: 2rem;
+}
+
+.category-card {
+  background: white;
+  border: 1px solid var(--clr-color-neutral-200);
+  border-radius: 8px;
+  padding: 1.5rem;
+  transition: all 0.3s ease;
+}
+
+.category-card:hover {
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  border-color: var(--clr-color-action-300);
+}
+
+.category-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 2px solid var(--clr-color-neutral-100);
+}
+
+.category-icon {
+  margin-right: 0.75rem;
+  color: var(--clr-color-action-600);
+}
+
+.category-name {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--clr-color-neutral-800);
+  flex: 1;
+}
+
+.category-count {
+  font-size: 0.75rem;
+  background: var(--clr-color-neutral-100);
+  color: var(--clr-color-neutral-600);
+  padding: 0.25rem 0.5rem;
+  border-radius: 12px;
+  font-weight: 500;
+}
+
+.category-technologies {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.tech-skill {
+  padding: 0.75rem;
+  background: var(--clr-color-neutral-50);
+  border-radius: 6px;
+  transition: background-color 0.2s ease;
+}
+
+.tech-skill:hover {
+  background: var(--clr-color-neutral-100);
+}
+
+.tech-skill-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+.tech-name {
+  font-weight: 500;
+  color: var(--clr-color-neutral-800);
+  font-size: 0.9rem;
+}
+
+.tech-years {
+  font-size: 0.75rem;
+  background: var(--clr-color-action-100);
+  color: var(--clr-color-action-700);
+  padding: 0.2rem 0.4rem;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+.tech-progress-bar {
+  height: 4px;
+  background: var(--clr-color-neutral-200);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.tech-progress {
+  height: 100%;
+  border-radius: 2px;
+  transition: width 0.6s ease;
+}
+
+.tech-progress[data-level="Expert"] {
+  background: #28a745;
+}
+
+.tech-progress[data-level="Advanced"] {
+  background: #007bff;
+}
+
+.tech-progress[data-level="Intermediate"] {
+  background: #ffc107;
+}
+
+.tech-progress[data-level="Learning"] {
+  background: #6c757d;
+}
+
+/* ===== CURRENTLY LEARNING SECTION ===== */
+.learning-section {
+  margin-bottom: 3rem;
+}
+
+.learning-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1rem;
+}
+
+.learning-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: linear-gradient(135deg, #f8f9fa 0%, white 100%);
+  border: 1px solid var(--clr-color-neutral-200);
+  border-radius: 8px;
+  padding: 1rem 1.25rem;
+  transition: all 0.3s ease;
+}
+
+.learning-item:hover {
+  transform: translateX(4px);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+  border-color: var(--clr-color-action-300);
+}
+
+.learning-content {
+  display: flex;
+  align-items: center;
+}
+
+.learning-icon {
+  margin-right: 0.75rem;
+  color: var(--clr-color-action-600);
+}
+
+.learning-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.learning-name {
+  font-weight: 600;
+  color: var(--clr-color-neutral-800);
+  font-size: 0.9rem;
+}
+
+.learning-category {
+  font-size: 0.75rem;
+  color: var(--clr-color-neutral-600);
+}
+
+.status-badge {
+  font-size: 0.7rem;
+  padding: 0.3rem 0.6rem;
+  border-radius: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.learning-item .status-badge {
+  background: var(--clr-color-success-100);
+  color: var(--clr-color-success-700);
+}
+
+/* ===== ACHIEVEMENTS SECTION ===== */
+.achievements-section {
+  margin-bottom: 2rem;
+}
+
+.achievements-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 1.5rem;
+}
+
+.achievement-card {
+  display: flex;
+  background: white;
+  border: 1px solid var(--clr-color-neutral-200);
+  border-radius: 12px;
+  padding: 1.5rem;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.achievement-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 4px;
+  background: linear-gradient(180deg, var(--clr-color-success-400), var(--clr-color-action-600));
+}
+
+.achievement-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+  border-color: var(--clr-color-action-400);
+}
+
+.achievement-icon {
+  margin-right: 1rem;
+  padding: 0.75rem;
+  background: linear-gradient(135deg, var(--clr-color-action-100), var(--clr-color-action-50));
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.achievement-icon cds-icon {
+  color: var(--clr-color-action-600);
+}
+
+.achievement-content {
+  flex: 1;
+}
+
+.achievement-title {
+  margin: 0 0 0.5rem 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--clr-color-neutral-800);
+}
+
+.achievement-description {
+  margin: 0 0 0.75rem 0;
+  font-size: 0.875rem;
+  color: var(--clr-color-neutral-600);
+  line-height: 1.4;
+}
+
+.achievement-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.achievement-tag {
+  font-size: 0.7rem;
+  background: var(--clr-color-neutral-100);
+  color: var(--clr-color-neutral-700);
+  padding: 0.25rem 0.5rem;
+  border-radius: 8px;
+  font-weight: 500;
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+@media (max-width: 768px) {
+  .hero-skills-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .categories-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .learning-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .achievements-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .achievement-card {
+    flex-direction: column;
+    text-align: center;
+  }
+  
+  .achievement-icon {
+    margin: 0 auto 1rem auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-skill-card,
+  .category-card,
+  .learning-item,
+  .achievement-card {
+    padding: 1rem;
+  }
+  
+  .section-title {
+    font-size: 1.5rem;
+  }
+  
+  .subsection-title {
+    font-size: 1.1rem;
+  }
+}
+
+/* ===== DARK THEME SUPPORT ===== */
+body[cds-theme="dark"] .hero-skill-card {
+  background: linear-gradient(135deg, var(--clr-color-neutral-800) 0%, var(--clr-color-neutral-900) 100%);
+  border-color: var(--clr-color-neutral-600);
+}
+
+body[cds-theme="dark"] .category-card,
+body[cds-theme="dark"] .achievement-card {
+  background: var(--clr-color-neutral-800);
+  border-color: var(--clr-color-neutral-600);
+}
+
+body[cds-theme="dark"] .learning-item {
+  background: linear-gradient(135deg, var(--clr-color-neutral-800) 0%, var(--clr-color-neutral-900) 100%);
+  border-color: var(--clr-color-neutral-600);
+}
+
+body[cds-theme="dark"] .tech-skill {
+  background: var(--clr-color-neutral-700);
+}
+
+body[cds-theme="dark"] .tech-skill:hover {
+  background: var(--clr-color-neutral-600);
 }

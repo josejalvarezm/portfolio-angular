@@ -4,42 +4,104 @@
     Technical Expertise
   </h3>
   
-  <clr-timeline [clrLayout]="ClrTimelineLayout.VERTICAL">
-    <clr-timeline-step [clrState]="ClrTimelineStepState.SUCCESS" *ngFor="let era of technologyEras">
-      <clr-timeline-step-header>{{era.period}}</clr-timeline-step-header>
-      <clr-timeline-step-title>{{era.title}}</clr-timeline-step-title>
-      <clr-timeline-step-description>
-        <p class="era-description">{{era.description}}</p>
+  <!-- Hero Technologies - Core Skills -->
+  <div class="hero-technologies">
+    <h4 class="subsection-title">
+      <cds-icon shape="star" size="20"></cds-icon>
+      Core Technologies
+    </h4>
+    <div class="hero-skills-grid">
+      <div class="hero-skill-card" *ngFor="let skill of heroSkills">
+        <div class="skill-header">
+          <cds-icon [shape]="skill.icon" size="32" class="skill-icon"></cds-icon>
+          <div class="skill-info">
+            <h5 class="skill-name">{{skill.name}}</h5>
+            <span class="skill-experience">{{skill.experience}}</span>
+          </div>
+        </div>
+        <div class="skill-meter">
+          <div class="skill-bar">
+            <div class="skill-progress" [style.width.%]="skill.proficiencyPercent" [attr.data-level]="skill.level"></div>
+          </div>
+          <span class="skill-level">{{skill.level}}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Technology Categories -->
+  <div class="tech-categories-section">
+    <h4 class="subsection-title">
+      <cds-icon shape="layers" size="20"></cds-icon>
+      Technology Stack
+    </h4>
+    
+    <div class="categories-grid">
+      <div class="category-card" *ngFor="let category of technologyCategories">
+        <div class="category-header">
+          <cds-icon [shape]="category.icon" size="24" class="category-icon"></cds-icon>
+          <h5 class="category-name">{{category.name}}</h5>
+          <span class="category-count">{{category.technologies.length}} technologies</span>
+        </div>
         
-        <div class="tech-categories" *ngIf="era.categories && era.categories.length > 0">
-          <div class="tech-category" *ngFor="let category of era.categories">
-            <h6 class="category-title">
-              <cds-icon [shape]="category.icon" size="18"></cds-icon>
-              {{category.name}}
-            </h6>            
-            <div class="tech-items">
-              <span 
-                class="label label-info tech-label" 
-                *ngFor="let tech of category.technologies"
-                [attr.aria-label]="tech.name + (tech.experience ? ' with ' + tech.experience + ' experience' : '')"
-                role="img">
-                {{tech.name}}
-                <span class="badge badge-info" *ngIf="tech.experience">{{tech.experience}}</span>
-              </span>
+        <div class="category-technologies">
+          <div class="tech-skill" *ngFor="let tech of category.technologies">
+            <div class="tech-skill-header">
+              <span class="tech-name">{{tech.name}}</span>
+              <span class="tech-years">{{tech.experienceYears}}y</span>
+            </div>
+            <div class="tech-progress-bar">
+              <div class="tech-progress" 
+                   [style.width.%]="tech.proficiencyPercent" 
+                   [attr.data-level]="tech.level"></div>
             </div>
           </div>
         </div>
-        
-        <div class="highlights" *ngIf="era.highlights && era.highlights.length > 0">
-          <h6 class="highlights-title">
-            <cds-icon shape="bullseye" size="18"></cds-icon>
-            Key Achievements
-          </h6>
-          <ul class="highlights-list">
-            <li *ngFor="let highlight of era.highlights">{{highlight}}</li>
-          </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Currently Learning -->
+  <div class="learning-section">
+    <h4 class="subsection-title">
+      <cds-icon shape="flask" size="20"></cds-icon>
+      Currently Exploring
+    </h4>
+    <div class="learning-grid">
+      <div class="learning-item" *ngFor="let item of currentlyLearning">
+        <div class="learning-content">
+          <cds-icon [shape]="item.icon" size="20" class="learning-icon"></cds-icon>
+          <div class="learning-info">
+            <span class="learning-name">{{item.name}}</span>
+            <span class="learning-category">{{item.category}}</span>
+          </div>
         </div>
-      </clr-timeline-step-description>
-    </clr-timeline-step>
-  </clr-timeline>
+        <div class="learning-status">
+          <span class="status-badge">{{item.status}}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Key Achievements -->
+  <div class="achievements-section">
+    <h4 class="subsection-title">
+      <cds-icon shape="bullseye" size="20"></cds-icon>
+      Key Technical Achievements
+    </h4>
+    <div class="achievements-grid">
+      <div class="achievement-card" *ngFor="let achievement of keyAchievements">
+        <div class="achievement-icon">
+          <cds-icon [shape]="achievement.icon" size="28"></cds-icon>
+        </div>
+        <div class="achievement-content">
+          <h6 class="achievement-title">{{achievement.title}}</h6>
+          <p class="achievement-description">{{achievement.description}}</p>
+          <div class="achievement-tags">
+            <span class="achievement-tag" *ngFor="let tag of achievement.technologies">{{tag}}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 </div>

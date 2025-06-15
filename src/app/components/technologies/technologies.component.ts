@@ -18,7 +18,13 @@ import {
   flaskIcon,
   timelineIcon,
   bullseyeIcon,
-  fileGroupIcon
+  fileGroupIcon,
+  starIcon,
+  layersIcon,
+  codeIcon,
+  certificateIcon,
+  targetIcon,
+  crownIcon
 } from '@cds/core/icon';
 
 /**
@@ -27,6 +33,58 @@ import {
 interface TechnologyItem {
   name: string;
   experience: string;
+}
+
+/**
+ * Interface for hero skill items with enhanced properties
+ */
+interface HeroSkill {
+  name: string;
+  experience: string;
+  experienceYears: number;
+  proficiencyPercent: number;
+  level: 'Expert' | 'Advanced' | 'Intermediate';
+  icon: string;
+}
+
+/**
+ * Interface for technology skill with proficiency
+ */
+interface TechnologySkill {
+  name: string;
+  experience: string;
+  experienceYears: number;
+  proficiencyPercent: number;
+  level: 'Expert' | 'Advanced' | 'Intermediate' | 'Learning';
+}
+
+/**
+ * Interface for technology category with enhanced skills
+ */
+interface EnhancedTechnologyCategory {
+  name: string;
+  icon: string;
+  technologies: TechnologySkill[];
+}
+
+/**
+ * Interface for currently learning items
+ */
+interface LearningItem {
+  name: string;
+  category: string;
+  status: 'Active' | 'Research' | 'POC';
+  icon: string;
+}
+
+/**
+ * Interface for key achievements
+ */
+interface Achievement {
+  title: string;
+  description: string;
+  technologies: string[];
+  icon: string;
 }
 
 /**
@@ -101,8 +159,7 @@ export class TechnologiesComponent implements OnInit {
 
   // Timeline enums for template
   ClrTimelineLayout = ClrTimelineLayout;
-  ClrTimelineStepState = ClrTimelineStepState;
-  /**
+  ClrTimelineStepState = ClrTimelineStepState;  /**
    * Constructor - registers Clarity icons used in the component
    */  constructor() {
     ClarityIcons.addIcons(
@@ -119,7 +176,13 @@ export class TechnologiesComponent implements OnInit {
       flaskIcon,
       timelineIcon,
       bullseyeIcon,
-      fileGroupIcon
+      fileGroupIcon,
+      starIcon,
+      layersIcon,
+      codeIcon,
+      certificateIcon,
+      targetIcon,
+      crownIcon
     );
   }
 
@@ -145,6 +208,148 @@ export class TechnologiesComponent implements OnInit {
   private checkScreenSize(): void {
     this.isMobile = window.innerWidth <= 575; // Bootstrap's small breakpoint, covers mobile devices including 375px
   }
+
+  /** Hero skills - top 6 core technologies with visual emphasis */
+  heroSkills: HeroSkill[] = [
+    { 
+      name: 'C#', 
+      experience: '20+ years', 
+      experienceYears: 20, 
+      proficiencyPercent: 95, 
+      level: 'Expert',
+      icon: 'code' 
+    },
+    { 
+      name: 'ASP.NET Core', 
+      experience: '5+ years', 
+      experienceYears: 5, 
+      proficiencyPercent: 90, 
+      level: 'Expert',
+      icon: 'nodes' 
+    },
+    { 
+      name: 'SQL Server', 
+      experience: '15+ years', 
+      experienceYears: 15, 
+      proficiencyPercent: 95, 
+      level: 'Expert',
+      icon: 'data-cluster' 
+    },
+    { 
+      name: 'Angular', 
+      experience: '6+ years', 
+      experienceYears: 6, 
+      proficiencyPercent: 85, 
+      level: 'Advanced',
+      icon: 'display' 
+    },
+    { 
+      name: 'TypeScript', 
+      experience: '6+ years', 
+      experienceYears: 6, 
+      proficiencyPercent: 88, 
+      level: 'Advanced',
+      icon: 'code' 
+    },
+    { 
+      name: 'Azure DevOps', 
+      experience: '5+ years', 
+      experienceYears: 5, 
+      proficiencyPercent: 80, 
+      level: 'Advanced',
+      icon: 'cloud' 
+    }
+  ];
+
+  /** Technology categories with enhanced skill data */
+  technologyCategories: EnhancedTechnologyCategory[] = [
+    {
+      name: 'Frontend Development',
+      icon: 'display',
+      technologies: [
+        { name: 'Angular 17+', experience: '2+ years', experienceYears: 2, proficiencyPercent: 85, level: 'Advanced' },
+        { name: 'TypeScript', experience: '6+ years', experienceYears: 6, proficiencyPercent: 88, level: 'Advanced' },
+        { name: 'JavaScript', experience: '20+ years', experienceYears: 20, proficiencyPercent: 95, level: 'Expert' },
+        { name: 'AngularJS', experience: '4 years', experienceYears: 4, proficiencyPercent: 80, level: 'Advanced' },
+        { name: 'Bootstrap', experience: '8+ years', experienceYears: 8, proficiencyPercent: 85, level: 'Advanced' },
+        { name: 'Clarity Design', experience: 'Current', experienceYears: 1, proficiencyPercent: 70, level: 'Intermediate' }
+      ]
+    },
+    {
+      name: 'Backend Development',
+      icon: 'nodes',
+      technologies: [
+        { name: 'C#', experience: '20+ years', experienceYears: 20, proficiencyPercent: 95, level: 'Expert' },
+        { name: 'ASP.NET Core', experience: '5+ years', experienceYears: 5, proficiencyPercent: 90, level: 'Expert' },
+        { name: '.NET 6+', experience: '3+ years', experienceYears: 3, proficiencyPercent: 85, level: 'Advanced' },
+        { name: 'RESTful APIs', experience: '10+ years', experienceYears: 10, proficiencyPercent: 90, level: 'Expert' },
+        { name: 'Windows Services', experience: '8+ years', experienceYears: 8, proficiencyPercent: 85, level: 'Advanced' },
+        { name: 'WCF', experience: '5 years', experienceYears: 5, proficiencyPercent: 75, level: 'Advanced' }
+      ]
+    },
+    {
+      name: 'Database & Data',
+      icon: 'data-cluster',
+      technologies: [
+        { name: 'SQL Server', experience: '15+ years', experienceYears: 15, proficiencyPercent: 95, level: 'Expert' },
+        { name: 'T-SQL & Performance Tuning', experience: '15+ years', experienceYears: 15, proficiencyPercent: 92, level: 'Expert' },
+        { name: 'DAAB (Enterprise Library)', experience: '11+ years', experienceYears: 11, proficiencyPercent: 90, level: 'Expert' },
+        { name: 'Stored Procedures', experience: '15+ years', experienceYears: 15, proficiencyPercent: 90, level: 'Expert' },
+        { name: 'Entity Framework', experience: '3 years', experienceYears: 3, proficiencyPercent: 70, level: 'Intermediate' },
+        { name: 'Oracle', experience: '5+ years', experienceYears: 5, proficiencyPercent: 75, level: 'Advanced' }
+      ]
+    },
+    {
+      name: 'Cloud & DevOps',
+      icon: 'cloud',
+      technologies: [
+        { name: 'Azure DevOps', experience: '5+ years', experienceYears: 5, proficiencyPercent: 80, level: 'Advanced' },
+        { name: 'Azure CDN', experience: '3+ years', experienceYears: 3, proficiencyPercent: 75, level: 'Advanced' },
+        { name: 'Git', experience: '8+ years', experienceYears: 8, proficiencyPercent: 85, level: 'Advanced' },
+        { name: 'CI/CD Pipelines', experience: '5+ years', experienceYears: 5, proficiencyPercent: 80, level: 'Advanced' },
+        { name: 'AppDynamics', experience: '3+ years', experienceYears: 3, proficiencyPercent: 70, level: 'Intermediate' }
+      ]
+    }
+  ];
+
+  /** Currently learning technologies */
+  currentlyLearning: LearningItem[] = [
+    { name: 'Docker & Kubernetes', category: 'Containerization', status: 'Active', icon: 'cloud' },
+    { name: 'RabbitMQ with Akka.NET', category: 'Message Processing', status: 'Research', icon: 'nodes' },
+    { name: 'NgRx State Management', category: 'Frontend Architecture', status: 'POC', icon: 'display' },
+    { name: 'Dapper ORM', category: 'Database', status: 'Active', icon: 'data-cluster' },
+    { name: 'Angular 19 & React', category: 'Modern Frontend', status: 'Research', icon: 'code' },
+    { name: 'Redis Caching', category: 'Performance', status: 'POC', icon: 'storage' }
+  ];
+
+  /** Key technical achievements */
+  keyAchievements: Achievement[] = [
+    {
+      title: 'Legacy System Modernization',
+      description: 'Successfully migrated 3 major CRM applications from AngularJS to Angular 17, improving performance by 300%',
+      technologies: ['Angular', 'TypeScript', 'ASP.NET Core'],
+      icon: 'target'
+    },
+    {
+      title: 'Database Performance Optimization',
+      description: 'Achieved 300% performance improvements through advanced T-SQL optimization and index restructuring',
+      technologies: ['SQL Server', 'T-SQL', 'Performance Tuning'],
+      icon: 'data-cluster'
+    },
+    {
+      title: 'Modern CI/CD Implementation',
+      description: 'Implemented comprehensive CI/CD pipelines with Azure DevOps, reducing deployment time by 80%',
+      technologies: ['Azure DevOps', 'Git', 'CI/CD'],
+      icon: 'cloud'
+    },
+    {
+      title: 'Enterprise Architecture Design',
+      description: 'Designed and implemented scalable microservices architecture serving 10,000+ concurrent users',
+      technologies: ['ASP.NET Core', 'Microservices', 'Azure'],
+      icon: 'building'
+    }
+  ];
+
   /** Core technology stack with experience levels */
   coreStack: TechnologyItem[] = [
     { name: 'C#', experience: '20+ years' },
