@@ -14,14 +14,14 @@
                 <dt class="contact-label">Name</dt>
                 <dd class="contact-value">{{contactInfo.name}}</dd>
               </div>
-            </div>
-
-            <div class="contact-item" role="listitem">
+            </div>            <div class="contact-item" role="listitem">
               <cds-icon shape="envelope" class="contact-icon" aria-hidden="true"></cds-icon>
               <div class="contact-content">
                 <dt class="contact-label">Email</dt>
                 <dd class="contact-value">
-                  <a href="mailto:{{contactInfo.email}}" [attr.aria-label]="'Send email to ' + contactInfo.email">{{contactInfo.email}}</a>
+                  <button class="btn btn-link contact-btn" (click)="openEmailClient()" aria-label="Open email client to send professional inquiry">
+                    Get in touch via email
+                  </button>
                 </dd>
               </div>
             </div>

@@ -19,4 +19,14 @@ export class ContactComponent {
     residency: 'Indefinite Leave to Remain (ILR) in the UK, fully authorized to live and work',
     address: '8 Bletchingley Road, Merstham, RH1 3PH'
   };
+
+  // Method to open email client
+  openEmailClient(): void {
+    const email = '{YOUR_EMAIL}';
+    const subject = 'Professional Inquiry';
+    const body = 'Hello Jose,\n\nI found your profile and would like to discuss...';
+
+    const mailtoLink = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    window.open(mailtoLink, '_self');
+  }
 }
