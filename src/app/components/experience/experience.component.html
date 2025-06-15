@@ -1,42 +1,54 @@
-﻿<div class="experience-section" role="region" aria-labelledby="experience-header">  
+﻿<div class="experience-section" role="region" aria-labelledby="experience-header">
   <h3 class="section-title" id="experience-header" role="heading" aria-level="2">
     <cds-icon shape="briefcase" size="24" aria-hidden="true"></cds-icon>
     Professional Experience
-  </h3>    <clr-timeline [clrLayout]="ClrTimelineLayout.VERTICAL" role="list" aria-label="Professional experience timeline">
-    <clr-timeline-step [clrState]="ClrTimelineStepState.SUCCESS" *ngFor="let exp of experiences; let expIndex = index" role="listitem">
-      <clr-timeline-step-header role="text" [attr.aria-label]="'Employment period: ' + exp.period">{{exp.period}}</clr-timeline-step-header>
-      <clr-timeline-step-title role="heading" aria-level="3" [attr.aria-label]="'Position: ' + exp.role + ' at ' + exp.company">{{exp.company}} - {{exp.role}}</clr-timeline-step-title>
-      <clr-timeline-step-description>        
-      <div role="text" [attr.aria-label]="'Location: ' + exp.location">
+  </h3>
+  <clr-timeline [clrLayout]="ClrTimelineLayout.VERTICAL" role="list" aria-label="Professional experience timeline">
+    <clr-timeline-step [clrState]="ClrTimelineStepState.SUCCESS" *ngFor="let exp of experiences; let expIndex = index"
+                       role="listitem">
+      <clr-timeline-step-header role="text" [attr.aria-label]="'Employment period: ' + exp.period">{{ exp.period }}
+      </clr-timeline-step-header>
+      <clr-timeline-step-title role="heading" aria-level="3"
+                               [attr.aria-label]="'Position: ' + exp.role + ' at ' + exp.company">{{ exp.company }}
+        - {{ exp.role }}
+      </clr-timeline-step-title>
+      <clr-timeline-step-description>
+        <div role="text" [attr.aria-label]="'Location: ' + exp.location">
           <cds-icon shape="map-marker" size="18" aria-hidden="true"></cds-icon>
-          {{exp.location}}
+          {{ exp.location }}
         </div>
         <div *ngIf="exp.reporting" role="text" [attr.aria-label]="'Reporting to: ' + exp.reporting">
           <cds-icon shape="user" size="18" aria-hidden="true"></cds-icon>
-          {{exp.reporting}}
+          {{ exp.reporting }}
         </div>
-        
-        <p class="job-description" role="text" aria-label="Job description">{{exp.description}}</p>        <div class="achievements-section" *ngIf="exp.categories && exp.categories.length > 0" role="region" aria-label="Achievements">
-          <div class="category-section" *ngFor="let category of exp.categories; let i = index" role="region" [attr.aria-labelledby]="'category-' + i">
+
+        <p class="job-description" role="text" aria-label="Job description">{{ exp.description }}</p>
+        <div class="achievements-section" *ngIf="exp.categories && exp.categories.length > 0" role="region"
+             aria-label="Achievements">
+          <div class="category-section" *ngFor="let category of exp.categories; let i = index" role="region"
+               [attr.aria-labelledby]="'category-' + i">
             <h6 class="category-title" [attr.id]="'category-' + i" role="heading" aria-level="4">
               <cds-icon shape="bullseye" size="18" aria-hidden="true"></cds-icon>
-              {{category.title}}
+              {{ category.title }}
             </h6>
             <ul class="achievement-list" role="list" [attr.aria-label]="category.title + ' achievements'">
               <li class="achievement-item" *ngFor="let achievement of category.achievements" role="listitem">
-                <strong class="achievement-name" role="text">{{achievement.title}}:</strong>
-                <span class="achievement-detail" role="text">{{achievement.description}}</span>
+                <strong class="achievement-name" role="text">{{ achievement.title }}:</strong>
+                <span class="achievement-detail" role="text">{{ achievement.description }}</span>
               </li>
             </ul>
           </div>
-        </div>        <div class="technologies-section" *ngIf="exp.technologies" role="region" [attr.aria-labelledby]="'tech-header-' + expIndex">
+        </div>
+        <div class="technologies-section" *ngIf="exp.technologies" role="region"
+             [attr.aria-labelledby]="'tech-header-' + expIndex">
           <h6 class="tech-title" [attr.id]="'tech-header-' + expIndex" role="heading" aria-level="4">
             <cds-icon shape="thin-client" size="18" aria-hidden="true"></cds-icon>
             Technologies:
           </h6>
           <div class="tech-list" role="list" aria-label="Technologies used">
-            <span class="tech-item" *ngFor="let tech of exp.technologies.split(', '); let last = last" role="listitem" [attr.aria-label]="'Technology: ' + tech">
-              {{tech}}<span *ngIf="!last" aria-hidden="true">, </span>
+            <span class="tech-item" *ngFor="let tech of exp.technologies.split(', '); let last = last" role="listitem"
+                  [attr.aria-label]="'Technology: ' + tech">
+              {{ tech }}<span *ngIf="!last" aria-hidden="true">, </span>
             </span>
           </div>
         </div>
