@@ -1,70 +1,196 @@
-﻿/* Experience Section - Following Clarity Timeline Guidelines */
-/* Experience Section - Following Clarity Timeline Guidelines */
+﻿/* Experience Section - Card-based Layout */
 
-/* Timeline Content - Enhanced Readability following Clarity Design principles */
-.clr-timeline-step-header {
-  font-size: 0.75rem !important; /* 12px - slightly larger for better readability */
-  font-weight: 600 !important;
+/* Main container */
+.experience-section {
+  margin-bottom: 2rem;
 }
 
-.clr-timeline-step-title {
-  font-size: 0.875rem !important; /* 14px - improved readability for job titles */
-  font-weight: 700 !important;
+.experience-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
 }
 
-.clr-timeline-step-description {
-  font-size: 0.75rem !important; /* 12px - consistent with header size */
-  line-height: 1.5 !important; /* Better line spacing for readability */
+/* Card styling following Clarity Design */
+.experience-card {
+  border: 1px solid var(--clr-color-neutral-200);
+  border-radius: 0.125rem;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.15);
+  overflow: hidden;
+  transition: box-shadow 0.15s ease-in-out;
 }
 
-/* Location and Reporting Info */
-.location-info,
-.reporting-info {
-  font-size: 0.6875rem !important; /* 11px - slightly smaller for metadata */
-  margin-bottom: 0.5rem;
-  color: var(--clr-color-neutral-600);
+.experience-card:hover {
+  box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2);
 }
 
-/* Icons - Consistent spacing (global coloring handled in styles.css) */
-.location-info cds-icon,
-.reporting-info cds-icon,
-.category-title cds-icon,
-.tech-title cds-icon {
-  margin-right: 0.5rem;
+/* Card Header */
+.card-header {
+  padding: 1rem 1.5rem 0.75rem;
+  border-bottom: 1px solid var(--clr-color-neutral-200);
 }
 
-/* Job Description */
+.card-title {
+  margin: 0 0 0.75rem 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.company-role {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.company-name {
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.role-title {
+  font-weight: 500;
+}
+
+/* Employment metadata */
+.employment-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  font-size: 0.8rem;
+}
+
+.employment-meta span {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+/* Card Content */
+.card-content {
+  padding: 1rem 1.5rem;
+}
+
 .job-description {
-  font-size: 0.75rem !important; /* 12px - main content size */
-  line-height: 1.6 !important;
+  line-height: 1.6;
+  margin-bottom: 1.25rem;
+}
+
+/* Achievements Section */
+.section-subtitle {
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  
+}
+
+.achievement-categories {
   margin-bottom: 1rem;
 }
 
-/* Category and Technology Titles */
-.category-title,
-.tech-title {
-  font-size: 0.7rem !important; /* 11.2px - section headers */
-  font-weight: 600 !important;
-  margin-bottom: 0.5rem;
+.category-section {
+  margin-bottom: 1rem;
 }
 
-/* Achievement Items */
+.category-section:last-child {
+  margin-bottom: 0;
+}
+
+.category-title {
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  border-bottom: 1px solid var(--clr-color-neutral-200);
+  padding-bottom: 0.25rem;
+}
+
+.achievement-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
 .achievement-item {
-  font-size: 0.6875rem !important; /* 11px - list items */
-  line-height: 1.5 !important;
-  margin-bottom: 0.25rem;
+  /* font-size: 0.8rem; */
+  line-height: 1.5;
+  margin-bottom: 0.5rem;
+  padding-left: 1rem;
+  position: relative;
+}
+
+.achievement-item::before {
+  content: '•';
+  position: absolute;
+  left: 0;
+  font-weight: bold;
 }
 
 .achievement-name {
-  font-weight: 600 !important;
+  font-weight: 600;
+  
 }
 
 .achievement-detail {
-  font-weight: 400 !important;
+  font-weight: 400;
 }
 
-/* Technology Items */
-.tech-item {
-  font-size: 0.6875rem !important; /* 11px - technology tags */
-  font-weight: 500 !important;
+/* Card Footer */
+.card-footer {
+  padding: 0.75rem 1.5rem 1rem;
+  border-top: 1px solid var(--clr-color-neutral-200);
+}
+
+.tech-title {
+  font-size: 0.8rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.tech-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  max-height: 4rem;
+  overflow-y: auto;
+}
+
+.tech-tag {
+  font-size: 0.7rem;
+  font-weight: 500;
+  padding: 0.2rem 0.5rem;
+  border-radius: 0.125rem;
+  border: 1px solid var(--clr-color-primary-300);
+  white-space: nowrap;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .experience-cards {
+    gap: 1rem;
+  }
+  
+  .card-header,
+  .card-content,
+  .card-footer {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+  
+  .employment-meta {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  
+  .company-name {
+    font-size: 1rem;
+  }
+  
+  .role-title {
+    font-size: 0.9rem;
+  }
 }

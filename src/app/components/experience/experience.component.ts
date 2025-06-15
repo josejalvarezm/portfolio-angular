@@ -8,7 +8,8 @@ import {
   mapMarkerIcon,
   userIcon,
   bullseyeIcon,
-  thinClientIcon
+  thinClientIcon,
+  calendarIcon
 } from '@cds/core/icon';
 
 // Register the icons
@@ -17,7 +18,8 @@ ClarityIcons.addIcons(
   mapMarkerIcon,
   userIcon,
   bullseyeIcon,
-  thinClientIcon
+  thinClientIcon,
+  calendarIcon
 );
 
 @Component({
