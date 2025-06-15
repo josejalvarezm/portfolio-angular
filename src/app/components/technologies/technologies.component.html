@@ -18,12 +18,11 @@
             <h5 class="skill-name">{{skill.name}}</h5>
             <span class="skill-experience">{{skill.experience}}</span>
           </div>
-        </div>
-        <div class="skill-meter">
+        </div>        <div class="skill-meter">
           <div class="skill-bar">
             <div class="skill-progress" [style.width.%]="skill.proficiencyPercent" [attr.data-level]="skill.level"></div>
           </div>
-          <span class="skill-level">{{skill.level}}</span>
+          <span class="skill-level" [attr.data-level]="skill.level">{{skill.level}}</span>
         </div>
       </div>
     </div>
@@ -37,16 +36,14 @@
     </h4>
     
     <div class="categories-grid">
-      <div class="category-card" *ngFor="let category of technologyCategories">
-        <div class="category-header">
+      <div class="category-card" *ngFor="let category of technologyCategories">        <div class="category-header">
           <cds-icon [shape]="category.icon" size="24" class="category-icon"></cds-icon>
           <h5 class="category-name">{{category.name}}</h5>
           <span class="category-count">{{category.technologies.length}} technologies</span>
         </div>
         
         <div class="category-technologies">
-          <div class="tech-skill" *ngFor="let tech of category.technologies">
-            <div class="tech-skill-header">
+          <div class="tech-skill" *ngFor="let tech of category.technologies">            <div class="tech-skill-header">
               <span class="tech-name">{{tech.name}}</span>
               <span class="tech-years">{{tech.experienceYears}}y</span>
             </div>
@@ -75,8 +72,7 @@
             <span class="learning-name">{{item.name}}</span>
             <span class="learning-category">{{item.category}}</span>
           </div>
-        </div>
-        <div class="learning-status">
+        </div>        <div class="learning-status">
           <span class="status-badge">{{item.status}}</span>
         </div>
       </div>
@@ -96,9 +92,8 @@
         </div>
         <div class="achievement-content">
           <h6 class="achievement-title">{{achievement.title}}</h6>
-          <p class="achievement-description">{{achievement.description}}</p>
-          <div class="achievement-tags">
-            <span class="achievement-tag" *ngFor="let tag of achievement.technologies">{{tag}}</span>
+          <p class="achievement-description">{{achievement.description}}</p>          <div class="achievement-tags">
+            <cds-tag *ngFor="let tag of achievement.technologies">{{tag}}</cds-tag>
           </div>
         </div>
       </div>

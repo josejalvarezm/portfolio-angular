@@ -8,19 +8,13 @@
 .section-title {
   display: flex;
   align-items: center;
-  font-size: 1.75rem;
-  font-weight: 600;
   margin-bottom: 2rem;
-  color: var(--clr-color-neutral-800);
 }
 
 .subsection-title {
   display: flex;
   align-items: center;
-  font-size: 1.25rem;
-  font-weight: 600;
   margin-bottom: 1.5rem;
-  color: var(--clr-color-neutral-700);
   letter-spacing: var(--letter-spacing-relaxed);
 }
 
@@ -42,7 +36,7 @@
 }
 
 .hero-skill-card {
-  background: linear-gradient(135deg, var(--clr-color-neutral-50) 0%, white 100%);
+  /* background: linear-gradient(135deg, var(--clr-color-neutral-50) 0%, var(--cds-global-color-white) 100%); */
   border: 2px solid var(--clr-color-neutral-200);
   border-radius: 12px;
   padding: 1.5rem;
@@ -82,12 +76,12 @@
   margin: 0;
   font-size: 1.25rem;
   font-weight: 600;
-  color: var(--clr-color-neutral-800);
+  
 }
 
 .skill-experience {
   font-size: 0.875rem;
-  color: var(--clr-color-neutral-600);
+  
   font-weight: 500;
 }
 
@@ -125,20 +119,6 @@
   background: linear-gradient(90deg, #ffc107, #fd7e14);
 }
 
-.skill-level {
-  font-size: 0.75rem;
-  font-weight: 600;
-  padding: 0.25rem 0.5rem;
-  border-radius: 12px;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-}
-
-.skill-level {
-  background: var(--clr-color-neutral-100);
-  color: var(--clr-color-neutral-700);
-}
-
 /* ===== TECHNOLOGY CATEGORIES SECTION ===== */
 .tech-categories-section {
   margin-bottom: 3rem;
@@ -151,7 +131,7 @@
 }
 
 .category-card {
-  background: white;
+  /* background: var(--cds-global-color-white); */
   border: 1px solid var(--clr-color-neutral-200);
   border-radius: 8px;
   padding: 1.5rem;
@@ -180,14 +160,14 @@
   margin: 0;
   font-size: 1.1rem;
   font-weight: 600;
-  color: var(--clr-color-neutral-800);
+  
   flex: 1;
 }
 
 .category-count {
   font-size: 0.75rem;
   background: var(--clr-color-neutral-100);
-  color: var(--clr-color-neutral-600);
+  
   padding: 0.25rem 0.5rem;
   border-radius: 12px;
   font-weight: 500;
@@ -219,7 +199,7 @@
 
 .tech-name {
   font-weight: 500;
-  color: var(--clr-color-neutral-800);
+  
   font-size: 0.9rem;
 }
 
@@ -276,7 +256,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background: linear-gradient(135deg, #f8f9fa 0%, white 100%);
+  /* background: linear-gradient(135deg, var(--clr-color-neutral-50) 0%, var(--cds-global-color-white) 100%); */
   border: 1px solid var(--clr-color-neutral-200);
   border-radius: 8px;
   padding: 1rem 1.25rem;
@@ -306,27 +286,25 @@
 
 .learning-name {
   font-weight: 600;
-  color: var(--clr-color-neutral-800);
+  
   font-size: 0.9rem;
 }
 
 .learning-category {
   font-size: 0.75rem;
-  color: var(--clr-color-neutral-600);
+  
 }
 
 .status-badge {
-  font-size: 0.7rem;
-  padding: 0.3rem 0.6rem;
-  border-radius: 12px;
+  font-size: 0.75rem;
+  padding: 0.4rem 0.75rem;
+  border-radius: 14px;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.5px;
-}
-
-.learning-item .status-badge {
   background: var(--clr-color-success-100);
   color: var(--clr-color-success-700);
+  border: 2px solid var(--clr-color-success-300);
 }
 
 /* ===== ACHIEVEMENTS SECTION ===== */
@@ -342,7 +320,7 @@
 
 .achievement-card {
   display: flex;
-  background: white;
+  /* background: var(--cds-global-color-white); */
   border: 1px solid var(--clr-color-neutral-200);
   border-radius: 12px;
   padding: 1.5rem;
@@ -390,13 +368,12 @@
   margin: 0 0 0.5rem 0;
   font-size: 1rem;
   font-weight: 600;
-  color: var(--clr-color-neutral-800);
+  
 }
 
 .achievement-description {
   margin: 0 0 0.75rem 0;
   font-size: 0.875rem;
-  color: var(--clr-color-neutral-600);
   line-height: 1.4;
 }
 
@@ -483,4 +460,101 @@ body[cds-theme="dark"] .tech-skill {
 
 body[cds-theme="dark"] .tech-skill:hover {
   background: var(--clr-color-neutral-600);
+}
+
+/* ===== CUSTOM BADGE STYLES ===== */
+
+/* Skill Level Badges */
+.skill-level {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.5rem 0.75rem;
+  border-radius: 16px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border: 2px solid;
+  background: transparent;
+  transition: all 0.2s ease;
+}
+
+.skill-level[data-level="Expert"] {
+  color: var(--clr-color-success-700);
+  border-color: var(--clr-color-success-400);
+}
+
+.skill-level[data-level="Advanced"] {
+  color: var(--clr-color-info-700);
+  border-color: var(--clr-color-info-400);
+}
+
+.skill-level[data-level="Intermediate"] {
+  color: var(--clr-color-warning-700);
+  border-color: var(--clr-color-warning-400);
+}
+
+/* Category Count Badge */
+.category-count {
+  font-size: 0.75rem;
+  background: var(--clr-color-neutral-100);
+  padding: 0.4rem 0.75rem;
+  border-radius: 14px;
+  font-weight: 600;
+  border: 2px solid var(--clr-color-neutral-300);
+}
+
+/* Tech Years Badge */
+.tech-years {
+  font-size: 0.7rem;
+  background: var(--clr-color-action-100);
+  color: var(--clr-color-action-700);
+  padding: 0.3rem 0.6rem;
+  border-radius: 12px;
+  font-weight: 600;
+  border: 2px solid var(--clr-color-action-300);
+}
+
+/* Status Badge */
+.status-badge {
+  font-size: 0.75rem;
+  padding: 0.4rem 0.75rem;
+  border-radius: 14px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  background: var(--clr-color-success-100);
+  color: var(--clr-color-success-700);
+  border: 2px solid var(--clr-color-success-300);
+}
+
+/* Dark theme styles for badges */
+body[cds-theme="dark"] .skill-level[data-level="Expert"] {
+  color: var(--clr-color-success-400);
+  border-color: var(--clr-color-success-400);
+}
+
+body[cds-theme="dark"] .skill-level[data-level="Advanced"] {
+  color: var(--clr-color-info-400);
+  border-color: var(--clr-color-info-400);
+}
+
+body[cds-theme="dark"] .skill-level[data-level="Intermediate"] {
+  color: var(--clr-color-warning-400);
+  border-color: var(--clr-color-warning-400);
+}
+
+body[cds-theme="dark"] .category-count {
+  background: var(--cds-global-color-gray-700);
+  border-color: var(--cds-global-color-gray-500);
+}
+
+body[cds-theme="dark"] .tech-years {
+  background: var(--cds-global-color-blue-800);
+  color: var(--cds-global-color-blue-200);
+  border-color: var(--cds-global-color-blue-600);
+}
+
+body[cds-theme="dark"] .status-badge {
+  background: var(--cds-global-color-green-800);
+  color: var(--cds-global-color-green-200);
+  border-color: var(--cds-global-color-green-600);
 }

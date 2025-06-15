@@ -3,6 +3,8 @@ import { CommonModule } from '@angular/common';
 import { ClarityModule, ClrIconModule, ClrTimelineLayout, ClrTimelineStepState } from '@clr/angular';
 import { CdsCardModule } from '@cds/angular/card';
 import { CdsDividerModule } from '@cds/angular/divider';
+import { CdsBadgeModule } from '@cds/angular/badge';
+import { CdsTagModule } from '@cds/angular/tag';
 import {
   ClarityIcons,
   rackServerIcon,
@@ -148,7 +150,7 @@ interface TechnologyEra {
 @Component({
   selector: 'app-technologies',
   standalone: true,
-  imports: [CommonModule, ClarityModule, ClrIconModule, CdsCardModule, CdsDividerModule],
+  imports: [CommonModule, ClarityModule, ClrIconModule, CdsCardModule, CdsDividerModule, CdsBadgeModule, CdsTagModule],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   templateUrl: './technologies.component.html',
   styleUrls: ['./technologies.component.css']
