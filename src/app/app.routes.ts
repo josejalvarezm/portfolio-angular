@@ -21,10 +21,13 @@ export const routes: Routes = [
   { 
     path: 'education', 
     loadComponent: () => import('./components/education/education.component').then(m => m.EducationComponent)
-  },
-  { 
+  },  { 
     path: 'contact', 
     loadComponent: () => import('./components/contact/contact.component').then(m => m.ContactComponent)
+  },
+  { 
+    path: 'about-project', 
+    loadComponent: () => import('./components/about-project/about-project.component').then(m => m.AboutProjectComponent)
   },
   { path: '**', redirectTo: 'home' }
 ];

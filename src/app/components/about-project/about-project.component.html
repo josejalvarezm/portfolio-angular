@@ -1,0 +1,170 @@
+<div class="about-project-container">
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <cds-icon shape="code" size="24"></cds-icon>
+        <span>About This Project</span>
+      </div>
+      <h1 class="hero-title">Building Excellence Through Innovation</h1>
+      <p class="hero-subtitle">
+        A modern portfolio showcasing the intersection of professional expertise and cutting-edge technology,
+        crafted through collaborative human-AI development.
+      </p>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <cds-icon shape="calendar" size="18"></cds-icon>
+          <span>{{ projectStats.createdDate }}</span>
+        </div>
+        <div class="stat-item">
+          <cds-icon shape="refresh" size="18"></cds-icon>
+          <span>Last Updated: {{ projectStats.lastUpdated }}</span>
+        </div>
+        <div class="stat-item">
+          <cds-icon shape="code" size="18"></cds-icon>
+          <span>{{ projectStats.framework }}</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Technical Stack Section -->
+  <section class="tech-stack-section">
+    <div class="section-header">
+      <h2>Technical Architecture</h2>
+      <p>Built with modern technologies for optimal performance and maintainability</p>
+    </div>
+    
+    <div class="tech-grid">
+      <div class="tech-card" *ngFor="let tech of techStack">
+        <div class="tech-icon">
+          <cds-icon [attr.shape]="tech.icon" size="36"></cds-icon>
+        </div>
+        <h3>{{ tech.name }}</h3>
+        <p>{{ tech.description }}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="features-section">
+    <div class="section-header">
+      <h2>Key Features</h2>
+      <p>Designed with user experience and performance at the forefront</p>
+    </div>
+    
+    <div class="features-grid">
+      <div class="feature-card" *ngFor="let feature of features">
+        <div class="feature-icon">
+          <cds-icon [attr.shape]="feature.icon" size="32"></cds-icon>
+        </div>
+        <div class="feature-content">
+          <h3>{{ feature.title }}</h3>
+          <p>{{ feature.description }}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AI Collaboration Story Section -->
+  <section class="ai-collaboration-section">
+    <div class="collaboration-header">
+      <div class="collaboration-badge">
+        <cds-icon shape="lightbulb" size="20"></cds-icon>
+        <span>Our Coding Adventure</span>
+      </div>
+      <h2>Human-AI Collaboration Story</h2>
+      <p class="collaboration-intro">{{ aiCollaborationStory.introduction }}</p>
+    </div>
+
+    <!-- Journey Timeline -->
+    <div class="journey-timeline">
+      <div class="timeline-item" *ngFor="let phase of aiCollaborationStory.journey; let i = index">
+        <div class="timeline-marker">
+          <div class="timeline-number">{{ i + 1 }}</div>
+        </div>
+        <div class="timeline-content">
+          <div class="timeline-phase">{{ phase.phase }}</div>
+          <p class="timeline-description">{{ phase.description }}</p>
+          <div class="timeline-achievement">
+            <cds-icon shape="success-standard" size="16"></cds-icon>
+            <span>{{ phase.achievement }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Collaboration Insight -->
+    <div class="collaboration-insight">
+      <div class="insight-content">
+        <cds-icon shape="heart" size="32" class="insight-icon"></cds-icon>
+        <blockquote>
+          {{ aiCollaborationStory.collaboration }}
+        </blockquote>
+        <div class="insight-signature">
+          <span>— A Testament to Human-AI Partnership</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Project Links Section -->
+  <section class="project-links-section">
+    <div class="section-header">
+      <h2>Explore the Project</h2>
+      <p>Take a deeper dive into the technical implementation</p>
+    </div>
+      <div class="links-container">
+      <a href="#" (click)="onGitHubClick($event)" class="project-link github-link">
+        <div class="link-icon">
+          <cds-icon shape="code" size="24"></cds-icon>
+        </div>
+        <div class="link-content">
+          <h3>View Source Code</h3>
+          <p>Explore the complete codebase on GitHub</p>
+        </div>
+        <cds-icon shape="pop-out" size="16" class="external-icon"></cds-icon>
+      </a>
+      
+      <a [href]="liveUrl" target="_blank" rel="noopener noreferrer" class="project-link live-link">
+        <div class="link-icon">
+          <cds-icon shape="world" size="24"></cds-icon>
+        </div>
+        <div class="link-content">
+          <h3>Live Application</h3>
+          <p>Experience the portfolio in production</p>
+        </div>
+        <cds-icon shape="pop-out" size="16" class="external-icon"></cds-icon>
+      </a>
+    </div>
+  </section>
+
+  <!-- Technical Specifications -->
+  <section class="specifications-section">
+    <div class="spec-container">
+      <h3>Technical Specifications</h3>
+      <div class="spec-grid">
+        <div class="spec-item">
+          <span class="spec-label">Framework:</span>
+          <span class="spec-value">{{ projectStats.framework }}</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Design System:</span>
+          <span class="spec-value">{{ projectStats.designSystem }}</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Language:</span>
+          <span class="spec-value">{{ projectStats.language }}</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Deployment:</span>
+          <span class="spec-value">{{ projectStats.deployment }}</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">CI/CD:</span>
+          <span class="spec-value">{{ projectStats.cicd }}</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
