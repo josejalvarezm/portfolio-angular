@@ -357,6 +357,14 @@
   color: var(--clr-color-action-600);
 }
 
+:host-context(body[cds-theme="dark"]) .achievement-icon {
+  background: linear-gradient(135deg, var(--cds-global-color-blue-800), var(--cds-global-color-blue-900));
+}
+
+:host-context(body[cds-theme="dark"]) .achievement-icon cds-icon {
+  color: var(--cds-global-color-blue-200);
+}
+
 .achievement-content {
   flex: 1;
 }
