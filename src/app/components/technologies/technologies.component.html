@@ -36,7 +36,8 @@
     </h4>
     
     <div class="categories-grid">
-      <div class="category-card" *ngFor="let category of technologyCategories">        <div class="category-header">
+      <div class="category-card" *ngFor="let category of technologyCategories">        
+        <div class="category-header">
           <cds-icon [shape]="category.icon" size="24" class="category-icon"></cds-icon>
           <h5 class="category-name">{{category.name}}</h5>
           <span class="category-count">{{category.technologies.length}} technologies</span>
