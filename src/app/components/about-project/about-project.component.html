@@ -2,7 +2,7 @@
   <!-- Hero Section -->
   <section class="hero-section">
     <div class="hero-content">
-      <div class="hero-badge">
+      <div class="hero-badge clr-card">
         <cds-icon shape="code" size="24"></cds-icon>
         <span>About This Project</span>
       </div>
@@ -11,16 +11,15 @@
         A modern portfolio showcasing the intersection of professional expertise and cutting-edge technology,
         crafted through collaborative human-AI development.
       </p>
-      <div class="hero-stats">
-        <div class="stat-item">
+      <div class="hero-stats">        <div class="stat-item clr-card">
           <cds-icon shape="calendar" size="18"></cds-icon>
           <span>{{ projectStats.createdDate }}</span>
         </div>
-        <div class="stat-item">
+        <div class="stat-item clr-card">
           <cds-icon shape="refresh" size="18"></cds-icon>
           <span>Last Updated: {{ projectStats.lastUpdated }}</span>
         </div>
-        <div class="stat-item">
+        <div class="stat-item clr-card">
           <cds-icon shape="code" size="18"></cds-icon>
           <span>{{ projectStats.framework }}</span>
         </div>
@@ -34,9 +33,8 @@
       <h2>Technical Architecture</h2>
       <p>Built with modern technologies for optimal performance and maintainability</p>
     </div>
-    
-    <div class="tech-grid">
-      <div class="tech-card" *ngFor="let tech of techStack">
+      <div class="tech-grid">
+      <div class="tech-card clr-card" *ngFor="let tech of techStack">
         <div class="tech-icon">
           <cds-icon [attr.shape]="tech.icon" size="36"></cds-icon>
         </div>
@@ -52,9 +50,8 @@
       <h2>Key Features</h2>
       <p>Designed with user experience and performance at the forefront</p>
     </div>
-    
-    <div class="features-grid">
-      <div class="feature-card" *ngFor="let feature of features">
+      <div class="features-grid">
+      <div class="feature-card clr-card" *ngFor="let feature of features">
         <div class="feature-icon">
           <cds-icon [attr.shape]="feature.icon" size="32"></cds-icon>
         </div>
@@ -65,9 +62,8 @@
       </div>
     </div>
   </section>
-
   <!-- AI Collaboration Story Section -->
-  <section class="ai-collaboration-section">
+  <section class="ai-collaboration-section clr-card">
     <div class="collaboration-header">
       <div class="collaboration-badge">
         <cds-icon shape="lightbulb" size="20"></cds-icon>
@@ -82,8 +78,7 @@
       <div class="timeline-item" *ngFor="let phase of aiCollaborationStory.journey; let i = index">
         <div class="timeline-marker">
           <div class="timeline-number">{{ i + 1 }}</div>
-        </div>
-        <div class="timeline-content">
+        </div>        <div class="timeline-content clr-card">
           <div class="timeline-phase">{{ phase.phase }}</div>
           <p class="timeline-description">{{ phase.description }}</p>
           <div class="timeline-achievement">
@@ -92,11 +87,9 @@
           </div>
         </div>
       </div>
-    </div>
-
-    <!-- Collaboration Insight -->
+    </div>    <!-- Collaboration Insight -->
     <div class="collaboration-insight">
-      <div class="insight-content">
+      <div class="insight-content clr-card">
         <cds-icon shape="heart" size="32" class="insight-icon"></cds-icon>
         <blockquote>
           {{ aiCollaborationStory.collaboration }}
@@ -113,9 +106,8 @@
     <div class="section-header">
       <h2>Explore the Project</h2>
       <p>Take a deeper dive into the technical implementation</p>
-    </div>
-      <div class="links-container">
-      <a href="#" (click)="onGitHubClick($event)" class="project-link github-link">
+    </div>    <div class="links-container">
+      <a href="#" (click)="onGitHubClick($event)" class="project-link github-link clr-card">
         <div class="link-icon">
           <cds-icon shape="code" size="24"></cds-icon>
         </div>
@@ -126,7 +118,7 @@
         <cds-icon shape="pop-out" size="16" class="external-icon"></cds-icon>
       </a>
       
-      <a [href]="liveUrl" target="_blank" rel="noopener noreferrer" class="project-link live-link">
+      <a [href]="liveUrl" target="_blank" rel="noopener noreferrer" class="project-link live-link clr-card">
         <div class="link-icon">
           <cds-icon shape="world" size="24"></cds-icon>
         </div>
@@ -138,29 +130,27 @@
       </a>
     </div>
   </section>
-
   <!-- Technical Specifications -->
-  <section class="specifications-section">
+  <section class="specifications-section clr-card">
     <div class="spec-container">
-      <h3>Technical Specifications</h3>
-      <div class="spec-grid">
-        <div class="spec-item">
+      <h3>Technical Specifications</h3>      <div class="spec-grid">
+        <div class="spec-item clr-card">
           <span class="spec-label">Framework:</span>
           <span class="spec-value">{{ projectStats.framework }}</span>
         </div>
-        <div class="spec-item">
+        <div class="spec-item clr-card">
           <span class="spec-label">Design System:</span>
           <span class="spec-value">{{ projectStats.designSystem }}</span>
         </div>
-        <div class="spec-item">
+        <div class="spec-item clr-card">
           <span class="spec-label">Language:</span>
           <span class="spec-value">{{ projectStats.language }}</span>
         </div>
-        <div class="spec-item">
+        <div class="spec-item clr-card">
           <span class="spec-label">Deployment:</span>
           <span class="spec-value">{{ projectStats.deployment }}</span>
         </div>
-        <div class="spec-item">
+        <div class="spec-item clr-card">
           <span class="spec-label">CI/CD:</span>
           <span class="spec-value">{{ projectStats.cicd }}</span>
         </div>
