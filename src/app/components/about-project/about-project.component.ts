@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { ClarityModule } from '@clr/angular';
+import { ClarityModule, ClrModalModule } from '@clr/angular';
 import {
   ClarityIcons,
   codeIcon,
@@ -28,13 +28,17 @@ import {
   mapIcon,
   targetIcon,
   historyIcon,
-  eyeIcon
+  eyeIcon,
+  envelopeIcon,
+  clockIcon,
+  timesIcon,
+  checkIcon
 } from '@cds/core/icon';
 
 @Component({
   selector: 'app-about-project',
   standalone: true,
-  imports: [CommonModule, ClarityModule],
+  imports: [CommonModule, ClarityModule, ClrModalModule],
   templateUrl: './about-project.component.html',
   styleUrl: './about-project.component.css'
 })
@@ -66,7 +70,11 @@ export class AboutProjectComponent {
       mapIcon,
       targetIcon,
       historyIcon,
-      eyeIcon
+      eyeIcon,
+      envelopeIcon,
+      clockIcon,
+      timesIcon,
+      checkIcon
     );
   }
 
@@ -125,9 +133,19 @@ export class AboutProjectComponent {
   };  githubUrl = '#'; // TODO: Update with actual repository URL
   liveUrl = window.location.origin; // Current live application URL
 
+  // Modal state
+  showGitHubModal = false;
   // Method to handle GitHub link click
   onGitHubClick(event: Event): void {
     event.preventDefault();
-    alert('Repository URL will be available once the project is published to GitHub. Contact Jose for source code access.');
+    console.log('GitHub link clicked, opening modal');
+    this.showGitHubModal = true;
+    console.log('Modal state:', this.showGitHubModal);
+  }
+
+  // Method to close the modal
+  closeGitHubModal(): void {
+    console.log('Closing modal');
+    this.showGitHubModal = false;
   }
 }

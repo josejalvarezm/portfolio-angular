@@ -303,3 +303,16 @@
     </div>
   </section>
 </div>
+<!-- Simple GitHub Modal -->
+<clr-modal [(clrModalOpen)]="showGitHubModal" [clrModalSize]="'md'">
+  <h3 class="modal-title">Source Code Access</h3>
+  <div class="modal-body">
+    <p>Repository URL will be available once the project is published to GitHub.</p>
+    <p>Contact Jose for source code access.</p>
+  </div>
+  <div class="modal-footer">
+    <button type="button" class="btn btn-outline" (click)="closeGitHubModal()">Cancel</button>
+    <button type="button" class="btn btn-primary" (click)="closeGitHubModal()">Ok</button>
+  </div>
+</clr-modal>
+
