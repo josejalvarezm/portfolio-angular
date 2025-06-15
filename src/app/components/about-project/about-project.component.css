@@ -23,7 +23,7 @@
   left: 0;
   right: 0;
   bottom: 0;
-  background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M 10 0 L 0 0 0 10" fill="none" stroke="%23ffffff10" stroke-width="0.5"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+  background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M 10 0 L 0 0 0 10" fill="none" stroke="%23ffffff10" stroke-width="0.5"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/>'); 
   opacity: 0.3;
 }
 
@@ -736,7 +736,7 @@
 }
 
 .insight-text strong {
-  color: var(--clr-color-warning-700);
+  color: var(--clr-color-warning-300);
 }
 
 .context-conclusion {
@@ -767,175 +767,296 @@
 /* REMOVED Dark Theme Adjustments to let Clarity Design System handle theming automatically */
 /* Only keeping the hero section custom gradient for dark mode */
 :host-context(body[cds-theme="dark"]) .hero-section {
-  background: linear-gradient(135deg, var(--clr-color-neutral-1000) 0%, var(--clr-color-neutral-900) 100%);
+  background: linear-gradient(135deg, var(--clr-color-neutral-800) 0%, var(--clr-color-neutral-900) 100%);
 }
 
-/* Project Links Section */
-.project-links-section {
-  margin-bottom: 4rem;
+:host-context(body[cds-theme="dark"]) .hero-badge {
+  background: var(--clr-color-neutral-800);
+  border-color: var(--clr-color-neutral-600);
+  color: var(--clr-color-neutral-100);
 }
 
-.links-container {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
-  gap: 2rem;
-  max-width: 900px;
-  margin: 0 auto;
+:host-context(body[cds-theme="dark"]) .hero-title {
+  color: var(--clr-color-neutral-0);
 }
 
-.project-link {
-  display: flex;
-  align-items: center;
-  gap: 1.5rem;
-  padding: 2rem;
-  text-decoration: none;
-  color: inherit;
-  border: 1px solid var(--clr-color-neutral-200);
-  border-radius: 16px;
-  transition: all 0.3s ease;
-  background: var(--clr-color-neutral-0);
-  position: relative;
-  overflow: hidden;
+:host-context(body[cds-theme="dark"]) .hero-subtitle {
+  color: var(--clr-color-neutral-200);
 }
 
-.project-link:hover {
-  border-color: var(--clr-color-primary-300);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
-  transform: translateY(-4px);
+/* Dark theme for collaboration sections */
+:host-context(body[cds-theme="dark"]) .ai-collaboration-section {
+  background: var(--clr-color-neutral-900);
+  border-color: var(--clr-color-neutral-700);
 }
 
-.project-link::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: linear-gradient(135deg, var(--clr-color-primary-50) 0%, transparent 50%);
-  opacity: 0;
-  transition: opacity 0.3s ease;
+:host-context(body[cds-theme="dark"]) .collaboration-badge {
+  background: var(--clr-color-neutral-800);
+  color: var(--clr-color-neutral-100);
 }
 
-.project-link:hover::before {
-  opacity: 1;
+:host-context(body[cds-theme="dark"]) .collaboration-intro,
+:host-context(body[cds-theme="dark"]) .timeline-description,
+:host-context(body[cds-theme="dark"]) .reflection-text,
+:host-context(body[cds-theme="dark"]) .context-text {
+  color: var(--clr-color-neutral-300);
 }
 
-.link-icon {
-  position: relative;
-  z-index: 1;
-  padding: 1rem;
-  background: var(--clr-color-primary-100);
-  border-radius: 12px;
-  color: var(--clr-color-primary-600);
-  transition: all 0.3s ease;
+:host-context(body[cds-theme="dark"]) .timeline-content {
+  background: var(--clr-color-neutral-800);
+  border-color: var(--clr-color-neutral-600);
 }
 
-.project-link:hover .link-icon {
-  background: var(--clr-color-primary-200);
-  transform: scale(1.1);
+:host-context(body[cds-theme="dark"]) .timeline-phase {
+  color: var(--clr-color-neutral-100);
 }
 
-.link-content {
-  flex: 1;
-  position: relative;
-  z-index: 1;
+:host-context(body[cds-theme="dark"]) .timeline-achievement {
+  background: var(--clr-color-neutral-700);
+  border-color: var(--clr-color-neutral-600);
+  color: var(--clr-color-neutral-200);
 }
 
-.link-content h3 {
-  font-size: 1.2rem;
-  font-weight: 600;
-  margin: 0 0 0.5rem;
-  color: var(--clr-color-neutral-800);
+:host-context(body[cds-theme="dark"]) .insight-content {
+  background: var(--clr-color-neutral-800);
+  border-color: var(--clr-color-neutral-600);
 }
 
-.link-content p {
-  margin: 0;
-  color: var(--clr-color-neutral-600);
-  font-size: 0.95rem;
-  line-height: 1.5;
+:host-context(body[cds-theme="dark"]) .insight-content blockquote {
+  color: var(--clr-color-neutral-200);
 }
 
-.external-icon {
-  position: relative;
-  z-index: 1;
-  color: var(--clr-color-neutral-500);
-  transition: all 0.3s ease;
+:host-context(body[cds-theme="dark"]) .insight-signature {
+  color: var(--clr-color-neutral-300);
 }
 
-.project-link:hover .external-icon {
-  color: var(--clr-color-primary-600);
-  transform: translate(4px, -4px);
+/* Dark theme for reflection section */
+:host-context(body[cds-theme="dark"]) .reflection-content {
+  background: var(--clr-color-neutral-800);
+  border-color: var(--clr-color-neutral-600);
 }
 
-.github-link:hover {
-  border-color: var(--clr-color-neutral-400);
+:host-context(body[cds-theme="dark"]) .reflection-header h3,
+:host-context(body[cds-theme="dark"]) .collaboration-qualities h4 {
+  color: var(--clr-color-neutral-100);
 }
 
-.github-link:hover::before {
-  background: linear-gradient(135deg, var(--clr-color-neutral-100) 0%, transparent 50%);
+:host-context(body[cds-theme="dark"]) .quality-item {
+  background: var(--clr-color-neutral-700);
+  border-color: var(--clr-color-neutral-600);
 }
 
-.github-link:hover .link-icon {
-  background: var(--clr-color-neutral-200);
-  color: var(--clr-color-neutral-700);
+:host-context(body[cds-theme="dark"]) .quality-item:hover {
+  border-color: var(--clr-color-primary-400);
+  background: var(--clr-color-neutral-600);
 }
 
-.live-link:hover .external-icon {
-  color: var(--clr-color-success-600);
+:host-context(body[cds-theme="dark"]) .quality-item strong {
+  color: var(--clr-color-neutral-100);
 }
 
-/* Technical Specifications */
-.specifications-section {
-  margin-bottom: 4rem;
-  border: 1px solid var(--clr-color-neutral-200);
-  border-radius: 20px;
-  padding: 3rem;
-  background: var(--clr-color-neutral-0);
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+:host-context(body[cds-theme="dark"]) .quality-item span {
+  color: var(--clr-color-neutral-300);
 }
 
-.spec-container h3 {
-  font-size: 1.5rem;
-  font-weight: 600;
-  margin-bottom: 2rem;
-  color: var(--clr-color-neutral-800);
-  text-align: center;
+:host-context(body[cds-theme="dark"]) .reflection-conclusion {
+  background: linear-gradient(135deg, var(--clr-color-neutral-700) 0%, var(--clr-color-neutral-800) 100%);
+  border-color: var(--clr-color-neutral-600);
+  color: var(--clr-color-neutral-200);
 }
 
-.spec-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 1.5rem;
+/* Dark theme for questions and context section */
+:host-context(body[cds-theme="dark"]) .questions-content {
+  background: var(--clr-color-neutral-800);
+  border-color: var(--clr-color-neutral-600);
 }
 
-.spec-item {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 1.5rem;
-  border: 1px solid var(--clr-color-neutral-200);
-  border-radius: 12px;
-  background: var(--clr-color-neutral-0);
-  transition: all 0.3s ease;
+:host-context(body[cds-theme="dark"]) .questions-header h3,
+:host-context(body[cds-theme="dark"]) .context-importance h4,
+:host-context(body[cds-theme="dark"]) .context-examples h4,
+:host-context(body[cds-theme="dark"]) .context-principles h4 {
+  color: var(--clr-color-neutral-100);
 }
 
-.spec-item:hover {
-  border-color: var(--clr-color-primary-300);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-  transform: translateY(-2px);
+:host-context(body[cds-theme="dark"]) .example-card {
+  background: var(--clr-color-neutral-700);
+  border-color: var(--clr-color-neutral-600);
 }
 
-.spec-label {
-  font-weight: 600;
-  color: var(--clr-color-neutral-700);
-  font-size: 0.9rem;
+:host-context(body[cds-theme="dark"]) .example-card:hover {
+  background: var(--clr-color-neutral-600);
+  border-color: var(--clr-color-neutral-500);
 }
 
-.spec-value {
-  font-weight: 500;
-  color: var(--clr-color-primary-600);
-  font-size: 0.9rem;
-  text-align: right;
+:host-context(body[cds-theme="dark"]) .example-title {
+  color: var(--clr-color-neutral-100);
+}
+
+:host-context(body[cds-theme="dark"]) .example-text {
+  background: var(--clr-color-neutral-800);
+  border-left-color: var(--clr-color-neutral-500);
+  color: var(--clr-color-neutral-300);
+}
+
+:host-context(body[cds-theme="dark"]) .example-result.negative {
+  background: var(--clr-color-danger-900);
+  border-color: var(--clr-color-danger-700);
+  color: var(--clr-color-danger-200);
+}
+
+:host-context(body[cds-theme="dark"]) .example-result.positive {
+  background: var(--clr-color-success-900);
+  border-color: var(--clr-color-success-700);
+  color: var(--clr-color-success-200);
+}
+
+:host-context(body[cds-theme="dark"]) .principle-item {
+  background: var(--clr-color-neutral-700);
+  border-color: var(--clr-color-neutral-600);
+}
+
+:host-context(body[cds-theme="dark"]) .principle-item:hover {
+  background: var(--clr-color-neutral-600);
+  border-color: var(--clr-color-primary-400);
+}
+
+:host-context(body[cds-theme="dark"]) .principle-content strong {
+  color: var(--clr-color-neutral-100);
+}
+
+:host-context(body[cds-theme="dark"]) .principle-content span {
+  color: var(--clr-color-neutral-300);
+}
+
+:host-context(body[cds-theme="dark"]) .collaboration-insight-box {
+  background: linear-gradient(135deg, var(--clr-color-neutral-700) 0%, var(--clr-color-neutral-800) 100%);
+  border-color: var(--clr-color-neutral-600);
+}
+
+:host-context(body[cds-theme="dark"]) .insight-text p {
+  color: var(--clr-color-neutral-200);
+}
+
+:host-context(body[cds-theme="dark"]) .insight-text strong {
+  color: var(--clr-color-warning-300);
+}
+
+:host-context(body[cds-theme="dark"]) .context-conclusion {
+  background: linear-gradient(135deg, var(--clr-color-neutral-700) 0%, var(--clr-color-neutral-800) 100%);
+  border-color: var(--clr-color-neutral-600);
+  color: var(--clr-color-neutral-200);
+}
+
+/* Dark theme for project links section */
+:host-context(body[cds-theme="dark"]) .project-link {
+  background: var(--clr-color-neutral-800);
+  border-color: var(--clr-color-neutral-600);
+}
+
+:host-context(body[cds-theme="dark"]) .project-link:hover {
+  border-color: var(--clr-color-primary-400);
+  background: var(--clr-color-neutral-700);
+}
+
+:host-context(body[cds-theme="dark"]) .project-link::before {
+  background: linear-gradient(135deg, var(--clr-color-primary-900) 0%, transparent 50%);
+}
+
+:host-context(body[cds-theme="dark"]) .link-icon {
+  background: var(--clr-color-neutral-700);
+  color: var(--clr-color-primary-300);
+}
+
+:host-context(body[cds-theme="dark"]) .project-link:hover .link-icon {
+  background: var(--clr-color-neutral-600);
+}
+
+:host-context(body[cds-theme="dark"]) .link-content h3 {
+  color: var(--clr-color-neutral-100);
+}
+
+:host-context(body[cds-theme="dark"]) .link-content p {
+  color: var(--clr-color-neutral-300);
+}
+
+:host-context(body[cds-theme="dark"]) .external-icon {
+  color: var(--clr-color-neutral-400);
+}
+
+:host-context(body[cds-theme="dark"]) .project-link:hover .external-icon {
+  color: var(--clr-color-primary-300);
+}
+
+:host-context(body[cds-theme="dark"]) .github-link:hover {
+  border-color: var(--clr-color-neutral-500);
+}
+
+:host-context(body[cds-theme="dark"]) .github-link:hover::before {
+  background: linear-gradient(135deg, var(--clr-color-neutral-600) 0%, transparent 50%);
+}
+
+:host-context(body[cds-theme="dark"]) .github-link:hover .link-icon {
+  background: var(--clr-color-neutral-500);
+  color: var(--clr-color-neutral-200);
+}
+
+/* Dark theme for technical specifications */
+:host-context(body[cds-theme="dark"]) .specifications-section {
+  background: var(--clr-color-neutral-800);
+  border-color: var(--clr-color-neutral-600);
+}
+
+:host-context(body[cds-theme="dark"]) .spec-container h3 {
+  color: var(--clr-color-neutral-100);
+}
+
+:host-context(body[cds-theme="dark"]) .spec-item {
+  background: var(--clr-color-neutral-700);
+  border-color: var(--clr-color-neutral-600);
+}
+
+:host-context(body[cds-theme="dark"]) .spec-item:hover {
+  background: var(--clr-color-neutral-600);
+  border-color: var(--clr-color-primary-400);
+}
+
+:host-context(body[cds-theme="dark"]) .spec-label {
+  color: var(--clr-color-neutral-200);
+}
+
+:host-context(body[cds-theme="dark"]) .spec-value {
+  color: var(--clr-color-primary-300);
+}
+
+/* Dark theme for existing sections */
+:host-context(body[cds-theme="dark"]) .tech-card,
+:host-context(body[cds-theme="dark"]) .feature-card {
+  background: var(--clr-color-neutral-800);
+  border-color: var(--clr-color-neutral-600);
+}
+
+:host-context(body[cds-theme="dark"]) .tech-card:hover,
+:host-context(body[cds-theme="dark"]) .feature-card:hover {
+  background: var(--clr-color-neutral-700);
+  border-color: var(--clr-color-primary-400);
+}
+
+:host-context(body[cds-theme="dark"]) .tech-card h3,
+:host-context(body[cds-theme="dark"]) .feature-card h3 {
+  color: var(--clr-color-neutral-100);
+}
+
+:host-context(body[cds-theme="dark"]) .tech-card p,
+:host-context(body[cds-theme="dark"]) .feature-card p {
+  color: var(--clr-color-neutral-300);
+}
+
+:host-context(body[cds-theme="dark"]) .section-header h2 {
+  color: var(--clr-color-neutral-100);
+}
+
+:host-context(body[cds-theme="dark"]) .section-header p {
+  color: var(--clr-color-neutral-300);
 }
 
 /* Responsive Design */
@@ -1087,4 +1208,298 @@
     padding: 1.5rem;
     font-size: 1rem;
   }
+}
+
+/* Dark Theme Styles */
+:host-context(body[cds-theme="dark"]) .hero-section {
+  background: linear-gradient(135deg, var(--clr-color-neutral-800) 0%, var(--clr-color-neutral-900) 100%);
+}
+
+:host-context(body[cds-theme="dark"]) .hero-badge {
+  background: var(--clr-color-neutral-800);
+  border-color: var(--clr-color-neutral-600);
+  color: var(--clr-color-neutral-100);
+}
+
+:host-context(body[cds-theme="dark"]) .hero-title {
+  color: var(--clr-color-neutral-0);
+}
+
+:host-context(body[cds-theme="dark"]) .hero-subtitle {
+  color: var(--clr-color-neutral-200);
+}
+
+/* Dark theme for collaboration sections */
+:host-context(body[cds-theme="dark"]) .ai-collaboration-section {
+  background: var(--clr-color-neutral-900);
+  border-color: var(--clr-color-neutral-700);
+}
+
+:host-context(body[cds-theme="dark"]) .collaboration-badge {
+  background: var(--clr-color-neutral-800);
+  color: var(--clr-color-neutral-100);
+}
+
+:host-context(body[cds-theme="dark"]) .collaboration-intro,
+:host-context(body[cds-theme="dark"]) .timeline-description,
+:host-context(body[cds-theme="dark"]) .reflection-text,
+:host-context(body[cds-theme="dark"]) .context-text {
+  color: var(--clr-color-neutral-300);
+}
+
+:host-context(body[cds-theme="dark"]) .timeline-content {
+  background: var(--clr-color-neutral-800);
+  border-color: var(--clr-color-neutral-600);
+}
+
+:host-context(body[cds-theme="dark"]) .timeline-phase {
+  color: var(--clr-color-neutral-100);
+}
+
+:host-context(body[cds-theme="dark"]) .timeline-achievement {
+  background: var(--clr-color-neutral-700);
+  border-color: var(--clr-color-neutral-600);
+  color: var(--clr-color-neutral-200);
+}
+
+:host-context(body[cds-theme="dark"]) .insight-content {
+  background: var(--clr-color-neutral-800);
+  border-color: var(--clr-color-neutral-600);
+}
+
+:host-context(body[cds-theme="dark"]) .insight-content blockquote {
+  color: var(--clr-color-neutral-200);
+}
+
+:host-context(body[cds-theme="dark"]) .insight-signature {
+  color: var(--clr-color-neutral-300);
+}
+
+/* Dark theme for reflection section */
+:host-context(body[cds-theme="dark"]) .reflection-content {
+  background: var(--clr-color-neutral-800);
+  border-color: var(--clr-color-neutral-600);
+}
+
+:host-context(body[cds-theme="dark"]) .reflection-header h3,
+:host-context(body[cds-theme="dark"]) .collaboration-qualities h4 {
+  color: var(--clr-color-neutral-100);
+}
+
+:host-context(body[cds-theme="dark"]) .quality-item {
+  background: var(--clr-color-neutral-700);
+  border-color: var(--clr-color-neutral-600);
+}
+
+:host-context(body[cds-theme="dark"]) .quality-item:hover {
+  border-color: var(--clr-color-primary-400);
+  background: var(--clr-color-neutral-600);
+}
+
+:host-context(body[cds-theme="dark"]) .quality-item strong {
+  color: var(--clr-color-neutral-100);
+}
+
+:host-context(body[cds-theme="dark"]) .quality-item span {
+  color: var(--clr-color-neutral-300);
+}
+
+:host-context(body[cds-theme="dark"]) .reflection-conclusion {
+  background: linear-gradient(135deg, var(--clr-color-neutral-700) 0%, var(--clr-color-neutral-800) 100%);
+  border-color: var(--clr-color-neutral-600);
+  color: var(--clr-color-neutral-200);
+}
+
+/* Dark theme for questions and context section */
+:host-context(body[cds-theme="dark"]) .questions-content {
+  background: var(--clr-color-neutral-800);
+  border-color: var(--clr-color-neutral-600);
+}
+
+:host-context(body[cds-theme="dark"]) .questions-header h3,
+:host-context(body[cds-theme="dark"]) .context-importance h4,
+:host-context(body[cds-theme="dark"]) .context-examples h4,
+:host-context(body[cds-theme="dark"]) .context-principles h4 {
+  color: var(--clr-color-neutral-100);
+}
+
+:host-context(body[cds-theme="dark"]) .example-card {
+  background: var(--clr-color-neutral-700);
+  border-color: var(--clr-color-neutral-600);
+}
+
+:host-context(body[cds-theme="dark"]) .example-card:hover {
+  background: var(--clr-color-neutral-600);
+  border-color: var(--clr-color-neutral-500);
+}
+
+:host-context(body[cds-theme="dark"]) .example-title {
+  color: var(--clr-color-neutral-100);
+}
+
+:host-context(body[cds-theme="dark"]) .example-text {
+  background: var(--clr-color-neutral-800);
+  border-left-color: var(--clr-color-neutral-500);
+  color: var(--clr-color-neutral-300);
+}
+
+:host-context(body[cds-theme="dark"]) .example-result.negative {
+  background: var(--clr-color-danger-900);
+  border-color: var(--clr-color-danger-700);
+  color: var(--clr-color-danger-200);
+}
+
+:host-context(body[cds-theme="dark"]) .example-result.positive {
+  background: var(--clr-color-success-900);
+  border-color: var(--clr-color-success-700);
+  color: var(--clr-color-success-200);
+}
+
+:host-context(body[cds-theme="dark"]) .principle-item {
+  background: var(--clr-color-neutral-700);
+  border-color: var(--clr-color-neutral-600);
+}
+
+:host-context(body[cds-theme="dark"]) .principle-item:hover {
+  background: var(--clr-color-neutral-600);
+  border-color: var(--clr-color-primary-400);
+}
+
+:host-context(body[cds-theme="dark"]) .principle-content strong {
+  color: var(--clr-color-neutral-100);
+}
+
+:host-context(body[cds-theme="dark"]) .principle-content span {
+  color: var(--clr-color-neutral-300);
+}
+
+:host-context(body[cds-theme="dark"]) .collaboration-insight-box {
+  background: linear-gradient(135deg, var(--clr-color-neutral-700) 0%, var(--clr-color-neutral-800) 100%);
+  border-color: var(--clr-color-neutral-600);
+}
+
+:host-context(body[cds-theme="dark"]) .insight-text p {
+  color: var(--clr-color-neutral-200);
+}
+
+:host-context(body[cds-theme="dark"]) .insight-text strong {
+  color: var(--clr-color-warning-300);
+}
+
+:host-context(body[cds-theme="dark"]) .context-conclusion {
+  background: linear-gradient(135deg, var(--clr-color-neutral-700) 0%, var(--clr-color-neutral-800) 100%);
+  border-color: var(--clr-color-neutral-600);
+  color: var(--clr-color-neutral-200);
+}
+
+/* Dark theme for project links section */
+:host-context(body[cds-theme="dark"]) .project-link {
+  background: var(--clr-color-neutral-800);
+  border-color: var(--clr-color-neutral-600);
+}
+
+:host-context(body[cds-theme="dark"]) .project-link:hover {
+  border-color: var(--clr-color-primary-400);
+  background: var(--clr-color-neutral-700);
+}
+
+:host-context(body[cds-theme="dark"]) .project-link::before {
+  background: linear-gradient(135deg, var(--clr-color-primary-900) 0%, transparent 50%);
+}
+
+:host-context(body[cds-theme="dark"]) .link-icon {
+  background: var(--clr-color-neutral-700);
+  color: var(--clr-color-primary-300);
+}
+
+:host-context(body[cds-theme="dark"]) .project-link:hover .link-icon {
+  background: var(--clr-color-neutral-600);
+}
+
+:host-context(body[cds-theme="dark"]) .link-content h3 {
+  color: var(--clr-color-neutral-100);
+}
+
+:host-context(body[cds-theme="dark"]) .link-content p {
+  color: var(--clr-color-neutral-300);
+}
+
+:host-context(body[cds-theme="dark"]) .external-icon {
+  color: var(--clr-color-neutral-400);
+}
+
+:host-context(body[cds-theme="dark"]) .project-link:hover .external-icon {
+  color: var(--clr-color-primary-300);
+}
+
+:host-context(body[cds-theme="dark"]) .github-link:hover {
+  border-color: var(--clr-color-neutral-500);
+}
+
+:host-context(body[cds-theme="dark"]) .github-link:hover::before {
+  background: linear-gradient(135deg, var(--clr-color-neutral-600) 0%, transparent 50%);
+}
+
+:host-context(body[cds-theme="dark"]) .github-link:hover .link-icon {
+  background: var(--clr-color-neutral-500);
+  color: var(--clr-color-neutral-200);
+}
+
+/* Dark theme for technical specifications */
+:host-context(body[cds-theme="dark"]) .specifications-section {
+  background: var(--clr-color-neutral-800);
+  border-color: var(--clr-color-neutral-600);
+}
+
+:host-context(body[cds-theme="dark"]) .spec-container h3 {
+  color: var(--clr-color-neutral-100);
+}
+
+:host-context(body[cds-theme="dark"]) .spec-item {
+  background: var(--clr-color-neutral-700);
+  border-color: var(--clr-color-neutral-600);
+}
+
+:host-context(body[cds-theme="dark"]) .spec-item:hover {
+  background: var(--clr-color-neutral-600);
+  border-color: var(--clr-color-primary-400);
+}
+
+:host-context(body[cds-theme="dark"]) .spec-label {
+  color: var(--clr-color-neutral-200);
+}
+
+:host-context(body[cds-theme="dark"]) .spec-value {
+  color: var(--clr-color-primary-300);
+}
+
+/* Dark theme for existing sections */
+:host-context(body[cds-theme="dark"]) .tech-card,
+:host-context(body[cds-theme="dark"]) .feature-card {
+  background: var(--clr-color-neutral-800);
+  border-color: var(--clr-color-neutral-600);
+}
+
+:host-context(body[cds-theme="dark"]) .tech-card:hover,
+:host-context(body[cds-theme="dark"]) .feature-card:hover {
+  background: var(--clr-color-neutral-700);
+  border-color: var(--clr-color-primary-400);
+}
+
+:host-context(body[cds-theme="dark"]) .tech-card h3,
+:host-context(body[cds-theme="dark"]) .feature-card h3 {
+  color: var(--clr-color-neutral-100);
+}
+
+:host-context(body[cds-theme="dark"]) .tech-card p,
+:host-context(body[cds-theme="dark"]) .feature-card p {
+  color: var(--clr-color-neutral-300);
+}
+
+:host-context(body[cds-theme="dark"]) .section-header h2 {
+  color: var(--clr-color-neutral-100);
+}
+
+:host-context(body[cds-theme="dark"]) .section-header p {
+  color: var(--clr-color-neutral-300);
 }
