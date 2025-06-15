@@ -16,13 +16,13 @@
 /* Apply Metropolis font to all elements by default */
 * {
   font-family: var(--font-family-primary);
-  letter-spacing: var(--letter-spacing-wide);
+  letter-spacing: var(--letter-spacing-relaxed);
 }
 
 body {
   font-family: var(--font-family-primary);
   line-height: 1.5;
-  letter-spacing: var(--letter-spacing-wide);
+  letter-spacing: var(--letter-spacing-relaxed);
 }
 
 @media print {
@@ -248,12 +248,12 @@ h2, .h2 {
 
 /* Body text and paragraphs */
 p, .p {
-  letter-spacing: var(--letter-spacing-normal);
+  letter-spacing: var(--letter-spacing-relaxed);
 }
 
 /* Small text elements */
 small, .small, .text-sm {
-  letter-spacing: var(--letter-spacing-relaxed);
+  letter-spacing: var(--letter-spacing-loose);
   font-size: 0.875rem;
 }
 
@@ -271,7 +271,7 @@ label, .label {
 
 /* Navigation and menu items */
 .nav-link, .dropdown-item {
-  letter-spacing: var(--letter-spacing-normal);
+  letter-spacing: var(--letter-spacing-relaxed);
 }
 
 /* Badge and status elements */
@@ -288,6 +288,35 @@ code, pre, .code {
 /* Card titles */
 .card-title {
   letter-spacing: var(--letter-spacing-tight);
+}
+
+/* Card content and body text */
+.card-body, .card-text, .card p {
+  letter-spacing: var(--letter-spacing-relaxed);
+}
+
+/* Card headers and footers */
+.card-header, .card-footer {
+  letter-spacing: var(--letter-spacing-relaxed);
+}
+
+/* Clarity card components */
+.clr-card-title {
+  letter-spacing: var(--letter-spacing-tight);
+}
+
+.clr-card-body, .clr-card-content {
+  letter-spacing: var(--letter-spacing-relaxed);
+}
+
+/* List items within cards */
+.card ul li, .card ol li {
+  letter-spacing: var(--letter-spacing-relaxed);
+}
+
+/* Clarity accordion and expandable content */
+.clr-accordion-panel-body {
+  letter-spacing: var(--letter-spacing-relaxed);
 }
 
 /* Clarity specific components */
