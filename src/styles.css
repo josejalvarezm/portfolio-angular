@@ -224,9 +224,11 @@ app-theme-toggle .btn:hover cds-icon.theme-toggle-icon {
   transform: none !important;
 }
 
-/* Force remove all top padding from .content-area everywhere */
-.content-area {
-  padding-top: 0 !important;
+/* Conditional padding removal - only when home-page-banner exists */
+.content-area:has(.home-page-section .home-page-banner) {
+  padding: 0 !important;
+  max-width: none !important;
+  overflow-x: hidden !important;
 }
 
 /* Typography letter spacing rules */

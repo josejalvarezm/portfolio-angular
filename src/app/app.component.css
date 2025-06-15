@@ -26,19 +26,6 @@
   margin-bottom: 1rem;
 }
 
-/* Prevent FOUC by hiding content until fully loaded */
-.content-area {
-  opacity: 0;
-  transition: opacity 0.3s ease;
-  padding: 0 !important;
-  max-width: none !important;
-  overflow-x: hidden !important;
-}
-
-.content-area.loaded {
-  opacity: 1;
-}
-
 /* Ensure Clarity styles are always available */
 .main-container {
   min-height: 100vh;
