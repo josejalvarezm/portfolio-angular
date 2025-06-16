@@ -328,17 +328,17 @@
   }
 
   /* Background polygon theme-aware styles */
-  :host-context(body[cds-theme="dark"]) #background-polygon {
-    background: transparent;
-  }
+  // :host-context(body[cds-theme="dark"]) #background-polygon {
+  //   background: transparent;
+  // }
 
-  :host-context(body[cds-theme="light"]) #background-polygon {
-    background: transparent;
-  }
+  // :host-context(body[cds-theme="light"]) #background-polygon {
+  //   background: transparent;
+  // }
 
-  :host-context(body[cds-theme="dark"]) .hero {
-    background-color: var(--cds-alias-object-interaction-info-secondary-hover);
-  }
+  // :host-context(body[cds-theme="dark"]) .hero {
+  //   background-color: var(--cds-alias-object-interaction-info-secondary-hover);
+  // }
 
   :host-context(body[cds-theme="light"]) .hero {
     background-color: var(--clr-color-action-50);
@@ -521,7 +521,5 @@
 
 // Theme-aware panel styling
 :host-context(body[cds-theme="dark"]) .home-panel {
-  background-color: var(--clr-color-neutral-1000);
+  background-color: transparent;
 }
-
-// Remove all padding from .content-area, even inside accordions

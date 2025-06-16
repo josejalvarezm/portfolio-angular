@@ -1697,7 +1697,7 @@
 
 /* Dark theme for collaboration sections */
 :host-context(body[cds-theme="dark"]) .ai-collaboration-section {
-  background: var(--clr-color-neutral-900);
+  /* background: var(--clr-color-neutral-900); */
   border-color: var(--clr-color-neutral-700);
 }
 
@@ -1976,11 +1976,9 @@
 
 /* Enhanced Dark Theme for Example Result Panels */
 :host-context(body[cds-theme="dark"]) .example-result.negative {
-  background: linear-gradient(135deg, rgba(185, 74, 72, 0.15) 0%, rgba(185, 74, 72, 0.1) 100%) !important;
-  border: 1px solid rgba(185, 74, 72, 0.3) !important;
-  color: #ff9b9b !important;
-  backdrop-filter: blur(10px);
-  box-shadow: 0 2px 8px rgba(185, 74, 72, 0.1);
+  background: var(--clr-color-neutral-800);
+  border: 1px solid var(--clr-color-danger-300);
+  color: var(--clr-color-danger-200);
 }
 
 :host-context(body[cds-theme="dark"]) .example-result.positive {
