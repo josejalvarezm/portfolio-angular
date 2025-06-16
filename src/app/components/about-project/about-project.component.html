@@ -1,107 +1,96 @@
-<div class="about-project-container" role="main" aria-label="About This Project">  <!-- Hero Section -->
-  <section class="hero-section clr-p-lg clr-bg-primary-light" aria-labelledby="hero-title">
-    <div class="hero-content">      <div class="hero-badge badge badge-info-outline clr-align-content-center" role="banner" aria-label="Project Information Badge">
+<div class="about-project-container" role="main" aria-label="About This Project">
+  <!-- Hero Section -->
+  <section class="hero-section" aria-labelledby="hero-title">
+    <div class="hero-content">
+      <div class="hero-badge clr-card" role="banner" aria-label="Project Information Badge">
         <cds-icon shape="code" size="24" aria-hidden="true"></cds-icon>
         <span>About This Project</span>
-      </div><h1 id="hero-title" class="hero-title clr-h1">Building Excellence Through Innovation</h1>
-      <p class="hero-subtitle clr-p1">
+      </div>
+      <h1 id="hero-title" class="hero-title">Building Excellence Through Innovation</h1>
+      <p class="hero-subtitle">
         A modern portfolio showcasing the intersection of professional expertise and cutting-edge technology,
         crafted through collaborative human-AI development.
-      </p><div class="clr-row hero-stats" role="list" aria-label="Project Statistics">
-        <div class="clr-col-lg-3 clr-col-md-6 clr-col-12">
-          <div class="stat-item clr-card" role="listitem" aria-label="Portfolio version">
-            <cds-icon shape="code" size="18" aria-hidden="true"></cds-icon>
-            <span>{{ projectStats.version }}</span>
-          </div>
-        </div>
-        <div class="clr-col-lg-3 clr-col-md-6 clr-col-12">
-          <div class="stat-item clr-card" role="listitem" aria-label="Project creation date">
-            <cds-icon shape="calendar" size="18" aria-hidden="true"></cds-icon>
-            <span>Created: {{ projectStats.createdDate }}</span>
-          </div>
-        </div>
-        <div class="clr-col-lg-3 clr-col-md-6 clr-col-12">
-          <div class="stat-item clr-card" role="listitem" aria-label="Last update date">
-            <cds-icon shape="refresh" size="18" aria-hidden="true"></cds-icon>
-            <span>Last Updated: {{ projectStats.lastUpdated }}</span>
-          </div>
-        </div>
-        <div class="clr-col-lg-3 clr-col-md-6 clr-col-12">
-          <div class="stat-item clr-card" role="listitem" aria-label="Technology framework">
-            <cds-icon shape="cog" size="18" aria-hidden="true"></cds-icon>
-            <span>{{ projectStats.framework }}</span>
-          </div>
-        </div>
+      </p>      <div class="hero-stats" role="list" aria-label="Project Statistics">        <div class="stat-item clr-card" role="listitem" aria-label="Portfolio version">
+      <cds-icon shape="code" size="18" aria-hidden="true"></cds-icon>
+      <span>{{ projectStats.version }}</span>
+    </div>
+      <div class="stat-item clr-card" role="listitem" aria-label="Project creation date">
+        <cds-icon shape="calendar" size="18" aria-hidden="true"></cds-icon>
+        <span>Created: {{ projectStats.createdDate }}</span>
+      </div>
+      <div class="stat-item clr-card" role="listitem" aria-label="Last update date">
+        <cds-icon shape="refresh" size="18" aria-hidden="true"></cds-icon>
+        <span>Last Updated: {{ projectStats.lastUpdated }}</span>
+      </div>
+      <div class="stat-item clr-card" role="listitem" aria-label="Technology framework">
+        <cds-icon shape="cog" size="18" aria-hidden="true"></cds-icon>
+        <span>{{ projectStats.framework }}</span>
       </div>
     </div>
+    </div>
   </section>  <!-- Technical Architecture Section -->
-  <section class="tech-architecture-section clr-m-lg" aria-labelledby="tech-architecture-title"><div class="section-header">
-      <h2 id="tech-architecture-title" class="clr-h2">Technical Architecture</h2>
-      <p class="clr-p2">Strategic technology choices for optimal performance, maintainability, and user experience</p>
-    </div><!-- Tech Stack Grid -->
-    <div class="clr-row" role="list" aria-label="Technology Stack">
-      <div class="clr-col-lg-4 clr-col-md-6 clr-col-12" *ngFor="let tech of techStack" 
-           role="listitem" 
+  <section class="tech-architecture-section" aria-labelledby="tech-architecture-title">
+    <div class="section-header">
+      <h2 id="tech-architecture-title">Technical Architecture</h2>
+      <p>Strategic technology choices for optimal performance, maintainability, and user experience</p>
+    </div>
+    <!-- Tech Stack Grid -->
+    <div class="tech-grid" role="list" aria-label="Technology Stack">
+      <div class="tech-card clr-card" *ngFor="let tech of techStack"
+           role="listitem"
            [attr.aria-label]="'Technology: ' + tech.name + ' - ' + tech.description">
-        <div class="tech-card clr-card">
-          <div class="card-header">            <div class="tech-header">
-              <cds-icon [attr.shape]="tech.icon" size="36" class="clr-text-primary" aria-hidden="true"></cds-icon><div class="tech-meta">
-                <h3 class="card-title clr-h4">{{ tech.name }}</h3>
-                <span class="tech-version badge" [attr.aria-label]="'Version ' + tech.details.version">{{ tech.details.version }}</span>
-              </div>
-            </div>
+        <div class="tech-header">
+          <div class="tech-icon">
+            <cds-icon [attr.shape]="tech.icon" size="36" aria-hidden="true"></cds-icon>
           </div>
-          
-          <div class="card-block">
-            <p class="card-text">{{ tech.description }}</p>
-            
-            <div class="tech-reasoning" role="note" aria-label="Technology reasoning">
-              <div class="reasoning-label">
-                <cds-icon shape="lightbulb" size="14" aria-hidden="true"></cds-icon>
-                <span>Why this choice:</span>
-              </div>
-              <p class="reasoning-text">{{ tech.details.reasoning }}</p>
-            </div>
+          <div class="tech-meta">
+            <h3>{{ tech.name }}</h3>
+            <span class="tech-version" [attr.aria-label]="'Version ' + tech.details.version">{{ tech.details.version }}</span>
           </div>
-          
-          <div class="card-footer">
-            <div class="tech-features" role="list" aria-label="Key features">
-              <span class="badge badge-info" *ngFor="let feature of tech.details.features" 
-                   role="listitem" 
-                   [attr.aria-label]="'Feature: ' + feature">
-                <cds-icon shape="check" size="12" aria-hidden="true"></cds-icon>
-                {{ feature }}
-              </span>
-            </div>
+        </div>
+        <p class="tech-description">{{ tech.description }}</p>
+        <div class="tech-reasoning" role="note" aria-label="Technology reasoning">
+          <div class="reasoning-label">
+            <cds-icon shape="lightbulb" size="14" aria-hidden="true"></cds-icon>
+            <span>Why this choice:</span>
+          </div>
+          <p class="reasoning-text">{{ tech.details.reasoning }}</p>
+        </div>
+        <div class="tech-features" role="list" aria-label="Key features">
+          <div class="feature-tag" *ngFor="let feature of tech.details.features"
+               role="listitem"
+               [attr.aria-label]="'Feature: ' + feature">
+            <cds-icon shape="check" size="12" aria-hidden="true"></cds-icon>
+            <span>{{ feature }}</span>
           </div>
         </div>
       </div>
     </div>    <!-- Architecture Decisions -->
-    <div class="architecture-decisions">      <h3 id="architecture-decisions-title" class="clr-h3">Key Architecture Decisions</h3>
-      <p class="decisions-intro clr-p2">Strategic choices that shape the application's performance, maintainability, and user experience</p>
-      
-      <div class="clr-row" role="list" aria-labelledby="architecture-decisions-title">
-        <div class="clr-col-lg-6 clr-col-12" *ngFor="let decision of architectureDecisions" 
+    <div class="architecture-decisions">
+      <h3 id="architecture-decisions-title">Key Architecture Decisions</h3>
+      <p class="decisions-intro">Strategic choices that shape the application's performance, maintainability, and user experience</p>
+
+      <div class="decisions-grid" role="list" aria-labelledby="architecture-decisions-title">
+        <div class="decision-card clr-card" *ngFor="let decision of architectureDecisions"
              role="listitem"
              [attr.aria-label]="'Architecture Decision: ' + decision.decision">
-          <div class="decision-card clr-card">
-            <div class="card-header">              <div class="decision-header">
-                <cds-icon [attr.shape]="decision.icon" size="24" class="clr-text-primary" aria-hidden="true"></cds-icon>
-                <h4 class="card-title clr-h5">{{ decision.decision }}</h4>
-              </div>
-            </div>            <div class="card-block">              <div class="decision-reasoning clr-bg-neutral-light" role="note" aria-label="Reasoning">
-                <span class="decision-label clr-text-primary">Reasoning:</span>
-                <p>{{ decision.reasoning }}</p>
-              </div>
-              <div class="decision-impact clr-bg-neutral-light" role="note" aria-label="Impact">
-                <span class="decision-label clr-text-primary">Impact:</span>
-                <p>{{ decision.impact }}</p>
-              </div>
+          <div class="decision-header">
+            <cds-icon [attr.shape]="decision.icon" size="24" aria-hidden="true"></cds-icon>
+            <h4>{{ decision.decision }}</h4>
+          </div>
+          <div class="decision-content">
+            <div class="decision-reasoning" role="note" aria-label="Reasoning">
+              <span class="decision-label">Reasoning:</span>
+              <p>{{ decision.reasoning }}</p>
+            </div>
+            <div class="decision-impact" role="note" aria-label="Impact">
+              <span class="decision-label">Impact:</span>
+              <p>{{ decision.impact }}</p>
             </div>
           </div>
         </div>
       </div>
-    </div><!-- Technical Highlights -->
+    </div>    <!-- Technical Highlights -->
     <div class="technical-highlights clr-card" role="region" aria-labelledby="technical-highlights-title">
       <h3 id="technical-highlights-title">Performance & Best Practices</h3>
       <div class="highlights-grid" role="list" aria-label="Technical Highlights">
@@ -150,31 +139,34 @@
       </div>
     </div>
   </section>
+
   <!-- Features Section -->
-  <section class="features-section clr-m-lg"><div class="section-header">
-      <h2 class="clr-h2">Key Features</h2>
-      <p class="clr-p2">Designed with user experience and performance at the forefront</p>
-    </div><div class="clr-row">
-      <div class="clr-col-lg-4 clr-col-md-6 clr-col-12" *ngFor="let feature of features">
-        <div class="feature-card clr-card">
-          <div class="card-header">            <div class="feature-icon clr-bg-primary-light">
-              <cds-icon [attr.shape]="feature.icon" size="32"></cds-icon>
-            </div>
-            <h3 class="card-title clr-h5">{{ feature.title }}</h3>
-          </div>
-          <div class="card-block">
-            <p class="card-text">{{ feature.description }}</p>
-          </div>
+  <section class="features-section">
+    <div class="section-header">
+      <h2>Key Features</h2>
+      <p>Designed with user experience and performance at the forefront</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card clr-card" *ngFor="let feature of features">
+        <div class="feature-icon">
+          <cds-icon [attr.shape]="feature.icon" size="32"></cds-icon>
+        </div>
+        <div class="feature-content">
+          <h3>{{ feature.title }}</h3>
+          <p>{{ feature.description }}</p>
         </div>
       </div>
     </div>
-  </section>  <!-- AI Collaboration Story Section -->
-  <section class="ai-collaboration-section clr-card clr-bg-neutral-light">
-    <div class="collaboration-header">      <div class="collaboration-badge badge badge-warning">
+  </section>
+  <!-- AI Collaboration Story Section -->
+  <section class="ai-collaboration-section clr-card">
+    <div class="collaboration-header">
+      <div class="collaboration-badge">
         <cds-icon shape="lightbulb" size="20"></cds-icon>
         <span>Our Coding Adventure</span>
-      </div><h2 class="clr-h2">Human-AI Collaboration Story</h2>
-      <p class="collaboration-intro clr-p1">{{ aiCollaborationStory.introduction }}</p>
+      </div>
+      <h2>Human-AI Collaboration Story</h2>
+      <p class="collaboration-intro">{{ aiCollaborationStory.introduction }}</p>
     </div>
 
     <!-- Journey Timeline -->
@@ -183,16 +175,18 @@
         <div class="timeline-marker">
           <div class="timeline-number">{{ i + 1 }}</div>
         </div>        <div class="timeline-content clr-card">
-          <div class="timeline-phase">{{ phase.phase }}</div>
-          <p class="timeline-description">{{ phase.description }}</p>          <div class="timeline-achievement clr-card clr-bg-success-light">
-            <cds-icon shape="success-standard" size="16"></cds-icon>
-            <span>{{ phase.achievement }}</span>
-          </div>
+        <div class="timeline-phase">{{ phase.phase }}</div>
+        <p class="timeline-description">{{ phase.description }}</p>
+        <div class="timeline-achievement clr-card">
+          <cds-icon shape="success-standard" size="16"></cds-icon>
+          <span>{{ phase.achievement }}</span>
         </div>
       </div>
+      </div>
     </div>    <!-- Collaboration Insight -->
-    <div class="collaboration-insight">      <div class="insight-content clr-card">
-        <cds-icon shape="heart" size="32" class="insight-icon clr-text-danger"></cds-icon>
+    <div class="collaboration-insight">
+      <div class="insight-content clr-card">
+        <cds-icon shape="heart" size="32" class="insight-icon"></cds-icon>
         <blockquote>
           {{ aiCollaborationStory.collaboration }}
         </blockquote>
@@ -209,20 +203,20 @@
         <h3>The Reality of Professional AI-Assisted Development</h3>
       </div>
       <div class="reflection-content clr-card">        <p class="reflection-text">
-          Those moments when we solve a tricky CSS layout issue or find the perfect TypeScript solution represent the rigorous reality of professional development. When AI says <em>"Excellent! That's fantastic news! 🎉"</em> after I discover the right approach, it's celebrating the hard work, iteration, and careful problem-solving that led to that breakthrough.
-        </p>
+        Those moments when we solve a tricky CSS layout issue or find the perfect TypeScript solution represent the rigorous reality of professional development. When AI says <em>"Excellent! That's fantastic news! 🎉"</em> after I discover the right approach, it's celebrating the hard work, iteration, and careful problem-solving that led to that breakthrough.
+      </p>
         <p class="reflection-text">
           I bring the technical vision, hands-on debugging skills, and real-world problem-solving that makes solutions work. I inspect code, troubleshoot CSS issues, follow Clarity design patterns, and ensure everything integrates properly. AI contributes rapid iteration, pattern suggestions, and technical knowledge. Together, we create solutions—but this process involves real work, technical debt management, and continuous code review and refinement.
         </p>
         <div class="collaboration-qualities">
           <h4>What Makes Our Partnership Work:</h4>
           <div class="qualities-grid">            <div class="quality-item clr-card">
-              <cds-icon shape="user" size="20"></cds-icon>
-              <div>
-                <strong>Technical Leadership:</strong>
-                <span>Architectural vision, debugging expertise, and hands-on problem resolution</span>
-              </div>
+            <cds-icon shape="user" size="20"></cds-icon>
+            <div>
+              <strong>Technical Leadership:</strong>
+              <span>Architectural vision, debugging expertise, and hands-on problem resolution</span>
             </div>
+          </div>
             <div class="quality-item clr-card">
               <cds-icon shape="cog" size="20"></cds-icon>
               <div>
@@ -287,8 +281,8 @@
         <div class="context-importance">
           <cds-icon shape="info-circle" size="28" class="context-icon"></cds-icon>
           <h4>Why the Right Question Changes Everything</h4>          <p class="context-text">
-            Effective AI collaboration doesn't happen automatically—it requires disciplined engineering practices and rigorous problem definition. When I say <em>"I need help with this CSS layout"</em> versus <em>"The banner needs full width but other components should keep their padding, and I'm using Angular with Clarity design system"</em>—the difference in outcomes is significant, but both still require careful review, testing, and refinement.
-          </p>
+          Effective AI collaboration doesn't happen automatically—it requires disciplined engineering practices and rigorous problem definition. When I say <em>"I need help with this CSS layout"</em> versus <em>"The banner needs full width but other components should keep their padding, and I'm using Angular with Clarity design system"</em>—the difference in outcomes is significant, but both still require careful review, testing, and refinement.
+        </p>
         </div>
 
         <div class="context-examples">
@@ -354,15 +348,15 @@
             </div>
           </div>
         </div>        <div class="collaboration-insight-box">
-          <div class="insight-icon-wrapper">
-            <cds-icon shape="lightbulb" size="24"></cds-icon>
-          </div>
-          <div class="insight-text">
-            <p><strong>The Developer Superpower:</strong> My ability to frame problems, provide context, debug issues, and ask the right questions is what transforms AI from a simple tool into a collaborative partner. The quality of our collaboration is directly proportional to the quality of context and technical direction I bring to the conversation.</p>
-          </div>
-        </div><p class="context-conclusion">
-          This portfolio exists because every interaction was rich with context—my vision for modern design, technical constraints, user experience goals, and architectural preferences. That context transformed generic AI assistance into a tailored, purposeful creation that reflects my professional identity and technical expertise.
-        </p>
+        <div class="insight-icon-wrapper">
+          <cds-icon shape="lightbulb" size="24"></cds-icon>
+        </div>
+        <div class="insight-text">
+          <p><strong>The Developer Superpower:</strong> My ability to frame problems, provide context, debug issues, and ask the right questions is what transforms AI from a simple tool into a collaborative partner. The quality of our collaboration is directly proportional to the quality of context and technical direction I bring to the conversation.</p>
+        </div>
+      </div><p class="context-conclusion">
+        This portfolio exists because every interaction was rich with context—my vision for modern design, technical constraints, user experience goals, and architectural preferences. That context transformed generic AI assistance into a tailored, purposeful creation that reflects my professional identity and technical expertise.
+      </p>
       </div>
     </div>
   </section>  <!-- Project Links Section -->
@@ -371,40 +365,40 @@
       <h2 id="project-links-title">Explore the Project</h2>
       <p>Take a deeper dive into the technical implementation</p>
     </div>    <div class="links-container" role="list" aria-label="Project Links">
-      <a href="#" (click)="onGitHubClick($event)" 
-         class="project-link github-link clr-card"
-         role="listitem"
-         aria-label="View Source Code - Opens GitHub repository modal"
-         tabindex="0">
-        <div class="link-icon">
-          <cds-icon shape="code" size="24" aria-hidden="true"></cds-icon>
-        </div>
-        <div class="link-content">
-          <h3>View Source Code</h3>
-          <p>Explore the complete codebase on GitHub</p>
-        </div>
-        <cds-icon shape="pop-out" size="16" class="external-icon" aria-hidden="true"></cds-icon>
-      </a>
-      
-      <a [href]="liveUrl" target="_blank" rel="noopener noreferrer" 
-         class="project-link live-link clr-card"
-         role="listitem"
-         aria-label="Live Application - Opens portfolio in new tab"
-         tabindex="0">
-        <div class="link-icon">
-          <cds-icon shape="world" size="24" aria-hidden="true"></cds-icon>
-        </div>
-        <div class="link-content">
-          <h3>Live Application</h3>
-          <p>Experience the portfolio in production</p>
-        </div>
-        <cds-icon shape="pop-out" size="16" class="external-icon" aria-hidden="true"></cds-icon>
-      </a>
-    </div>  </section>
+    <a href="#" (click)="onGitHubClick($event)"
+       class="project-link github-link clr-card"
+       role="listitem"
+       aria-label="View Source Code - Opens GitHub repository modal"
+       tabindex="0">
+      <div class="link-icon">
+        <cds-icon shape="code" size="24" aria-hidden="true"></cds-icon>
+      </div>
+      <div class="link-content">
+        <h3>View Source Code</h3>
+        <p>Explore the complete codebase on GitHub</p>
+      </div>
+      <cds-icon shape="pop-out" size="16" class="external-icon" aria-hidden="true"></cds-icon>
+    </a>
+
+    <a [href]="liveUrl" target="_blank" rel="noopener noreferrer"
+       class="project-link live-link clr-card"
+       role="listitem"
+       aria-label="Live Application - Opens portfolio in new tab"
+       tabindex="0">
+      <div class="link-icon">
+        <cds-icon shape="world" size="24" aria-hidden="true"></cds-icon>
+      </div>
+      <div class="link-content">
+        <h3>Live Application</h3>
+        <p>Experience the portfolio in production</p>
+      </div>
+      <cds-icon shape="pop-out" size="16" class="external-icon" aria-hidden="true"></cds-icon>
+    </a>
+  </div>  </section>
 </div>
 <!-- Simple GitHub Modal -->
-<clr-modal [(clrModalOpen)]="showGitHubModal" [clrModalSize]="'md'" 
-           aria-labelledby="github-modal-title" 
+<clr-modal [(clrModalOpen)]="showGitHubModal" [clrModalSize]="'md'"
+           aria-labelledby="github-modal-title"
            aria-describedby="github-modal-description">
   <h3 id="github-modal-title" class="modal-title">Source Code Access</h3>
   <div class="modal-body">
@@ -412,10 +406,11 @@
     <p>Contact Jose for source code access.</p>
   </div>
   <div class="modal-footer">
-    <button type="button" class="btn btn-outline" (click)="closeGitHubModal()" 
+    <button type="button" class="btn btn-outline" (click)="closeGitHubModal()"
             aria-label="Cancel and close modal">Cancel</button>
-    <button type="button" class="btn btn-primary" (click)="closeGitHubModal()" 
+    <button type="button" class="btn btn-primary" (click)="closeGitHubModal()"
             aria-label="Acknowledge and close modal">Ok</button>
   </div>
 </clr-modal>
+
 
