@@ -176,12 +176,11 @@ export class AboutProjectComponent {
   ];
 
   features = [
-    { title: 'Responsive Design', description: 'Optimized for all devices and screen sizes', icon: 'mobile' },
-    { title: 'Dark Mode Support', description: 'Seamless theme switching for user preference', icon: 'moon' },
+    { title: 'Responsive Design', description: 'Optimized for all devices and screen sizes', icon: 'mobile' },    { title: 'Dark Mode Support', description: 'Seamless theme switching for user preference', icon: 'moon' },
     { title: 'Performance Optimized', description: 'Lazy loading and efficient bundle splitting', icon: 'bolt' },
     { title: 'Accessibility Ready', description: 'WCAG compliant with semantic HTML structure', icon: 'accessibility-1' },
-    { title: 'SEO Friendly', description: 'Meta tags and structured data for search engines', icon: 'search' },
-    { title: 'Type Safe', description: 'Full TypeScript coverage for reliability', icon: 'shield-check' }
+    { title: 'Privacy Focused', description: 'Protected from search engine indexing and crawling', icon: 'shield-check' },
+    { title: 'Type Safe', description: 'Full TypeScript coverage for reliability', icon: 'code' }
   ];
 
   aiCollaborationStory = {
