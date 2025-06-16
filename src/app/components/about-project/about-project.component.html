@@ -1,16 +1,13 @@
-<div class="about-project-container" role="main" aria-label="About This Project">
-  <!-- Hero Section -->
-  <section class="hero-section" aria-labelledby="hero-title">
-    <div class="hero-content">
-      <div class="hero-badge clr-card" role="banner" aria-label="Project Information Badge">
+<div class="about-project-container" role="main" aria-label="About This Project">  <!-- Hero Section -->
+  <section class="hero-section clr-p-lg" aria-labelledby="hero-title">
+    <div class="hero-content">      <div class="hero-badge badge badge-info-outline clr-align-content-center" role="banner" aria-label="Project Information Badge">
         <cds-icon shape="code" size="24" aria-hidden="true"></cds-icon>
         <span>About This Project</span>
-      </div>
-      <h1 id="hero-title" class="hero-title">Building Excellence Through Innovation</h1>
-      <p class="hero-subtitle">
+      </div><h1 id="hero-title" class="hero-title clr-h1">Building Excellence Through Innovation</h1>
+      <p class="hero-subtitle clr-p1">
         A modern portfolio showcasing the intersection of professional expertise and cutting-edge technology,
         crafted through collaborative human-AI development.
-      </p>      <div class="clr-row hero-stats" role="list" aria-label="Project Statistics">
+      </p><div class="clr-row hero-stats" role="list" aria-label="Project Statistics">
         <div class="clr-col-lg-3 clr-col-md-6 clr-col-12">
           <div class="stat-item clr-card" role="listitem" aria-label="Portfolio version">
             <cds-icon shape="code" size="18" aria-hidden="true"></cds-icon>
@@ -38,11 +35,10 @@
       </div>
     </div>
   </section>  <!-- Technical Architecture Section -->
-  <section class="tech-architecture-section" aria-labelledby="tech-architecture-title">
-    <div class="section-header">
-      <h2 id="tech-architecture-title">Technical Architecture</h2>
-      <p>Strategic technology choices for optimal performance, maintainability, and user experience</p>
-    </div>    <!-- Tech Stack Grid -->
+  <section class="tech-architecture-section clr-m-lg" aria-labelledby="tech-architecture-title"><div class="section-header">
+      <h2 id="tech-architecture-title" class="clr-h2">Technical Architecture</h2>
+      <p class="clr-p2">Strategic technology choices for optimal performance, maintainability, and user experience</p>
+    </div><!-- Tech Stack Grid -->
     <div class="clr-row" role="list" aria-label="Technology Stack">
       <div class="clr-col-lg-4 clr-col-md-6 clr-col-12" *ngFor="let tech of techStack" 
            role="listitem" 
@@ -50,9 +46,8 @@
         <div class="tech-card clr-card">
           <div class="card-header">
             <div class="tech-header">
-              <cds-icon [attr.shape]="tech.icon" size="36" aria-hidden="true"></cds-icon>
-              <div class="tech-meta">
-                <h3 class="card-title">{{ tech.name }}</h3>
+              <cds-icon [attr.shape]="tech.icon" size="36" aria-hidden="true"></cds-icon>              <div class="tech-meta">
+                <h3 class="card-title clr-h4">{{ tech.name }}</h3>
                 <span class="tech-version badge" [attr.aria-label]="'Version ' + tech.details.version">{{ tech.details.version }}</span>
               </div>
             </div>
@@ -83,19 +78,17 @@
         </div>
       </div>
     </div>    <!-- Architecture Decisions -->
-    <div class="architecture-decisions">
-      <h3 id="architecture-decisions-title">Key Architecture Decisions</h3>
-      <p class="decisions-intro">Strategic choices that shape the application's performance, maintainability, and user experience</p>
+    <div class="architecture-decisions">      <h3 id="architecture-decisions-title" class="clr-h3">Key Architecture Decisions</h3>
+      <p class="decisions-intro clr-p2">Strategic choices that shape the application's performance, maintainability, and user experience</p>
       
       <div class="clr-row" role="list" aria-labelledby="architecture-decisions-title">
         <div class="clr-col-lg-6 clr-col-12" *ngFor="let decision of architectureDecisions" 
              role="listitem"
              [attr.aria-label]="'Architecture Decision: ' + decision.decision">
           <div class="decision-card clr-card">
-            <div class="card-header">
-              <div class="decision-header">
+            <div class="card-header">              <div class="decision-header">
                 <cds-icon [attr.shape]="decision.icon" size="24" aria-hidden="true"></cds-icon>
-                <h4 class="card-title">{{ decision.decision }}</h4>
+                <h4 class="card-title clr-h5">{{ decision.decision }}</h4>
               </div>
             </div>
             <div class="card-block">
@@ -160,20 +153,18 @@
       </div>
     </div>
   </section>
-
   <!-- Features Section -->
-  <section class="features-section">
-    <div class="section-header">
-      <h2>Key Features</h2>
-      <p>Designed with user experience and performance at the forefront</p>
-    </div>    <div class="clr-row">
+  <section class="features-section clr-m-lg"><div class="section-header">
+      <h2 class="clr-h2">Key Features</h2>
+      <p class="clr-p2">Designed with user experience and performance at the forefront</p>
+    </div><div class="clr-row">
       <div class="clr-col-lg-4 clr-col-md-6 clr-col-12" *ngFor="let feature of features">
         <div class="feature-card clr-card">
           <div class="card-header">
             <div class="feature-icon">
               <cds-icon [attr.shape]="feature.icon" size="32"></cds-icon>
             </div>
-            <h3 class="card-title">{{ feature.title }}</h3>
+            <h3 class="card-title clr-h5">{{ feature.title }}</h3>
           </div>
           <div class="card-block">
             <p class="card-text">{{ feature.description }}</p>
@@ -184,13 +175,11 @@
   </section>
   <!-- AI Collaboration Story Section -->
   <section class="ai-collaboration-section clr-card">
-    <div class="collaboration-header">
-      <div class="collaboration-badge">
+    <div class="collaboration-header">      <div class="collaboration-badge badge badge-warning">
         <cds-icon shape="lightbulb" size="20"></cds-icon>
         <span>Our Coding Adventure</span>
-      </div>
-      <h2>Human-AI Collaboration Story</h2>
-      <p class="collaboration-intro">{{ aiCollaborationStory.introduction }}</p>
+      </div><h2 class="clr-h2">Human-AI Collaboration Story</h2>
+      <p class="collaboration-intro clr-p1">{{ aiCollaborationStory.introduction }}</p>
     </div>
 
     <!-- Journey Timeline -->
