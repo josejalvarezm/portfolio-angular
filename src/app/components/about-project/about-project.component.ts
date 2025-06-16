@@ -83,8 +83,8 @@ export class AboutProjectComponent {
     framework: 'Angular 19',
     designSystem: 'VMware Clarity',
     language: 'TypeScript',
-    deployment: 'Azure Static Web Apps',
-    cicd: 'Azure DevOps Pipelines'
+    deployment: 'Azure Static Web Apps ({YOUR_DOMAIN})',
+    cicd: 'Azure DevOps Pipelines with Manual Approval Gates'
   };techStack = [
     { 
       name: 'Angular 19', 
@@ -125,25 +125,24 @@ export class AboutProjectComponent {
         features: ['CSS Grid', 'CSS Custom Properties', 'Container Queries'],
         reasoning: 'Future-proof styling with excellent browser support and maintainability'
       }
-    },
-    { 
+    },    { 
       name: 'Azure Static Web Apps', 
       icon: 'cloud', 
-      description: 'Serverless hosting with global CDN distribution',
+      description: 'Production hosting with global CDN at {YOUR_DOMAIN}',
       details: {
         version: 'Latest',
-        features: ['Global CDN', 'Auto-scaling', 'Custom Domains'],
-        reasoning: 'Zero-configuration deployment with enterprise-grade performance'
+        features: ['Global CDN', 'Custom Domain', 'Auto-scaling', 'HTTPS'],
+        reasoning: 'Professional deployment with enterprise-grade performance and security'
       }
     },
     { 
       name: 'Azure DevOps', 
       icon: 'building', 
-      description: 'Enterprise CI/CD pipelines for automated deployment',
+      description: 'Enterprise CI/CD with manual approval gates for production',
       details: {
         version: 'Cloud',
-        features: ['YAML Pipelines', 'Multi-stage Deployment', 'Build Optimization'],
-        reasoning: 'Professional deployment workflow with version control integration'
+        features: ['YAML Pipelines', 'Manual Approval Gates', 'Multi-stage Deployment'],
+        reasoning: 'Controlled deployment workflow with quality gates before production'
       }
     }
   ];
@@ -160,11 +159,10 @@ export class AboutProjectComponent {
       reasoning: 'Enterprise-grade accessibility, consistent UX, and professional appearance',
       impact: 'WCAG compliance and cohesive user interface',
       icon: 'grid-view'
-    },
-    {
+    },    {
       decision: 'Azure Static Web Apps',
-      reasoning: 'Serverless architecture, global CDN, and seamless GitHub integration',
-      impact: 'High performance, low latency, and simplified deployment',
+      reasoning: 'Serverless architecture, global CDN, and seamless GitHub integration with custom domain',
+      impact: 'High performance at {YOUR_DOMAIN} with low latency worldwide',
       icon: 'cloud'
     },
     {
@@ -188,7 +186,7 @@ export class AboutProjectComponent {
     journey: [
       {
         phase: 'Conceptualization',
-        description: 'We started with your vision for a modern, professional portfolio that would stand out in the competitive tech landscape.',
+        description: 'We started with my vision for a modern, professional portfolio that would stand out in the competitive tech landscape.',
         achievement: 'Defined the architecture using Angular 19 with standalone components and Clarity design system.'
       },
       {
@@ -207,9 +205,9 @@ export class AboutProjectComponent {
         achievement: 'Built a showcase that represents the future of human-AI collaboration in software development.'
       }
     ],
-    collaboration: "What makes this project special is our collaborative approach. You brought the vision, requirements, and human insight, while I contributed technical expertise, best practices, and implementation efficiency. Together, we created something that showcases not just your professional skills, but also the potential of thoughtful human-AI partnership."
-  };  githubUrl = '#'; // TODO: Update with actual repository URL
-  liveUrl = window.location.origin; // Current live application URL
+    collaboration: "What makes this project special is our collaborative approach. I brought the vision, requirements, and human insight, while I contributed technical expertise, best practices, and implementation efficiency. Together, we created something that showcases not just my professional skills, but also the potential of thoughtful human-AI partnership."
+  };  githubUrl = '#'; // Private repository - available upon request
+  liveUrl = 'https://{YOUR_DOMAIN}'; // Production deployment URL
 
   // Modal state
   showGitHubModal = false;  // Method to handle GitHub link click
