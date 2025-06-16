@@ -407,18 +407,26 @@
   display: flex;
   flex-direction: column;
   gap: 0.25rem;
+  flex: 1;
+  min-width: 0;
 }
 
 .quality-item strong {
   font-weight: 600;
   color: var(--clr-color-neutral-800);
   font-size: 0.95rem;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  hyphens: auto;
 }
 
 .quality-item span {
   font-size: 0.9rem;
   color: var(--clr-color-neutral-600);
   line-height: 1.4;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  hyphens: auto;
 }
 
 .reflection-conclusion {
@@ -659,18 +667,26 @@
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
+  flex: 1;
+  min-width: 0;
 }
 
 .principle-content strong {
   font-weight: 600;
   color: var(--clr-color-neutral-800);
   font-size: 1rem;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  hyphens: auto;
 }
 
 .principle-content span {
   font-size: 0.9rem;
   color: var(--clr-color-neutral-600);
   line-height: 1.5;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  hyphens: auto;
 }
 
 .collaboration-insight-box {
@@ -960,6 +976,9 @@
   color: var(--clr-color-neutral-700);
   line-height: 1.6;
   margin-bottom: 1.5rem;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  hyphens: auto;
 }
 
 .tech-reasoning {
@@ -1148,16 +1167,27 @@
   margin-top: 0.25rem;
 }
 
+.highlight-content {
+  flex: 1;
+  min-width: 0;
+}
+
 .highlight-content strong {
   display: block;
   color: var(--clr-color-neutral-1000);
   font-weight: 600;
   margin-bottom: 0.25rem;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  hyphens: auto;
 }
 
 .highlight-content span {
   color: var(--clr-color-neutral-700);
   line-height: 1.4;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  hyphens: auto;
 }
 
 /* Development Reality Section */
@@ -1187,6 +1217,8 @@
   flex-direction: column;
   gap: 0.75rem;
   margin: 1.5rem 0;
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .reality-point {
@@ -1197,6 +1229,8 @@
   background: var(--clr-color-neutral-0);
   border-radius: 8px;
   border: 1px solid var(--clr-color-neutral-200);
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .reality-point cds-icon {
@@ -1208,6 +1242,11 @@
 .reality-point span {
   color: var(--clr-color-neutral-800);
   line-height: 1.4;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  hyphens: auto;
+  flex: 1;
+  min-width: 0;
 }
 
 .reality-conclusion {
