@@ -40,7 +40,7 @@ export class ExperienceComponent {
       period: 'July 2013 - Present',
       role: 'Senior Full-Stack Developer',
       reporting: 'Reporting to Head of Applications',
-      description: 'Senior developer on mission-critical CRM platform serving political campaigns and voter engagement, handling thousands of concurrent users during peak campaign periods.',
+      description: 'Senior developer on mission-critical CRM platform serving political campaigns and voter engagement, handling high-volume concurrent users during peak campaign periods.',
       categories: [
         {
           title: 'Technical Leadership & Architecture',
@@ -52,23 +52,20 @@ export class ExperienceComponent {
             {
               title: 'Modernization Projects',
               description: 'Spearheaded migration of 3 major CRM applications from AngularJS to Angular, establishing component-based architecture and reusable libraries'
-            },
-            {
+            },            {
               title: 'Legacy Migration',
-              description: 'Successfully transitioned monolithic .NET Framework applications to modular .NET Core services, enabling independent deployments and improved maintainability'
+              description: 'Transitioned monolithic .NET Framework applications to modular .NET Core services, enabling independent deployments and improved maintainability'
             }
           ]
         },
         {
           title: 'Performance & Optimization',
-          achievements: [
-            {
+          achievements: [            {
               title: 'Database Excellence',
-              description: 'Designed optimized schemas and performance-tuned 50+ stored procedures using execution plan analysis, achieving 200-300% performance improvements'
-            },
-            {
+              description: 'Designed optimized schemas and performance-tuned 50+ stored procedures using execution plan analysis, achieving significant performance improvements in critical query paths'
+            },            {
               title: 'System Scalability',
-              description: 'Resolved critical resource contention through parallel processing implementation in Windows services, improving throughput by 60%'
+              description: 'Resolved critical resource contention through parallel processing implementation in Windows services, significantly improving system throughput'
             },
             {
               title: 'Monitoring Integration',
@@ -125,10 +122,9 @@ export class ExperienceComponent {
             {
               title: 'Einfosagex Platform (2008-2013)',
               description: 'Architect for dual-system solution (Government of Extremadura) combining tablet-based WPF tools with web management portal'
-            },
-            {
+            },            {
               title: 'Enterprise Portfolio',
-              description: 'Delivered 22 .NET projects across multiple Spanish Government ministries following Métrica 3 methodology and EC compliance'
+              description: 'Led development of multiple .NET projects across Spanish Government ministries following Métrica 3 methodology and EC compliance'
             }
           ]
         }
