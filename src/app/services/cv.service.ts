@@ -88,7 +88,7 @@ export class CvService {
           { name: 'TypeScript', experience: '6+ years', level: 'Advanced' },
           { name: 'Azure DevOps', experience: '5+ years', level: 'Advanced' }
         ],        frontend: [
-          'Angular 17+ (2+ years)', 'AngularJS (1+ year)', 'TypeScript', 'JavaScript (20+ years)',
+          'Angular (3+ years)', 'AngularJS (10 years, 2015-2025)', 'TypeScript', 'JavaScript (20+ years)',
           'Bootstrap (8+ years)', 'Clarity Design (Current)'
         ],
         backend: [
@@ -128,7 +128,7 @@ export class CvService {
             'Collaborated with management to evaluate C# developer candidates',
             'Guided junior developers on ASP.NET Core, frontend frameworks, and SQL Server optimization'
           ],
-          technologies: 'C#, ASP.NET Core, ASP.NET MVC, ASP.NET WebForms, Angular, AngularJS, TypeScript, JavaScript, SQL Server, DAAB/Microsoft Enterprise Library, WCF (2014-2019), Azure DevOps, WPF, Windows Services, Silverlight, AppDynamics, REST APIs, Azure Cognitive Services'
+          technologies: 'C#, ASP.NET Core, ASP.NET MVC, ASP.NET WebForms, Angular, AngularJS (2015-2025), TypeScript, JavaScript, SQL Server, DAAB/Microsoft Enterprise Library, WCF (2014-2019), Azure DevOps, WPF, Windows Services, Silverlight, AppDynamics, REST APIs, Azure Cognitive Services'
         },
         {
           company: 'Wairbut S.A',
@@ -152,9 +152,8 @@ export class CvService {
         description: 'Engineering education providing strong foundation in software methodology, mathematical analysis, and electronics. This academic background established the analytical thinking and problem-solving skills essential throughout my 24+ year software development career.'
       },
       technicalAchievements: [
-        {
-          title: 'Legacy System Modernization',
-          description: 'Successfully migrated 3 major CRM applications from AngularJS to Angular, improving performance by 300%'
+        {          title: 'Legacy System Modernization',
+          description: 'Successfully migrated 3 major CRM applications from AngularJS (2015-2025) to Angular, improving performance by 300%'
         },
         {
           title: 'Database Performance Optimization',
@@ -623,7 +622,7 @@ exceptional adaptability in rapidly changing technical landscapes.
 
 KEY ACHIEVEMENTS
 ----------------
-• Contributed to 4 major platform migrations (Silverlight → WebForms/MVC → AngularJS → Angular)
+• Contributed to 4 major platform migrations (Silverlight → WebForms/MVC → AngularJS (2015-2025) → Angular)
 • Modernized 3 major CRM applications, reducing page load times by 40%
 • Optimized 50+ stored procedures, improving query performance by up to 300%
 • Delivered 30+ enterprise applications for Spanish Government ministries

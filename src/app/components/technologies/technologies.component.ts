@@ -267,11 +267,10 @@ export class TechnologiesComponent implements OnInit {
     {
       name: 'Frontend Development',
       icon: 'display',
-      technologies: [
-        { name: 'Angular', experience: '3+ years', experienceYears: 3, proficiencyPercent: 85, level: 'Advanced' },
+      technologies: [        { name: 'Angular', experience: '3+ years', experienceYears: 3, proficiencyPercent: 85, level: 'Advanced' },
         { name: 'TypeScript', experience: '6+ years', experienceYears: 6, proficiencyPercent: 88, level: 'Advanced' },
         { name: 'JavaScript', experience: '20+ years', experienceYears: 20, proficiencyPercent: 95, level: 'Expert' },
-        { name: 'AngularJS', experience: '1+ year', experienceYears: 1, proficiencyPercent: 87, level: 'Advanced' },
+        { name: 'AngularJS', experience: '10 years (2015-2025)', experienceYears: 10, proficiencyPercent: 90, level: 'Expert' },
         { name: 'Bootstrap', experience: '8+ years', experienceYears: 8, proficiencyPercent: 85, level: 'Advanced' },
         { name: 'Clarity Design', experience: 'Current', experienceYears: 1, proficiencyPercent: 70, level: 'Intermediate' }
       ]
@@ -358,11 +357,10 @@ export class TechnologiesComponent implements OnInit {
     { name: 'Azure DevOps', experience: '5+ years' }
   ];
   /** Detailed technical expertise by category */
-  technicalExpertise: TechnicalExpertise = {
-    frontend: [
+  technicalExpertise: TechnicalExpertise = {    frontend: [
       { name: 'Angular', experience: '3+ years' },
       { name: 'TypeScript', experience: '6+ years' },
-      { name: 'AngularJS', experience: '1+ year' },
+      { name: 'AngularJS', experience: '10 years (2015-2025)' },
       { name: 'ASP.NET MVC/WebForms', experience: '8+ years' }
     ],backend: [
       { name: 'ASP.NET Core Web API', experience: '5+ years' },
@@ -394,7 +392,7 @@ export class TechnologiesComponent implements OnInit {
 
   /** Technology evolution timeline */
   technologyEvolution: TechnologyEvolution[] = [    { period: '2022-Present', technologies: 'Angular migration, ASP.NET Core, modern CI/CD practices' },
-    { period: '2015-2022', technologies: 'AngularJS→Angular migration, .NET Framework→Core transition, TFS→Git migration' },
+    { period: '2015-2025', technologies: 'AngularJS development and expertise, .NET Framework→Core transition, TFS→Git migration' },
     { period: '2008-2015', technologies: 'C#, ASP.NET MVC/WebForms, SQL Server performance optimization, WPF/Silverlight' },
     { period: '2000-2008', technologies: 'VB.NET, ASP.NET, foundational SQL Server and Oracle development' }
   ];
@@ -481,7 +479,7 @@ export class TechnologiesComponent implements OnInit {
       categories: [        {          name: 'Frontend Evolution',
           icon: 'display',
           technologies: [
-            { name: 'AngularJS', experience: '1+ year' },
+            { name: 'AngularJS', experience: '10 years (2015-2025)' },
             { name: 'JavaScript', experience: '20+ years' },
             { name: 'Bootstrap 3/4', experience: '7+ years' },
             { name: 'ASP.NET MVC', experience: '8+ years' },
