@@ -1,5 +1,5 @@
 <div class="about-project-container" role="main" aria-label="About This Project">  <!-- Hero Section -->
-  <section class="hero-section clr-p-lg" aria-labelledby="hero-title">
+  <section class="hero-section clr-p-lg clr-bg-primary-light" aria-labelledby="hero-title">
     <div class="hero-content">      <div class="hero-badge badge badge-info-outline clr-align-content-center" role="banner" aria-label="Project Information Badge">
         <cds-icon shape="code" size="24" aria-hidden="true"></cds-icon>
         <span>About This Project</span>
@@ -44,9 +44,8 @@
            role="listitem" 
            [attr.aria-label]="'Technology: ' + tech.name + ' - ' + tech.description">
         <div class="tech-card clr-card">
-          <div class="card-header">
-            <div class="tech-header">
-              <cds-icon [attr.shape]="tech.icon" size="36" aria-hidden="true"></cds-icon>              <div class="tech-meta">
+          <div class="card-header">            <div class="tech-header">
+              <cds-icon [attr.shape]="tech.icon" size="36" class="clr-text-primary" aria-hidden="true"></cds-icon><div class="tech-meta">
                 <h3 class="card-title clr-h4">{{ tech.name }}</h3>
                 <span class="tech-version badge" [attr.aria-label]="'Version ' + tech.details.version">{{ tech.details.version }}</span>
               </div>
@@ -87,17 +86,15 @@
              [attr.aria-label]="'Architecture Decision: ' + decision.decision">
           <div class="decision-card clr-card">
             <div class="card-header">              <div class="decision-header">
-                <cds-icon [attr.shape]="decision.icon" size="24" aria-hidden="true"></cds-icon>
+                <cds-icon [attr.shape]="decision.icon" size="24" class="clr-text-primary" aria-hidden="true"></cds-icon>
                 <h4 class="card-title clr-h5">{{ decision.decision }}</h4>
               </div>
-            </div>
-            <div class="card-block">
-              <div class="decision-reasoning" role="note" aria-label="Reasoning">
-                <span class="decision-label">Reasoning:</span>
+            </div>            <div class="card-block">              <div class="decision-reasoning clr-bg-neutral-light" role="note" aria-label="Reasoning">
+                <span class="decision-label clr-text-primary">Reasoning:</span>
                 <p>{{ decision.reasoning }}</p>
               </div>
-              <div class="decision-impact" role="note" aria-label="Impact">
-                <span class="decision-label">Impact:</span>
+              <div class="decision-impact clr-bg-neutral-light" role="note" aria-label="Impact">
+                <span class="decision-label clr-text-primary">Impact:</span>
                 <p>{{ decision.impact }}</p>
               </div>
             </div>
@@ -160,8 +157,7 @@
     </div><div class="clr-row">
       <div class="clr-col-lg-4 clr-col-md-6 clr-col-12" *ngFor="let feature of features">
         <div class="feature-card clr-card">
-          <div class="card-header">
-            <div class="feature-icon">
+          <div class="card-header">            <div class="feature-icon clr-bg-primary-light">
               <cds-icon [attr.shape]="feature.icon" size="32"></cds-icon>
             </div>
             <h3 class="card-title clr-h5">{{ feature.title }}</h3>
@@ -172,9 +168,8 @@
         </div>
       </div>
     </div>
-  </section>
-  <!-- AI Collaboration Story Section -->
-  <section class="ai-collaboration-section clr-card">
+  </section>  <!-- AI Collaboration Story Section -->
+  <section class="ai-collaboration-section clr-card clr-bg-neutral-light">
     <div class="collaboration-header">      <div class="collaboration-badge badge badge-warning">
         <cds-icon shape="lightbulb" size="20"></cds-icon>
         <span>Our Coding Adventure</span>
@@ -189,17 +184,15 @@
           <div class="timeline-number">{{ i + 1 }}</div>
         </div>        <div class="timeline-content clr-card">
           <div class="timeline-phase">{{ phase.phase }}</div>
-          <p class="timeline-description">{{ phase.description }}</p>
-          <div class="timeline-achievement clr-card">
+          <p class="timeline-description">{{ phase.description }}</p>          <div class="timeline-achievement clr-card clr-bg-success-light">
             <cds-icon shape="success-standard" size="16"></cds-icon>
             <span>{{ phase.achievement }}</span>
           </div>
         </div>
       </div>
     </div>    <!-- Collaboration Insight -->
-    <div class="collaboration-insight">
-      <div class="insight-content clr-card">
-        <cds-icon shape="heart" size="32" class="insight-icon"></cds-icon>
+    <div class="collaboration-insight">      <div class="insight-content clr-card">
+        <cds-icon shape="heart" size="32" class="insight-icon clr-text-danger"></cds-icon>
         <blockquote>
           {{ aiCollaborationStory.collaboration }}
         </blockquote>

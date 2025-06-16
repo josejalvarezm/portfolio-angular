@@ -17,7 +17,6 @@
 .hero-section {
   text-align: center;
   padding: 4rem 0;
-  background: linear-gradient(135deg, var(--clr-color-primary-100) 0%, var(--clr-color-primary-50) 100%);
   border-radius: 24px;
   margin-bottom: 4rem;
   position: relative;
@@ -69,7 +68,6 @@
   border-radius: 12px;
   font-weight: 500;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-  border: 1px solid var(--clr-color-neutral-200);
   justify-content: center;
 }
 
@@ -110,7 +108,6 @@
 .feature-icon {
   width: 60px;
   height: 60px;
-  background: linear-gradient(135deg, var(--clr-color-primary-100), var(--clr-color-primary-200));
   border-radius: 16px;
   display: flex;
   align-items: center;
@@ -120,7 +117,6 @@
 
 /* AI Collaboration Section */
 .ai-collaboration-section {
-  /*background: linear-gradient(135deg, var(--clr-color-neutral-50) 0%, var(--clr-color-neutral-100) 100%);*/
   border-radius: 24px;
   padding: 4rem 2rem;
   margin-bottom: 4rem;
@@ -210,12 +206,10 @@
 
 .timeline-achievement {
   display: flex;
-  align-items: center;  gap: 0.75rem;
-  /*background: var(--clr-color-success-50);*/
-  border: 1px solid var(--clr-color-success-200);
+  align-items: center;
+  gap: 0.75rem;
   border-radius: 12px;
   padding: 1rem 1.5rem;
-  /*color: var(--clr-color-success-800);*/
   font-weight: 500;
 }
 
@@ -235,14 +229,12 @@
 }
 
 .insight-icon {
-  /*color: var(--clr-color-danger-500);*/
   margin-bottom: 1.5rem;
 }
 
 .insight-content blockquote {
   font-size: 1.1rem;
   font-style: italic;
-  /*color: var(--clr-color-neutral-700);*/
   line-height: 1.7;
   margin: 0 0 1.5rem;
   position: relative;
@@ -250,7 +242,6 @@
 
 .insight-signature {
   font-weight: 600;
-  /*color: var(--clr-color-neutral-700);*/
 }
 
 /* Collaboration Reflection Section */
@@ -873,7 +864,6 @@
 }
 
 .tech-header cds-icon {
-  color: var(--clr-color-action-600);
   flex-shrink: 0;
 }
 
@@ -982,7 +972,6 @@
 }
 
 .decision-header cds-icon {
-  color: var(--clr-color-action-600);
   flex-shrink: 0;
 }
 
@@ -992,7 +981,6 @@
 
 .decision-reasoning,
 .decision-impact {
-  background: var(--clr-color-neutral-50);
   padding: 1rem;
   border-radius: 8px;
   margin-bottom: 1rem;
@@ -1001,14 +989,12 @@
 .decision-label {
   display: block;
   font-weight: 600;
-  color: var(--clr-color-action-700);
   margin-bottom: 0.5rem;
   font-size: 0.9rem;
 }
 
 .decision-reasoning p,
 .decision-impact p {
-  color: var(--clr-color-neutral-800);
   line-height: 1.5;
   margin: 0;
 }
@@ -1954,4 +1940,28 @@
   color: #7dd87d !important;
   backdrop-filter: blur(10px);
   box-shadow: 0 2px 8px rgba(0, 135, 90, 0.1);
+}
+
+/* Clarity Color System Integration */
+
+/* Semantic color utilities for consistent theming */
+.clr-text-primary {
+  color: var(--clr-color-action-600) !important;
+}
+
+.clr-text-danger {
+  color: var(--clr-color-danger-500) !important;
+}
+
+.clr-bg-primary-light {
+  background: var(--clr-color-primary-50) !important;
+}
+
+.clr-bg-neutral-light {
+  background: var(--clr-color-neutral-50) !important;
+}
+
+.clr-bg-success-light {
+  background: var(--clr-color-success-50) !important;
+  border: 1px solid var(--clr-color-success-200) !important;
 }
