@@ -988,6 +988,7 @@
   font-weight: 700;
   color: var(--clr-color-neutral-1000);
   margin-bottom: 0.5rem;
+  text-align: center;
 }
 
 .decisions-intro {
@@ -1175,23 +1176,120 @@
 }
 
 /* Dark theme adjustments for development reality */
-[cds-theme="dark"] .development-reality {
+:host-context(body[cds-theme="dark"]) .development-reality {
   background: var(--clr-color-warning-900);
   border-color: var(--clr-color-warning-700);
 }
 
-[cds-theme="dark"] .development-reality h4 {
-  color: var(--clr-color-warning-200);
+:host-context(body[cds-theme="dark"]) .development-reality h4 {
+  color: var(--clr-color-neutral-0);
 }
 
-[cds-theme="dark"] .reality-point {
+:host-context(body[cds-theme="dark"]) .development-reality p {
+  color: var(--clr-color-neutral-200);
+}
+
+:host-context(body[cds-theme="dark"]) .reality-point {
   background: var(--clr-color-neutral-800);
   border-color: var(--clr-color-neutral-600);
 }
 
-[cds-theme="dark"] .reality-conclusion {
+:host-context(body[cds-theme="dark"]) .reality-point span {
+  color: var(--clr-color-neutral-0);
+}
+
+:host-context(body[cds-theme="dark"]) .reality-conclusion {
   background: var(--clr-color-warning-800);
   border-color: var(--clr-color-warning-400);
+  color: var(--clr-color-neutral-0);
+}
+
+/* Dark theme adjustments for tech architecture */
+:host-context(body[cds-theme="dark"]) .tech-card {
+  background: var(--clr-color-neutral-900);
+  border-color: var(--clr-color-neutral-700);
+}
+
+:host-context(body[cds-theme="dark"]) .tech-card:hover {
+  border-color: var(--clr-color-action-400);
+}
+
+:host-context(body[cds-theme="dark"]) .tech-meta h3 {
+  color: var(--clr-color-neutral-0);
+}
+
+:host-context(body[cds-theme="dark"]) .tech-description {
+  color: var(--clr-color-neutral-300);
+}
+
+:host-context(body[cds-theme="dark"]) .tech-reasoning {
+  background: var(--clr-color-neutral-800);
+  border-color: var(--clr-color-action-400);
+}
+
+:host-context(body[cds-theme="dark"]) .reasoning-label {
+  color: var(--clr-color-action-400);
+}
+
+:host-context(body[cds-theme="dark"]) .reasoning-label cds-icon {
+  color: var(--clr-color-action-400);
+}
+
+:host-context(body[cds-theme="dark"]) .reasoning-text {
+  color: var(--clr-color-neutral-0);
+}
+
+:host-context(body[cds-theme="dark"]) .decision-card {
+  background: var(--clr-color-neutral-900);
+  border-color: var(--clr-color-neutral-700);
+}
+
+:host-context(body[cds-theme="dark"]) .decision-header h4 {
+  color: var(--clr-color-neutral-0);
+}
+
+:host-context(body[cds-theme="dark"]) .decision-reasoning,
+:host-context(body[cds-theme="dark"]) .decision-impact {
+  background: var(--clr-color-neutral-800);
+}
+
+:host-context(body[cds-theme="dark"]) .decision-label {
+  color: var(--clr-color-action-400);
+}
+
+:host-context(body[cds-theme="dark"]) .decision-reasoning p,
+:host-context(body[cds-theme="dark"]) .decision-impact p {
+  color: var(--clr-color-neutral-0);
+}
+
+:host-context(body[cds-theme="dark"]) .architecture-decisions h3 {
+  color: var(--clr-color-neutral-0);
+}
+
+:host-context(body[cds-theme="dark"]) .decisions-intro {
+  color: var(--clr-color-neutral-200);
+}
+
+:host-context(body[cds-theme="dark"]) .technical-highlights {
+  background: linear-gradient(135deg, var(--clr-color-neutral-800) 0%, var(--clr-color-neutral-900) 100%);
+  border-color: var(--clr-color-neutral-700);
+}
+
+:host-context(body[cds-theme="dark"]) .technical-highlights h3 {
+  color: var(--clr-color-neutral-0);
+}
+
+:host-context(body[cds-theme="dark"]) .highlight-item {
+  background: var(--clr-color-neutral-800);
+  border-color: var(--clr-color-neutral-600);
+}
+
+:host-context(body[cds-theme="dark"]) .highlight-content strong {
+  color: var(--clr-color-neutral-0);
+}
+
+:host-context(body[cds-theme="dark"]) .highlight-content span {
+  color: var(--clr-color-neutral-200);
 }
 
 /* Responsive Design */
