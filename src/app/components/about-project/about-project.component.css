@@ -374,6 +374,8 @@
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   gap: 1rem;
   margin-bottom: 2rem;
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .quality-item {
@@ -385,6 +387,8 @@
   border-radius: 12px;
   transition: all 0.3s ease;
   background: var(--clr-color-neutral-0);
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .quality-item:hover {
@@ -635,6 +639,8 @@
   border-radius: 12px;
   transition: all 0.3s ease;
   background: var(--clr-color-neutral-0);
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .principle-item:hover {
@@ -853,6 +859,8 @@
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
   gap: 1.5rem;
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .spec-item {
@@ -864,6 +872,8 @@
   border-radius: 12px;
   background: var(--clr-color-neutral-0);
   transition: all 0.3s ease;
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .spec-item:hover {
@@ -1463,7 +1473,6 @@
   .reflection-header h3 {
     font-size: 1.3rem;
   }
-
   .qualities-grid {
     grid-template-columns: 1fr;
     gap: 1rem;
@@ -1471,6 +1480,8 @@
 
   .quality-item {
     padding: 1.25rem;
+    margin: 0;
+    width: 100%;
   }
 
   .reflection-text {
@@ -1510,7 +1521,6 @@
   .example-card {
     padding: 1.5rem;
   }
-
   .principles-grid {
     grid-template-columns: 1fr;
     gap: 1rem;
@@ -1518,6 +1528,8 @@
 
   .principle-item {
     padding: 1.25rem;
+    margin: 0;
+    width: 100%;
   }
 
   .collaboration-insight-box {
@@ -1559,20 +1571,23 @@
     padding: 1rem;
     margin: 0;
     border-radius: 12px;
-  }
-    .highlights-grid,
+  }  .highlights-grid,
   .features-grid,
   .examples-grid,
   .principles-grid,
   .decisions-grid,
-  .links-container {
+  .links-container,
+  .qualities-grid,
+  .spec-grid {
     grid-template-columns: 1fr;
     gap: 0.75rem;
   }
-  
-  .highlight-item,
+    .highlight-item,
   .feature-card,
-  .project-link {
+  .project-link,
+  .quality-item,
+  .spec-item,
+  .principle-item {
     padding: 0.75rem;
     margin: 0;
     width: 100%;
