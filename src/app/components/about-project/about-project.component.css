@@ -4,9 +4,7 @@
 }
 
 .about-project-container {
-  max-width: 1200px;
   margin: 0 auto;
-  padding: 2rem 1rem;
   animation: fadeInUp 0.8s ease-out;
   overflow-x: hidden;
   width: 100%;
@@ -318,7 +316,7 @@
 
 /* Collaboration Reflection Section */
 .collaboration-reflection {
-  max-width: 900px;
+  /* max-width: 900px; */
   margin: 3rem auto 0;
 }
 
@@ -537,17 +535,16 @@
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   gap: 2rem;
   margin-bottom: 2rem;
-}
-
-.examples-grid {
-  grid-template-columns: 1fr;
-  gap: 1.5rem;
+  justify-items: center;
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
 }
 
 .example-card {
   border: 1px solid var(--clr-color-neutral-200);
   border-radius: 16px;
-  padding: 2rem;
+  padding: 1.25rem;
   transition: all 0.3s ease;
   background: var(--clr-color-neutral-0);
   width: 100%;
@@ -557,10 +554,6 @@
 .example-card:hover {
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
   transform: translateY(-2px);
-}
-
-.example-card {
-  padding: 1.5rem;
 }
 
 .example-header {
