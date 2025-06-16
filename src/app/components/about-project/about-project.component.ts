@@ -76,17 +76,16 @@ export class AboutProjectComponent {
       timesIcon,
       checkIcon
     );
-  }
-
-  projectStats = {
-    createdDate: 'December 2024',
+  }  projectStats = {
+    version: 'v1.0',
+    createdDate: 'June 2025',
     lastUpdated: 'June 2025',
     framework: 'Angular 19',
     designSystem: 'VMware Clarity',
     language: 'TypeScript',
     deployment: 'Azure Static Web Apps',
     cicd: 'Azure DevOps Pipelines'
-  };  techStack = [
+  };techStack = [
     { 
       name: 'Angular 19', 
       icon: 'code', 
