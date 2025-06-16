@@ -10,21 +10,30 @@
       <p class="hero-subtitle">
         A modern portfolio showcasing the intersection of professional expertise and cutting-edge technology,
         crafted through collaborative human-AI development.
-      </p>      <div class="hero-stats" role="list" aria-label="Project Statistics">        <div class="stat-item clr-card" role="listitem" aria-label="Portfolio version">
-          <cds-icon shape="code" size="18" aria-hidden="true"></cds-icon>
-          <span>{{ projectStats.version }}</span>
+      </p>      <div class="clr-row hero-stats" role="list" aria-label="Project Statistics">
+        <div class="clr-col-lg-3 clr-col-md-6 clr-col-12">
+          <div class="stat-item clr-card" role="listitem" aria-label="Portfolio version">
+            <cds-icon shape="code" size="18" aria-hidden="true"></cds-icon>
+            <span>{{ projectStats.version }}</span>
+          </div>
         </div>
-        <div class="stat-item clr-card" role="listitem" aria-label="Project creation date">
-          <cds-icon shape="calendar" size="18" aria-hidden="true"></cds-icon>
-          <span>Created: {{ projectStats.createdDate }}</span>
+        <div class="clr-col-lg-3 clr-col-md-6 clr-col-12">
+          <div class="stat-item clr-card" role="listitem" aria-label="Project creation date">
+            <cds-icon shape="calendar" size="18" aria-hidden="true"></cds-icon>
+            <span>Created: {{ projectStats.createdDate }}</span>
+          </div>
         </div>
-        <div class="stat-item clr-card" role="listitem" aria-label="Last update date">
-          <cds-icon shape="refresh" size="18" aria-hidden="true"></cds-icon>
-          <span>Last Updated: {{ projectStats.lastUpdated }}</span>
+        <div class="clr-col-lg-3 clr-col-md-6 clr-col-12">
+          <div class="stat-item clr-card" role="listitem" aria-label="Last update date">
+            <cds-icon shape="refresh" size="18" aria-hidden="true"></cds-icon>
+            <span>Last Updated: {{ projectStats.lastUpdated }}</span>
+          </div>
         </div>
-        <div class="stat-item clr-card" role="listitem" aria-label="Technology framework">
-          <cds-icon shape="cog" size="18" aria-hidden="true"></cds-icon>
-          <span>{{ projectStats.framework }}</span>
+        <div class="clr-col-lg-3 clr-col-md-6 clr-col-12">
+          <div class="stat-item clr-card" role="listitem" aria-label="Technology framework">
+            <cds-icon shape="cog" size="18" aria-hidden="true"></cds-icon>
+            <span>{{ projectStats.framework }}</span>
+          </div>
         </div>
       </div>
     </div>
@@ -33,35 +42,43 @@
     <div class="section-header">
       <h2 id="tech-architecture-title">Technical Architecture</h2>
       <p>Strategic technology choices for optimal performance, maintainability, and user experience</p>
-    </div>
-      <!-- Tech Stack Grid -->
-    <div class="tech-grid" role="list" aria-label="Technology Stack">
-      <div class="tech-card clr-card" *ngFor="let tech of techStack" 
+    </div>    <!-- Tech Stack Grid -->
+    <div class="clr-row" role="list" aria-label="Technology Stack">
+      <div class="clr-col-lg-4 clr-col-md-6 clr-col-12" *ngFor="let tech of techStack" 
            role="listitem" 
            [attr.aria-label]="'Technology: ' + tech.name + ' - ' + tech.description">
-        <div class="tech-header">
-          <div class="tech-icon">
-            <cds-icon [attr.shape]="tech.icon" size="36" aria-hidden="true"></cds-icon>
+        <div class="tech-card clr-card">
+          <div class="card-header">
+            <div class="tech-header">
+              <cds-icon [attr.shape]="tech.icon" size="36" aria-hidden="true"></cds-icon>
+              <div class="tech-meta">
+                <h3 class="card-title">{{ tech.name }}</h3>
+                <span class="tech-version badge" [attr.aria-label]="'Version ' + tech.details.version">{{ tech.details.version }}</span>
+              </div>
+            </div>
           </div>
-          <div class="tech-meta">
-            <h3>{{ tech.name }}</h3>
-            <span class="tech-version" [attr.aria-label]="'Version ' + tech.details.version">{{ tech.details.version }}</span>
+          
+          <div class="card-block">
+            <p class="card-text">{{ tech.description }}</p>
+            
+            <div class="tech-reasoning" role="note" aria-label="Technology reasoning">
+              <div class="reasoning-label">
+                <cds-icon shape="lightbulb" size="14" aria-hidden="true"></cds-icon>
+                <span>Why this choice:</span>
+              </div>
+              <p class="reasoning-text">{{ tech.details.reasoning }}</p>
+            </div>
           </div>
-        </div>
-        <p class="tech-description">{{ tech.description }}</p>
-        <div class="tech-reasoning" role="note" aria-label="Technology reasoning">
-          <div class="reasoning-label">
-            <cds-icon shape="lightbulb" size="14" aria-hidden="true"></cds-icon>
-            <span>Why this choice:</span>
-          </div>
-          <p class="reasoning-text">{{ tech.details.reasoning }}</p>
-        </div>
-        <div class="tech-features" role="list" aria-label="Key features">
-          <div class="feature-tag" *ngFor="let feature of tech.details.features" 
-               role="listitem" 
-               [attr.aria-label]="'Feature: ' + feature">
-            <cds-icon shape="check" size="12" aria-hidden="true"></cds-icon>
-            <span>{{ feature }}</span>
+          
+          <div class="card-footer">
+            <div class="tech-features" role="list" aria-label="Key features">
+              <span class="badge badge-info" *ngFor="let feature of tech.details.features" 
+                   role="listitem" 
+                   [attr.aria-label]="'Feature: ' + feature">
+                <cds-icon shape="check" size="12" aria-hidden="true"></cds-icon>
+                {{ feature }}
+              </span>
+            </div>
           </div>
         </div>
       </div>
@@ -70,27 +87,31 @@
       <h3 id="architecture-decisions-title">Key Architecture Decisions</h3>
       <p class="decisions-intro">Strategic choices that shape the application's performance, maintainability, and user experience</p>
       
-      <div class="decisions-grid" role="list" aria-labelledby="architecture-decisions-title">
-        <div class="decision-card clr-card" *ngFor="let decision of architectureDecisions" 
+      <div class="clr-row" role="list" aria-labelledby="architecture-decisions-title">
+        <div class="clr-col-lg-6 clr-col-12" *ngFor="let decision of architectureDecisions" 
              role="listitem"
              [attr.aria-label]="'Architecture Decision: ' + decision.decision">
-          <div class="decision-header">
-            <cds-icon [attr.shape]="decision.icon" size="24" aria-hidden="true"></cds-icon>
-            <h4>{{ decision.decision }}</h4>
-          </div>
-          <div class="decision-content">
-            <div class="decision-reasoning" role="note" aria-label="Reasoning">
-              <span class="decision-label">Reasoning:</span>
-              <p>{{ decision.reasoning }}</p>
+          <div class="decision-card clr-card">
+            <div class="card-header">
+              <div class="decision-header">
+                <cds-icon [attr.shape]="decision.icon" size="24" aria-hidden="true"></cds-icon>
+                <h4 class="card-title">{{ decision.decision }}</h4>
+              </div>
             </div>
-            <div class="decision-impact" role="note" aria-label="Impact">
-              <span class="decision-label">Impact:</span>
-              <p>{{ decision.impact }}</p>
+            <div class="card-block">
+              <div class="decision-reasoning" role="note" aria-label="Reasoning">
+                <span class="decision-label">Reasoning:</span>
+                <p>{{ decision.reasoning }}</p>
+              </div>
+              <div class="decision-impact" role="note" aria-label="Impact">
+                <span class="decision-label">Impact:</span>
+                <p>{{ decision.impact }}</p>
+              </div>
             </div>
           </div>
         </div>
       </div>
-    </div>    <!-- Technical Highlights -->
+    </div><!-- Technical Highlights -->
     <div class="technical-highlights clr-card" role="region" aria-labelledby="technical-highlights-title">
       <h3 id="technical-highlights-title">Performance & Best Practices</h3>
       <div class="highlights-grid" role="list" aria-label="Technical Highlights">
@@ -145,15 +166,18 @@
     <div class="section-header">
       <h2>Key Features</h2>
       <p>Designed with user experience and performance at the forefront</p>
-    </div>
-      <div class="features-grid">
-      <div class="feature-card clr-card" *ngFor="let feature of features">
-        <div class="feature-icon">
-          <cds-icon [attr.shape]="feature.icon" size="32"></cds-icon>
-        </div>
-        <div class="feature-content">
-          <h3>{{ feature.title }}</h3>
-          <p>{{ feature.description }}</p>
+    </div>    <div class="clr-row">
+      <div class="clr-col-lg-4 clr-col-md-6 clr-col-12" *ngFor="let feature of features">
+        <div class="feature-card clr-card">
+          <div class="card-header">
+            <div class="feature-icon">
+              <cds-icon [attr.shape]="feature.icon" size="32"></cds-icon>
+            </div>
+            <h3 class="card-title">{{ feature.title }}</h3>
+          </div>
+          <div class="card-block">
+            <p class="card-text">{{ feature.description }}</p>
+          </div>
         </div>
       </div>
     </div>

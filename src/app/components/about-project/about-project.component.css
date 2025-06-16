@@ -73,23 +73,20 @@
 }
 
 .hero-stats {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 2rem;
   margin-top: 2rem;
 }
 
 .stat-item {
   display: flex;
-  align-items: center;  gap: 0.5rem;
-  /*background: var(--clr-color-neutral-0);*/
+  align-items: center;
+  gap: 0.5rem;
   backdrop-filter: blur(10px);
   padding: 0.75rem 1.25rem;
-  border-radius: 12px;  font-weight: 500;
-  /*color: var(--clr-color-neutral-800);*/
+  border-radius: 12px;
+  font-weight: 500;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
   border: 1px solid var(--clr-color-neutral-200);
+  justify-content: center;
 }
 
 /* Section Headers */
@@ -122,34 +119,20 @@
   margin-bottom: 5rem;
 }
 
-.features-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 1.5rem;
-  width: 100%;
-  box-sizing: border-box;
-}
+/* Feature cards are now handled by Clarity grid and card classes */
 
+/* Feature cards - simplified for Clarity */
 .feature-card {
-  display: flex;
-  align-items: flex-start;
-  gap: 1.5rem;
-  border: 1px solid var(--clr-color-neutral-200);
-  border-radius: 16px;
-  padding: 2rem;
+  height: 100%;
   transition: all 0.3s ease;
-  width: 100%;
-  box-sizing: border-box;
 }
 
 .feature-card:hover {
   transform: translateY(-4px);
-  border-color: var(--clr-color-primary-300);
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
 }
 
 .feature-icon {
-  flex-shrink: 0;
   width: 60px;
   height: 60px;
   background: linear-gradient(135deg, var(--clr-color-primary-100), var(--clr-color-primary-200));
@@ -157,17 +140,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  /*color: var(--clr-color-neutral-700);*/
-}
-
-.feature-content h3 {
-  font-size: 1.25rem;
-  font-weight: 600;
-  margin-bottom: 0.5rem;
-}
-
-.feature-content p {
-  line-height: 1.6;
+  margin-bottom: 1rem;
 }
 
 /* AI Collaboration Section */
@@ -916,31 +889,16 @@
   margin-bottom: 4rem;
 }
 
-.tech-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 2rem;
-  margin-bottom: 4rem;
-  width: 100%;
-  box-sizing: border-box;
-}
+/* Tech grid replaced by Clarity grid */
 
 .tech-card {
-  padding: 2rem;
-  border-radius: 16px;
+  height: 100%;
   transition: all 0.3s ease;
-  border: 1px solid var(--clr-color-neutral-300);
-  background: var(--clr-color-neutral-0);
-  word-wrap: break-word;
-  overflow-wrap: break-word;
-  width: 100%;
-  box-sizing: border-box;
 }
 
 .tech-card:hover {
   transform: translateY(-4px);
   box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
-  border-color: var(--clr-color-action-600);
 }
 
 .tech-header {
@@ -950,26 +908,19 @@
   margin-bottom: 1rem;
 }
 
-.tech-icon cds-icon {
+.tech-header cds-icon {
   color: var(--clr-color-action-600);
   flex-shrink: 0;
 }
 
 .tech-meta h3 {
-  font-size: 1.5rem;
-  font-weight: 700;
-  color: var(--clr-color-neutral-1000);
+  font-size: 1.25rem;
+  font-weight: 600;
   margin: 0 0 0.25rem 0;
 }
 
 .tech-version {
-  display: inline-block;
-  background: var(--clr-color-action-100);
-  color: var(--clr-color-action-700);
-  padding: 0.25rem 0.75rem;
-  border-radius: 12px;
   font-size: 0.8rem;
-  font-weight: 600;
 }
 
 .tech-description {
@@ -1052,26 +1003,16 @@
   text-align: center;
 }
 
-.decisions-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 1.5rem;
-}
+/* Decisions grid replaced by Clarity grid */
 
 .decision-card {
-  padding: 1.5rem;
-  border-radius: 12px;
-  border: 1px solid var(--clr-color-neutral-300);
-  background: var(--clr-color-neutral-0);
+  height: 100%;
   transition: all 0.3s ease;
-  width: 100%;
-  box-sizing: border-box;
 }
 
 .decision-card:hover {
   transform: translateY(-2px);
   box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
-  border-color: var(--clr-color-action-500);
 }
 
 .decision-header {
@@ -1088,15 +1029,8 @@
 
 .decision-header h4 {
   font-size: 1.2rem;
-  font-weight: 700;
-  color: var(--clr-color-neutral-1000);
+  font-weight: 600;
   margin: 0;
-}
-
-.decision-content {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
 }
 
 .decision-reasoning,
@@ -1104,6 +1038,7 @@
   background: var(--clr-color-neutral-50);
   padding: 1rem;
   border-radius: 8px;
+  margin-bottom: 1rem;
 }
 
 .decision-label {
@@ -1390,6 +1325,40 @@
 
 :host-context(body[cds-theme="dark"]) .highlight-content span {
   color: var(--clr-color-neutral-200);
+}
+
+/* Clarity Grid Enhancements */
+.clr-row {
+  margin-bottom: 2rem;
+}
+
+.clr-col-lg-4,
+.clr-col-lg-6,
+.clr-col-md-6,
+.clr-col-12 {
+  margin-bottom: 1.5rem;
+}
+
+/* Ensure cards fill container height */
+.clr-card {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.card-block {
+  flex: 1;
+}
+
+/* Badge styling for tech features */
+.badge {
+  margin-right: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.badge-info {
+  background-color: var(--clr-color-action-100);
+  color: var(--clr-color-action-700);
 }
 
 /* Responsive Design */
