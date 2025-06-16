@@ -1,9 +1,16 @@
+/* Universal box sizing for this component */
+* {
+  box-sizing: border-box;
+}
+
 .about-project-container {
   max-width: 1200px;
   margin: 0 auto;
   padding: 2rem 1rem;
   animation: fadeInUp 0.8s ease-out;
   overflow-x: hidden;
+  width: 100%;
+  box-sizing: border-box;
 }
 
 /* Hero Section */
@@ -119,6 +126,8 @@
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   gap: 1.5rem;
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .feature-card {
@@ -129,10 +138,12 @@
   border-radius: 16px;
   padding: 2rem;
   transition: all 0.3s ease;
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .feature-card:hover {
-  transform: translateX(8px);
+  transform: translateY(-4px);
   border-color: var(--clr-color-primary-300);
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
 }
@@ -527,6 +538,8 @@
   padding: 2rem;
   transition: all 0.3s ease;
   background: var(--clr-color-neutral-0);
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .example-card:hover {
@@ -711,6 +724,8 @@
   gap: 2rem;
   max-width: 900px;
   margin: 0 auto;
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .project-link {
@@ -726,6 +741,8 @@
   background: var(--clr-color-neutral-0);
   position: relative;
   overflow: hidden;
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .project-link:hover {
@@ -878,6 +895,8 @@
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   gap: 2rem;
   margin-bottom: 4rem;
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .tech-card {
@@ -888,6 +907,8 @@
   background: var(--clr-color-neutral-0);
   word-wrap: break-word;
   overflow-wrap: break-word;
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .tech-card:hover {
@@ -1014,6 +1035,8 @@
   border: 1px solid var(--clr-color-neutral-300);
   background: var(--clr-color-neutral-0);
   transition: all 0.3s ease;
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .decision-card:hover {
@@ -1077,6 +1100,8 @@
   border: 1px solid var(--clr-color-neutral-300);
   overflow: hidden;
   word-wrap: break-word;
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .technical-highlights h3 {
@@ -1091,6 +1116,8 @@
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
   gap: 1rem;
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .highlight-item {
@@ -1101,6 +1128,8 @@
   background: var(--clr-color-neutral-0);
   border-radius: 8px;
   border: 1px solid var(--clr-color-neutral-200);
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .highlight-item cds-icon {
@@ -1317,7 +1346,7 @@
 /* Responsive Design */
 @media (max-width: 768px) {
   .about-project-container {
-    padding: 1rem 0.5rem;
+    padding: 1rem 1rem;
   }
   
   .hero-section {
@@ -1338,8 +1367,7 @@
     align-items: center;
     gap: 1rem;
   }
-  
-  .tech-grid,
+    .tech-grid,
   .features-grid,
   .links-container {
     grid-template-columns: 1fr;
@@ -1353,6 +1381,19 @@
   
   .tech-card {
     padding: 1.5rem;
+    margin: 0 0.25rem;
+  }
+  
+  /* Fix for feature cards on mobile */
+  .features-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  
+  .feature-card {
+    padding: 1.5rem;
+    margin: 0;
+    width: 100%;
   }
   
   /* Fix for highlights grid overflow */
@@ -1363,7 +1404,7 @@
   
   .technical-highlights {
     padding: 1.5rem;
-    margin: 0 -0.5rem;
+    margin: 0;
   }
   
   .highlight-item {
@@ -1493,12 +1534,12 @@
 /* Extra small devices - Prevent horizontal overflow */
 @media (max-width: 480px) {
   .about-project-container {
-    padding: 1rem 0.25rem;
+    padding: 1rem 0.75rem;
     overflow-x: hidden;
   }
   
   .tech-architecture-section {
-    padding: 0 0.5rem;
+    padding: 0;
   }
   
   .tech-grid {
@@ -1519,8 +1560,7 @@
     margin: 0;
     border-radius: 12px;
   }
-  
-  .highlights-grid,
+    .highlights-grid,
   .features-grid,
   .examples-grid,
   .principles-grid,
@@ -1530,7 +1570,14 @@
     gap: 0.75rem;
   }
   
-  .highlight-item {
+  .highlight-item,
+  .feature-card,
+  .project-link {
+    padding: 0.75rem;
+    margin: 0;
+    width: 100%;
+  }
+    .highlight-item {
     padding: 0.75rem;
     flex-direction: column;
     text-align: center;
@@ -1538,6 +1585,16 @@
   }
   
   .highlight-content {
+    text-align: left;
+  }
+  
+  .feature-card {
+    flex-direction: column;
+    text-align: center;
+    gap: 1rem;
+  }
+  
+  .feature-content {
     text-align: left;
   }
   
