@@ -272,7 +272,7 @@ export class TechnologiesComponent implements OnInit {
         { name: 'Angular 17+', experience: '2+ years', experienceYears: 2, proficiencyPercent: 85, level: 'Advanced' },
         { name: 'TypeScript', experience: '6+ years', experienceYears: 6, proficiencyPercent: 88, level: 'Advanced' },
         { name: 'JavaScript', experience: '20+ years', experienceYears: 20, proficiencyPercent: 95, level: 'Expert' },
-        { name: 'AngularJS', experience: '4 years', experienceYears: 4, proficiencyPercent: 80, level: 'Advanced' },
+        { name: 'AngularJS', experience: '7+ years', experienceYears: 7, proficiencyPercent: 87, level: 'Advanced' },
         { name: 'Bootstrap', experience: '8+ years', experienceYears: 8, proficiencyPercent: 85, level: 'Advanced' },
         { name: 'Clarity Design', experience: 'Current', experienceYears: 1, proficiencyPercent: 70, level: 'Intermediate' }
       ]
@@ -309,7 +309,7 @@ export class TechnologiesComponent implements OnInit {
         { name: 'Azure CDN', experience: '3+ years', experienceYears: 3, proficiencyPercent: 75, level: 'Advanced' },
         { name: 'Git', experience: '8+ years', experienceYears: 8, proficiencyPercent: 85, level: 'Advanced' },
         { name: 'CI/CD Pipelines', experience: '5+ years', experienceYears: 5, proficiencyPercent: 80, level: 'Advanced' },
-        { name: 'AppDynamics', experience: '3+ years', experienceYears: 3, proficiencyPercent: 70, level: 'Intermediate' }
+        { name: 'AppDynamics', experience: '9+ years', experienceYears: 9, proficiencyPercent: 80, level: 'Advanced' }
       ]
     }
   ];

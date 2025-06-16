@@ -468,15 +468,42 @@
           margin-right: 0.75rem;
           flex-shrink: 0;
           margin-top: 0.2rem;
-        }
-
-        .learn-more-content {
+        }        .learn-more-content {
           flex: 1;
 
+          span {
+            display: block;
+            margin-bottom: 0.5rem;
+            line-height: 1.4;
+          }
 
           .card-link {
             display: inline-block;
             margin-top: 0.25rem;
+            font-weight: 500;
+            text-decoration: none;
+            color: var(--clr-color-action-600);
+            border-bottom: 1px solid transparent;
+            transition: all 0.2s ease;
+            position: relative;
+            padding-left: 1rem;
+
+            &:before {
+              content: "→";
+              position: absolute;
+              left: 0;
+              color: var(--clr-color-action-400);
+              font-weight: normal;
+            }
+
+            &:hover {
+              color: var(--clr-color-action-800);
+              border-bottom-color: var(--clr-color-action-600);
+              
+              &:before {
+                color: var(--clr-color-action-600);
+              }
+            }
           }
         }
       }
