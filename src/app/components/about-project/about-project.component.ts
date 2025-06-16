@@ -213,18 +213,13 @@ export class AboutProjectComponent {
   liveUrl = window.location.origin; // Current live application URL
 
   // Modal state
-  showGitHubModal = false;
-  // Method to handle GitHub link click
+  showGitHubModal = false;  // Method to handle GitHub link click
   onGitHubClick(event: Event): void {
     event.preventDefault();
-    console.log('GitHub link clicked, opening modal');
     this.showGitHubModal = true;
-    console.log('Modal state:', this.showGitHubModal);
   }
-
   // Method to close the modal
   closeGitHubModal(): void {
-    console.log('Closing modal');
     this.showGitHubModal = false;
   }
 }
