@@ -236,11 +236,10 @@ export class TechnologiesComponent implements OnInit {
       proficiencyPercent: 95, 
       level: 'Expert',
       icon: 'data-cluster' 
-    },
-    { 
+    },    { 
       name: 'Angular', 
-      experience: '6+ years', 
-      experienceYears: 6, 
+      experience: '3+ years', 
+      experienceYears: 3, 
       proficiencyPercent: 85, 
       level: 'Advanced',
       icon: 'display' 
@@ -269,10 +268,10 @@ export class TechnologiesComponent implements OnInit {
       name: 'Frontend Development',
       icon: 'display',
       technologies: [
-        { name: 'Angular 17+', experience: '2+ years', experienceYears: 2, proficiencyPercent: 85, level: 'Advanced' },
+        { name: 'Angular', experience: '3+ years', experienceYears: 3, proficiencyPercent: 85, level: 'Advanced' },
         { name: 'TypeScript', experience: '6+ years', experienceYears: 6, proficiencyPercent: 88, level: 'Advanced' },
         { name: 'JavaScript', experience: '20+ years', experienceYears: 20, proficiencyPercent: 95, level: 'Expert' },
-        { name: 'AngularJS', experience: '7+ years', experienceYears: 7, proficiencyPercent: 87, level: 'Advanced' },
+        { name: 'AngularJS', experience: '1+ year', experienceYears: 1, proficiencyPercent: 87, level: 'Advanced' },
         { name: 'Bootstrap', experience: '8+ years', experienceYears: 8, proficiencyPercent: 85, level: 'Advanced' },
         { name: 'Clarity Design', experience: 'Current', experienceYears: 1, proficiencyPercent: 70, level: 'Intermediate' }
       ]
@@ -315,20 +314,18 @@ export class TechnologiesComponent implements OnInit {
   ];
 
   /** Currently learning technologies */
-  currentlyLearning: LearningItem[] = [
-    { name: 'Docker & Kubernetes', category: 'Containerization', status: 'Active', icon: 'cloud' },
+  currentlyLearning: LearningItem[] = [    { name: 'Docker & Kubernetes', category: 'Containerization', status: 'Active', icon: 'cloud' },
     { name: 'RabbitMQ with Akka.NET', category: 'Message Processing', status: 'Research', icon: 'nodes' },
     { name: 'NgRx State Management', category: 'Frontend Architecture', status: 'POC', icon: 'display' },
     { name: 'Dapper ORM', category: 'Database', status: 'Active', icon: 'data-cluster' },
-    { name: 'Angular 19 & React', category: 'Modern Frontend', status: 'Research', icon: 'code' },
+    { name: 'Angular & React', category: 'Modern Frontend', status: 'Research', icon: 'code' },
     { name: 'Redis Caching', category: 'Performance', status: 'POC', icon: 'storage' }
   ];
 
   /** Key technical achievements */
   keyAchievements: Achievement[] = [
-    {
-      title: 'Legacy System Modernization',
-      description: 'Successfully migrated 3 major CRM applications from AngularJS to Angular 17, improving performance by 300%',
+    {      title: 'Legacy System Modernization',
+      description: 'Successfully migrated 3 major CRM applications from AngularJS to Angular, improving performance by 300%',
       technologies: ['Angular', 'TypeScript', 'ASP.NET Core'],
       icon: 'target'
     },
@@ -351,25 +348,23 @@ export class TechnologiesComponent implements OnInit {
       icon: 'building'
     }
   ];
-
   /** Core technology stack with experience levels */
   coreStack: TechnologyItem[] = [
     { name: 'C#', experience: '20+ years' },
     { name: 'ASP.NET Core', experience: '5+ years' },
-    { name: 'Angular 17', experience: '2+ years' },
+    { name: 'Angular', experience: '3+ years' },
     { name: 'TypeScript', experience: '6+ years' },
     { name: 'SQL Server', experience: '15+ years' },
     { name: 'Azure DevOps', experience: '5+ years' }
   ];
-
   /** Detailed technical expertise by category */
   technicalExpertise: TechnicalExpertise = {
     frontend: [
-      { name: 'Angular 17', experience: '2+ years' },
+      { name: 'Angular', experience: '3+ years' },
       { name: 'TypeScript', experience: '6+ years' },
-      { name: 'AngularJS', experience: '4 years' },
+      { name: 'AngularJS', experience: '1+ year' },
       { name: 'ASP.NET MVC/WebForms', experience: '8+ years' }
-    ],    backend: [
+    ],backend: [
       { name: 'ASP.NET Core Web API', experience: '5+ years' },
       { name: '.NET 6+', experience: '3+ years' },
       { name: 'Windows Services', experience: '8+ years' },
@@ -398,17 +393,15 @@ export class TechnologiesComponent implements OnInit {
   };
 
   /** Technology evolution timeline */
-  technologyEvolution: TechnologyEvolution[] = [
-    { period: '2022-Present', technologies: 'Angular 17+ migration, ASP.NET Core, modern CI/CD practices' },
+  technologyEvolution: TechnologyEvolution[] = [    { period: '2022-Present', technologies: 'Angular migration, ASP.NET Core, modern CI/CD practices' },
     { period: '2015-2022', technologies: 'AngularJS→Angular migration, .NET Framework→Core transition, TFS→Git migration' },
     { period: '2008-2015', technologies: 'C#, ASP.NET MVC/WebForms, SQL Server performance optimization, WPF/Silverlight' },
     { period: '2000-2008', technologies: 'VB.NET, ASP.NET, foundational SQL Server and Oracle development' }
   ];
   /** Current research and proof of concept projects */
-  currentResearch: ResearchItem[] = [
-    { name: 'Microservices with Docker/Kubernetes', category: 'Architecture' },
+  currentResearch: ResearchItem[] = [    { name: 'Microservices with Docker/Kubernetes', category: 'Architecture' },
     { name: 'RabbitMQ with Akka.NET', category: 'Message Processing' },
-    { name: 'Angular 19/React', category: 'Frontend' },
+    { name: 'Angular/React', category: 'Frontend' },
     { name: 'NgRx state management', category: 'State Management' },
     { name: 'Dapper', category: 'Database' },
   ];
@@ -422,7 +415,7 @@ export class TechnologiesComponent implements OnInit {
           name: 'Frontend',
           icon: 'display',
           technologies: [
-            { name: 'Angular 17+', experience: '2+ years' },
+            { name: 'Angular', experience: '3+ years' },
             { name: 'TypeScript', experience: '6+ years' },
             { name: 'JavaScript', experience: '20+ years' },
             { name: 'Bootstrap 5', experience: '3+ years' },
@@ -465,13 +458,12 @@ export class TechnologiesComponent implements OnInit {
         },
         {
           name: 'Research',
-          icon: 'flask',
-          technologies: [
+          icon: 'flask',          technologies: [
             { name: 'Docker/Kubernetes', experience: '1 year' },
             { name: 'RabbitMQ with Akka.NET', experience: '1 year' },
             { name: 'Redis', experience: '1 year' },
             { name: 'NgRx', experience: '1 year' },
-            { name: 'Angular 19/React', experience: '1 year' },
+            { name: 'Angular/React', experience: '1 year' },
             { name: 'Dapper', experience: '1 year' },
           ]
         }
@@ -486,11 +478,10 @@ export class TechnologiesComponent implements OnInit {
       period: '2013-2020',
       title: 'Migration & Modernization Era',
       description: 'Transitioning from legacy technologies to modern web development practices.',
-      categories: [        {
-          name: 'Frontend Evolution',
+      categories: [        {          name: 'Frontend Evolution',
           icon: 'display',
           technologies: [
-            { name: 'AngularJS', experience: '4 years' },
+            { name: 'AngularJS', experience: '1+ year' },
             { name: 'JavaScript', experience: '20+ years' },
             { name: 'Bootstrap 3/4', experience: '7+ years' },
             { name: 'ASP.NET MVC', experience: '8+ years' },

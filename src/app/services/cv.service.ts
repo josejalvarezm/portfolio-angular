@@ -64,9 +64,9 @@ export class CvService {
         address: '8 Bletchingley Road, Merstham, RH1 3PH',
         availability: '2 weeks\' notice'
       },
-      summary: 'Senior Full-Stack Developer with 24+ years of experience building mission-critical systems for political organizations and enterprise clients. Specialized in C#/.NET ecosystem, Angular, and SQL Server with proven expertise in modernizing legacy systems, optimizing database performance, and delivering scalable solutions. Successfully navigated multiple technology evolution cycles from VB6 to modern Angular, demonstrating exceptional adaptability in rapidly changing technical landscapes.',
+      summary: 'Senior Full-Stack Developer with 24+ years of experience building mission-critical systems for political organizations and enterprise clients. Specialized in C#/.NET ecosystem, Angular, and SQL Server with proven expertise in modernizing legacy systems, optimizing database performance, and delivering scalable solutions. Successfully navigated multiple technology evolution cycles from VB6 to modern web technologies, demonstrating exceptional adaptability in rapidly changing technical landscapes.',
       keyAchievements: [
-        'Contributed to 4 major platform migrations (Silverlight → WebForms/MVC → AngularJS → Angular 17+)',
+        'Contributed to 4 major platform migrations (Silverlight → WebForms/MVC → AngularJS → Angular)',
         'Modernized 3 major CRM applications, reducing page load times by 40%',
         'Optimized 50+ stored procedures, improving query performance by up to 300%',
         'Delivered 30+ enterprise applications for Spanish Government ministries',
@@ -84,12 +84,11 @@ export class CvService {
           { name: 'C#', experience: '20+ years', level: 'Expert' },
           { name: 'ASP.NET Core', experience: '5+ years', level: 'Expert' },
           { name: 'SQL Server & T-SQL', experience: '15+ years', level: 'Expert' },
-          { name: 'Angular', experience: '6+ years', level: 'Advanced' },
+          { name: 'Angular', experience: '3+ years', level: 'Advanced' },
           { name: 'TypeScript', experience: '6+ years', level: 'Advanced' },
           { name: 'Azure DevOps', experience: '5+ years', level: 'Advanced' }
-        ],
-        frontend: [
-          'Angular 17+ (2+ years)', 'AngularJS (7+ years)', 'TypeScript', 'JavaScript (20+ years)',
+        ],        frontend: [
+          'Angular 17+ (2+ years)', 'AngularJS (1+ year)', 'TypeScript', 'JavaScript (20+ years)',
           'Bootstrap (8+ years)', 'Clarity Design (Current)'
         ],
         backend: [
@@ -118,7 +117,7 @@ export class CvService {
           reporting: 'Reporting to Head of Applications',
           description: 'Senior developer on mission-critical CRM platform serving political campaigns and voter engagement, handling high-volume concurrent users during peak campaign periods.',
           highlights: [
-            'Contributed to technical evolution through 4 major technology transitions over 11+ years, adapting from legacy Silverlight/WebForms to modern Angular 17 + .NET Core architecture',
+            'Contributed to technical evolution through 4 major technology transitions over 11+ years, adapting from legacy Silverlight/WebForms to modern web frameworks + .NET Core architecture',
             'Spearheaded migration of 3 major CRM applications from AngularJS to Angular, establishing component-based architecture and reusable libraries',
             'Transitioned monolithic .NET Framework applications to modular .NET Core services, enabling independent deployments and improved maintainability',
             'Designed optimized schemas and performance-tuned 50+ stored procedures using execution plan analysis, achieving significant performance improvements in critical query paths',
@@ -127,9 +126,9 @@ export class CvService {
             'Maintained and integrated payment systems (Braintree, GoCardless), captcha services, and Azure Cognitive Services',
             'Developed 3 campaign monitoring applications with 2-year migration cycle to .NET Core',
             'Collaborated with management to evaluate C# developer candidates',
-            'Guided junior developers on ASP.NET Core, Angular, and SQL Server optimization'
+            'Guided junior developers on ASP.NET Core, frontend frameworks, and SQL Server optimization'
           ],
-          technologies: 'C#, ASP.NET Core, ASP.NET MVC, ASP.NET WebForms, Angular 17, AngularJS, TypeScript, JavaScript, SQL Server, DAAB/Microsoft Enterprise Library, WCF (2014-2019), Azure DevOps, WPF, Windows Services, Silverlight, AppDynamics, REST APIs, Azure Cognitive Services'
+          technologies: 'C#, ASP.NET Core, ASP.NET MVC, ASP.NET WebForms, Angular, AngularJS, TypeScript, JavaScript, SQL Server, DAAB/Microsoft Enterprise Library, WCF (2014-2019), Azure DevOps, WPF, Windows Services, Silverlight, AppDynamics, REST APIs, Azure Cognitive Services'
         },
         {
           company: 'Wairbut S.A',
@@ -155,7 +154,7 @@ export class CvService {
       technicalAchievements: [
         {
           title: 'Legacy System Modernization',
-          description: 'Successfully migrated 3 major CRM applications from AngularJS to Angular 17, improving performance by 300%'
+          description: 'Successfully migrated 3 major CRM applications from AngularJS to Angular, improving performance by 300%'
         },
         {
           title: 'Database Performance Optimization',
@@ -189,11 +188,10 @@ export class CvService {
 CONTACT INFORMATION
 -------------------
 Email:      ${cv.personalInfo.email}
-Phone:      ${cv.personalInfo.phone}
 Location:   ${cv.personalInfo.location}
 LinkedIn:   ${cv.personalInfo.linkedin}
 Work Auth:  ${cv.personalInfo.workAuth}
-Address:    ${cv.personalInfo.address}
+Preference: Full Remote
 
 PROFESSIONAL SUMMARY
 --------------------
@@ -210,7 +208,7 @@ ${cv.professionalDifferentiators.map(diff => `• ${diff}`).join('\n')}
 CORE TECHNICAL SKILLS
 ----------------------
 Primary Stack:
-${cv.coreSkills.primary.map(skill => `• ${skill.name} (${skill.experience}) - ${skill.level} level`).join('\n')}
+${cv.coreSkills.primary.map(skill => `• ${skill.name} (${skill.experience})`).join('\n')}
 
 Frontend Development:
 ${cv.coreSkills.frontend.map(skill => `• ${skill}`).join(', ')}
@@ -296,9 +294,8 @@ Available with ${cv.personalInfo.availability}
             .no-print { display: none; }
             .page-break { page-break-before: always; }
         }
-        
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+          body {
+            font-family: 'Metropolis', -apple-system, BlinkMacSystemFont, 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             line-height: 1.4;
             margin: 20px;
             background: white;
@@ -312,10 +309,9 @@ Available with ${cv.personalInfo.availability}
             padding-bottom: 15px;
             margin-bottom: 20px;
         }
-        
-        .header h1 {
+          .header h1 {
             margin: 0;
-            font-size: 24pt;
+            font-size: 18pt;
             color: #007cbb;
             font-weight: bold;
         }
@@ -330,9 +326,8 @@ Available with ${cv.personalInfo.availability}
         .section {
             margin-bottom: 20px;
         }
-        
-        .section-title {
-            font-size: 14pt;
+          .section-title {
+            font-size: 12pt;
             font-weight: bold;
             color: #007cbb;
             border-bottom: 1px solid #ddd;
@@ -361,18 +356,18 @@ Available with ${cv.personalInfo.availability}
             margin-bottom: 15px;
             border-left: 3px solid #007cbb;
             padding-left: 15px;
-        }
-        
-        .experience-header {
+        }        .experience-header {
             font-weight: bold;
             color: #007cbb;
             font-size: 12pt;
         }
         
         .experience-period {
-            float: right;
             font-style: italic;
             color: #666;
+            margin-left: 8px;
+            white-space: nowrap;
+            font-weight: normal;
         }
         
         .experience-role {
@@ -393,33 +388,29 @@ Available with ${cv.personalInfo.availability}
         li {
             margin-bottom: 3px;
         }
-        
-        .skills-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 15px;
-        }
-        
-        .skill-category {
-            margin-bottom: 10px;
-        }
-        
-        .skill-category-title {
-            font-weight: bold;
-            color: #007cbb;
-            margin-bottom: 5px;
-        }
-        
-        .primary-skills {
+          .skills-grid {
             display: grid;
             grid-template-columns: 1fr 1fr 1fr;
             gap: 10px;
+        }
+        
+        .skill-category {
+            margin-bottom: 8px;
+        }
+          .skill-category-title {
+            font-weight: bold;
+            color: #007cbb;
+            margin-bottom: 3px;
+        }.primary-skills {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr 1fr 1fr 1fr;
+            gap: 8px;
             margin-bottom: 15px;
         }
         
         .primary-skill {
             border: 1px solid #ddd;
-            padding: 8px;
+            padding: 6px;
             text-align: center;
             border-radius: 4px;
         }
@@ -481,16 +472,11 @@ Available with ${cv.personalInfo.availability}
     <div class="header">
         <h1>${cv.personalInfo.name}</h1>
         <h2>${cv.personalInfo.title}</h2>
-    </div>
-
-    <div class="section">
+    </div>    <div class="section">
         <div class="section-title">CONTACT INFORMATION</div>
         <div class="contact-info">
             <div class="contact-item">
                 <span class="contact-label">Email:</span> ${cv.personalInfo.email}
-            </div>
-            <div class="contact-item">
-                <span class="contact-label">Phone:</span> ${cv.personalInfo.phone}
             </div>
             <div class="contact-item">
                 <span class="contact-label">Location:</span> ${cv.personalInfo.location}
@@ -498,12 +484,12 @@ Available with ${cv.personalInfo.availability}
             <div class="contact-item">
                 <span class="contact-label">Work Auth:</span> ${cv.personalInfo.workAuth}
             </div>
+            <div class="contact-item">
+                <span class="contact-label">Preference:</span> Full Remote
+            </div>
         </div>
         <div class="contact-item">
             <span class="contact-label">LinkedIn:</span> ${cv.personalInfo.linkedin}
-        </div>
-        <div class="contact-item">
-            <span class="contact-label">Address:</span> ${cv.personalInfo.address}
         </div>
     </div>
 
@@ -524,56 +510,53 @@ Available with ${cv.personalInfo.availability}
         <ul>
             ${cv.professionalDifferentiators.map(diff => `<li>${diff}</li>`).join('')}
         </ul>
-    </div>
-
-    <div class="section">
+    </div>    <div class="section">
         <div class="section-title">CORE TECHNICAL SKILLS</div>
-        
-        <div class="skill-category-title">Primary Stack:</div>
-        <div class="primary-skills">
-            ${cv.coreSkills.primary.map(skill => `
-                <div class="primary-skill">
-                    <div class="skill-name">${skill.name}</div>
-                    <div class="skill-experience">${skill.experience} - ${skill.level}</div>
-                </div>
-            `).join('')}
-        </div>
-
-        <div class="skills-grid">
+          <div class="skill-category-title">Primary Stack:</div>        <ul>
+            ${cv.coreSkills.primary.map(skill => `<li><strong>${skill.name}</strong> (${skill.experience})</li>`).join('')}
+        </ul><div class="skills-grid">
             <div class="skill-category">
-                <div class="skill-category-title">Frontend Development:</div>
-                <div>${cv.coreSkills.frontend.join(', ')}</div>
+                <div class="skill-category-title">Frontend:</div>
+                <ul>
+                    ${cv.coreSkills.frontend.map(skill => `<li>${skill}</li>`).join('')}
+                </ul>
             </div>
             
             <div class="skill-category">
-                <div class="skill-category-title">Backend Development:</div>
-                <div>${cv.coreSkills.backend.join(', ')}</div>
+                <div class="skill-category-title">Backend:</div>
+                <ul>
+                    ${cv.coreSkills.backend.map(skill => `<li>${skill}</li>`).join('')}
+                </ul>
             </div>
             
             <div class="skill-category">
-                <div class="skill-category-title">Database & Data:</div>
-                <div>${cv.coreSkills.database.join(', ')}</div>
+                <div class="skill-category-title">Database:</div>
+                <ul>
+                    ${cv.coreSkills.database.map(skill => `<li>${skill}</li>`).join('')}
+                </ul>
             </div>
             
             <div class="skill-category">
                 <div class="skill-category-title">Cloud & DevOps:</div>
-                <div>${cv.coreSkills.cloudDevOps.join(', ')}</div>
+                <ul>
+                    ${cv.coreSkills.cloudDevOps.map(skill => `<li>${skill}</li>`).join('')}
+                </ul>
             </div>
-        </div>
-        
-        <div class="skill-category">
-            <div class="skill-category-title">Currently Learning:</div>
-            <div>${cv.coreSkills.currentlyLearning.join(', ')}</div>
+            
+            <div class="skill-category">
+                <div class="skill-category-title">Currently Learning:</div>
+                <ul>
+                    ${cv.coreSkills.currentlyLearning.map(skill => `<li>${skill}</li>`).join('')}
+                </ul>
+            </div>
         </div>
     </div>
 
     <div class="section page-break">
         <div class="section-title">PROFESSIONAL EXPERIENCE</div>
         ${cv.experience.map(exp => `
-            <div class="experience-item">
-                <div class="experience-header">
-                    ${exp.company} - ${exp.location}
-                    <span class="experience-period">${exp.period}</span>
+            <div class="experience-item">                <div class="experience-header">
+                    <span>${exp.company} - ${exp.location} <span class="experience-period">${exp.period}</span></span>
                 </div>
                 <div class="experience-role">${exp.role}</div>
                 ${exp.reporting ? `<div>${exp.reporting}</div>` : ''}
@@ -588,9 +571,8 @@ Available with ${cv.personalInfo.availability}
 
     <div class="section">
         <div class="section-title">EDUCATION</div>
-        <div class="experience-item">
-            <div class="experience-header">
-                ${cv.education.institution} - ${cv.education.location}
+        <div class="experience-item">            <div class="experience-header">
+                <span>${cv.education.institution} - ${cv.education.location}</span>
             </div>
             <div class="experience-role">${cv.education.degree}</div>
             <div><strong>Focus Areas:</strong> ${cv.education.focusAreas.join(', ')}</div>
@@ -625,11 +607,10 @@ Available with ${cv.personalInfo.availability}
 CONTACT INFORMATION
 -------------------
 Email:      {YOUR_EMAIL}
-Phone:      +44 07498 316052
 Location:   Merstham, UK
 LinkedIn:   https://www.linkedin.com/in/jose-joaquin-alvarez-munoz-5330b72a
 Work Auth:  UK Indefinite Leave to Remain - Fully authorized to work
-Address:    8 Bletchingley Road, Merstham, RH1 3PH
+Preference: Full Remote
 
 PROFESSIONAL SUMMARY
 --------------------
@@ -637,12 +618,12 @@ Senior Full-Stack Developer with 24+ years of experience building mission-critic
 systems for political organizations and enterprise clients. Specialized in C#/.NET 
 ecosystem, Angular, and SQL Server with proven expertise in modernizing legacy systems, 
 optimizing database performance, and delivering scalable solutions. Successfully 
-navigated multiple technology evolution cycles from VB6 to modern Angular, demonstrating 
+navigated multiple technology evolution cycles from VB6 to modern web technologies, demonstrating
 exceptional adaptability in rapidly changing technical landscapes.
 
 KEY ACHIEVEMENTS
 ----------------
-• Contributed to 4 major platform migrations (Silverlight → WebForms/MVC → AngularJS → Angular 17+)
+• Contributed to 4 major platform migrations (Silverlight → WebForms/MVC → AngularJS → Angular)
 • Modernized 3 major CRM applications, reducing page load times by 40%
 • Optimized 50+ stored procedures, improving query performance by up to 300%
 • Delivered 30+ enterprise applications for Spanish Government ministries
