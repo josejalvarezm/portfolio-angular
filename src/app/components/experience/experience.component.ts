@@ -37,17 +37,16 @@ export class ExperienceComponent {
     {
       company: 'Conservative Party (CCHQ)',
       location: 'London, UK',
-      period: 'July 2013 - Present',
+      period: 'July 2013 - Present (11+ years)',
       role: 'Senior Full-Stack Developer',
       reporting: 'Reporting to Head of Applications',
       description: 'Senior developer on mission-critical CRM platform serving political campaigns and voter engagement, handling high-volume concurrent users during peak campaign periods.',
       categories: [
         {
           title: 'Technical Leadership & Architecture',
-          achievements: [
-            {
+          achievements: [            {
               title: 'Platform Evolution',
-              description: 'Contributed to technical evolution through 4 major technology transitions, adapting from legacy Silverlight/WebForms to modern Angular 17 + .NET Core architecture'
+              description: 'Contributed to technical evolution through 4 major technology transitions over 11+ years, adapting from legacy Silverlight/WebForms to modern Angular 17 + .NET Core architecture'
             },
             {
               title: 'Modernization Projects',
@@ -83,10 +82,9 @@ export class ExperienceComponent {
             {
               title: 'Third-party Integration',
               description: 'Maintained and integrated payment systems (Braintree, GoCardless), captcha services, and Azure Cognitive Services'
-            },
-            {
+            },            {
               title: 'WPF Applications',
-              description: 'Developed 3 campaign monitoring applications, later migrated to .NET Core'
+              description: 'Developed 3 campaign monitoring applications with 2-year migration cycle to .NET Core'
             }
           ]
         },
@@ -108,7 +106,7 @@ export class ExperienceComponent {
     },    {
       company: 'Wairbut S.A',
       location: 'Madrid, Spain',
-      period: 'Sept 2000 - February 2013',
+      period: 'Sept 2000 - February 2013 (12+ years)',
       role: 'Programmer Analyst',
       description: 'IT consulting company serving Spanish government ministries, including Tragsatec, Indra, SETSI (Secretariat of Telecommunications and Digital Infrastructure), National Statistics Institute (INE), and the Public Health Department of the Community of Madrid, as well as enterprise clients and others',
       categories: [
