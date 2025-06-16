@@ -1,0 +1,101 @@
+<div class="clr-row">
+  <div class="clr-col-12">
+    <div class="card" role="region" aria-label="Compact CV Download Options">
+      <div class="card-header">
+        <h3>Compact CV Downloads</h3>
+      </div>
+      <div class="card-block">
+        <div class="card-text">
+          <p>Download or view a compact version of my professional CV in different formats:</p>
+
+          <div class="download-options">
+            <div class="clr-row">
+              <div class="clr-col-12 clr-col-md-4">
+                <div class="download-card">
+                  <div class="download-icon">
+                    <cds-icon shape="file" size="48"></cds-icon>
+                  </div>
+                  <h4>Text Version</h4>
+                  <p>Plain text format, perfect for ATS systems and email attachments</p>
+                  <button
+                    class="btn btn-primary btn-block"
+                    (click)="downloadTextCV()"
+                    aria-label="Download CV as text file">
+                    <cds-icon shape="download"></cds-icon>
+                    Download TXT
+                  </button>
+                </div>
+              </div>
+
+              <div class="clr-col-12 clr-col-md-4">
+                <div class="download-card">
+                  <div class="download-icon">
+                    <cds-icon shape="world" size="48"></cds-icon>
+                  </div>
+                  <h4>HTML Version</h4>
+                  <p>Formatted HTML file with print-friendly styling</p>
+                  <button
+                    class="btn btn-primary btn-block"
+                    (click)="downloadHtmlCV()"
+                    aria-label="Download CV as HTML file">
+                    <cds-icon shape="download"></cds-icon>
+                    Download HTML
+                  </button>
+                </div>
+              </div>
+
+              <div class="clr-col-12 clr-col-md-4">
+                <div class="download-card">
+                  <div class="download-icon">
+                    <cds-icon shape="printer" size="48"></cds-icon>
+                  </div>
+                  <h4>Print Preview</h4>
+                  <p>Open a printer-friendly version in a new window</p>
+                  <button
+                    class="btn btn-primary btn-block"
+                    (click)="openPrintableCV()"
+                    aria-label="Open printable CV in new window">
+                    <cds-icon shape="printer"></cds-icon>
+                    View & Print
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="cv-info">
+            <h4>CV Information</h4>
+            <ul>
+              <li><strong>Last Updated:</strong> {{ getCurrentDate() }}</li>
+              <li><strong>Content:</strong> Complete professional experience, skills, and achievements</li>
+              <li><strong>Format:</strong> Optimized for both digital and print viewing</li>
+              <li><strong>File Size:</strong> Lightweight and compatible with all systems</li>
+            </ul>
+          </div>
+
+          <div class="features">
+            <h4>What's Included</h4>
+            <div class="clr-row">
+              <div class="clr-col-12 clr-col-md-6">
+                <ul>
+                  <li>Contact Information</li>
+                  <li>Professional Summary</li>
+                  <li>Key Achievements</li>
+                  <li>Core Technical Skills</li>
+                </ul>
+              </div>
+              <div class="clr-col-12 clr-col-md-6">
+                <ul>
+                  <li>Professional Experience (24+ years)</li>
+                  <li>Education Background</li>
+                  <li>Technical Achievements</li>
+                  <li>Professional Differentiators</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

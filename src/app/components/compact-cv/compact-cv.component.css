@@ -1,0 +1,155 @@
+.download-options {
+  margin: 20px 0;
+}
+
+.download-card {
+  text-align: center;
+  padding: 20px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  transition: all 0.3s ease;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background-color: transparent;
+}
+
+.download-card:hover {
+  border-color: #007cbb;
+  box-shadow: 0 4px 8px rgba(0, 124, 187, 0.1);
+  transform: translateY(-2px);
+}
+
+.download-icon {
+  margin-bottom: 15px;
+  /* color: #007cbb; */
+}
+
+.download-card h4 {
+  /* color: #007cbb; */
+  margin-bottom: 10px;
+}
+
+.download-card p {
+  /* color: #666; */
+  margin-bottom: 20px;
+  font-size: 14px;
+  flex-grow: 1;
+}
+
+.download-card .btn {
+  margin-top: auto;
+}
+
+.cv-info {
+  margin-top: 30px;
+  padding: 20px;
+  background-color: var(--clr-color-neutral-100, #f8f9fa);
+  border-radius: 8px;
+  border-left: 4px solid #007cbb;
+}
+
+.features {
+  margin-top: 20px;
+  padding: 20px;
+  background-color: #f0f8ff;
+  border-radius: 8px;
+  border-left: 4px solid #28a745;
+}
+
+.cv-info h4 {
+  color: #007cbb;
+  margin-bottom: 15px;
+}
+
+.cv-info ul {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.cv-info li {
+  margin-bottom: 8px;
+}
+
+.features h4 {
+  color: #28a745;
+  margin-bottom: 15px;
+}
+
+.features ul {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.features li {
+  margin-bottom: 6px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .download-card {
+    margin-bottom: 15px;
+  }
+  
+  .download-options .clr-col-md-4 {
+    margin-bottom: 15px;
+  }
+}
+
+/* Button improvements */
+.btn cds-icon {
+  margin-right: 8px;
+}
+
+.btn.btn-primary {
+  background-color: #007cbb;
+  border-color: #007cbb;
+}
+
+.btn.btn-primary:hover {
+  background-color: #005c8a;
+  border-color: #005c8a;
+}
+
+/* Card header styling */
+.card-header h3 {
+  margin: 0;
+  color: #007cbb;
+}
+
+/* Dark theme adjustments */
+:host-context(body[cds-theme="dark"]) .cv-info {
+  background-color: var(--clr-color-neutral-1000);
+  border-left-color: var(--clr-color-action-400, #007cbb);
+}
+
+:host-context(body[cds-theme="dark"]) .features {
+  background-color: var(--clr-color-neutral-1000);
+  border-left-color: var(--clr-color-success-400, #28a745);
+}
+
+:host-context(body[cds-theme="dark"]) .download-card {
+  background-color: transparent;
+  border-color: var(--clr-color-neutral-600, #666);
+}
+
+:host-context(body[cds-theme="dark"]) .download-card:hover {
+  border-color: var(--clr-color-action-400, #007cbb);
+  background-color: transparent;
+}
+
+/* Ensure proper contrast in all themes */
+.cv-info h4,
+.features h4 {
+  color: var(--clr-color-action-600, #007cbb);
+}
+
+:host-context(body[cds-theme="dark"]) .cv-info h4 {
+  color: var(--clr-color-action-400, #4db8ff);
+}
+
+:host-context(body[cds-theme="dark"]) .features h4 {
+  color: var(--clr-color-success-400, #5cb85c);
+}

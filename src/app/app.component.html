@@ -58,6 +58,10 @@
         <cds-icon clrVerticalNavIcon shape="envelope" aria-hidden="true"></cds-icon>
         Contact
       </a>
+      <a clrVerticalNavLink routerLink="/compact-cv" routerLinkActive="active" (click)="closeNavOnMobile()" (keydown.enter)="closeNavOnMobile()" aria-label="Navigate to Compact CV page">
+        <cds-icon clrVerticalNavIcon shape="download" aria-hidden="true"></cds-icon>
+        Compact CV
+      </a>
       <a clrVerticalNavLink routerLink="/about-project" routerLinkActive="active" (click)="closeNavOnMobile()" (keydown.enter)="closeNavOnMobile()" aria-label="Navigate to About Project page">
         <cds-icon clrVerticalNavIcon shape="info-circle" aria-hidden="true"></cds-icon>
         About Project

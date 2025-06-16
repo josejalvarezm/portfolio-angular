@@ -1,11 +1,12 @@
 ﻿import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ClarityModule } from '@clr/angular';
+import { RouterModule } from '@angular/router';
 
 @Component({
   selector: 'app-contact',
   standalone: true,
-  imports: [CommonModule, ClarityModule],
+  imports: [CommonModule, ClarityModule, RouterModule],
   templateUrl: './contact.component.html',
   styleUrl: './contact.component.css'
 })

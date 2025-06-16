@@ -21,9 +21,12 @@ export const routes: Routes = [
   { 
     path: 'education', 
     loadComponent: () => import('./components/education/education.component').then(m => m.EducationComponent)
-  },  { 
-    path: 'contact', 
+  },  {    path: 'contact', 
     loadComponent: () => import('./components/contact/contact.component').then(m => m.ContactComponent)
+  },
+  { 
+    path: 'compact-cv', 
+    loadComponent: () => import('./components/compact-cv/compact-cv.component').then(m => m.CompactCvComponent)
   },
   { 
     path: 'about-project', 

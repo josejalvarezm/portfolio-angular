@@ -20,7 +20,9 @@ import {
   networkGlobeIcon,
   clockIcon,
   mapMarkerIcon,
-  barsIcon
+  barsIcon,
+  downloadIcon,
+  infoCircleIcon
 } from '@cds/core/icon';
 import {ThemeToggleComponent} from './shared/theme-toggle/theme-toggle.component';
 
@@ -41,7 +43,9 @@ ClarityIcons.addIcons(
   networkGlobeIcon,
   clockIcon,
   mapMarkerIcon,
-  barsIcon
+  barsIcon,
+  downloadIcon,
+  infoCircleIcon
 );
 
 @Component({

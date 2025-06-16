@@ -49,3 +49,29 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* CV Download Section */
+.cv-download-section {
+  margin-top: 2rem;
+  padding: 1.5rem;
+  border-radius: 8px;
+  border-left: 4px solid #007cbb;
+}
+
+.cv-download-section h4 {
+  color: #007cbb;
+  margin-bottom: 0.75rem;
+}
+
+.cv-download-section p {
+  margin-bottom: 1rem;
+}
+
+.cv-download-buttons .btn {
+  margin-right: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.cv-download-buttons .btn cds-icon {
+  margin-right: 0.5rem;
+}
