@@ -106,7 +106,7 @@
   line-height: 1.6;
   max-width: none;
   padding: 20px;
-  background-color: var(--clr-color-neutral-0, #ffffff);
+  
   border: 1px solid var(--clr-color-neutral-200, #e0e0e0);
   border-radius: 8px;
   margin-top: 10px;
