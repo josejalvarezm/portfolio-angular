@@ -548,10 +548,9 @@ Available with ${cv.personalInfo.availability}
                     ${cv.coreSkills.currentlyLearning.map(skill => `<li>${skill}</li>`).join('')}
                 </ul>
             </div>
-        </div>
-    </div>
+        </div>    </div>
 
-    <div class="section page-break">
+    <div class="section">
         <div class="section-title">PROFESSIONAL EXPERIENCE</div>
         ${cv.experience.map(exp => `
             <div class="experience-item">                <div class="experience-header">
