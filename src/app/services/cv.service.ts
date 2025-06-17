@@ -279,14 +279,12 @@ Available with ${cv.personalInfo.availability}
       year: 'numeric',
       month: 'long',
       day: 'numeric'
-    });
-
-    return `<!DOCTYPE html>
+    });    return `<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>${cv.personalInfo.name} - CV</title>
+    <title>Jose Joaquin Alvarez Muñoz - CV | {YOUR_DOMAIN}</title>
     <style>
         @media print {
             body { margin: 0; }
@@ -462,9 +460,8 @@ Available with ${cv.personalInfo.availability}
         }
     </style>
 </head>
-<body>
-    <div class="download-buttons no-print">
-        <button class="download-btn" onclick="window.print()">🖨️ Print CV</button>
+<body>    <div class="download-buttons no-print">
+        <button class="download-btn" onclick="window.print(); return false;">🖨️ Print CV</button>
         <button class="download-btn" onclick="downloadTextVersion()">📄 Download Text Version</button>
     </div>
 
@@ -591,11 +588,9 @@ Available with ${cv.personalInfo.availability}
     <div class="section">
         <div class="section-title">AVAILABILITY</div>
         <p>Available with ${cv.personalInfo.availability}</p>
-    </div>
-
-    <div class="print-info">
-        Generated from CV Website Project - ${currentDate}
-    </div>    <script>
+    </div>    <div class="print-info">
+        Generated from {YOUR_DOMAIN} - ${currentDate}
+    </div><script>
         function downloadTextVersion() {
             const textContent = \`===============================================================================
                             JOSE JOAQUÍN ÁLVAREZ MUÑOZ
@@ -635,7 +630,7 @@ PROFESSIONAL DIFFERENTIATORS
 • Remote Collaboration Veteran: 5+ years successful remote work with distributed teams
 • Continuous Learning: Active research in microservices, message queuing, and modern architectural patterns
 
-Generated from CV Website Project - ${currentDate}
+Generated from {YOUR_DOMAIN} - ${currentDate}
 ===============================================================================\`;
             const blob = new Blob([textContent], { type: 'text/plain' });
             const url = window.URL.createObjectURL(blob);
@@ -664,13 +659,13 @@ Generated from CV Website Project - ${currentDate}
     document.body.removeChild(link);
     window.URL.revokeObjectURL(url);
   }
-
   openPrintableCV(): void {
     const htmlContent = this.generateHtmlCV();
-    const printWindow = window.open('', '_blank');
+    const printWindow = window.open('', '_blank', 'width=800,height=600,scrollbars=yes');
     if (printWindow) {
       printWindow.document.open();
       printWindow.document.write(htmlContent);
+      printWindow.document.title = 'Jose Joaquin Alvarez Muñoz - CV';
       printWindow.document.close();
     }
   }
