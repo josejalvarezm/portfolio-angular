@@ -205,7 +205,7 @@ export class AboutProjectComponent {
         achievement: 'Built a showcase that represents the future of human-AI collaboration in software development.'
       }
     ],
-    collaboration: "What makes this project special is our collaborative approach. I brought the vision, requirements, and human insight, while I contributed technical expertise, best practices, and implementation efficiency. Together, we created something that showcases not just my professional skills, but also the potential of thoughtful human-AI partnership."
+    collaboration: "What makes this project special is our collaborative approach. I brought the vision, requirements, and human insight, while AI contributed technical expertise, best practices, and implementation efficiency. Together, we created something that showcases not just my professional skills, but also the potential of thoughtful human-AI partnership."
   };  githubUrl = '#'; // Private repository - available upon request
   liveUrl = 'https://{YOUR_DOMAIN}'; // Production deployment URL
 
