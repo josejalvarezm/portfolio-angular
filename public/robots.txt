@@ -18,12 +18,12 @@ User-agent: YandexBot
 Disallow: /
 
 User-agent: facebookexternalhit
-Disallow: /
+Allow: /
 
 User-agent: Twitterbot
-Disallow: /
+Allow: /
 
 User-agent: LinkedInBot
-Disallow: /
+Allow: /
 
-# No sitemap provided - this site should not be indexed
+# Social media crawlers allowed for link previews
