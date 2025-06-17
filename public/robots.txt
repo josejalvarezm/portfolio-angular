@@ -1,13 +1,9 @@
-# Disallow all search engine crawlers from this personal CV site
+# Allow crawlers for professional portfolio site
 User-agent: *
-Disallow: /
+Allow: /
 
-# Specific directives for major search engines
-User-agent: Googlebot
-Disallow: /
-
-User-agent: Bingbot
-Disallow: /
+# Sitemap location
+Sitemap: https://{YOUR_DOMAIN}/sitemap.xml
 
 User-agent: Slurp
 Disallow: /
