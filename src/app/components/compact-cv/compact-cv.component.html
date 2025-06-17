@@ -1,5 +1,6 @@
 <div class="clr-row">
   <div class="clr-col-12">
+    <!-- Download Options Card -->
     <div class="card" role="region" aria-label="Compact CV Download Options">
       <div class="card-header">
         <h3>Compact CV Downloads</h3>
@@ -25,9 +26,7 @@
                     Download TXT
                   </button>
                 </div>
-              </div>
-
-              <div class="clr-col-12 clr-col-md-4">
+              </div>              <div class="clr-col-12 clr-col-md-4">
                 <div class="download-card">
                   <div class="download-icon">
                     <cds-icon shape="world" size="48"></cds-icon>
@@ -62,38 +61,44 @@
               </div>
             </div>
           </div>
+        </div>
+      </div>
+    </div>
 
-          <div class="cv-info">
-            <h4>CV Information</h4>
-            <ul>
-              <li><strong>Last Updated:</strong> {{ getCurrentDate() }}</li>
-              <li><strong>Content:</strong> Complete professional experience, skills, and achievements</li>
-              <li><strong>Format:</strong> Optimized for both digital and print viewing</li>
-              <li><strong>File Size:</strong> Lightweight and compatible with all systems</li>
-            </ul>
-          </div>
+    <!-- CV Content Display Card -->
+    <div class="card cv-content-card" role="region" aria-label="CV Content">
+      <div class="card-header">
+        <h3>CV Preview</h3>
+      </div>
+      <div class="card-block">
+        <!-- Loading State -->
+        <div *ngIf="isLoading" class="loading-container">
+          <span class="spinner spinner-lg" aria-label="Loading CV content"></span>
+          <p>Loading CV content...</p>
+        </div>
 
-          <div class="features">
-            <h4>What's Included</h4>
-            <div class="clr-row">
-              <div class="clr-col-12 clr-col-md-6">
-                <ul>
-                  <li>Contact Information</li>
-                  <li>Professional Summary</li>
-                  <li>Key Achievements</li>
-                  <li>Core Technical Skills</li>
-                </ul>
+        <!-- Error State -->
+        <div *ngIf="error && !isLoading" class="alert alert-danger" role="alert">
+          <div class="alert-items">
+            <div class="alert-item static">
+              <div class="alert-icon-wrapper">
+                <clr-icon class="alert-icon" shape="exclamation-circle"></clr-icon>
               </div>
-              <div class="clr-col-12 clr-col-md-6">
-                <ul>
-                  <li>Professional Experience (24+ years)</li>
-                  <li>Education Background</li>
-                  <li>Technical Achievements</li>
-                  <li>Professional Differentiators</li>
-                </ul>
-              </div>
+              <span class="alert-text">{{ error }}</span>
             </div>
           </div>
+        </div>
+
+        <!-- CV Content -->
+        <div *ngIf="!isLoading && !error && htmlContent" 
+             class="cv-content" 
+             [innerHTML]="htmlContent"
+             aria-label="CV Content">
+        </div>
+
+        <!-- Fallback if no content -->
+        <div *ngIf="!isLoading && !error && !htmlContent" class="no-content">
+          <p>No CV content available at the moment.</p>
         </div>
       </div>
     </div>

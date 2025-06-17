@@ -1,14 +1,14 @@
 import { Injectable } from '@angular/core';
 
 export interface CVData {
-  personalInfo: {
-    name: string;
+  personalInfo: {    name: string;
     title: string;
     email: string;
     phone: string;
     location: string;
     linkedin: string;
     workAuth: string;
+    preference: string;
     address: string;
     availability: string;
   };
@@ -56,21 +56,20 @@ export class CvService {
       personalInfo: {
         name: 'Jose Joaquín Álvarez Muñoz',
         title: 'Senior Full-Stack Software Developer',
-        email: '{YOUR_EMAIL}',
-        phone: '+44 07498 316052',
+        email: '{YOUR_EMAIL}',        phone: '+44 07498 316052',
         location: 'Merstham, UK',
         linkedin: 'https://www.linkedin.com/in/jose-joaquin-alvarez-munoz-5330b72a',
-        workAuth: 'UK Indefinite Leave to Remain - Fully authorized to work',
+        workAuth: 'UK Indefinite Leave to Remain',
+        preference: 'Full Remote',
         address: '8 Bletchingley Road, Merstham, RH1 3PH',
         availability: '2 weeks\' notice'
       },
-      summary: 'Senior Full-Stack Developer with 24+ years of experience building mission-critical systems for political organizations and enterprise clients. Specialized in C#/.NET ecosystem, Angular, and SQL Server with proven expertise in modernizing legacy systems, optimizing database performance, and delivering scalable solutions. Successfully navigated multiple technology evolution cycles from VB6 to modern web technologies, demonstrating exceptional adaptability in rapidly changing technical landscapes.',
-      keyAchievements: [
-        'Contributed to 4 major platform migrations (Silverlight → WebForms/MVC → AngularJS → Angular)',
-        'Modernized 3 major CRM applications, reducing page load times by 40%',
-        'Optimized 50+ stored procedures, improving query performance by up to 300%',
-        'Delivered 30+ enterprise applications for Spanish Government ministries',
-        'Successfully migrated monolithic .NET Framework systems to modular .NET Core architecture'
+      summary: 'Senior Full-Stack Developer with 24+ years of experience delivering mission-critical systems for political organizations and enterprise clients. Expert in C#/.NET ecosystem, Angular, and SQL Server with demonstrated success in modernizing legacy systems, optimizing database performance, and architecting scalable solutions. Proven adaptability through multiple technology evolution cycles, from VB6 to modern web technologies, with a track record of successful system migrations and performance improvements in high-stakes environments.',      keyAchievements: [
+        'Technology Evolution Leadership: Successfully navigated 4 major platform migrations (Silverlight → WebForms/MVC → AngularJS → Angular)',
+        'Performance Optimization: Modernized 3 major CRM applications, reducing page load times by 40%',
+        'Database Excellence: Optimized 50+ stored procedures, achieving up to 300% performance improvements',
+        'Enterprise Delivery: Delivered 30+ applications for Spanish Government ministries',
+        'Architecture Modernization: Migrated monolithic .NET Framework systems to modular .NET Core architecture'
       ],
       professionalDifferentiators: [
         'Technology Evolution Specialist: Proven adaptability through 4 major platform transitions over 24 years',
@@ -190,7 +189,7 @@ Email:      ${cv.personalInfo.email}
 Location:   ${cv.personalInfo.location}
 LinkedIn:   ${cv.personalInfo.linkedin}
 Work Auth:  ${cv.personalInfo.workAuth}
-Preference: Full Remote
+Preference: ${cv.personalInfo.preference}
 
 PROFESSIONAL SUMMARY
 --------------------
@@ -476,12 +475,11 @@ Available with ${cv.personalInfo.availability}
             </div>
             <div class="contact-item">
                 <span class="contact-label">Location:</span> ${cv.personalInfo.location}
-            </div>
-            <div class="contact-item">
+            </div>            <div class="contact-item">
                 <span class="contact-label">Work Auth:</span> ${cv.personalInfo.workAuth}
             </div>
             <div class="contact-item">
-                <span class="contact-label">Preference:</span> Full Remote
+                <span class="contact-label">Preference:</span> ${cv.personalInfo.preference}
             </div>
         </div>
         <div class="contact-item">

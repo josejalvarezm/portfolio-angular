@@ -87,6 +87,118 @@
   margin-bottom: 6px;
 }
 
+/* CV Content Display */
+.cv-content-card {
+  margin-top: 30px;
+}
+
+.loading-container {
+  text-align: center;
+  padding: 40px;
+}
+
+.loading-container p {
+  margin-top: 15px;
+  color: #666;
+}
+
+.cv-content {
+  line-height: 1.6;
+  max-width: none;
+  padding: 20px;
+  background-color: var(--clr-color-neutral-0, #ffffff);
+  border: 1px solid var(--clr-color-neutral-200, #e0e0e0);
+  border-radius: 8px;
+  margin-top: 10px;
+}
+
+.cv-content h1,
+.cv-content h2,
+.cv-content h3,
+.cv-content h4,
+.cv-content h5,
+.cv-content h6 {
+  color: var(--clr-color-action-600, #007cbb);
+  margin-top: 20px;
+  margin-bottom: 10px;
+}
+
+.cv-content h1 {
+  border-bottom: 2px solid var(--clr-color-action-600, #007cbb);
+  padding-bottom: 10px;
+}
+
+.cv-content h2 {
+  border-bottom: 1px solid var(--clr-color-neutral-300, #cccccc);
+  padding-bottom: 5px;
+}
+
+.cv-content ul,
+.cv-content ol {
+  margin-left: 20px;
+  margin-bottom: 15px;
+}
+
+.cv-content li {
+  margin-bottom: 5px;
+}
+
+.cv-content p {
+  margin-bottom: 15px;
+}
+
+.cv-content strong {
+  color: var(--clr-color-neutral-1000, #313131);
+}
+
+.cv-content code {
+  background-color: var(--clr-color-neutral-100, #f8f9fa);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-family: 'Courier New', monospace;
+  font-size: 0.9em;
+}
+
+.cv-content pre {
+  background-color: var(--clr-color-neutral-100, #f8f9fa);
+  padding: 15px;
+  border-radius: 8px;
+  overflow-x: auto;
+  margin: 15px 0;
+}
+
+.cv-content blockquote {
+  border-left: 4px solid var(--clr-color-action-600, #007cbb);
+  padding-left: 15px;
+  margin: 15px 0;
+  font-style: italic;
+  color: var(--clr-color-neutral-700, #666666);
+}
+
+.cv-content table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 15px 0;
+}
+
+.cv-content th,
+.cv-content td {
+  border: 1px solid var(--clr-color-neutral-300, #cccccc);
+  padding: 8px 12px;
+  text-align: left;
+}
+
+.cv-content th {
+  background-color: var(--clr-color-neutral-100, #f8f9fa);
+  font-weight: bold;
+}
+
+.no-content {
+  text-align: center;
+  padding: 40px;
+  color: #666;
+}
+
 /* Responsive adjustments */
 @media (max-width: 768px) {
   .download-card {
