@@ -1,9 +1,11 @@
 import { Injectable } from '@angular/core';
 
 export interface CVData {
-  personalInfo: {    name: string;
+  personalInfo: {    
+    name: string;
     title: string;
     email: string;
+    portfolio?: string; // Add portfolio field
     phone: string;
     location: string;
     linkedin: string;
@@ -56,7 +58,9 @@ export class CvService {
       personalInfo: {
         name: 'Jose Joaquín Álvarez Muñoz',
         title: 'Senior Full-Stack Software Developer',
-        email: '{YOUR_EMAIL}',        phone: '+44 07498 316052',
+        email: '{YOUR_EMAIL}',
+        portfolio: '{YOUR_DOMAIN} (interactive CV website)',
+        phone: '+44 07498 316052',
         location: 'Merstham, UK',
         linkedin: 'https://www.linkedin.com/in/jose-joaquin-alvarez-munoz-5330b72a',
         workAuth: 'UK Indefinite Leave to Remain',
@@ -186,6 +190,7 @@ export class CvService {
 CONTACT INFORMATION
 -------------------
 Email:      ${cv.personalInfo.email}
+Portfolio:  ${cv.personalInfo.portfolio}
 Location:   ${cv.personalInfo.location}
 LinkedIn:   ${cv.personalInfo.linkedin}
 Work Auth:  ${cv.personalInfo.workAuth}
@@ -472,18 +477,19 @@ Available with ${cv.personalInfo.availability}
         <div class="contact-info">
             <div class="contact-item">
                 <span class="contact-label">Email:</span> ${cv.personalInfo.email}
+            </div>            <div class="contact-item">
+                <span class="contact-label">Portfolio:</span> <a href="https://${cv.personalInfo.portfolio?.split(' ')[0] || '{YOUR_DOMAIN}'}" target="_blank">${cv.personalInfo.portfolio || '{YOUR_DOMAIN}'}</a>
             </div>
             <div class="contact-item">
                 <span class="contact-label">Location:</span> ${cv.personalInfo.location}
-            </div>            <div class="contact-item">
+            </div><div class="contact-item">
                 <span class="contact-label">Work Auth:</span> ${cv.personalInfo.workAuth}
             </div>
             <div class="contact-item">
                 <span class="contact-label">Preference:</span> ${cv.personalInfo.preference}
-            </div>
-        </div>
+            </div>        </div>
         <div class="contact-item">
-            <span class="contact-label">LinkedIn:</span> ${cv.personalInfo.linkedin}
+            <span class="contact-label">LinkedIn:</span> <a href="${cv.personalInfo.linkedin}" target="_blank">${cv.personalInfo.linkedin.replace('https://www.linkedin.com/in/', '')}</a>
         </div>
     </div>
 
@@ -598,6 +604,7 @@ Available with ${cv.personalInfo.availability}
 CONTACT INFORMATION
 -------------------
 Email:      {YOUR_EMAIL}
+Portfolio:  {YOUR_DOMAIN} (interactive CV website)
 Location:   Merstham, UK
 LinkedIn:   https://www.linkedin.com/in/jose-joaquin-alvarez-munoz-5330b72a
 Work Auth:  UK Indefinite Leave to Remain - Fully authorized to work

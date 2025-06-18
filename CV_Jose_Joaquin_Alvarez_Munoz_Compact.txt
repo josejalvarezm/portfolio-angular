@@ -6,7 +6,7 @@
 CONTACT INFORMATION
 -------------------
 Email:      {YOUR_EMAIL}
-Phone:      +44 07498 316052
+Portfolio:  {YOUR_DOMAIN} (interactive CV website)
 Location:   Merstham, UK
 LinkedIn:   https://www.linkedin.com/in/jose-joaquin-alvarez-munoz-5330b72a
 Work Auth:  UK Indefinite Leave to Remain - Fully authorized to work
