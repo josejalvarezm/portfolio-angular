@@ -26,11 +26,14 @@ export const routes: Routes = [
   },
   { 
     path: 'compact-cv', 
-    loadComponent: () => import('./components/compact-cv/compact-cv.component').then(m => m.CompactCvComponent)
-  },
+    loadComponent: () => import('./components/compact-cv/compact-cv.component').then(m => m.CompactCvComponent)  },
   { 
     path: 'about-project', 
     loadComponent: () => import('./components/about-project/about-project.component').then(m => m.AboutProjectComponent)
+  },  { 
+    path: 'development-story', 
+    loadComponent: () => import('./components/development-story/development-story.component').then(m => m.DevelopmentStoryComponent),
+    title: 'Project Insights - Jose Alvarez'
   },
   { path: '**', redirectTo: 'home' }
 ];
