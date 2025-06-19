@@ -22,7 +22,14 @@ import {
   mapMarkerIcon,
   barsIcon,
   downloadIcon,
-  infoCircleIcon
+  infoCircleIcon,
+  // Add missing icons used in development-story component
+  calendarIcon,
+  applicationIcon,
+  boltIcon,
+  successStandardIcon,
+  barChartIcon,
+  warningStandardIcon
 } from '@cds/core/icon';
 import {ThemeToggleComponent} from './shared/theme-toggle/theme-toggle.component';
 
@@ -45,7 +52,14 @@ ClarityIcons.addIcons(
   mapMarkerIcon,
   barsIcon,
   downloadIcon,
-  infoCircleIcon
+  infoCircleIcon,
+  // Register missing icons
+  calendarIcon,
+  applicationIcon,
+  boltIcon,
+  successStandardIcon,
+  barChartIcon,
+  warningStandardIcon
 );
 
 @Component({

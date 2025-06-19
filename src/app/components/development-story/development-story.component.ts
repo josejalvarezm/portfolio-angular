@@ -3,6 +3,24 @@ import { CommonModule } from '@angular/common';
 import { ClarityModule } from '@clr/angular';
 import { CdsCardModule } from '@cds/angular/card';
 import { CdsBadgeModule } from '@cds/angular/badge';
+import { 
+  ClarityIcons,
+  calendarIcon, 
+  codeIcon, 
+  clockIcon, 
+  applicationIcon, 
+  boltIcon,
+  successStandardIcon,
+  barChartIcon,
+  warningStandardIcon,
+  userIcon,
+  computerIcon,
+  accessibility1Icon,
+  lightbulbIcon,
+  targetIcon,
+  checkCircleIcon
+} from '@cds/core/icon';
+
 interface MetricCard {
   icon: string;
   value: number;
@@ -361,10 +379,24 @@ export class DevelopmentStoryComponent implements OnInit, AfterViewInit {
       this.collaborationInsights.reduce((sum, insight) => sum + insight.efficiency, 0) / 
       this.collaborationInsights.length
     );
-  }
-
-  ngOnInit(): void {
-    // Component initialization
+  }  ngOnInit(): void {
+    // Register icons needed for this component
+    ClarityIcons.addIcons(
+      calendarIcon,
+      codeIcon,
+      clockIcon,
+      applicationIcon,
+      boltIcon,
+      successStandardIcon,
+      barChartIcon,
+      warningStandardIcon,
+      userIcon,
+      computerIcon,
+      accessibility1Icon,
+      lightbulbIcon,
+      targetIcon,
+      checkCircleIcon
+    );
   }
 
   ngAfterViewInit(): void {
