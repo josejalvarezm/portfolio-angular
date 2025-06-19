@@ -30,12 +30,33 @@
       </div>
     </div>
   </section>
-
   <!-- Development Phases Timeline -->
   <section class="timeline-section" aria-labelledby="timeline-title">
     <div class="section-header">
       <h2 id="timeline-title">Development Timeline</h2>
       <p>Five distinct phases spanning 24 days of intensive collaboration</p>
+    </div>    <!-- Timeline Chart Visualization -->
+    <div class="timeline-chart-container clr-card" aria-labelledby="chart-title">
+      <h3 id="chart-title">Human-AI Collaboration Evolution & Activity</h3>
+      <div class="chart-wrapper">
+        <canvas 
+          #timelineChart
+          id="timeline-chart"
+          role="img"
+          [attr.aria-label]="'Chart showing collaboration balance between Human and AI contributions across 5 development phases, with ' + totalCommits + ' total commits'"
+          style="width: 100%; height: 400px;">
+        </canvas>
+      </div>      <div class="chart-insights">
+        <div class="insight-item">
+          <strong>Collaboration Shift:</strong> AI-dominant start (70%) → Human-dominant finish (60%)
+        </div>
+        <div class="insight-item">
+          <strong>Peak Delivery:</strong> Content & Polish phase (15 features)
+        </div>
+        <div class="insight-item">
+          <strong>Balance Point:</strong> Equal 50/50 collaboration in Content phase
+        </div>
+      </div>
     </div>
     
     <div class="phases-timeline" role="list" aria-label="Development Phases">

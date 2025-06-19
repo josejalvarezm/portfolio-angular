@@ -1,8 +1,9 @@
-import { Component, OnInit, AfterViewInit, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
+import { Component, OnInit, AfterViewInit, OnDestroy, CUSTOM_ELEMENTS_SCHEMA, ViewChild, ElementRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ClarityModule } from '@clr/angular';
 import { CdsCardModule } from '@cds/angular/card';
 import { CdsBadgeModule } from '@cds/angular/badge';
+import { Chart, registerables } from 'chart.js';
 import { 
   ClarityIcons,
   calendarIcon, 
@@ -79,7 +80,9 @@ interface TimeAllocation {
   templateUrl: './development-story.component.html',
   styleUrl: './development-story.component.css'
 })
-export class DevelopmentStoryComponent implements OnInit, AfterViewInit {
+export class DevelopmentStoryComponent implements OnInit, AfterViewInit, OnDestroy {
+  @ViewChild('timelineChart') timelineChart!: ElementRef<HTMLCanvasElement>;
+  private chart: Chart | null = null;
 
   // Key Metrics for Hero Section
   keyMetrics: MetricCard[] = [
@@ -360,6 +363,67 @@ export class DevelopmentStoryComponent implements OnInit, AfterViewInit {
     }
   ];
 
+  // Timeline Chart Data for Clarity Charts
+  timelineChartData = {
+    labels: this.developmentPhases.map(phase => phase.phase),
+    datasets: [
+      {
+        label: 'Commits',
+        data: this.developmentPhases.map(phase => phase.commits),
+        backgroundColor: [
+          'var(--clr-color-primary-500)',
+          'var(--clr-color-success-500)', 
+          'var(--clr-color-warning-500)',
+          'var(--clr-color-action-500)',
+          'var(--clr-color-danger-500)'
+        ]
+      },
+      {
+        label: 'AI Contribution %',
+        data: this.developmentPhases.map(phase => phase.aiContribution),
+        backgroundColor: 'var(--clr-color-secondary-400)',
+        borderColor: 'var(--clr-color-secondary-600)',
+        type: 'line'
+      }
+    ]
+  };
+
+  timelineChartOptions = {
+    responsive: true,
+    plugins: {
+      title: {
+        display: true,
+        text: 'Development Timeline: Commits & AI Collaboration'
+      },
+      legend: {
+        display: true,
+        position: 'top' as const
+      }
+    },
+    scales: {
+      y: {
+        beginAtZero: true,
+        title: {
+          display: true,
+          text: 'Commits'
+        }
+      },
+      y1: {
+        type: 'linear' as const,
+        display: true,
+        position: 'right' as const,
+        max: 100,
+        title: {
+          display: true,
+          text: 'AI Contribution %'
+        },
+        grid: {
+          drawOnChartArea: false,
+        },
+      }
+    }
+  };
+
   // Computed properties for charts
   get totalTechDebtIssues(): number {
     return this.techDebtMetrics.reduce((sum, metric) => 
@@ -380,6 +444,9 @@ export class DevelopmentStoryComponent implements OnInit, AfterViewInit {
       this.collaborationInsights.length
     );
   }  ngOnInit(): void {
+    // Register Chart.js components
+    Chart.register(...registerables);
+    
     // Register icons needed for this component
     ClarityIcons.addIcons(
       calendarIcon,
@@ -398,10 +465,133 @@ export class DevelopmentStoryComponent implements OnInit, AfterViewInit {
       checkCircleIcon
     );
   }
-
   ngAfterViewInit(): void {
+    // Initialize timeline chart
+    this.initializeTimelineChart();
     // Initialize any charts or animations after view is ready
     this.initializeChartAnimations();
+  }
+  private initializeTimelineChart(): void {
+    const ctx = document.getElementById('timeline-chart') as HTMLCanvasElement;
+    if (ctx) {
+      this.chart = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: this.developmentPhases.map(phase => phase.phase),
+          datasets: [
+            {
+              label: 'AI Contribution %',
+              data: this.developmentPhases.map(phase => phase.aiContribution),
+              backgroundColor: 'rgba(108, 117, 125, 0.8)',
+              borderColor: 'rgba(108, 117, 125, 1)',
+              borderWidth: 2
+            },
+            {
+              label: 'Human Contribution %',
+              data: this.developmentPhases.map(phase => phase.humanContribution),
+              backgroundColor: 'rgba(0, 102, 204, 0.8)',
+              borderColor: 'rgba(0, 102, 204, 1)',
+              borderWidth: 2
+            },            {
+              label: 'Features Delivered',
+              data: this.developmentPhases.map((phase, index) => {
+                // Map features based on phase complexity
+                const featureMap = [8, 6, 12, 15, 9]; // Foundation, Design, Advanced, Content, Production
+                return featureMap[index];
+              }),
+              type: 'line',
+              backgroundColor: 'rgba(40, 167, 69, 0.2)',
+              borderColor: 'rgba(40, 167, 69, 1)',
+              borderWidth: 3,
+              fill: false,
+              yAxisID: 'y1',
+              pointBackgroundColor: 'rgba(40, 167, 69, 1)',
+              pointBorderColor: '#fff',
+              pointBorderWidth: 2,
+              pointRadius: 6,
+              tension: 0.4
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            title: {
+              display: true,
+              text: 'Development Timeline: Human-AI Collaboration & Activity',
+              font: {
+                size: 16,
+                weight: 'bold'
+              }
+            },
+            legend: {
+              display: true,
+              position: 'top'
+            },
+            tooltip: {
+              mode: 'index',
+              intersect: false,
+              callbacks: {
+                afterBody: (context: any) => {
+                  const dataIndex = context[0].dataIndex;
+                  const phase = this.developmentPhases[dataIndex];
+                  return [
+                    `Duration: ${phase.duration}`,
+                    `Period: ${phase.period}`,
+                    `Commits: ${phase.commits}`,
+                    `Focus: ${phase.focusAreas.slice(0, 2).join(', ')}`
+                  ];
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              title: {
+                display: true,
+                text: 'Development Phases'
+              }
+            },
+            y: {
+              type: 'linear',
+              display: true,
+              position: 'left',
+              min: 0,
+              max: 100,
+              title: {
+                display: true,
+                text: 'Contribution Percentage (%)'
+              },
+              grid: {
+                drawOnChartArea: true,
+              },
+              ticks: {
+                callback: function(value) {
+                  return value + '%';
+                }
+              }
+            },
+            y1: {
+              type: 'linear',
+              display: true,
+              position: 'right',
+              beginAtZero: true,              title: {
+                display: true,
+                text: 'Features Delivered'
+              },
+              grid: {
+                drawOnChartArea: false,
+              }
+            }
+          },
+          interaction: {
+            mode: 'index',
+            intersect: false
+          }
+        }
+      });
+    }
   }
 
   private initializeChartAnimations(): void {
@@ -431,8 +621,13 @@ export class DevelopmentStoryComponent implements OnInit, AfterViewInit {
   getContributionColor(isAI: boolean): string {
     return isAI ? 'var(--clr-color-action-600)' : 'var(--clr-color-primary-600)';
   }
-
   formatPercentage(value: number): string {
     return `${value}%`;
+  }
+
+  ngOnDestroy(): void {
+    if (this.chart) {
+      this.chart.destroy();
+    }
   }
 }

@@ -146,6 +146,65 @@
   margin-bottom: 5rem;
 }
 
+/* Timeline Chart Styles */
+.timeline-chart-container {
+  margin-bottom: 3rem;
+  padding: 2rem;
+  border-radius: 16px;
+  border: 1px solid var(--clr-color-neutral-200);
+}
+
+.timeline-chart-container h3 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+  text-align: center;
+  color: var(--clr-color-neutral-800);
+}
+
+.chart-wrapper {
+  position: relative;
+  height: 400px;
+  margin-bottom: 2rem;
+  background: var(--clr-color-neutral-0);
+  border-radius: 12px;
+  padding: 1rem;
+}
+
+.chart-insights {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.insight-item {
+  padding: 1rem;
+  background: var(--clr-color-neutral-50);
+  border-radius: 8px;
+  border-left: 4px solid var(--clr-color-primary-500);
+  font-size: 0.875rem;
+}
+
+.insight-item strong {
+  color: var(--clr-color-primary-700);
+}
+
+@media (max-width: 768px) {
+  .timeline-chart-container {
+    padding: 1rem;
+  }
+  
+  .chart-wrapper {
+    height: 300px;
+    padding: 0.5rem;
+  }
+  
+  .chart-insights {
+    grid-template-columns: 1fr;
+  }
+}
+
 .phases-timeline {
   display: flex;
   flex-direction: column;
