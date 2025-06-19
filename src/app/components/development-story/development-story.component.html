@@ -267,7 +267,11 @@
       <div class="efficiency-metric">
         <div class="efficiency-circle">
           <div class="efficiency-ring"
-               [style.background]="'conic-gradient(var(--clr-color-success-500) 0% ' + averageEfficiency + '%, var(--clr-color-neutral-200) ' + averageEfficiency + '% 100%)'">
+               [style.background]="'conic-gradient(' +
+                 (getCurrentTheme() === 'light' ? 'var(--clr-color-success-500)' : 'var(--clr-color-warning-500)') +
+                 ' 0% ' + averageEfficiency + '%, ' +
+                 (getCurrentTheme() === 'light' ? 'var(--clr-color-success-200)' : 'var(--clr-color-warning-800)') +
+                 ' ' + averageEfficiency + '% 100%)'">
             <div class="efficiency-inner">
               <div class="efficiency-value">{{ averageEfficiency }}%</div>
               <div class="efficiency-label-inner">Avg Efficiency</div>
