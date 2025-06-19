@@ -517,12 +517,14 @@ export class DevelopmentStoryComponent implements OnInit, AfterViewInit, OnDestr
         container.classList.add('initializing');
         container.classList.remove('ready');
       }
-      
-      // Ensure canvas has proper dimensions before chart creation
+        // Ensure canvas has proper dimensions before chart creation
       const wrapper = ctx.parentElement;
       if (wrapper) {
         ctx.width = wrapper.clientWidth - 64; // Account for padding
         ctx.height = 400; // Fixed height
+        
+        // Set canvas background to transparent
+        ctx.style.backgroundColor = 'transparent';
       }
       
       // Enhanced theme detection with multiple fallbacks
@@ -549,10 +551,20 @@ export class DevelopmentStoryComponent implements OnInit, AfterViewInit, OnDestr
       const axisTextColor = isDarkTheme ? '#f0f0f0' : '#373737';
       const gridColor = isDarkTheme ? 'rgba(255, 255, 255, 0.2)' : 'rgba(0, 0, 0, 0.1)';
       const tooltipBgColor = isDarkTheme ? 'rgba(40, 40, 40, 0.98)' : 'rgba(255, 255, 255, 0.98)';
-      const tooltipTextColor = isDarkTheme ? '#ffffff' : '#1a1a1a';
-      const tooltipBorderColor = isDarkTheme ? 'rgba(255, 255, 255, 0.4)' : 'rgba(0, 0, 0, 0.2)';
+      const tooltipTextColor = isDarkTheme ? '#ffffff' : '#1a1a1a';      const tooltipBorderColor = isDarkTheme ? 'rgba(255, 255, 255, 0.4)' : 'rgba(0, 0, 0, 0.2)';
+      
+      // Custom plugin to ensure transparent background
+      const transparentBackgroundPlugin = {
+        id: 'transparentBackground',
+        beforeDraw: (chart: any) => {
+          const ctx = chart.canvas.getContext('2d');
+          ctx.clearRect(0, 0, chart.width, chart.height);
+          // Don't fill with any background color - keep it transparent
+        }
+      };
         this.chart = new Chart(ctx, {
         type: 'bar',
+        plugins: [transparentBackgroundPlugin],
         data: {
           labels: this.developmentPhases.map(phase => phase.phase),
           datasets: [            {
@@ -585,10 +597,13 @@ export class DevelopmentStoryComponent implements OnInit, AfterViewInit, OnDestr
               pointRadius: 8,
               tension: 0.4
             }
-          ]
-        },options: {
+          ]        },
+        options: {
           responsive: true,
-          maintainAspectRatio: false,          animation: {
+          maintainAspectRatio: false,
+          // Make canvas background transparent to inherit from wrapper
+          backgroundColor: 'transparent',
+          animation: {
             duration: 1000,
             easing: 'easeOutQuart',
             onComplete: () => {
