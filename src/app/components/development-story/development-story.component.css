@@ -159,14 +159,12 @@
   font-weight: 700;
   margin-bottom: 1.5rem;
   text-align: center;
-  color: var(--clr-color-neutral-800);
 }
 
 .chart-wrapper {
   position: relative;
   height: 400px;
   margin-bottom: 2rem;
-  background: var(--clr-color-neutral-0);
   border-radius: 12px;
   padding: 1rem;
 }
@@ -180,14 +178,12 @@
 
 .insight-item {
   padding: 1rem;
-  background: var(--clr-color-neutral-50);
   border-radius: 8px;
   border-left: 4px solid var(--clr-color-primary-500);
   font-size: 0.875rem;
 }
 
 .insight-item strong {
-  color: var(--clr-color-primary-700);
 }
 
 @media (max-width: 768px) {
@@ -284,7 +280,6 @@
 }
 
 .ai-contribution {
-  background: var(--clr-color-action-500);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -293,7 +288,6 @@
 }
 
 .human-contribution {
-  background: var(--clr-color-primary-500);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -302,10 +296,111 @@
 }
 
 .contribution-text {
-  color: var(--clr-color-neutral-0);
   font-size: 0.875rem;
   font-weight: 600;
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+/* Clarity Progress Bar Styles */
+.contribution-item {
+  margin-bottom: 1rem;
+}
+
+.contribution-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+.contribution-type {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.contribution-value {
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+/* Custom progress bar colors */
+::ng-deep .ai-progress .progress-fill {
+  background-color: var(--clr-color-action-500) !important;
+}
+
+::ng-deep .human-progress .progress-fill {
+  background-color: var(--clr-color-primary-500) !important;
+}
+
+/* Technical Debt Progress Styles */
+.debt-progress-item {
+  margin-bottom: 0.75rem;
+}
+
+.debt-progress-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.25rem;
+}
+
+.debt-type {
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.debt-count {
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+::ng-deep .ai-debt-progress .progress-fill {
+}
+
+::ng-deep .human-debt-progress .progress-fill {
+}
+
+::ng-deep .collaborative-debt-progress .progress-fill {
+}
+
+::ng-deep .resolved-debt-progress .progress-fill {
+}
+
+/* Time Allocation Progress Styles */
+.time-progress-item {
+  margin-bottom: 0.75rem;
+}
+
+.time-progress-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.25rem;
+}
+
+.time-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.time-value {
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+::ng-deep .ai-time-progress .progress-fill {
+}
+
+::ng-deep .human-time-progress .progress-fill {
+}
+
+/* Progress bar animation */
+::ng-deep clr-progress-bar {
+  margin-bottom: 0.5rem;
+}
+
+::ng-deep .progress-fill {
+  transition: width 1.5s ease-out;
 }
 
 /* Phase Details */
@@ -467,7 +562,7 @@
   transition: all 0.3s ease;
 }
 
-.ai-segment {
+/* .ai-segment {
   background: var(--clr-color-action-500);
 }
 
@@ -481,7 +576,7 @@
 
 .resolved-segment {
   background: var(--clr-color-success-500);
-}
+} */
 
 .bar-label {
   font-size: 0.75rem;

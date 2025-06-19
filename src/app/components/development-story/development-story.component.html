@@ -75,24 +75,38 @@
             <div class="phase-period">{{ phase.period }}</div>
             <div class="phase-duration">{{ phase.duration }} • {{ phase.commits }} commits</div>
           </div>
-        </div>
-
-        <!-- Contribution Split Visualization -->
+        </div>        <!-- Contribution Split Visualization -->
         <div class="contribution-split" 
              role="img" 
              [attr.aria-label]="'AI contribution: ' + phase.aiContribution + '%, Human contribution: ' + phase.humanContribution + '%'">
           <div class="contribution-label">Collaboration Split</div>
-          <div class="contribution-bar">
-            <div class="ai-contribution" 
-                 [style.width.%]="phase.aiContribution"
-                 [attr.title]="'AI: ' + phase.aiContribution + '%'">
-              <span class="contribution-text">AI {{ phase.aiContribution }}%</span>
+          
+          <!-- AI Contribution Progress -->
+          <div class="contribution-item">
+            <div class="contribution-header">
+              <span class="contribution-type">AI Contribution</span>
+              <span class="contribution-value">{{ phase.aiContribution }}%</span>
             </div>
-            <div class="human-contribution" 
-                 [style.width.%]="phase.humanContribution"
-                 [attr.title]="'Human: ' + phase.humanContribution + '%'">
-              <span class="contribution-text">Human {{ phase.humanContribution }}%</span>
+            <clr-progress-bar 
+              [clrValue]="phase.aiContribution" 
+              clrMax="100"
+              [attr.aria-label]="'AI contribution: ' + phase.aiContribution + '%'"
+              class="ai-progress">
+            </clr-progress-bar>
+          </div>
+          
+          <!-- Human Contribution Progress -->
+          <div class="contribution-item">
+            <div class="contribution-header">
+              <span class="contribution-type">Human Contribution</span>
+              <span class="contribution-value">{{ phase.humanContribution }}%</span>
             </div>
+            <clr-progress-bar 
+              [clrValue]="phase.humanContribution" 
+              clrMax="100"
+              [attr.aria-label]="'Human contribution: ' + phase.humanContribution + '%'"
+              class="human-progress">
+            </clr-progress-bar>
           </div>
         </div>
 
@@ -162,47 +176,60 @@
 
     <!-- Debt Breakdown Chart -->
     <div class="debt-breakdown clr-card">
-      <h3>Issue Attribution & Resolution</h3>
-      <div class="debt-chart" role="img" aria-label="Technical debt breakdown by source">
+      <h3>Issue Attribution & Resolution</h3>      <div class="debt-chart" role="img" aria-label="Technical debt breakdown by source">
         <div class="debt-item" *ngFor="let debt of techDebtMetrics">
           <div class="debt-category">{{ debt.category }}</div>
-          <div class="debt-bars">
-            <!-- AI Generated -->
-            <div class="debt-bar ai-bar" 
-                 *ngIf="debt.aiGenerated > 0"
-                 [attr.title]="'AI Generated: ' + debt.aiGenerated">
-              <div class="bar-segment ai-segment" 
-                   [style.width.px]="debt.aiGenerated * 30">
-              </div>
-              <span class="bar-label">AI ({{ debt.aiGenerated }})</span>
+          
+          <!-- AI Generated Issues -->
+          <div class="debt-progress-item" *ngIf="debt.aiGenerated > 0">
+            <div class="debt-progress-header">
+              <span class="debt-type">AI Generated</span>
+              <span class="debt-count">{{ debt.aiGenerated }}</span>
             </div>
-            <!-- Human Introduced -->
-            <div class="debt-bar human-bar" 
-                 *ngIf="debt.humanIntroduced > 0"
-                 [attr.title]="'Human Introduced: ' + debt.humanIntroduced">
-              <div class="bar-segment human-segment" 
-                   [style.width.px]="debt.humanIntroduced * 30">
-              </div>
-              <span class="bar-label">Human ({{ debt.humanIntroduced }})</span>
+            <clr-progress-bar 
+              [clrValue]="debt.aiGenerated" 
+              clrMax="5"
+              class="ai-debt-progress">
+            </clr-progress-bar>
+          </div>
+          
+          <!-- Human Introduced Issues -->
+          <div class="debt-progress-item" *ngIf="debt.humanIntroduced > 0">
+            <div class="debt-progress-header">
+              <span class="debt-type">Human Introduced</span>
+              <span class="debt-count">{{ debt.humanIntroduced }}</span>
             </div>
-            <!-- Collaborative -->
-            <div class="debt-bar collaborative-bar" 
-                 *ngIf="debt.collaborative > 0"
-                 [attr.title]="'Collaborative: ' + debt.collaborative">
-              <div class="bar-segment collaborative-segment" 
-                   [style.width.px]="debt.collaborative * 30">
-              </div>
-              <span class="bar-label">Collaborative ({{ debt.collaborative }})</span>
+            <clr-progress-bar 
+              [clrValue]="debt.humanIntroduced" 
+              clrMax="5"
+              class="human-debt-progress">
+            </clr-progress-bar>
+          </div>
+          
+          <!-- Collaborative Issues -->
+          <div class="debt-progress-item" *ngIf="debt.collaborative > 0">
+            <div class="debt-progress-header">
+              <span class="debt-type">Collaborative</span>
+              <span class="debt-count">{{ debt.collaborative }}</span>
             </div>
-            <!-- Resolved -->
-            <div class="debt-bar resolved-bar" 
-                 *ngIf="debt.resolved > 0"
-                 [attr.title]="'Resolved: ' + debt.resolved">
-              <div class="bar-segment resolved-segment" 
-                   [style.width.px]="debt.resolved * 30">
-              </div>
-              <span class="bar-label">✓ Resolved ({{ debt.resolved }})</span>
+            <clr-progress-bar 
+              [clrValue]="debt.collaborative" 
+              clrMax="5"
+              class="collaborative-debt-progress">
+            </clr-progress-bar>
+          </div>
+          
+          <!-- Resolved Issues -->
+          <div class="debt-progress-item" *ngIf="debt.resolved > 0">
+            <div class="debt-progress-header">
+              <span class="debt-type">✓ Resolved</span>
+              <span class="debt-count">{{ debt.resolved }}</span>
             </div>
+            <clr-progress-bar 
+              [clrValue]="debt.resolved" 
+              clrMax="5"
+              class="resolved-debt-progress">
+            </clr-progress-bar>
           </div>
         </div>
       </div>
@@ -281,35 +308,36 @@
     </div>
     
     <div class="time-breakdown clr-card">
-      <div class="time-chart" role="img" aria-label="Time allocation breakdown">
-        <div class="time-item" *ngFor="let allocation of timeAllocation">
+      <div class="time-chart" role="img" aria-label="Time allocation breakdown">        <div class="time-item" *ngFor="let allocation of timeAllocation">
           <div class="activity-info">
             <div class="activity-name">{{ allocation.activity }}</div>
             <div class="activity-percentage">{{ allocation.percentage }}%</div>
           </div>
           
-          <div class="time-bars">
-            <!-- AI Time Bar -->
-            <div class="time-bar ai-time" 
-                 [attr.title]="'AI: ' + allocation.aiHours + ' hours'">
-              <div class="time-label">AI</div>
-              <div class="time-visual" 
-                   [style.width.%]="(allocation.aiHours / 40) * 100"
-                   [style.background-color]="'var(--clr-color-action-500)'">
-              </div>
-              <div class="time-value">{{ allocation.aiHours }}h</div>
+          <!-- AI Time Progress -->
+          <div class="time-progress-item">
+            <div class="time-progress-header">
+              <span class="time-label">AI</span>
+              <span class="time-value">{{ allocation.aiHours }}h</span>
             </div>
-            
-            <!-- Human Time Bar -->
-            <div class="time-bar human-time" 
-                 [attr.title]="'Human: ' + allocation.humanHours + ' hours'">
-              <div class="time-label">Human</div>
-              <div class="time-visual" 
-                   [style.width.%]="(allocation.humanHours / 40) * 100"
-                   [style.background-color]="'var(--clr-color-primary-500)'">
-              </div>
-              <div class="time-value">{{ allocation.humanHours }}h</div>
+            <clr-progress-bar 
+              [clrValue]="allocation.aiHours" 
+              clrMax="40"
+              class="ai-time-progress">
+            </clr-progress-bar>
+          </div>
+          
+          <!-- Human Time Progress -->
+          <div class="time-progress-item">
+            <div class="time-progress-header">
+              <span class="time-label">Human</span>
+              <span class="time-value">{{ allocation.humanHours }}h</span>
             </div>
+            <clr-progress-bar 
+              [clrValue]="allocation.humanHours" 
+              clrMax="40"
+              class="human-time-progress">
+            </clr-progress-bar>
           </div>
         </div>
       </div>
