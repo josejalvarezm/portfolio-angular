@@ -1,21 +1,21 @@
 <!-- Development Story Container -->
 <div class="development-story-container" role="main" aria-label="Development Story Analysis">
-  
+
   <!-- Hero Section with Key Metrics -->
   <section class="hero-section" aria-labelledby="hero-title">
     <div class="hero-content">
-      <div class="hero-badge clr-card" role="banner">
+      <div class="hero-badge clr-card">
         <cds-icon shape="bar-chart" size="24" aria-hidden="true"></cds-icon>
         <span>Development Analytics</span>
       </div>      <h1 id="hero-title" class="hero-title">Project Development Insights</h1>
       <p class="hero-subtitle">
-        A comprehensive analysis of 24 days of collaborative software development, 
+        A comprehensive analysis of 24 days of collaborative software development,
         showcasing detailed metrics, patterns, and outcomes of human-AI partnership.
       </p>
-      
+
       <!-- Key Metrics Grid -->
       <div class="metrics-grid" role="list" aria-label="Key Project Metrics">
-        <div class="metric-card clr-card" 
+        <div class="metric-card clr-card"
              *ngFor="let metric of keyMetrics; let i = index"
              role="listitem"
              [attr.aria-label]="metric.label + ': ' + metric.value"
@@ -39,7 +39,7 @@
     <div class="timeline-chart-container clr-card" aria-labelledby="chart-title">
       <h3 id="chart-title">Human-AI Collaboration Evolution & Activity</h3>
       <div class="chart-wrapper">
-        <canvas 
+        <canvas
           #timelineChart
           id="timeline-chart"
           role="img"
@@ -58,13 +58,13 @@
         </div>
       </div>
     </div>
-    
+
     <div class="phases-timeline" role="list" aria-label="Development Phases">
-      <div class="phase-item clr-card" 
+      <div class="phase-item clr-card"
            *ngFor="let phase of developmentPhases; let i = index"
            role="listitem"
            [attr.aria-label]="'Phase ' + (i + 1) + ': ' + phase.phase">
-        
+
         <!-- Phase Header -->
         <div class="phase-header">
           <div class="phase-number" [style.background-color]="getPhaseColor(i)">
@@ -76,33 +76,33 @@
             <div class="phase-duration">{{ phase.duration }} • {{ phase.commits }} commits</div>
           </div>
         </div>        <!-- Contribution Split Visualization -->
-        <div class="contribution-split" 
-             role="img" 
+        <div class="contribution-split"
+             role="group"
              [attr.aria-label]="'AI contribution: ' + phase.aiContribution + '%, Human contribution: ' + phase.humanContribution + '%'">
           <div class="contribution-label">Collaboration Split</div>
-          
+
           <!-- AI Contribution Progress -->
           <div class="contribution-item">
             <div class="contribution-header">
               <span class="contribution-type">AI Contribution</span>
               <span class="contribution-value">{{ phase.aiContribution }}%</span>
             </div>
-            <clr-progress-bar 
-              [clrValue]="phase.aiContribution" 
+            <clr-progress-bar
+              [clrValue]="phase.aiContribution"
               clrMax="100"
               [attr.aria-label]="'AI contribution: ' + phase.aiContribution + '%'"
               class="ai-progress">
             </clr-progress-bar>
           </div>
-          
+
           <!-- Human Contribution Progress -->
           <div class="contribution-item">
             <div class="contribution-header">
               <span class="contribution-type">Human Contribution</span>
               <span class="contribution-value">{{ phase.humanContribution }}%</span>
             </div>
-            <clr-progress-bar 
-              [clrValue]="phase.humanContribution" 
+            <clr-progress-bar
+              [clrValue]="phase.humanContribution"
               clrMax="100"
               [attr.aria-label]="'Human contribution: ' + phase.humanContribution + '%'"
               class="human-progress">
@@ -120,7 +120,7 @@
               </span>
             </div>
           </div>
-          
+
           <div class="achievements">
             <h4>Key Achievements</h4>
             <ul class="achievement-list">
@@ -130,7 +130,7 @@
               </li>
             </ul>
           </div>
-          
+
           <div class="challenges">
             <h4>Technical Challenges</h4>
             <ul class="challenge-list">
@@ -151,7 +151,7 @@
       <h2 id="tech-debt-title">Technical Debt Analysis</h2>
       <p>Understanding the source and resolution of technical debt across the project</p>
     </div>
-    
+
     <!-- Debt Overview Cards -->
     <div class="debt-overview">
       <div class="debt-summary clr-card">
@@ -176,58 +176,78 @@
 
     <!-- Debt Breakdown Chart -->
     <div class="debt-breakdown clr-card">
-      <h3>Issue Attribution & Resolution</h3>      <div class="debt-chart" role="img" aria-label="Technical debt breakdown by source">
+      <h3>Issue Attribution & Resolution</h3>      <div class="debt-chart" role="group" aria-label="Technical debt breakdown by source">
         <div class="debt-item" *ngFor="let debt of techDebtMetrics">
           <div class="debt-category">{{ debt.category }}</div>
-          
+
           <!-- AI Generated Issues -->
           <div class="debt-progress-item" *ngIf="debt.aiGenerated > 0">
             <div class="debt-progress-header">
               <span class="debt-type">AI Generated</span>
               <span class="debt-count">{{ debt.aiGenerated }}</span>
             </div>
-            <clr-progress-bar 
-              [clrValue]="debt.aiGenerated" 
+            <clr-progress-bar
+              [clrValue]="debt.aiGenerated"
               clrMax="5"
+              [attr.aria-label]="'AI generated issues: ' + debt.aiGenerated"
+              role="meter"
+              aria-valuemin="0"
+              aria-valuemax="5"
+              [attr.aria-valuenow]="debt.aiGenerated"
               class="ai-debt-progress">
             </clr-progress-bar>
           </div>
-          
+
           <!-- Human Introduced Issues -->
           <div class="debt-progress-item" *ngIf="debt.humanIntroduced > 0">
             <div class="debt-progress-header">
               <span class="debt-type">Human Introduced</span>
               <span class="debt-count">{{ debt.humanIntroduced }}</span>
             </div>
-            <clr-progress-bar 
-              [clrValue]="debt.humanIntroduced" 
+            <clr-progress-bar
+              [clrValue]="debt.humanIntroduced"
               clrMax="5"
+              [attr.aria-label]="'Human introduced issues: ' + debt.humanIntroduced"
+              role="meter"
+              aria-valuemin="0"
+              aria-valuemax="5"
+              [attr.aria-valuenow]="debt.humanIntroduced"
               class="human-debt-progress">
             </clr-progress-bar>
           </div>
-          
+
           <!-- Collaborative Issues -->
           <div class="debt-progress-item" *ngIf="debt.collaborative > 0">
             <div class="debt-progress-header">
               <span class="debt-type">Collaborative</span>
               <span class="debt-count">{{ debt.collaborative }}</span>
             </div>
-            <clr-progress-bar 
-              [clrValue]="debt.collaborative" 
+            <clr-progress-bar
+              [clrValue]="debt.collaborative"
               clrMax="5"
+              [attr.aria-label]="'Collaborative issues: ' + debt.collaborative"
+              role="meter"
+              aria-valuemin="0"
+              aria-valuemax="5"
+              [attr.aria-valuenow]="debt.collaborative"
               class="collaborative-debt-progress">
             </clr-progress-bar>
           </div>
-          
+
           <!-- Resolved Issues -->
           <div class="debt-progress-item" *ngIf="debt.resolved > 0">
             <div class="debt-progress-header">
               <span class="debt-type">✓ Resolved</span>
               <span class="debt-count">{{ debt.resolved }}</span>
             </div>
-            <clr-progress-bar 
-              [clrValue]="debt.resolved" 
+            <clr-progress-bar
+              [clrValue]="debt.resolved"
               clrMax="5"
+              [attr.aria-label]="'Resolved issues: ' + debt.resolved"
+              role="meter"
+              aria-valuemin="0"
+              aria-valuemax="5"
+              [attr.aria-valuenow]="debt.resolved"
               class="resolved-debt-progress">
             </clr-progress-bar>
           </div>
@@ -246,7 +266,7 @@
     <div class="efficiency-overview clr-card">
       <div class="efficiency-metric">
         <div class="efficiency-circle">
-          <div class="efficiency-ring" 
+          <div class="efficiency-ring"
                [style.background]="'conic-gradient(var(--clr-color-success-500) 0% ' + averageEfficiency + '%, var(--clr-color-neutral-200) ' + averageEfficiency + '% 100%)'">
             <div class="efficiency-inner">
               <div class="efficiency-value">{{ averageEfficiency }}%</div>
@@ -259,18 +279,18 @@
 
     <!-- Collaboration Areas -->
     <div class="collaboration-areas">
-      <div class="collaboration-area clr-card" 
+      <div class="collaboration-area clr-card"
            *ngFor="let insight of collaborationInsights"
            [attr.aria-label]="insight.area + ' collaboration analysis'">
-        
+
         <div class="area-header">
           <h3>{{ insight.area }}</h3>
-          <div class="efficiency-badge" 
+          <div class="efficiency-badge"
                [style.background-color]="'var(--clr-color-success-' + (insight.efficiency > 80 ? '600' : insight.efficiency > 70 ? '500' : '400') + ')'">
             {{ insight.efficiency }}%
           </div>
         </div>
-        
+
         <div class="strengths-comparison">
           <div class="human-strengths">
             <h4>
@@ -281,7 +301,7 @@
               <li *ngFor="let strength of insight.humanStrengths">{{ strength }}</li>
             </ul>
           </div>
-          
+
           <div class="ai-strengths">
             <h4>              <cds-icon shape="computer" size="16" aria-hidden="true"></cds-icon>
               AI Strengths
@@ -291,7 +311,7 @@
             </ul>
           </div>
         </div>
-        
+
         <div class="synergy-result">
           <cds-icon shape="lightbulb" size="16" aria-hidden="true"></cds-icon>
           <strong>Synergy:</strong> {{ insight.synergy }}
@@ -306,36 +326,46 @@
       <h2 id="time-title">Time Investment Analysis</h2>
       <p>How 160 hours of development time was distributed across activities</p>
     </div>
-    
+
     <div class="time-breakdown clr-card">
       <div class="time-chart" role="img" aria-label="Time allocation breakdown">        <div class="time-item" *ngFor="let allocation of timeAllocation">
           <div class="activity-info">
             <div class="activity-name">{{ allocation.activity }}</div>
             <div class="activity-percentage">{{ allocation.percentage }}%</div>
           </div>
-          
+
           <!-- AI Time Progress -->
           <div class="time-progress-item">
             <div class="time-progress-header">
               <span class="time-label">AI</span>
               <span class="time-value">{{ allocation.aiHours }}h</span>
             </div>
-            <clr-progress-bar 
-              [clrValue]="allocation.aiHours" 
+            <clr-progress-bar
+              [clrValue]="allocation.aiHours"
               clrMax="40"
+              [attr.aria-label]="'AI time: ' + allocation.aiHours + ' hours'"
+              role="meter"
+              aria-valuemin="0"
+              aria-valuemax="40"
+              [attr.aria-valuenow]="allocation.aiHours"
               class="ai-time-progress">
             </clr-progress-bar>
           </div>
-          
+
           <!-- Human Time Progress -->
           <div class="time-progress-item">
             <div class="time-progress-header">
               <span class="time-label">Human</span>
               <span class="time-value">{{ allocation.humanHours }}h</span>
             </div>
-            <clr-progress-bar 
-              [clrValue]="allocation.humanHours" 
+            <clr-progress-bar
+              [clrValue]="allocation.humanHours"
               clrMax="40"
+              [attr.aria-label]="'Human time: ' + allocation.humanHours + ' hours'"
+              role="meter"
+              aria-valuemin="0"
+              aria-valuemax="40"
+              [attr.aria-valuenow]="allocation.humanHours"
               class="human-time-progress">
             </clr-progress-bar>
           </div>
@@ -350,14 +380,14 @@
       <h2 id="success-title">Project Success Indicators</h2>
       <p>Measuring the outcomes of our collaborative approach</p>
     </div>
-    
+
     <div class="success-grid">
       <div class="success-card clr-card">
         <cds-icon shape="bolt" size="32" class="success-icon" aria-hidden="true"></cds-icon>
         <h3>30% Faster Development</h3>
         <p>Compared to estimated solo human development time</p>
       </div>
-      
+
       <div class="success-card clr-card">
         <cds-icon shape="check-circle" size="32" class="success-icon" aria-hidden="true"></cds-icon>
         <h3>Zero Production Bugs</h3>
@@ -382,7 +412,7 @@
       <h2 id="learnings-title">Key Collaboration Learnings</h2>
       <p>Insights that will shape future human-AI development partnerships</p>
     </div>
-    
+
     <div class="learnings-content clr-card">
       <div class="learning-categories">
         <div class="learning-category">
@@ -397,7 +427,7 @@
             <li>Systematic code review preventing major technical debt</li>
           </ul>
         </div>
-        
+
         <div class="learning-category">          <h3>
             <cds-icon shape="lightbulb" size="20" aria-hidden="true"></cds-icon>
             Key Success Factors
@@ -409,7 +439,7 @@
             <li>Quality gates: Maintained professional standards throughout</li>
           </ul>
         </div>
-        
+
         <div class="learning-category">          <h3>
             <cds-icon shape="target" size="20" aria-hidden="true"></cds-icon>
             Future Optimization Areas
