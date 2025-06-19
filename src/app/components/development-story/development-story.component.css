@@ -161,12 +161,104 @@
   text-align: center;
 }
 
+/* Chart Wrapper Styles */
 .chart-wrapper {
+  padding: 2rem;
+  border-radius: 16px;
+  border: 1px solid var(--clr-color-neutral-200);
+  margin: 2rem 0;
+  background: var(--clr-color-neutral-0);
+  transition: background-color 0.3s ease, border-color 0.3s ease;
   position: relative;
-  height: 400px;
-  margin-bottom: 2rem;
-  border-radius: 12px;
+  width: 100%;
+  height: 500px;
+  min-height: 500px;
+  overflow: hidden;
+}
+
+/* Ensure chart renders with proper dimensions on initial load */
+.chart-wrapper canvas {
+  animation: chartFadeIn 0.5s ease-in;
+}
+
+@keyframes chartFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Fix for chart initialization sizing issues */
+.timeline-chart-container.initializing .chart-wrapper {
+  visibility: hidden;
+}
+
+.timeline-chart-container.ready .chart-wrapper {
+  visibility: visible;
+}
+
+/* Dark theme support for chart wrapper with enhanced contrast */
+[cds-theme="dark"] .chart-wrapper,
+.dark-theme .chart-wrapper,
+body[cds-theme="dark"] .chart-wrapper,
+html[cds-theme="dark"] .chart-wrapper {
+  background: #1a1a1a !important;
+  border-color: #444444 !important;
+}
+
+/* Additional dark theme media query fallback */
+@media (prefers-color-scheme: dark) {
+  .chart-wrapper {
+    background: #1a1a1a;
+    border-color: #444444;
+  }
+}
+
+/* Chart container */
+#timeline-chart {
+  width: 100% !important;
+  height: 400px !important;
+  min-height: 400px !important;
+  display: block !important;
+}
+
+/* Progress bars wrapper for Clarity Design consistency */
+.progress-bars-section {
+  margin: 2rem 0;
+}
+
+.progress-item {
+  margin: 1.5rem 0;
   padding: 1rem;
+  border-radius: 8px;
+  background: var(--clr-color-neutral-50);
+  border: 1px solid var(--clr-color-neutral-100);
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+[cds-theme="dark"] .progress-item,
+.dark-theme .progress-item,
+body[cds-theme="dark"] .progress-item,
+html[cds-theme="dark"] .progress-item {
+  background: #2a2a2a !important;
+  border-color: #555555 !important;
+}
+
+.progress-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+}
+
+.progress-value {
+  font-size: 0.875rem;
+  opacity: 0.8;
 }
 
 .chart-insights {
@@ -183,8 +275,7 @@
   font-size: 0.875rem;
 }
 
-.insight-item strong {
-}
+
 
 @media (max-width: 768px) {
   .timeline-chart-container {
@@ -354,17 +445,7 @@
   font-weight: 700;
 }
 
-::ng-deep .ai-debt-progress .progress-fill {
-}
 
-::ng-deep .human-debt-progress .progress-fill {
-}
-
-::ng-deep .collaborative-debt-progress .progress-fill {
-}
-
-::ng-deep .resolved-debt-progress .progress-fill {
-}
 
 /* Time Allocation Progress Styles */
 .time-progress-item {
@@ -388,11 +469,7 @@
   font-weight: 700;
 }
 
-::ng-deep .ai-time-progress .progress-fill {
-}
 
-::ng-deep .human-time-progress .progress-fill {
-}
 
 /* Progress bar animation */
 ::ng-deep clr-progress-bar {
@@ -937,4 +1014,54 @@
     min-width: auto;
     text-align: center;
   }
+}
+
+/* Chart text elements visibility fix for dark theme */
+[cds-theme="dark"] canvas,
+.dark-theme canvas,
+body[cds-theme="dark"] canvas,
+html[cds-theme="dark"] canvas {
+  filter: none !important;
+}
+
+/* Ensure chart container has proper background */
+.timeline-chart-container {
+  background: transparent;
+}
+
+[cds-theme="dark"] .timeline-chart-container,
+.dark-theme .timeline-chart-container,
+body[cds-theme="dark"] .timeline-chart-container,
+html[cds-theme="dark"] .timeline-chart-container {
+  background: transparent;
+}
+
+/* Chart insights styling for better readability */
+.chart-insights {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1rem;
+  margin-top: 1.5rem;
+  padding: 1rem;
+  background: var(--clr-color-neutral-50);
+  border-radius: 8px;
+  border: 1px solid var(--clr-color-neutral-100);
+}
+
+[cds-theme="dark"] .chart-insights,
+.dark-theme .chart-insights,
+body[cds-theme="dark"] .chart-insights,
+html[cds-theme="dark"] .chart-insights {
+  background: #2a2a2a !important;
+  border-color: #555555 !important;
+}
+
+.insight-item {
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.insight-item strong {
+  color: var(--clr-color-primary-600);
+  font-weight: 600;
 }
