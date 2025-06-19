@@ -29,7 +29,8 @@ import {
   boltIcon,
   successStandardIcon,
   barChartIcon,
-  warningStandardIcon
+  warningStandardIcon,
+  dashboardIcon 
 } from '@cds/core/icon';
 import {ThemeToggleComponent} from './shared/theme-toggle/theme-toggle.component';
 
@@ -59,7 +60,8 @@ ClarityIcons.addIcons(
   boltIcon,
   successStandardIcon,
   barChartIcon,
-  warningStandardIcon
+  warningStandardIcon,
+  dashboardIcon
 );
 
 @Component({
