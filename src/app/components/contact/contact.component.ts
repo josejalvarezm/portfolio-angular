@@ -16,7 +16,7 @@ export class ContactComponent {
     phone: '+4407498316052',
     email: '{YOUR_EMAIL}',
     linkedin: 'https://www.linkedin.com/in/jose-joaquin-alvarez-munoz-5330b72a',
-    availability: '2 weeks\' notice',
+    availability: 'Immediately',
     residency: 'Indefinite Leave to Remain (ILR) in the UK, fully authorized to live and work',
     address: '8 Bletchingley Road, Merstham, RH1 3PH'
   };

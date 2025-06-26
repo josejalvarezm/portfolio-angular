@@ -126,4 +126,4 @@ Designed and implemented scalable microservices architecture at CCHQ successfull
 
 ---
 
-**Availability:** 2 weeks' notice
+**Availability:** Immediately

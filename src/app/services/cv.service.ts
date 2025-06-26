@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 
 export interface CVData {
-  personalInfo: {    
+  personalInfo: {
     name: string;
     title: string;
     email: string;
@@ -66,7 +66,7 @@ export class CvService {
         workAuth: 'UK Indefinite Leave to Remain',
         preference: 'Full Remote',
         address: '8 Bletchingley Road, Merstham, RH1 3PH',
-        availability: '2 weeks\' notice'
+        availability: 'Immediately'
       },
       summary: 'Senior Full-Stack Developer with 24+ years of experience delivering mission-critical systems for political organizations and enterprise clients. Expert in C#/.NET ecosystem, Angular, and SQL Server with demonstrated success in modernizing legacy systems, implementing microservices architecture, optimizing database performance, and architecting scalable solutions. Proven adaptability through multiple technology evolution cycles, from VB6 to modern web technologies, with a track record of successful system migrations and performance improvements in high-stakes environments.',      keyAchievements: [
         'Technology Evolution Leadership: Successfully navigated 4 major platform migrations (Silverlight → WebForms/MVC → AngularJS → Angular)',
@@ -257,7 +257,7 @@ ${cv.technicalAchievements.map(achievement => `• ${achievement.title}: ${achie
 
 AVAILABILITY
 ============
-Available with ${cv.personalInfo.availability}
+Immediately
 
 ===============================================================================
                            Generated from CV Website Project
@@ -304,7 +304,7 @@ Available with ${cv.personalInfo.availability}
             color: #333;
             font-size: 11pt;
         }
-        
+
         .header {
             text-align: center;
             border-bottom: 3px solid #007cbb;
@@ -317,14 +317,14 @@ Available with ${cv.personalInfo.availability}
             color: #007cbb;
             font-weight: bold;
         }
-        
+
         .header h2 {
             margin: 5px 0 0 0;
             font-size: 14pt;
             color: #666;
             font-weight: normal;
         }
-        
+
         .section {
             margin-bottom: 20px;
         }
@@ -336,24 +336,24 @@ Available with ${cv.personalInfo.availability}
             padding-bottom: 5px;
             margin-bottom: 10px;
         }
-        
+
         .contact-info {
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 10px;
             margin-bottom: 15px;
         }
-        
+
         .contact-item {
             font-size: 10pt;
         }
-        
+
         .contact-label {
             font-weight: bold;
             display: inline-block;
             width: 80px;
         }
-        
+
         .experience-item, .achievement-item {
             margin-bottom: 15px;
             border-left: 3px solid #007cbb;
@@ -363,7 +363,7 @@ Available with ${cv.personalInfo.availability}
             color: #007cbb;
             font-size: 12pt;
         }
-        
+
         .experience-period {
             font-style: italic;
             color: #666;
@@ -371,22 +371,22 @@ Available with ${cv.personalInfo.availability}
             white-space: nowrap;
             font-weight: normal;
         }
-        
+
         .experience-role {
             font-weight: bold;
             margin: 2px 0;
         }
-        
+
         .experience-description {
             margin: 8px 0;
             font-style: italic;
         }
-        
+
         ul {
             margin: 8px 0;
             padding-left: 20px;
         }
-        
+
         li {
             margin-bottom: 3px;
         }
@@ -395,7 +395,7 @@ Available with ${cv.personalInfo.availability}
             grid-template-columns: 1fr 1fr 1fr;
             gap: 10px;
         }
-        
+
         .skill-category {
             margin-bottom: 8px;
         }
@@ -409,31 +409,31 @@ Available with ${cv.personalInfo.availability}
             gap: 8px;
             margin-bottom: 15px;
         }
-        
+
         .primary-skill {
             border: 1px solid #ddd;
             padding: 6px;
             text-align: center;
             border-radius: 4px;
         }
-        
+
         .skill-name {
             font-weight: bold;
             color: #007cbb;
         }
-        
+
         .skill-experience {
             font-size: 9pt;
             color: #666;
         }
-        
+
         .technologies {
             font-size: 10pt;
             color: #666;
             font-style: italic;
             margin-top: 5px;
         }
-        
+
         .print-info {
             font-size: 9pt;
             color: #999;
@@ -442,12 +442,12 @@ Available with ${cv.personalInfo.availability}
             border-top: 1px solid #ddd;
             padding-top: 10px;
         }
-        
+
         .download-buttons {
             text-align: center;
             margin: 20px 0;
         }
-        
+
         .download-btn {
             background: #007cbb;
             color: white;
@@ -459,7 +459,7 @@ Available with ${cv.personalInfo.availability}
             text-decoration: none;
             display: inline-block;
         }
-        
+
         .download-btn:hover {
             background: #005c8a;
         }
@@ -522,28 +522,28 @@ Available with ${cv.personalInfo.availability}
                     ${cv.coreSkills.frontend.map(skill => `<li>${skill}</li>`).join('')}
                 </ul>
             </div>
-            
+
             <div class="skill-category">
                 <div class="skill-category-title">Backend:</div>
                 <ul>
                     ${cv.coreSkills.backend.map(skill => `<li>${skill}</li>`).join('')}
                 </ul>
             </div>
-            
+
             <div class="skill-category">
                 <div class="skill-category-title">Database:</div>
                 <ul>
                     ${cv.coreSkills.database.map(skill => `<li>${skill}</li>`).join('')}
                 </ul>
             </div>
-            
+
             <div class="skill-category">
                 <div class="skill-category-title">Cloud & DevOps:</div>
                 <ul>
                     ${cv.coreSkills.cloudDevOps.map(skill => `<li>${skill}</li>`).join('')}
                 </ul>
             </div>
-            
+
             <div class="skill-category">
                 <div class="skill-category-title">Currently Learning:</div>
                 <ul>
@@ -592,7 +592,7 @@ Available with ${cv.personalInfo.availability}
 
     <div class="section">
         <div class="section-title">AVAILABILITY</div>
-        <p>Available with ${cv.personalInfo.availability}</p>
+        <p>Immediately</p>
     </div>    <div class="print-info">
         Generated from {YOUR_DOMAIN} - ${currentDate}
     </div><script>
@@ -613,11 +613,11 @@ Preference: Full Remote
 
 PROFESSIONAL SUMMARY
 --------------------
-Senior Full-Stack Developer with 24+ years of experience building mission-critical 
-systems for political organizations and enterprise clients. Specialized in C#/.NET 
-ecosystem, Angular, and SQL Server with proven expertise in modernizing legacy systems, 
-implementing microservices architecture, optimizing database performance, and delivering 
-scalable solutions. Successfully navigated multiple technology evolution cycles from VB6 
+Senior Full-Stack Developer with 24+ years of experience building mission-critical
+systems for political organizations and enterprise clients. Specialized in C#/.NET
+ecosystem, Angular, and SQL Server with proven expertise in modernizing legacy systems,
+implementing microservices architecture, optimizing database performance, and delivering
+scalable solutions. Successfully navigated multiple technology evolution cycles from VB6
 to modern web technologies, demonstrating exceptional adaptability in rapidly changing technical landscapes.
 
 KEY ACHIEVEMENTS
