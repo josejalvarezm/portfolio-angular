@@ -213,57 +213,68 @@ export class TechnologiesComponent implements OnInit {
 
   /** Hero skills - top 6 core technologies with visual emphasis */
   heroSkills: HeroSkill[] = [
-    { 
-      name: 'C#', 
-      experience: '20+ years', 
-      experienceYears: 20, 
-      proficiencyPercent: 95, 
+    {
+      name: 'C#',
+      experience: '20+ years',
+      experienceYears: 20,
+      proficiencyPercent: 95,
       level: 'Expert',
-      icon: 'code' 
+      icon: 'code'
     },
-    { 
-      name: 'ASP.NET Core', 
-      experience: '5+ years', 
-      experienceYears: 5, 
-      proficiencyPercent: 90, 
+    {
+      name: 'ASP.NET Core',
+      experience: '5+ years',
+      experienceYears: 5,
+      proficiencyPercent: 90,
       level: 'Expert',
-      icon: 'nodes' 
+      icon: 'nodes'
     },
-    { 
-      name: 'SQL Server', 
-      experience: '15+ years', 
-      experienceYears: 15, 
-      proficiencyPercent: 95, 
+    {
+      name: 'SQL Server',
+      experience: '15+ years',
+      experienceYears: 15,
+      proficiencyPercent: 95,
       level: 'Expert',
-      icon: 'data-cluster' 
-    },    { 
-      name: 'Angular', 
-      experience: '3+ years', 
-      experienceYears: 3, 
-      proficiencyPercent: 85, 
+      icon: 'data-cluster'
+    },    {
+      name: 'Angular',
+      experience: '3+ years',
+      experienceYears: 3,
+      proficiencyPercent: 85,
       level: 'Advanced',
-      icon: 'display' 
+      icon: 'display'
     },
-    { 
-      name: 'TypeScript', 
-      experience: '6+ years', 
-      experienceYears: 6, 
-      proficiencyPercent: 88, 
+    {
+      name: 'TypeScript',
+      experience: '6+ years',
+      experienceYears: 6,
+      proficiencyPercent: 88,
       level: 'Advanced',
-      icon: 'code' 
+      icon: 'code'
     },
-    { 
-      name: 'Azure DevOps', 
-      experience: '5+ years', 
-      experienceYears: 5, 
-      proficiencyPercent: 80, 
+    {
+      name: 'Azure DevOps',
+      experience: '5+ years',
+      experienceYears: 5,
+      proficiencyPercent: 80,
       level: 'Advanced',
-      icon: 'cloud' 
+      icon: 'cloud'
     }
   ];
 
   /** Technology categories with enhanced skill data */
   technologyCategories: EnhancedTechnologyCategory[] = [
+    {
+      name: 'Architecture & Design',
+      icon: 'nodes',
+      technologies: [
+        { name: 'Distributed Systems', experience: '5+ years', experienceYears: 5, proficiencyPercent: 85, level: 'Advanced' },
+        { name: 'Service-Oriented Architecture', experience: '8+ years', experienceYears: 8, proficiencyPercent: 88, level: 'Advanced' },
+        { name: 'Microservices Architecture', experience: '5+ years', experienceYears: 5, proficiencyPercent: 80, level: 'Advanced' },
+        { name: 'API Design', experience: '10+ years', experienceYears: 10, proficiencyPercent: 90, level: 'Expert' },
+        { name: 'Independent Deployment', experience: '5+ years', experienceYears: 5, proficiencyPercent: 85, level: 'Advanced' }
+      ]
+    },
     {
       name: 'Frontend Development',
       icon: 'display',
@@ -335,16 +346,16 @@ export class TechnologiesComponent implements OnInit {
       icon: 'data-cluster'
     },
     {
+      title: 'Distributed Architecture Design',
+      description: 'Designed and implemented scalable distributed services with independent deployment capabilities serving 10,000+ concurrent users',
+      technologies: ['Microservices', 'Distributed Systems', 'CI/CD Pipelines', 'SOA'],
+      icon: 'nodes'
+    },
+    {
       title: 'Modern CI/CD Implementation',
       description: 'Implemented comprehensive CI/CD pipelines with Azure DevOps, reducing deployment time by 80%',
       technologies: ['Azure DevOps', 'Git', 'CI/CD'],
       icon: 'cloud'
-    },
-    {
-      title: 'Enterprise Architecture Design',
-      description: 'Designed and implemented scalable microservices architecture serving 10,000+ concurrent users',
-      technologies: ['ASP.NET Core', 'Microservices', 'Azure'],
-      icon: 'building'
     }
   ];
   /** Core technology stack with experience levels */

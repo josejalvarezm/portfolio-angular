@@ -32,7 +32,7 @@ ClarityIcons.addIcons(
 export class ExperienceComponent {
   ClrTimelineLayout = ClrTimelineLayout;
   ClrTimelineStepState = ClrTimelineStepState;
-  
+
   experiences = [
     {
       company: 'Conservative Party (CCHQ)',
@@ -51,6 +51,9 @@ export class ExperienceComponent {
             {
               title: 'Modernization Projects',
               description: 'Spearheaded migration of 3 major CRM applications from AngularJS to Angular, establishing component-based architecture and reusable libraries'
+            },            {
+              title: 'Distributed Architecture Implementation',
+              description: 'Designed and implemented scalable distributed services architecture with independent deployment capabilities serving 10,000+ concurrent users'
             },            {
               title: 'Legacy Migration',
               description: 'Transitioned monolithic .NET Framework applications to modular .NET Core services, enabling independent deployments and improved maintainability'
@@ -102,7 +105,7 @@ export class ExperienceComponent {
           ]
         }
       ],
-      technologies: 'C#, ASP.NET Core, ASP.NET MVC, ASP.NET WebForms, Angular 17, AngularJS, TypeScript, JavaScript, SQL Server, DAAB/Microsoft Enterprise Library, WCF (2014-2019), Azure DevOps, WPF, Windows Services, Silverlight, AppDynamics, REST APIs, Azure Cognitive Services'
+      technologies: 'C#, ASP.NET Core, ASP.NET MVC, ASP.NET WebForms, Angular 17, AngularJS, TypeScript, JavaScript, SQL Server, DAAB/Microsoft Enterprise Library, WCF (2014-2019), Azure DevOps, WPF, Windows Services, Silverlight, AppDynamics, REST APIs, Azure Cognitive Services, Microservices Architecture, Distributed Systems, Service-Oriented Architecture, API Design'
     },    {
       company: 'Wairbut S.A',
       location: 'Madrid, Spain',
