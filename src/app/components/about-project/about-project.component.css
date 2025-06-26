@@ -1,3 +1,19 @@
+/* High contrast mode for enhanced accessibility */
+.hero-section[data-high-contrast="true"] .hero-background-image {
+  filter: brightness(0.3) contrast(1.5) saturate(0.5);
+}
+
+.hero-section[data-high-contrast="true"] .hero-background-image::after {
+  background: rgba(0, 0, 0, 0.7);
+}
+
+.hero-section[data-high-contrast="true"] .hero-content * {
+  text-shadow: 
+    0 2px 4px rgba(0, 0, 0, 1),
+    0 4px 8px rgba(0, 0, 0, 0.8),
+    0 6px 12px rgba(0, 0, 0, 0.6);
+}
+
 /* Universal box sizing for this component */
 * {
   box-sizing: border-box;
@@ -31,10 +47,26 @@
   background-image: url('/assets/images/salamanca.webp');
   background-size: cover;
   background-position: center;
-  opacity: 0.75;
+  opacity: 1;
   z-index: 0;
-  mix-blend-mode: soft-light;
   filter: brightness(1.2) contrast(0.9);
+}
+
+/* Dark overlay to ensure text readability */
+.hero-background-image::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(0, 0, 0, 0.4) 0%,
+    rgba(0, 0, 0, 0.2) 50%,
+    rgba(0, 0, 0, 0.3) 100%
+  );
+  z-index: 1;
 }
 
 .hero-section::before {
@@ -51,42 +83,64 @@
 
 .hero-content {
   position: relative;
-  z-index: 2;
+  z-index: 3;
   backdrop-filter: blur(1px);
   padding: 0 1.5rem;
   border-radius: 24px;
+}
+
+/* Ensure all text in hero has high contrast and readability */
+.hero-content * {
+  color: var(--clr-color-neutral-0) !important;
+  text-shadow: 
+    0 1px 3px rgba(0, 0, 0, 0.8),
+    0 2px 6px rgba(0, 0, 0, 0.5),
+    0 4px 12px rgba(0, 0, 0, 0.3);
 }
 
 .hero-badge {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  /*background: var(--clr-color-neutral-0);*/
+  background: rgba(255, 255, 255, 0.95);
   backdrop-filter: blur(10px);
   padding: 0.75rem 1.5rem;
   border-radius: 50px;
   font-size: 0.9rem;
   font-weight: 600;
-  /*color: var(--clr-color-action-700);*/
+  color: var(--clr-color-action-700) !important;
   margin-bottom: 2rem;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-  border: 1px solid var(--clr-color-neutral-200);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+/* Ensure icons in hero badge are visible */
+.hero-badge cds-icon {
+  color: var(--clr-color-action-700) !important;
+  /* Add a subtle stroke to improve visibility in all scenarios */
+  filter: drop-shadow(0 0 1px rgba(255, 255, 255, 0.5));
 }
 
 .hero-title {
   font-size: 3.5rem;
   font-weight: 700;
-  /*color: var(--clr-color-neutral-1000);*/
+  color: var(--clr-color-neutral-0) !important;
   margin-bottom: 1rem;
   line-height: 1.2;
+  text-shadow: 
+    0 2px 4px rgba(0, 0, 0, 0.8),
+    0 4px 8px rgba(0, 0, 0, 0.5);
 }
 
 .hero-subtitle {
   font-size: 1.25rem;
-  /*color: var(--clr-color-neutral-700);*/
+  color: var(--clr-color-neutral-0) !important;
   max-width: 800px;
   margin: 0 auto 2rem;
   line-height: 1.6;
+  text-shadow: 
+    0 1px 3px rgba(0, 0, 0, 0.8),
+    0 2px 6px rgba(0, 0, 0, 0.4);
 }
 
 .hero-stats {
@@ -99,14 +153,23 @@
 
 .stat-item {
   display: flex;
-  align-items: center;  gap: 0.5rem;
-  /*background: var(--clr-color-neutral-0);*/
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(255, 255, 255, 0.95);
   backdrop-filter: blur(10px);
   padding: 0.75rem 1.25rem;
-  border-radius: 12px;  font-weight: 500;
-  /*color: var(--clr-color-neutral-800);*/
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-  border: 1px solid var(--clr-color-neutral-200);
+  border-radius: 12px;
+  font-weight: 500;
+  color: var(--clr-color-neutral-800) !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+/* Ensure icons in stat items are visible */
+.stat-item cds-icon {
+  color: var(--clr-color-neutral-700) !important;
+  /* Add a subtle stroke to improve visibility in all scenarios */
+  filter: drop-shadow(0 0 1px rgba(255, 255, 255, 0.5));
 }
 
 /* Section Headers */
@@ -1402,6 +1465,58 @@
 
 :host-context(body[cds-theme="dark"]) .highlight-content span {
   color: var(--clr-color-neutral-200);
+}
+
+/* Comprehensive icon visibility for hero section */
+.hero-section cds-icon {
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.3));
+}
+
+/* Specific styling for different hero section elements */
+.hero-badge cds-icon,
+.stat-item cds-icon {
+  color: var(--clr-color-neutral-700) !important;
+  filter: none; /* Remove drop shadow for items with solid backgrounds */
+}
+
+/* Ensure icons maintain visibility across all theme modes using correct cds-theme attribute */
+body[cds-theme="light"] .hero-badge cds-icon,
+body[cds-theme="light"] .stat-item cds-icon {
+  color: var(--clr-color-neutral-700) !important;
+}
+
+body[cds-theme="dark"] .hero-badge cds-icon,
+body[cds-theme="dark"] .stat-item cds-icon {
+  color: var(--clr-color-neutral-600) !important;
+}
+
+/* Universal icon visibility enhancement for hero section with light backgrounds */
+.hero-badge,
+.stat-item {
+  /* Ensure the container has sufficient contrast */
+  background: rgba(255, 255, 255, 0.98);
+  box-shadow: 
+    0 2px 8px rgba(0, 0, 0, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.hero-badge {
+  box-shadow: 
+    0 4px 12px rgba(0, 0, 0, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+/* Force high contrast for all icons in hero elements */
+.hero-badge cds-icon,
+.stat-item cds-icon {
+  /* Force a dark color that will be visible on light backgrounds */
+  color: #2A2A2A !important;
+  opacity: 0.85;
+}
+
+body[cds-theme="dark"] .hero-badge cds-icon,
+body[cds-theme="dark"] .stat-item cds-icon {
+  color: var(--clr-color-neutral-600) !important;
 }
 
 /* Responsive Design */
