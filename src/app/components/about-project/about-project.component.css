@@ -102,7 +102,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  background: rgba(255, 255, 255, 0.95);
+  /* background: rgba(255, 255, 255, 0.95); */
   backdrop-filter: blur(10px);
   padding: 0.75rem 1.5rem;
   border-radius: 50px;
@@ -116,9 +116,17 @@
 
 /* Ensure icons in hero badge are visible */
 .hero-badge cds-icon {
-  color: var(--clr-color-action-700) !important;
-  /* Add a subtle stroke to improve visibility in all scenarios */
-  filter: drop-shadow(0 0 1px rgba(255, 255, 255, 0.5));
+  color: var(--clr-color-action-600) !important; /* Nice blue for light theme */
+  filter: none; /* Remove drop shadow for cleaner appearance */
+}
+
+/* Theme-specific colors for hero badge icons */
+:host-context(body[cds-theme="light"]) .hero-badge cds-icon {
+  color: var(--clr-color-action-600) !important; /* Standard Clarity blue */
+}
+
+:host-context(body[cds-theme="dark"]) .hero-badge cds-icon {
+  color: var(--clr-color-action-400) !important; /* Brighter blue for dark theme */
 }
 
 .hero-title {
@@ -155,21 +163,29 @@
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  background: rgba(255, 255, 255, 0.95);
+  /* background: rgba(255, 255, 255, 0.95); */
   backdrop-filter: blur(10px);
   padding: 0.75rem 1.25rem;
   border-radius: 12px;
   font-weight: 500;
-  color: var(--clr-color-neutral-800) !important;
+  /* color: var(--clr-color-neutral-800) !important; */
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
   border: 1px solid rgba(255, 255, 255, 0.3);
 }
 
 /* Ensure icons in stat items are visible */
 .stat-item cds-icon {
-  color: var(--clr-color-neutral-700) !important;
-  /* Add a subtle stroke to improve visibility in all scenarios */
-  filter: drop-shadow(0 0 1px rgba(255, 255, 255, 0.5));
+  color: var(--clr-color-action-600) !important; /* Nice blue for light theme */
+  filter: none; /* Remove drop shadow for cleaner appearance */
+}
+
+/* Theme-specific colors for stat item icons */
+:host-context(body[cds-theme="light"]) .stat-item cds-icon {
+  color: var(--clr-color-action-600) !important; /* Standard Clarity blue */
+}
+
+:host-context(body[cds-theme="dark"]) .stat-item cds-icon {
+  color: var(--clr-color-action-400) !important; /* Brighter blue for dark theme */
 }
 
 /* Section Headers */
