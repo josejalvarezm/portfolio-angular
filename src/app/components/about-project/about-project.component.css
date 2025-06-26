@@ -102,27 +102,33 @@
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  /* background: rgba(255, 255, 255, 0.95); */
-  backdrop-filter: blur(10px);
+  background: rgba(255, 255, 255, 1) !important; /* Solid white background */
   padding: 0.75rem 1.5rem;
   border-radius: 50px;
   font-size: 0.9rem;
   font-weight: 600;
-  color: var(--clr-color-action-700) !important;
+  color: #000000 !important; /* Black text */
   margin-bottom: 2rem;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: none; /* No shadows */
+  border: 1px solid rgba(0, 0, 0, 0.1); /* Subtle border for definition */
 }
 
-/* Ensure icons in hero badge are visible */
+/* Ensure icons in hero badge are nice blue */
 .hero-badge cds-icon {
-  color: var(--clr-color-action-600) !important; /* Nice blue for light theme */
-  filter: none; /* Remove drop shadow for cleaner appearance */
+  color: var(--clr-color-action-600) !important; /* Nice Clarity blue */
+  filter: none; 
 }
 
-/* Theme-specific colors for hero badge icons */
-:host-context(body[cds-theme="light"]) .hero-badge cds-icon {
-  color: var(--clr-color-action-600) !important; /* Standard Clarity blue */
+/* Override theme-specific colors to maintain black text and icons */
+:host-context(body[cds-theme="light"]) .hero-badge,
+:host-context(body[cds-theme="dark"]) .hero-badge {
+  background: rgba(255, 255, 255, 1) !important;
+  color: #000000 !important;
+}
+
+:host-context(body[cds-theme="light"]) .hero-badge cds-icon,
+:host-context(body[cds-theme="dark"]) .hero-badge cds-icon {
+  color: var(--clr-color-action-600) !important; /* Nice blue for light theme */
 }
 
 :host-context(body[cds-theme="dark"]) .hero-badge cds-icon {
@@ -135,9 +141,9 @@
   color: var(--clr-color-neutral-0) !important;
   margin-bottom: 1rem;
   line-height: 1.2;
-  text-shadow: 
+  /* text-shadow: 
     0 2px 4px rgba(0, 0, 0, 0.8),
-    0 4px 8px rgba(0, 0, 0, 0.5);
+    0 4px 8px rgba(0, 0, 0, 0.5); */
 }
 
 .hero-subtitle {
@@ -163,29 +169,57 @@
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  /* background: rgba(255, 255, 255, 0.95); */
-  backdrop-filter: blur(10px);
+  background: rgba(255, 255, 255, 1) !important; /* Solid white background */
   padding: 0.75rem 1.25rem;
   border-radius: 12px;
   font-weight: 500;
-  /* color: var(--clr-color-neutral-800) !important; */
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
-  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: #000000 !important; /* Simple black text */
+  box-shadow: none; /* No shadows */
+  border: 1px solid rgba(0, 0, 0, 0.1); /* Subtle border for definition */
+  text-shadow: none !important; /* Remove all text shadows */
 }
 
-/* Ensure icons in stat items are visible */
+/* Ensure stat item icons are nice blue */
 .stat-item cds-icon {
-  color: var(--clr-color-action-600) !important; /* Nice blue for light theme */
-  filter: none; /* Remove drop shadow for cleaner appearance */
+  color: var(--clr-color-action-600) !important; /* Nice Clarity blue */
+  filter: none;
 }
 
-/* Theme-specific colors for stat item icons */
-:host-context(body[cds-theme="light"]) .stat-item cds-icon {
-  color: var(--clr-color-action-600) !important; /* Standard Clarity blue */
+/* Ensure stat item text has no shadows and is black */
+.stat-item span {
+  color: #000000 !important;
+  text-shadow: none !important;
+}
+
+/* Override any inherited text shadows from hero-content */
+.hero-stats .stat-item,
+.hero-stats .stat-item * {
+  text-shadow: none !important;
+  color: #000000 !important;
+}
+
+
+/* Override theme-specific colors to maintain black text and icons */
+:host-context(body[cds-theme="light"]) .stat-item,
+:host-context(body[cds-theme="dark"]) .stat-item {
+  background: rgba(255, 255, 255, 1) !important;
+  color: #000000 !important;
+  text-shadow: none !important;
+}
+
+:host-context(body[cds-theme="light"]) .stat-item cds-icon,
+:host-context(body[cds-theme="dark"]) .stat-item cds-icon {
+  color: var(--clr-color-action-600) !important; /* Keep nice blue for light theme */
 }
 
 :host-context(body[cds-theme="dark"]) .stat-item cds-icon {
   color: var(--clr-color-action-400) !important; /* Brighter blue for dark theme */
+}
+
+:host-context(body[cds-theme="light"]) .stat-item span,
+:host-context(body[cds-theme="dark"]) .stat-item span {
+  color: #000000 !important;
+  text-shadow: none !important;
 }
 
 /* Section Headers */
@@ -197,7 +231,6 @@
 .section-header h2 {
   font-size: 2.5rem;
   font-weight: 700;
-  /*color: var(--clr-color-neutral-1000);*/
   margin-bottom: 1rem;
 }
 

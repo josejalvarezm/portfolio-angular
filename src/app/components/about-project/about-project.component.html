@@ -11,24 +11,25 @@
       <p class="hero-subtitle">
         A modern portfolio showcasing the intersection of professional expertise and cutting-edge technology,
         crafted through collaborative human-AI development.
-      </p>      <div class="hero-stats" role="list" aria-label="Project Statistics">        
+      </p>
+      <div class="hero-stats" role="list" aria-label="Project Statistics">
         <div class="stat-item clr-card" role="listitem" aria-label="Portfolio version">
-      <cds-icon shape="code" size="18" aria-hidden="true"></cds-icon>
-      <span>{{ projectStats.version }}</span>
-    </div>
-      <div class="stat-item clr-card" role="listitem" aria-label="Project creation date">
-        <cds-icon shape="calendar" size="18" aria-hidden="true"></cds-icon>
-        <span>Created: {{ projectStats.createdDate }}</span>
+          <cds-icon shape="code" size="18" aria-hidden="true"></cds-icon>
+          <span>{{ projectStats.version }}</span>
+        </div>
+        <div class="stat-item clr-card" role="listitem" aria-label="Project creation date">
+          <cds-icon shape="calendar" size="18" aria-hidden="true"></cds-icon>
+          <span>Created: {{ projectStats.createdDate }}</span>
+        </div>
+        <div class="stat-item clr-card" role="listitem" aria-label="Last update date">
+          <cds-icon shape="refresh" size="18" aria-hidden="true"></cds-icon>
+          <span>Last Updated: {{ projectStats.lastUpdated }}</span>
+        </div>
+        <div class="stat-item clr-card" role="listitem" aria-label="Technology framework">
+          <cds-icon shape="cog" size="18" aria-hidden="true"></cds-icon>
+          <span>{{ projectStats.framework }}</span>
+        </div>
       </div>
-      <div class="stat-item clr-card" role="listitem" aria-label="Last update date">
-        <cds-icon shape="refresh" size="18" aria-hidden="true"></cds-icon>
-        <span>Last Updated: {{ projectStats.lastUpdated }}</span>
-      </div>
-      <div class="stat-item clr-card" role="listitem" aria-label="Technology framework">
-        <cds-icon shape="cog" size="18" aria-hidden="true"></cds-icon>
-        <span>{{ projectStats.framework }}</span>
-      </div>
-    </div>
     </div>
   </section>  <!-- Technical Architecture Section -->
   <section class="tech-architecture-section" aria-labelledby="tech-architecture-title">
@@ -47,7 +48,8 @@
           </div>
           <div class="tech-meta">
             <h3>{{ tech.name }}</h3>
-            <span class="tech-version" [attr.aria-label]="'Version ' + tech.details.version">{{ tech.details.version }}</span>
+            <span class="tech-version"
+                  [attr.aria-label]="'Version ' + tech.details.version">{{ tech.details.version }}</span>
           </div>
         </div>
         <p class="tech-description">{{ tech.description }}</p>
@@ -70,7 +72,8 @@
     </div>    <!-- Architecture Decisions -->
     <div class="architecture-decisions">
       <h3 id="architecture-decisions-title">Key Architecture Decisions</h3>
-      <p class="decisions-intro">Strategic choices that shape the application's performance, maintainability, and user experience</p>
+      <p class="decisions-intro">Strategic choices that shape the application's performance, maintainability, and user
+        experience</p>
 
       <div class="decisions-grid" role="list" aria-labelledby="architecture-decisions-title">
         <div class="decision-card clr-card" *ngFor="let decision of architectureDecisions"
@@ -176,14 +179,15 @@
       <div class="timeline-item" *ngFor="let phase of aiCollaborationStory.journey; let i = index">
         <div class="timeline-marker">
           <div class="timeline-number">{{ i + 1 }}</div>
-        </div>        <div class="timeline-content clr-card">
-        <div class="timeline-phase">{{ phase.phase }}</div>
-        <p class="timeline-description">{{ phase.description }}</p>
-        <div class="timeline-achievement clr-card">
-          <cds-icon shape="success-standard" size="16"></cds-icon>
-          <span>{{ phase.achievement }}</span>
         </div>
-      </div>
+        <div class="timeline-content clr-card">
+          <div class="timeline-phase">{{ phase.phase }}</div>
+          <p class="timeline-description">{{ phase.description }}</p>
+          <div class="timeline-achievement clr-card">
+            <cds-icon shape="success-standard" size="16"></cds-icon>
+            <span>{{ phase.achievement }}</span>
+          </div>
+        </div>
       </div>
     </div>    <!-- Collaboration Insight -->
     <div class="collaboration-insight">
@@ -204,21 +208,29 @@
         <cds-icon shape="lightbulb" size="24"></cds-icon>
         <h3>The Reality of Professional AI-Assisted Development</h3>
       </div>
-      <div class="reflection-content clr-card">        <p class="reflection-text">
-        Those moments when we solve a tricky CSS layout issue or find the perfect TypeScript solution represent the rigorous reality of professional development. When AI says <em>"Excellent! That's fantastic news! 🎉"</em> after I discover the right approach, it's celebrating the hard work, iteration, and careful problem-solving that led to that breakthrough.
+      <div class="reflection-content clr-card"><p class="reflection-text">
+        Those moments when we solve a tricky CSS layout issue or find the perfect TypeScript solution represent the
+        rigorous reality of professional development. When AI says <em>"Excellent! That's fantastic news! 🎉"</em> after
+        I discover the right approach, it's celebrating the hard work, iteration, and careful problem-solving that led
+        to that breakthrough.
       </p>
         <p class="reflection-text">
-          I bring the technical vision, hands-on debugging skills, and real-world problem-solving that makes solutions work. I inspect code, troubleshoot CSS issues, follow Clarity design patterns, and ensure everything integrates properly. AI contributes rapid iteration, pattern suggestions, and technical knowledge. Together, we create solutions—but this process involves real work, technical debt management, and continuous code review and refinement.
+          I bring the technical vision, hands-on debugging skills, and real-world problem-solving that makes solutions
+          work. I inspect code, troubleshoot CSS issues, follow Clarity design patterns, and ensure everything
+          integrates properly. AI contributes rapid iteration, pattern suggestions, and technical knowledge. Together,
+          we create solutions—but this process involves real work, technical debt management, and continuous code review
+          and refinement.
         </p>
         <div class="collaboration-qualities">
           <h4>What Makes Our Partnership Work:</h4>
-          <div class="qualities-grid">            <div class="quality-item clr-card">
-            <cds-icon shape="user" size="20"></cds-icon>
-            <div>
-              <strong>Technical Leadership:</strong>
-              <span>Architectural vision, debugging expertise, and hands-on problem resolution</span>
+          <div class="qualities-grid">
+            <div class="quality-item clr-card">
+              <cds-icon shape="user" size="20"></cds-icon>
+              <div>
+                <strong>Technical Leadership:</strong>
+                <span>Architectural vision, debugging expertise, and hands-on problem resolution</span>
+              </div>
             </div>
-          </div>
             <div class="quality-item clr-card">
               <cds-icon shape="cog" size="20"></cds-icon>
               <div>
@@ -232,7 +244,8 @@
                 <strong>Iterative Dialogue:</strong>
                 <span>Continuous refinement through collaborative exchange</span>
               </div>
-            </div>            <div class="quality-item clr-card">
+            </div>
+            <div class="quality-item clr-card">
               <cds-icon shape="success-standard" size="20"></cds-icon>
               <div>
                 <strong>Continuous Review:</strong>
@@ -265,10 +278,16 @@
             </div>
           </div>
           <p class="reality-conclusion">
-            AI accelerates development but doesn't eliminate the need for professional engineering practices, thorough testing, and developer accountability. Every line of code—AI-generated or not—requires human oversight and responsibility.
+            AI accelerates development but doesn't eliminate the need for professional engineering practices, thorough
+            testing, and developer accountability. Every line of code—AI-generated or not—requires human oversight and
+            responsibility.
           </p>
-        </div><p class="reflection-conclusion">
-          This portfolio isn't just a showcase of technical skills—it's proof that professional software development with AI requires rigorous engineering practices, continuous code review, and accountability. Every component, every solved problem, every elegant solution represents hours of work, iteration, and refinement, where technical leadership meets AI acceleration but never replaces professional responsibility.
+        </div>
+        <p class="reflection-conclusion">
+          This portfolio isn't just a showcase of technical skills—it's proof that professional software development
+          with AI requires rigorous engineering practices, continuous code review, and accountability. Every component,
+          every solved problem, every elegant solution represents hours of work, iteration, and refinement, where
+          technical leadership meets AI acceleration but never replaces professional responsibility.
         </p>
       </div>
     </div>
@@ -282,9 +301,14 @@
       <div class="questions-content clr-card">
         <div class="context-importance">
           <cds-icon shape="info-circle" size="28" class="context-icon"></cds-icon>
-          <h4>Why the Right Question Changes Everything</h4>          <p class="context-text">
-          Effective AI collaboration doesn't happen automatically—it requires disciplined engineering practices and rigorous problem definition. When I say <em>"I need help with this CSS layout"</em> versus <em>"The banner needs full width but other components should keep their padding, and I'm using Angular with Clarity design system"</em>—the difference in outcomes is significant, but both still require careful review, testing, and refinement.
-        </p>
+          <h4>Why the Right Question Changes Everything</h4>
+          <p class="context-text">
+            Effective AI collaboration doesn't happen automatically—it requires disciplined engineering practices and
+            rigorous problem definition. When I say <em>"I need help with this CSS layout"</em> versus <em>"The banner
+            needs full width but other components should keep their padding, and I'm using Angular with Clarity design
+            system"</em>—the difference in outcomes is significant, but both still require careful review, testing, and
+            refinement.
+          </p>
         </div>
 
         <div class="context-examples">
@@ -306,7 +330,8 @@
                 <cds-icon shape="success-standard" size="18" class="positive-icon"></cds-icon>
                 <span class="example-title">Rich Context</span>
               </div>
-              <p class="example-text">"I have an Angular component with a banner that needs full width, but the parent content-area has padding. I'm using CSS Grid and the :has() selector might work here."</p>
+              <p class="example-text">"I have an Angular component with a banner that needs full width, but the parent
+                content-area has padding. I'm using CSS Grid and the :has() selector might work here."</p>
               <div class="example-result positive">
                 <span>Result: Targeted, elegant solutions that integrate perfectly with my codebase</span>
               </div>
@@ -349,16 +374,24 @@
               </div>
             </div>
           </div>
-        </div>        <div class="collaboration-insight-box">
-        <div class="insight-icon-wrapper">
-          <cds-icon shape="lightbulb" size="24"></cds-icon>
         </div>
-        <div class="insight-text">
-          <p><strong>The Developer Superpower:</strong> My ability to frame problems, provide context, debug issues, and ask the right questions is what transforms AI from a simple tool into a collaborative partner. The quality of our collaboration is directly proportional to the quality of context and technical direction I bring to the conversation.</p>
+        <div class="collaboration-insight-box">
+          <div class="insight-icon-wrapper">
+            <cds-icon shape="lightbulb" size="24"></cds-icon>
+          </div>
+          <div class="insight-text">
+            <p><strong>The Developer Superpower:</strong> My ability to frame problems, provide context, debug issues,
+              and ask the right questions is what transforms AI from a simple tool into a collaborative partner. The
+              quality of our collaboration is directly proportional to the quality of context and technical direction I
+              bring to the conversation.</p>
+          </div>
         </div>
-      </div><p class="context-conclusion">
-        This portfolio exists because every interaction was rich with context—my vision for modern design, technical constraints, user experience goals, and architectural preferences. That context transformed generic AI assistance into a tailored, purposeful creation that reflects my professional identity and technical expertise.
-      </p>
+        <p class="context-conclusion">
+          This portfolio exists because every interaction was rich with context—my vision for modern design, technical
+          constraints, user experience goals, and architectural preferences. That context transformed generic AI
+          assistance into a tailored, purposeful creation that reflects my professional identity and technical
+          expertise.
+        </p>
       </div>
     </div>
   </section>  <!-- Project Links Section -->
@@ -366,37 +399,39 @@
     <div class="section-header">
       <h2 id="project-links-title">Explore the Project</h2>
       <p>Take a deeper dive into the technical implementation</p>
-    </div>    <div class="links-container" role="list" aria-label="Project Links">
-    <a href="#" (click)="onGitHubClick($event)"
-       class="project-link github-link clr-card"
-       role="listitem"
-       aria-label="View Source Code - Opens GitHub repository modal"
-       tabindex="0">
-      <div class="link-icon">
-        <cds-icon shape="code" size="24" aria-hidden="true"></cds-icon>
-      </div>
-      <div class="link-content">
-        <h3>View Source Code</h3>
-        <p>Explore the complete codebase on GitHub</p>
-      </div>
-      <cds-icon shape="pop-out" size="16" class="external-icon" aria-hidden="true"></cds-icon>
-    </a>
+    </div>
+    <div class="links-container" role="list" aria-label="Project Links">
+      <a href="#" (click)="onGitHubClick($event)"
+         class="project-link github-link clr-card"
+         role="listitem"
+         aria-label="View Source Code - Opens GitHub repository modal"
+         tabindex="0">
+        <div class="link-icon">
+          <cds-icon shape="code" size="24" aria-hidden="true"></cds-icon>
+        </div>
+        <div class="link-content">
+          <h3>View Source Code</h3>
+          <p>Explore the complete codebase on GitHub</p>
+        </div>
+        <cds-icon shape="pop-out" size="16" class="external-icon" aria-hidden="true"></cds-icon>
+      </a>
 
-    <a [href]="liveUrl" target="_blank" rel="noopener noreferrer"
-       class="project-link live-link clr-card"
-       role="listitem"
-       aria-label="Live Application - Opens portfolio in new tab"
-       tabindex="0">
-      <div class="link-icon">
-        <cds-icon shape="world" size="24" aria-hidden="true"></cds-icon>
-      </div>
-      <div class="link-content">
-        <h3>Live Application</h3>
-        <p>Experience the portfolio in production</p>
-      </div>
-      <cds-icon shape="pop-out" size="16" class="external-icon" aria-hidden="true"></cds-icon>
-    </a>
-  </div>  </section>
+      <a [href]="liveUrl" target="_blank" rel="noopener noreferrer"
+         class="project-link live-link clr-card"
+         role="listitem"
+         aria-label="Live Application - Opens portfolio in new tab"
+         tabindex="0">
+        <div class="link-icon">
+          <cds-icon shape="world" size="24" aria-hidden="true"></cds-icon>
+        </div>
+        <div class="link-content">
+          <h3>Live Application</h3>
+          <p>Experience the portfolio in production</p>
+        </div>
+        <cds-icon shape="pop-out" size="16" class="external-icon" aria-hidden="true"></cds-icon>
+      </a>
+    </div>
+  </section>
 </div>
 <!-- Simple GitHub Modal -->
 <clr-modal [(clrModalOpen)]="showGitHubModal" [clrModalSize]="'md'"
@@ -409,9 +444,11 @@
   </div>
   <div class="modal-footer">
     <button type="button" class="btn btn-outline" (click)="closeGitHubModal()"
-            aria-label="Cancel and close modal">Cancel</button>
+            aria-label="Cancel and close modal">Cancel
+    </button>
     <button type="button" class="btn btn-primary" (click)="closeGitHubModal()"
-            aria-label="Acknowledge and close modal">Ok</button>
+            aria-label="Acknowledge and close modal">Ok
+    </button>
   </div>
 </clr-modal>
 
