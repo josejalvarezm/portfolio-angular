@@ -31,7 +31,7 @@ export class ProfileComponent {  profileData = {
       'Government & Enterprise Security: Deep experience with secure, compliant systems for sensitive environments',
       'Performance Optimization Expert: Database tuning and system scalability specialist',
       'Remote Collaboration Veteran: 5+ years successful remote work with distributed teams',
-      'Continuous Learning: Active research in microservices, message queuing, and modern architectural patterns'
+      'Microservices Architecture Expert: Extensive experience with microservices and scalable design patterns, with active research in modern message queuing systems'
     ]
   };
 }

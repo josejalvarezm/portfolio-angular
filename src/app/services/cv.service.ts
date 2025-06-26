@@ -73,6 +73,7 @@ export class CvService {
         'Performance Optimization: Modernized 3 major CRM applications, reducing page load times by 40%',
         'Database Excellence: Optimized 50+ stored procedures, achieving up to 300% performance improvements',
         'Enterprise Delivery: Delivered 30+ applications for Spanish Government ministries',
+        'Microservices Architecture: Designed and implemented scalable microservices architecture at CCHQ serving 10,000+ concurrent users',
         'Architecture Modernization: Migrated monolithic .NET Framework systems to modular .NET Core architecture'
       ],
       professionalDifferentiators: [
@@ -80,7 +81,7 @@ export class CvService {
         'Government & Enterprise Security: Deep experience with secure, compliant systems for sensitive environments',
         'Performance Optimization Expert: Database tuning and system scalability specialist',
         'Remote Collaboration Veteran: 5+ years successful remote work with distributed teams',
-        'Continuous Learning: Active research in microservices, message queuing, and modern architectural patterns'
+        'Microservices Architecture Expert: Extensive experience with microservices and scalable design patterns, with active research in modern message queuing systems'
       ],
       coreSkills: {
         primary: [
@@ -168,7 +169,7 @@ export class CvService {
         },
         {
           title: 'Enterprise Architecture Design',
-          description: 'Designed and implemented scalable microservices architecture serving 10,000+ concurrent users'
+          description: 'Designed and implemented scalable microservices architecture at CCHQ serving 10,000+ concurrent users'
         }
       ]
     };
@@ -625,6 +626,7 @@ KEY ACHIEVEMENTS
 • Modernized 3 major CRM applications, reducing page load times by 40%
 • Optimized 50+ stored procedures, improving query performance by up to 300%
 • Delivered 30+ enterprise applications for Spanish Government ministries
+• Designed and implemented scalable microservices architecture at CCHQ serving 10,000+ concurrent users
 • Successfully migrated monolithic .NET Framework systems to modular .NET Core architecture
 
 PROFESSIONAL DIFFERENTIATORS
@@ -633,7 +635,7 @@ PROFESSIONAL DIFFERENTIATORS
 • Government & Enterprise Security: Deep experience with secure, compliant systems for sensitive environments
 • Performance Optimization Expert: Database tuning and system scalability specialist
 • Remote Collaboration Veteran: 5+ years successful remote work with distributed teams
-• Continuous Learning: Active research in microservices, message queuing, and modern architectural patterns
+• Microservices Architecture Expert: Extensive experience with microservices and scalable design patterns, with active research in modern message queuing systems
 
 Generated from {YOUR_DOMAIN} - ${currentDate}
 ===============================================================================\`;

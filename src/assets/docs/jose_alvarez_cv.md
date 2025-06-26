@@ -112,7 +112,7 @@ Delivered 300% performance improvements through advanced T-SQL optimization, ind
 Implemented comprehensive CI/CD pipelines with Azure DevOps, reducing deployment time by 80% and improving release reliability.
 
 **Enterprise Architecture Design**  
-Designed and implemented scalable microservices architecture successfully serving 10,000+ concurrent users during peak operational periods.
+Designed and implemented scalable microservices architecture at CCHQ successfully serving 10,000+ concurrent users during peak operational periods.
 
 ---
 
