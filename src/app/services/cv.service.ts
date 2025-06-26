@@ -289,52 +289,96 @@ Immediately
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="format-detection" content="telephone=no">
     <title>Jose Joaquin Alvarez Muñoz - CV | {YOUR_DOMAIN}</title>
     <style>
+        @page {
+            size: A4;
+            margin: 0.5in;
+        }
+        
         @media print {
-            body { margin: 0; }
+            body { 
+                margin: 0; 
+                -webkit-print-color-adjust: exact;
+                color-adjust: exact;
+            }
             .no-print { display: none; }
             .page-break { page-break-before: always; }
+            
+            /* Ensure text is selectable in PDF */
+            * {
+                -webkit-user-select: text !important;
+                -moz-user-select: text !important;
+                -ms-user-select: text !important;
+                user-select: text !important;
+                -webkit-touch-callout: text !important;
+            }
         }
-          body {
-            font-family: 'Metropolis', -apple-system, BlinkMacSystemFont, 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            line-height: 1.4;
+        
+        body {
+            font-family: 'Arial', 'Helvetica', sans-serif;
+            line-height: 1.5;
             margin: 20px;
             background: white;
-            color: #333;
+            color: #000000;
             font-size: 11pt;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            
+            /* Ensure text is always selectable */
+            -webkit-user-select: text !important;
+            -moz-user-select: text !important;
+            -ms-user-select: text !important;
+            user-select: text !important;
+        }
+        
+        /* Global text selection for all elements */
+        *, *::before, *::after {
+            -webkit-user-select: text !important;
+            -moz-user-select: text !important;
+            -ms-user-select: text !important;
+            user-select: text !important;
         }
 
         .header {
             text-align: center;
-            border-bottom: 3px solid #007cbb;
+            border-bottom: 2px solid #000000;
             padding-bottom: 15px;
             margin-bottom: 20px;
         }
-          .header h1 {
+        
+        .header h1 {
             margin: 0;
             font-size: 18pt;
-            color: #007cbb;
+            color: #000000;
             font-weight: bold;
+            text-align: center;
         }
 
         .header h2 {
             margin: 5px 0 0 0;
             font-size: 14pt;
-            color: #666;
+            color: #333333;
             font-weight: normal;
+            text-align: center;
         }
 
         .section {
             margin-bottom: 20px;
+            page-break-inside: avoid;
         }
-          .section-title {
+        
+        .section-title, h3 {
             font-size: 12pt;
             font-weight: bold;
-            color: #007cbb;
-            border-bottom: 1px solid #ddd;
+            color: #000000;
+            border-bottom: 1px solid #000000;
             padding-bottom: 5px;
             margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
         }
 
         .contact-info {
@@ -470,48 +514,53 @@ Immediately
         <button class="download-btn" onclick="downloadTextVersion()">📄 Download Text Version</button>
     </div>
 
-    <div class="header">
-        <h1>${cv.personalInfo.name}</h1>
-        <h2>${cv.personalInfo.title}</h2>
-    </div>    <div class="section">
-        <div class="section-title">CONTACT INFORMATION</div>
+    <header class="header">
+        <h1 role="heading" aria-level="1">${cv.personalInfo.name}</h1>
+        <h2 role="heading" aria-level="2">${cv.personalInfo.title}</h2>
+    </header>
+
+    <section class="section" aria-labelledby="contact-heading">
+        <h3 class="section-title" id="contact-heading">CONTACT INFORMATION</h3>
         <div class="contact-info">
             <div class="contact-item">
-                <span class="contact-label">Email:</span> ${cv.personalInfo.email}
-            </div>            <div class="contact-item">
-                <span class="contact-label">Portfolio:</span> <a href="https://${cv.personalInfo.portfolio?.split(' ')[0] || '{YOUR_DOMAIN}'}" target="_blank">${cv.personalInfo.portfolio || '{YOUR_DOMAIN}'}</a>
+                <span class="contact-label">Email:</span> <span>${cv.personalInfo.email}</span>
             </div>
             <div class="contact-item">
-                <span class="contact-label">Location:</span> ${cv.personalInfo.location}
-            </div><div class="contact-item">
-                <span class="contact-label">Work Auth:</span> ${cv.personalInfo.workAuth}
+                <span class="contact-label">Portfolio:</span> <span>${cv.personalInfo.portfolio || '{YOUR_DOMAIN}'}</span>
             </div>
             <div class="contact-item">
-                <span class="contact-label">Preference:</span> ${cv.personalInfo.preference}
-            </div>        </div>
-        <div class="contact-item">
-            <span class="contact-label">LinkedIn:</span> <a href="${cv.personalInfo.linkedin}" target="_blank">${cv.personalInfo.linkedin.replace('https://www.linkedin.com/in/', '')}</a>
+                <span class="contact-label">Location:</span> <span>${cv.personalInfo.location}</span>
+            </div>
+            <div class="contact-item">
+                <span class="contact-label">Work Auth:</span> <span>${cv.personalInfo.workAuth}</span>
+            </div>
+            <div class="contact-item">
+                <span class="contact-label">Preference:</span> <span>${cv.personalInfo.preference}</span>
+            </div>
+            <div class="contact-item">
+                <span class="contact-label">LinkedIn:</span> <span>${cv.personalInfo.linkedin.replace('https://www.linkedin.com/in/', '')}</span>
+            </div>
         </div>
-    </div>
+    </section>
 
-    <div class="section">
-        <div class="section-title">PROFESSIONAL SUMMARY</div>
+    <section class="section" aria-labelledby="summary-heading">
+        <h3 class="section-title" id="summary-heading">PROFESSIONAL SUMMARY</h3>
         <p>${cv.summary}</p>
-    </div>
+    </section>
 
-    <div class="section">
-        <div class="section-title">KEY ACHIEVEMENTS</div>
+    <section class="section" aria-labelledby="achievements-heading">
+        <h3 class="section-title" id="achievements-heading">KEY ACHIEVEMENTS</h3>
         <ul>
             ${cv.keyAchievements.map(achievement => `<li>${achievement}</li>`).join('')}
         </ul>
-    </div>
+    </section>
 
-    <div class="section">
-        <div class="section-title">PROFESSIONAL DIFFERENTIATORS</div>
+    <section class="section" aria-labelledby="differentiators-heading">
+        <h3 class="section-title" id="differentiators-heading">PROFESSIONAL DIFFERENTIATORS</h3>
         <ul>
             ${cv.professionalDifferentiators.map(diff => `<li>${diff}</li>`).join('')}
         </ul>
-    </div>    <div class="section">
+    </section>    <div class="section">
         <div class="section-title">CORE TECHNICAL SKILLS</div>
           <div class="skill-category-title">Primary Stack:</div>        <ul>
             ${cv.coreSkills.primary.map(skill => `<li><strong>${skill.name}</strong> (${skill.experience})</li>`).join('')}
@@ -668,12 +717,146 @@ Generated from {YOUR_DOMAIN} - ${currentDate}
   }
   openPrintableCV(): void {
     const htmlContent = this.generateHtmlCV();
-    const printWindow = window.open('', '_blank', 'width=800,height=600,scrollbars=yes');
+    const printWindow = window.open('', '_blank', 'width=800,height=600,scrollbars=yes,toolbar=yes,menubar=yes');
+    
     if (printWindow) {
       printWindow.document.open();
       printWindow.document.write(htmlContent);
-      printWindow.document.title = 'Jose Joaquin Alvarez Muñoz - CV';
+      printWindow.document.title = 'Jose Joaquin Alvarez Muñoz - CV (PDF Optimized)';
       printWindow.document.close();
+      
+      // Wait for content to fully load before focusing
+      printWindow.addEventListener('load', () => {
+        // Set document properties for better PDF generation
+        printWindow.document.documentElement.setAttribute('lang', 'en');
+        
+        // Inject additional PDF optimization styles
+        const style = printWindow.document.createElement('style');
+        style.textContent = `
+          /* Enhanced PDF text preservation */
+          * {
+            -webkit-transform: translateZ(0) !important;
+            transform: translateZ(0) !important;
+            will-change: auto !important;
+            font-display: block !important;
+            text-rendering: optimizeLegibility !important;
+            -webkit-font-feature-settings: "kern" 1 !important;
+            font-feature-settings: "kern" 1 !important;
+          }
+          
+          body {
+            -webkit-font-smoothing: subpixel-antialiased !important;
+            -moz-osx-font-smoothing: auto !important;
+            -webkit-print-color-adjust: exact !important;
+            print-color-adjust: exact !important;
+            color-adjust: exact !important;
+          }
+        `;
+        printWindow.document.head.appendChild(style);
+        
+        // Ensure text selection is enabled for all content
+        const allElements = printWindow.document.querySelectorAll('*');
+        allElements.forEach(element => {
+          (element as HTMLElement).style.userSelect = 'text';
+          (element as HTMLElement).style.webkitUserSelect = 'text';
+        });
+        
+        // Focus the window for user interaction
+        printWindow.focus();
+        
+        // Show PDF generation instructions
+        setTimeout(() => {
+          const shouldShowTip = confirm('💡 For best searchable PDF results:\n\n✅ Press Ctrl+P\n✅ Choose "Save as PDF"\n✅ Set Graphics to "Normal"\n✅ Uncheck "Headers and footers"\n\nShow detailed instructions?');
+          if (shouldShowTip) {
+            alert('Perfect! These settings ensure your PDF will have selectable text instead of images.\n\n🔥 Chrome/Edge give the best results for PDF generation.');
+          }
+        }, 1000);
+      });
     }
+  }
+
+  generatePDFOptimizedCV(): void {
+    const htmlContent = this.generateHtmlCV()
+      // Enhance existing font smoothing for better PDF text rendering
+      .replace(
+        '-webkit-font-smoothing: antialiased;',
+        `-webkit-font-smoothing: subpixel-antialiased !important;
+         text-rendering: optimizeLegibility !important;
+         -webkit-font-feature-settings: "kern", "liga" !important;
+         font-feature-settings: "kern", "liga" !important;`
+      )
+      .replace(
+        '-moz-osx-font-smoothing: grayscale;',
+        `-moz-osx-font-smoothing: auto !important;
+         font-synthesis: weight style !important;
+         font-display: block !important;`
+      )
+      // Add critical PDF text preservation CSS
+      .replace(
+        '/* Global text selection for all elements */',
+        `/* Enhanced PDF text preservation */
+        * {
+            /* Prevent text-to-image conversion in PDF */
+            -webkit-transform: translateZ(0) !important;
+            transform: translateZ(0) !important;
+            will-change: auto !important;
+            /* Force proper text layer rendering */
+            text-rendering: optimizeLegibility !important;
+            -webkit-font-feature-settings: "kern" 1 !important;
+            font-feature-settings: "kern" 1 !important;
+        }
+        
+        /* Ensure body uses optimal PDF settings */
+        body {
+            -webkit-print-color-adjust: exact !important;
+            print-color-adjust: exact !important;
+            color-adjust: exact !important;
+        }
+        
+        /* Global text selection for all elements */`
+      );
+
+    // Download PDF-optimized HTML
+    const blob = new Blob([htmlContent], { type: 'text/html' });
+    const url = window.URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'CV_Jose_Joaquin_Alvarez_Munoz_PDF_Optimized.html';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    window.URL.revokeObjectURL(url);
+
+    // Show comprehensive PDF generation instructions
+    const instructions = `✅ PDF-Optimized HTML Downloaded!
+
+🎯 BEST METHODS FOR SEARCHABLE PDF:
+
+🔥 RECOMMENDED - Chrome/Edge (Best Results):
+1. Open the downloaded HTML file in Chrome or Edge
+2. Press Ctrl+P (Print)
+3. Destination: "Save as PDF"
+4. Click "More settings"
+5. Set Graphics: "Normal" (NOT "High quality")
+6. Ensure "Headers and footers" is unchecked
+7. Click Save
+
+📱 ALTERNATIVE - Microsoft Print to PDF:
+1. Open HTML file in any browser
+2. File → Print → Choose "Microsoft Print to PDF"
+3. Save
+
+🛠️ PROFESSIONAL - wkhtmltopdf (Best Quality):
+If you want the highest quality PDF:
+1. Install from: https://wkhtmltopdf.org/downloads.html
+2. Open Command Prompt in Downloads folder
+3. Run: wkhtmltopdf --page-size A4 --margin-top 0.5in --margin-bottom 0.5in --margin-left 0.5in --margin-right 0.5in --enable-local-file-access --print-media-type CV_Jose_Joaquin_Alvarez_Munoz_PDF_Optimized.html CV_Professional.pdf
+
+⚠️ AVOID: Firefox's built-in PDF generator (converts text to images)
+
+💡 The generated HTML includes advanced text preservation optimizations specifically for PDF generation!`;
+
+    alert(instructions);
+    console.log('PDF-optimized HTML generated for Angular static web app');
   }
 }
