@@ -68,7 +68,7 @@ export class CvService {
         address: '8 Bletchingley Road, Merstham, RH1 3PH',
         availability: '2 weeks\' notice'
       },
-      summary: 'Senior Full-Stack Developer with 24+ years of experience delivering mission-critical systems for political organizations and enterprise clients. Expert in C#/.NET ecosystem, Angular, and SQL Server with demonstrated success in modernizing legacy systems, optimizing database performance, and architecting scalable solutions. Proven adaptability through multiple technology evolution cycles, from VB6 to modern web technologies, with a track record of successful system migrations and performance improvements in high-stakes environments.',      keyAchievements: [
+      summary: 'Senior Full-Stack Developer with 24+ years of experience delivering mission-critical systems for political organizations and enterprise clients. Expert in C#/.NET ecosystem, Angular, and SQL Server with demonstrated success in modernizing legacy systems, implementing microservices architecture, optimizing database performance, and architecting scalable solutions. Proven adaptability through multiple technology evolution cycles, from VB6 to modern web technologies, with a track record of successful system migrations and performance improvements in high-stakes environments.',      keyAchievements: [
         'Technology Evolution Leadership: Successfully navigated 4 major platform migrations (Silverlight → WebForms/MVC → AngularJS → Angular)',
         'Performance Optimization: Modernized 3 major CRM applications, reducing page load times by 40%',
         'Database Excellence: Optimized 50+ stored procedures, achieving up to 300% performance improvements',
@@ -96,8 +96,8 @@ export class CvService {
           'Bootstrap (8+ years)', 'Clarity Design (Current)'
         ],
         backend: [
-          'C#', 'ASP.NET Core', '.NET 6+', 'RESTful APIs (10+ years)', 'Windows Services (8+ years)',
-          'WCF (5 years)', '.NET Framework (10+ years)'
+          'C#', 'ASP.NET Core', '.NET 6+', 'RESTful APIs (10+ years)', 'Microservices Architecture (5+ years, CCHQ)',
+          'Windows Services (8+ years)', 'WCF (5 years)', '.NET Framework (10+ years)'
         ],
         database: [
           'SQL Server (15+ years)', 'T-SQL & Performance Tuning', 'DAAB/Enterprise Library (11+ years)',
@@ -616,9 +616,9 @@ PROFESSIONAL SUMMARY
 Senior Full-Stack Developer with 24+ years of experience building mission-critical 
 systems for political organizations and enterprise clients. Specialized in C#/.NET 
 ecosystem, Angular, and SQL Server with proven expertise in modernizing legacy systems, 
-optimizing database performance, and delivering scalable solutions. Successfully 
-navigated multiple technology evolution cycles from VB6 to modern web technologies, demonstrating
-exceptional adaptability in rapidly changing technical landscapes.
+implementing microservices architecture, optimizing database performance, and delivering 
+scalable solutions. Successfully navigated multiple technology evolution cycles from VB6 
+to modern web technologies, demonstrating exceptional adaptability in rapidly changing technical landscapes.
 
 KEY ACHIEVEMENTS
 ----------------

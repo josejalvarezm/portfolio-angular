@@ -15,7 +15,7 @@
 
 ### Professional Summary
 
-Senior Full-Stack Developer with **24+ years** of experience delivering mission-critical systems for political organizations and enterprise clients. Expert in **C#/.NET ecosystem**, **Angular**, and **SQL Server** with demonstrated success in modernizing legacy systems, optimizing database performance, and architecting scalable solutions.
+Senior Full-Stack Developer with **24+ years** of experience delivering mission-critical systems for political organizations and enterprise clients. Expert in **C#/.NET ecosystem**, **Angular**, and **SQL Server** with demonstrated success in modernizing legacy systems, implementing microservices architecture, optimizing database performance, and architecting scalable solutions.
 
 Proven adaptability through multiple technology evolution cycles, from VB6 to modern web technologies, with a track record of successful system migrations and performance improvements in high-stakes environments.
 
@@ -42,7 +42,7 @@ Proven adaptability through multiple technology evolution cycles, from VB6 to mo
 **Angular** (3+ years) • **AngularJS** (10 years) • **TypeScript** • **JavaScript** (20+ years) • **Bootstrap** (8+ years) • **Clarity Design**
 
 #### Backend Development  
-**ASP.NET Core** • **.NET 6+** • **RESTful APIs** (10+ years) • **Windows Services** (8+ years) • **WCF** (5 years) • **.NET Framework** (10+ years)
+**ASP.NET Core** • **.NET 6+** • **RESTful APIs** (10+ years) • **Microservices Architecture** (5+ years, CCHQ) • **Windows Services** (8+ years) • **WCF** (5 years) • **.NET Framework** (10+ years)
 
 #### Database & Performance
 **SQL Server** (15+ years) • **T-SQL Performance Tuning** • **DAAB/Enterprise Library** (11+ years) • **Entity Framework** (3 years) • **Oracle** (5+ years)
