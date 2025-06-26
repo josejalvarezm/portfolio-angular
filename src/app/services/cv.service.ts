@@ -786,9 +786,9 @@ Generated from {YOUR_DOMAIN} - ${currentDate}
         
         // Show PDF generation instructions
         setTimeout(() => {
-          const shouldShowTip = confirm('💡 For best searchable PDF results:\n\n✅ Press Ctrl+P\n✅ Choose "Save as PDF"\n✅ Set Graphics to "Normal"\n✅ Uncheck "Headers and footers"\n\nShow detailed instructions?');
+          const shouldShowTip = confirm('💡 For searchable PDF with clickable links:\n\n✅ Press Ctrl+P\n✅ Choose "Save as PDF" (Chrome/Edge)\n✅ Set Graphics to "Normal"\n✅ Uncheck "Headers and footers"\n\n❌ AVOID "Microsoft Print to PDF"\n\nShow detailed instructions?');
           if (shouldShowTip) {
-            alert('Perfect! These settings ensure your PDF will have selectable text instead of images.\n\n🔥 Chrome/Edge give the best results for PDF generation.');
+            alert('Perfect! Chrome/Edge "Save as PDF" preserves text selectability and clickable links.\n\n⚠️ NEVER use "Microsoft Print to PDF" - it converts text to images!\n\n🔥 Chrome/Edge "Save as PDF" is the best option for your CV.');
           }
         }, 1000);
       });
@@ -863,31 +863,30 @@ Generated from {YOUR_DOMAIN} - ${currentDate}
     // Show comprehensive PDF generation instructions
     const instructions = `✅ PDF-Optimized HTML Downloaded!
 
-🎯 BEST METHODS FOR SEARCHABLE PDF:
+🎯 BEST METHODS FOR SEARCHABLE PDF WITH CLICKABLE LINKS:
 
-🔥 RECOMMENDED - Chrome/Edge (Best Results):
+🔥 RECOMMENDED - Chrome/Edge "Save as PDF" (Best Results):
 1. Open the downloaded HTML file in Chrome or Edge
 2. Press Ctrl+P (Print)
-3. Destination: "Save as PDF"
+3. Destination: "Save as PDF" ✅ (Chrome/Edge built-in)
 4. Click "More settings"
 5. Set Graphics: "Normal" (NOT "High quality")
 6. Ensure "Headers and footers" is unchecked
 7. Click Save
+   → This preserves text selectability AND clickable links!
 
-📱 ALTERNATIVE - Microsoft Print to PDF:
-1. Open HTML file in any browser
-2. File → Print → Choose "Microsoft Print to PDF"
-3. Save
-
-🛠️ PROFESSIONAL - wkhtmltopdf (Best Quality):
-If you want the highest quality PDF:
+🛠️ PROFESSIONAL - wkhtmltopdf (Highest Quality):
+For the absolute best PDF quality:
 1. Install from: https://wkhtmltopdf.org/downloads.html
 2. Open Command Prompt in Downloads folder
 3. Run: wkhtmltopdf --page-size A4 --margin-top 0.5in --margin-bottom 0.5in --margin-left 0.5in --margin-right 0.5in --enable-local-file-access --print-media-type CV_Jose_Joaquin_Alvarez_Munoz_PDF_Optimized.html CV_Professional.pdf
 
-⚠️ AVOID: Firefox's built-in PDF generator (converts text to images)
+⚠️ AVOID THESE (Convert text to images):
+❌ "Microsoft Print to PDF" - Converts text to images!
+❌ Firefox built-in PDF generator - Poor text preservation
+❌ Any "Print to PDF" that's NOT Chrome/Edge's "Save as PDF"
 
-💡 The generated HTML includes advanced text preservation optimizations specifically for PDF generation!`;
+💡 Your PDF will have selectable text AND clickable email/LinkedIn/portfolio links!`;
 
     alert(instructions);
     console.log('PDF-optimized HTML generated for Angular static web app');
