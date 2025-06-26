@@ -398,6 +398,26 @@ Immediately
             width: 80px;
         }
 
+        /* Clickable contact links */
+        .contact-link {
+            color: #007cbb;
+            text-decoration: none;
+            border-bottom: 1px dotted #007cbb;
+        }
+
+        .contact-link:hover {
+            color: #005c8a;
+            text-decoration: underline;
+        }
+
+        @media print {
+            .contact-link {
+                color: #007cbb !important;
+                text-decoration: none !important;
+                border-bottom: 1px dotted #007cbb !important;
+            }
+        }
+
         .experience-item, .achievement-item {
             margin-bottom: 15px;
             border-left: 3px solid #007cbb;
@@ -523,10 +543,10 @@ Immediately
         <h3 class="section-title" id="contact-heading">CONTACT INFORMATION</h3>
         <div class="contact-info">
             <div class="contact-item">
-                <span class="contact-label">Email:</span> <span>${cv.personalInfo.email}</span>
+                <span class="contact-label">Email:</span> <a href="mailto:${cv.personalInfo.email}" class="contact-link">${cv.personalInfo.email}</a>
             </div>
             <div class="contact-item">
-                <span class="contact-label">Portfolio:</span> <span>${cv.personalInfo.portfolio || '{YOUR_DOMAIN}'}</span>
+                <span class="contact-label">Portfolio:</span> <a href="https://{YOUR_DOMAIN}" target="_blank" rel="noopener noreferrer" class="contact-link">{YOUR_DOMAIN}</a> (interactive CV website)
             </div>
             <div class="contact-item">
                 <span class="contact-label">Location:</span> <span>${cv.personalInfo.location}</span>
@@ -538,7 +558,7 @@ Immediately
                 <span class="contact-label">Preference:</span> <span>${cv.personalInfo.preference}</span>
             </div>
             <div class="contact-item">
-                <span class="contact-label">LinkedIn:</span> <span>${cv.personalInfo.linkedin.replace('https://www.linkedin.com/in/', '')}</span>
+                <span class="contact-label">LinkedIn:</span> <a href="${cv.personalInfo.linkedin}" target="_blank" rel="noopener noreferrer" class="contact-link">${cv.personalInfo.linkedin.replace('https://www.linkedin.com/in/', '')}</a>
             </div>
         </div>
     </section>
@@ -814,6 +834,19 @@ Generated from {YOUR_DOMAIN} - ${currentDate}
         }
         
         /* Global text selection for all elements */`
+      )
+      // Make contact links clickable in PDF
+      .replace(
+        '<span class="contact-label">Email:</span> <span>${cv.personalInfo.email}</span>',
+        '<span class="contact-label">Email:</span> <a href="mailto:${cv.personalInfo.email}" class="contact-link">${cv.personalInfo.email}</a>'
+      )
+      .replace(
+        '<span class="contact-label">Portfolio:</span> <span>${cv.personalInfo.portfolio || \'{YOUR_DOMAIN}\'}</span>',
+        '<span class="contact-label">Portfolio:</span> <a href="https://{YOUR_DOMAIN}" target="_blank" rel="noopener noreferrer" class="contact-link">{YOUR_DOMAIN}</a> (interactive CV website)'
+      )
+      .replace(
+        '<span class="contact-label">LinkedIn:</span> <span>${cv.personalInfo.linkedin.replace(\'https://www.linkedin.com/in/\', \'\')}</span>',
+        '<span class="contact-label">LinkedIn:</span> <a href="${cv.personalInfo.linkedin}" target="_blank" rel="noopener noreferrer" class="contact-link">${cv.personalInfo.linkedin.replace(\'https://www.linkedin.com/in/\', \'\')}</a>'
       );
 
     // Download PDF-optimized HTML
