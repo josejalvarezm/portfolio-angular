@@ -26,9 +26,12 @@ import {
   dollarIcon,
   wrenchIcon,
   shieldCheckIcon,
+  shieldIcon,
   infoCircleIcon,
   pieChartIcon,
   curveChartIcon,
+  lineChartIcon,
+  cloudIcon,
   cloudNetworkIcon
 } from '@cds/core/icon';
 
@@ -546,9 +549,12 @@ export class DevelopmentStoryComponent implements OnInit, AfterViewInit, OnDestr
       dollarIcon,
       wrenchIcon,
       shieldCheckIcon,
+      shieldIcon,
       infoCircleIcon,
       pieChartIcon,
       curveChartIcon,
+      lineChartIcon,
+      cloudIcon,
       cloudNetworkIcon
     );
   }

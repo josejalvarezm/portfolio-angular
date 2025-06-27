@@ -174,7 +174,7 @@ export class RealProjectMetricsService {
           description: 'Static Web App advantage'
         },
         {
-          icon: 'accessibility',
+          icon: 'accessibility-1',
           value: '100%',
           label: 'Accessibility Score',
           description: 'WCAG 2.1 compliant'
