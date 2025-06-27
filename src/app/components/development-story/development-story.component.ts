@@ -19,7 +19,8 @@ import {
   accessibility1Icon,
   lightbulbIcon,
   targetIcon,
-  checkCircleIcon
+  checkCircleIcon,
+  errorStandardIcon
 } from '@cds/core/icon';
 
 interface MetricCard {
@@ -443,7 +444,58 @@ export class DevelopmentStoryComponent implements OnInit, AfterViewInit, OnDestr
       this.collaborationInsights.reduce((sum, insight) => sum + insight.efficiency, 0) / 
       this.collaborationInsights.length
     );
-  }  ngOnInit(): void {
+  }
+
+  // Efficiency visualization helper methods
+  getEfficiencyGradient(efficiency: number): string {
+    if (efficiency >= 85) {
+      return 'linear-gradient(90deg, var(--clr-color-success-400) 0%, var(--clr-color-success-600) 100%)';
+    } else if (efficiency >= 75) {
+      return 'linear-gradient(90deg, var(--clr-color-primary-400) 0%, var(--clr-color-primary-600) 100%)';
+    } else if (efficiency >= 65) {
+      return 'linear-gradient(90deg, var(--clr-color-warning-400) 0%, var(--clr-color-warning-600) 100%)';
+    } else {
+      return 'linear-gradient(90deg, var(--clr-color-danger-400) 0%, var(--clr-color-danger-600) 100%)';
+    }
+  }
+
+  getEfficiencyClass(efficiency: number): string {
+    if (efficiency >= 85) {
+      return 'status-excellent';
+    } else if (efficiency >= 75) {
+      return 'status-good';
+    } else if (efficiency >= 65) {
+      return 'status-fair';
+    } else {
+      return 'status-needs-improvement';
+    }
+  }
+
+  getEfficiencyIcon(efficiency: number): string {
+    if (efficiency >= 85) {
+      return 'success-standard';
+    } else if (efficiency >= 75) {
+      return 'check-circle';
+    } else if (efficiency >= 65) {
+      return 'warning-standard';
+    } else {
+      return 'error-standard';
+    }
+  }
+
+  getEfficiencyLabel(efficiency: number): string {
+    if (efficiency >= 85) {
+      return 'Excellent';
+    } else if (efficiency >= 75) {
+      return 'Good';
+    } else if (efficiency >= 65) {
+      return 'Fair';
+    } else {
+      return 'Needs Improvement';
+    }
+  }
+
+  ngOnInit(): void {
     // Register Chart.js components
     Chart.register(...registerables);
     
@@ -462,7 +514,8 @@ export class DevelopmentStoryComponent implements OnInit, AfterViewInit, OnDestr
       accessibility1Icon,
       lightbulbIcon,
       targetIcon,
-      checkCircleIcon
+      checkCircleIcon,
+      errorStandardIcon
     );
   }  ngAfterViewInit(): void {
     // Small delay to ensure DOM is fully rendered with proper dimensions
