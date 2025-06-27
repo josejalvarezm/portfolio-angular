@@ -1285,8 +1285,11 @@ html[cds-theme="dark"] .progress-item {
 /* Force icon colors to be bright blue regardless of inline styles */
 .keep-it-dark cds-icon,
 .keep-it-dark .metric-icon,
-.keep-it-dark .metric-icon cds-icon {
-  color: #007bff !important;
+.keep-it-dark .metric-icon cds-icon,
+.keep-it-dark [cds-icon],
+.keep-it-dark .metric-icon [cds-icon] {
+  color: rgba(102, 209, 255, 1) !important;
+  fill: rgba(102, 209, 255, 1) !important;
 }
 
 /* Override Clarity's light theme specifically for keep-it-dark sections */
@@ -1312,18 +1315,45 @@ html[cds-theme="light"] .keep-it-dark * {
 [cds-theme="light"] .keep-it-dark cds-icon,
 [cds-theme="light"] .keep-it-dark .metric-icon,
 [cds-theme="light"] .keep-it-dark .metric-icon cds-icon,
+[cds-theme="light"] .keep-it-dark [cds-icon],
+[cds-theme="light"] .keep-it-dark .metric-icon [cds-icon],
 body[cds-theme="light"] .keep-it-dark cds-icon,
-html[cds-theme="light"] .keep-it-dark cds-icon {
-  color: #007bff !important;
+html[cds-theme="light"] .keep-it-dark cds-icon,
+body[cds-theme="light"] .keep-it-dark [cds-icon],
+html[cds-theme="light"] .keep-it-dark [cds-icon] {
+  color: rgba(102, 209, 255, 1) !important;
+  fill: rgba(102, 209, 255, 1) !important;
 }
 
-/* Additional overrides for any stubborn elements */
-.keep-it-dark .metric-icon[style] {
-  color: #007bff !important;
+/* Dark theme overrides */
+[cds-theme="dark"] .keep-it-dark cds-icon,
+[cds-theme="dark"] .keep-it-dark .metric-icon,
+[cds-theme="dark"] .keep-it-dark .metric-icon cds-icon,
+[cds-theme="dark"] .keep-it-dark [cds-icon],
+[cds-theme="dark"] .keep-it-dark .metric-icon [cds-icon],
+body[cds-theme="dark"] .keep-it-dark cds-icon,
+html[cds-theme="dark"] .keep-it-dark cds-icon,
+body[cds-theme="dark"] .keep-it-dark [cds-icon],
+html[cds-theme="dark"] .keep-it-dark [cds-icon] {
+  color: rgba(102, 209, 255, 1) !important;
+  fill: rgba(102, 209, 255, 1) !important;
 }
 
-.keep-it-dark .metric-icon[style] cds-icon {
-  color: #007bff !important;
+/* Additional overrides for any stubborn elements with inline styles */
+.keep-it-dark .metric-icon[style],
+.keep-it-dark .metric-icon[style] cds-icon,
+.keep-it-dark .metric-icon[style] [cds-icon] {
+  color: rgba(102, 209, 255, 1) !important;
+  fill: rgba(102, 209, 255, 1) !important;
+}
+
+/* SVG icon overrides */
+.keep-it-dark svg,
+.keep-it-dark .metric-icon svg,
+.keep-it-dark cds-icon svg,
+.keep-it-dark [cds-icon] svg {
+  fill: rgba(102, 209, 255, 1) !important;
+  color: rgba(102, 209, 255, 1) !important;
 }
 
 /* Dark Theme Adjustments */
