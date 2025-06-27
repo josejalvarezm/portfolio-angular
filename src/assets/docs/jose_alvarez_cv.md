@@ -74,7 +74,7 @@ Senior developer on mission-critical CRM platform supporting political campaigns
 - **Integration Management:** Maintained and integrated payment systems (Braintree, GoCardless), captcha services, and Azure Cognitive Services
 - **Team Leadership:** Collaborated with management on C# developer evaluations and mentored junior developers on ASP.NET Core, frontend frameworks, and SQL Server optimization
 
-**Technologies:** C#, ASP.NET Core, ASP.NET MVC, Angular, AngularJS, TypeScript, JavaScript, SQL Server, DAAB/Microsoft Enterprise Library, WCF, Azure DevOps, Windows Services, REST APIs, Azure Cognitive Services
+**Technologies:** C#, ASP.NET Core, ASP.NET MVC, Microservices Architecture, Angular, AngularJS, TypeScript, JavaScript, SQL Server, DAAB/Microsoft Enterprise Library, WCF, Azure DevOps, Windows Services, REST APIs, Azure Cognitive Services
 
 #### Wairbut S.A - Madrid, Spain
 **Programmer Analyst** | *September 2000 - February 2013 (12+ years)*

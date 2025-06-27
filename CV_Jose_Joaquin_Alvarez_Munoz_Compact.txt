@@ -104,7 +104,7 @@ Team Collaboration:
 • Collaborated with management to evaluate C# developer candidates
 • Guided junior developers on ASP.NET Core, Angular, and SQL Server optimization
 
-Technologies: C#, ASP.NET Core, ASP.NET MVC, ASP.NET WebForms, Angular 17, AngularJS,
+Technologies: C#, ASP.NET Core, ASP.NET MVC, ASP.NET WebForms, Microservices Architecture, Angular 17, AngularJS,
 TypeScript, JavaScript, SQL Server, DAAB/Microsoft Enterprise Library, WCF (2014-2019),
 Azure DevOps, WPF, Windows Services, Silverlight, AppDynamics, REST APIs, Azure Cognitive Services
 

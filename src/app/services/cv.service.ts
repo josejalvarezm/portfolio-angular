@@ -132,7 +132,7 @@ export class CvService {
             'Collaborated with management to evaluate C# developer candidates',
             'Guided junior developers on ASP.NET Core, frontend frameworks, and SQL Server optimization'
           ],
-          technologies: 'C#, ASP.NET Core, ASP.NET MVC, ASP.NET WebForms, Angular, AngularJS (2015-2025), TypeScript, JavaScript, SQL Server, DAAB/Microsoft Enterprise Library, WCF (2014-2019), Azure DevOps, WPF, Windows Services, Silverlight, AppDynamics, REST APIs, Azure Cognitive Services'
+          technologies: 'C#, ASP.NET Core, ASP.NET MVC, ASP.NET WebForms, Microservices Architecture, Angular, AngularJS (2015-2025), TypeScript, JavaScript, SQL Server, DAAB/Microsoft Enterprise Library, WCF (2014-2019), Azure DevOps, WPF, Windows Services, Silverlight, AppDynamics, REST APIs, Azure Cognitive Services'
         },
         {
           company: 'Wairbut S.A',

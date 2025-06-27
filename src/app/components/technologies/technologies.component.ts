@@ -294,6 +294,7 @@ export class TechnologiesComponent implements OnInit {
         { name: 'ASP.NET Core', experience: '5+ years', experienceYears: 5, proficiencyPercent: 90, level: 'Expert' },
         { name: '.NET 6+', experience: '3+ years', experienceYears: 3, proficiencyPercent: 85, level: 'Advanced' },
         { name: 'RESTful APIs', experience: '10+ years', experienceYears: 10, proficiencyPercent: 90, level: 'Expert' },
+        { name: 'Microservices Architecture', experience: '5+ years (CCHQ)', experienceYears: 5, proficiencyPercent: 85, level: 'Advanced' },
         { name: 'Windows Services', experience: '8+ years', experienceYears: 8, proficiencyPercent: 85, level: 'Advanced' },
         { name: 'WCF', experience: '5 years', experienceYears: 5, proficiencyPercent: 75, level: 'Advanced' }
       ]
@@ -402,7 +403,7 @@ export class TechnologiesComponent implements OnInit {
   };
 
   /** Technology evolution timeline */
-  technologyEvolution: TechnologyEvolution[] = [    { period: '2022-Present', technologies: 'Angular migration, ASP.NET Core, modern CI/CD practices' },
+  technologyEvolution: TechnologyEvolution[] = [    { period: '2022-Present', technologies: 'Angular migration, ASP.NET Core, Microservices Architecture, modern CI/CD practices' },
     { period: '2015-2025', technologies: 'AngularJS development and expertise, .NET Framework→Core transition, TFS→Git migration' },
     { period: '2008-2015', technologies: 'C#, ASP.NET MVC/WebForms, SQL Server performance optimization, WPF/Silverlight' },
     { period: '2000-2008', technologies: 'VB.NET, ASP.NET, foundational SQL Server and Oracle development' }
