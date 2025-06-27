@@ -81,7 +81,7 @@
     <div class="business-metrics-grid">
       <div class="business-metric-card clr-card">
         <div class="metric-header">
-          <cds-icon shape="line-chart" size="24" aria-hidden="true"></cds-icon>
+          <cds-icon shape="curve-chart" flip="horizontal" size="24" aria-hidden="true"></cds-icon>
           <h4>Productivity Multiplier</h4>
         </div>
         <div class="metric-value">{{ realMetrics?.realROI?.productivityMultiplier }}x</div>
@@ -419,30 +419,18 @@
                  [style.animation-delay.ms]="i * 200"
                  [attr.data-area]="insight.area">
               
-              <!-- Segment Header -->
-              <div class="segment-header">
-                <span class="segment-name">{{ insight.area }}</span>
-                <span class="segment-value">{{ insight.efficiency }}%</span>
-              </div>
-              
-              <!-- Animated Progress Bar -->
-              <clr-progress-bar
-                [clrValue]="insight.efficiency"
-                clrMax="100"
-                [clrColor]="getEfficiencyProgressColor(insight.efficiency)"
-                [attr.aria-label]="'Efficiency: ' + insight.efficiency + '%'"
-                role="meter"
-                aria-valuemin="0"
-                aria-valuemax="100"
-                [attr.aria-valuenow]="insight.efficiency"
-                class="efficiency-progress">
-              </clr-progress-bar>
-              
-              <!-- Efficiency Status -->
-              <div class="efficiency-status" 
-                   [class]="getEfficiencyClass(insight.efficiency)">
-                <cds-icon [shape]="getEfficiencyIcon(insight.efficiency)" size="14" aria-hidden="true"></cds-icon>
-                <span [style.color]="'black'">{{ getEfficiencyLabel(insight.efficiency) }}</span>
+              <!-- Efficiency Contribution Item -->
+              <div class="contribution-item">
+                <div class="contribution-header">
+                  <span class="contribution-type">{{ insight.area }}</span>
+                  <span class="contribution-value">{{ insight.efficiency }}%</span>
+                </div>
+                <clr-progress-bar
+                  [clrValue]="insight.efficiency"
+                  clrMax="100"
+                  [attr.aria-label]="'Efficiency: ' + insight.efficiency + '%'"
+                  class="efficiency-progress">
+                </clr-progress-bar>
               </div>
             </div>
           </div>
