@@ -161,15 +161,117 @@
 }
 
 .section-header h2 {
-  font-size: 2.25rem;
+  font-size: 2.5rem;
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  margin-bottom: 3rem;
+}
+
+/* Remove redundant subtitle paragraphs */
+.section-header p {
+  display: none;
+}
+
+/* Larger metrics for greater impact */
+.roi-metric {
+  font-size: 3rem !important;
   font-weight: 700;
+  line-height: 1;
+  margin: 1rem 0;
+}
+
+/* Simplified card descriptions */
+.roi-card p,
+.advantage-card p {
+  font-size: 0.875rem;
+  opacity: 0.8;
+  line-height: 1.4;
+}
+
+/* Insight Cards Grid */
+.insights-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.insight-card {
+  text-align: center;
+  padding: 2rem 1.5rem;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border: 1px solid var(--clr-color-neutral-200);
+}
+
+.insight-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+}
+
+.insight-icon {
+  color: var(--clr-color-action-600);
   margin-bottom: 1rem;
 }
 
-.section-header p {
-  font-size: 1.125rem;
-  max-width: 600px;
-  margin: 0 auto;
+.insight-card h3 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin: 1rem 0 0.5rem 0;
+  color: var(--clr-color-neutral-900);
+}
+
+.insight-card p {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--clr-color-neutral-600);
+  line-height: 1.4;
+}
+
+/* Enhanced spacing and breathing room */
+section {
+  margin-bottom: 5rem;
+}
+
+.section-header {
+  margin-bottom: 3rem;
+  text-align: center;
+}
+
+/* Dark theme for insight cards */
+[cds-theme="dark"] .insight-card {
+  border-color: var(--clr-color-neutral-800);
+}
+
+[cds-theme="dark"] .insight-icon {
+  color: var(--clr-color-action-500);
+}
+
+[cds-theme="dark"] .insight-card h3 {
+  color: var(--clr-color-neutral-0);
+}
+
+[cds-theme="dark"] .insight-card p {
+  color: var(--clr-color-neutral-400);
+}
+
+/* Responsive design for insight cards */
+@media (max-width: 768px) {
+  .insights-grid {
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+  }
+  
+  .insight-card {
+    padding: 1.5rem 1rem;
+  }
+  
+  .section-header h2 {
+    font-size: 2rem;
+  }
+  
+  .roi-metric {
+    font-size: 2.5rem !important;
+  }
 }
 
 /* Timeline Section */
@@ -1447,10 +1549,10 @@ html[cds-theme="dark"] .keep-it-dark [cds-icon] {
 }
 
 .roi-metric {
-  font-size: 2.5rem;
+  font-size: 3rem !important;
   font-weight: 700;
-  color: var(--clr-color-success-600);
-  margin-bottom: 1rem;
+  line-height: 1;
+  margin: 1rem 0;
 }
 
 .roi-card h3 {
@@ -1461,8 +1563,9 @@ html[cds-theme="dark"] .keep-it-dark [cds-icon] {
 
 .roi-card p {
   margin: 0;
-  color: var(--clr-color-neutral-600);
-  line-height: 1.5;
+  font-size: 0.875rem;
+  opacity: 0.8;
+  line-height: 1.4;
 }
 
 /* Competitive Advantage Section */
@@ -1501,8 +1604,9 @@ html[cds-theme="dark"] .keep-it-dark [cds-icon] {
 
 .advantage-card p {
   margin: 0;
-  color: var(--clr-color-neutral-600);
-  line-height: 1.5;
+  font-size: 0.875rem;
+  opacity: 0.8;
+  line-height: 1.4;
 }
 
 /* Dark theme adaptations */
@@ -1654,10 +1758,10 @@ html[cds-theme="dark"] .keep-it-dark [cds-icon] {
 }
 
 .roi-metric {
-  font-size: 2.5rem;
+  font-size: 3rem !important;
   font-weight: 700;
-  color: var(--clr-color-success-600);
-  margin-bottom: 1rem;
+  line-height: 1;
+  margin: 1rem 0;
 }
 
 .roi-card h3 {
@@ -1668,8 +1772,9 @@ html[cds-theme="dark"] .keep-it-dark [cds-icon] {
 
 .roi-card p {
   margin: 0;
-  color: var(--clr-color-neutral-600);
-  line-height: 1.5;
+  font-size: 0.875rem;
+  opacity: 0.8;
+  line-height: 1.4;
 }
 
 /* Competitive Advantage Section */
@@ -1708,8 +1813,9 @@ html[cds-theme="dark"] .keep-it-dark [cds-icon] {
 
 .advantage-card p {
   margin: 0;
-  color: var(--clr-color-neutral-600);
-  line-height: 1.5;
+  font-size: 0.875rem;
+  opacity: 0.8;
+  line-height: 1.4;
 }
 
 /* Dark theme adaptations */
