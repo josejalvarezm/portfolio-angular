@@ -496,6 +496,18 @@ export class DevelopmentStoryComponent implements OnInit, AfterViewInit, OnDestr
     }
   }
 
+  getEfficiencyProgressColor(efficiency: number): string {
+    if (efficiency >= 85) {
+      return 'success';
+    } else if (efficiency >= 75) {
+      return 'info';
+    } else if (efficiency >= 65) {
+      return 'warning';
+    } else {
+      return 'danger';
+    }
+  }
+
   ngOnInit(): void {
     // Register Chart.js components
     Chart.register(...registerables);
