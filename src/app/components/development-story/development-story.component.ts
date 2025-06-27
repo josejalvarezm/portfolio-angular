@@ -26,7 +26,10 @@ import {
   dollarIcon,
   wrenchIcon,
   shieldCheckIcon,
-  infoCircleIcon
+  infoCircleIcon,
+  pieChartIcon,
+  curveChartIcon,
+  cloudNetworkIcon
 } from '@cds/core/icon';
 
 interface MetricCard {
@@ -543,7 +546,10 @@ export class DevelopmentStoryComponent implements OnInit, AfterViewInit, OnDestr
       dollarIcon,
       wrenchIcon,
       shieldCheckIcon,
-      infoCircleIcon
+      infoCircleIcon,
+      pieChartIcon,
+      curveChartIcon,
+      cloudNetworkIcon
     );
   }
 

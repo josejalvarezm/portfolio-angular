@@ -150,7 +150,7 @@ export class RealProjectMetricsService {
           description: '280 hours × $100/hr'
         },
         {
-          icon: 'trending-up',
+          icon: 'curve-chart',
           value: '2.5x',
           label: 'Productivity Multiplier',
           description: 'vs traditional development'
@@ -168,7 +168,7 @@ export class RealProjectMetricsService {
           description: 'Clean, maintainable code'
         },
         {
-          icon: 'cloud',
+          icon: 'cloud-network',
           value: '$0',
           label: 'Monthly Infrastructure',
           description: 'Static Web App advantage'

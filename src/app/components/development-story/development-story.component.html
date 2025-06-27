@@ -6,7 +6,7 @@
     <div class="hero-background-image" aria-hidden="true"></div>
     <div class="hero-content">
       <div class="hero-badge clr-card">
-        <cds-icon shape="dollar" size="24" aria-hidden="true"></cds-icon>
+        <cds-icon shape="pie-chart" size="24" aria-hidden="true"></cds-icon>
         <span>Business Impact Analysis</span>
       </div>      
       
@@ -23,7 +23,10 @@
              [attr.aria-label]="metric.label + ': ' + metric.value"
              [style.animation-delay.ms]="i * 150">
           <div class="metric-icon">
-            <cds-icon [attr.shape]="metric.icon" size="32" aria-hidden="true"></cds-icon>
+            <cds-icon [attr.shape]="metric.icon" 
+                      [attr.flip]="metric.icon === 'curve-chart' ? 'horizontal' : null"
+                      size="32" 
+                      aria-hidden="true"></cds-icon>
           </div>
           <div class="metric-value">{{ metric.value }}</div>
           <div class="metric-label">{{ metric.label }}</div>
