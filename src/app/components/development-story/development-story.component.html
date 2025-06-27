@@ -272,17 +272,30 @@
       <!-- Overall Efficiency -->
     <div class="efficiency-overview clr-card">
       <div class="efficiency-metric">
-        <div class="efficiency-circle">
-          <div class="efficiency-ring"
-               [style.background]="'conic-gradient(' +
-                 (getCurrentTheme() === 'light' ? 'var(--clr-color-success-500)' : 'var(--clr-color-warning-500)') +
-                 ' 0% ' + averageEfficiency + '%, ' +
-                 (getCurrentTheme() === 'light' ? 'var(--clr-color-success-200)' : 'var(--clr-color-warning-800)') +
-                 ' ' + averageEfficiency + '% 100%)'">
-            <div class="efficiency-inner">
+        <div class="donut-3d-container">
+          <div class="donut-3d-chart" 
+               [style.--efficiency-degrees]="(averageEfficiency * 3.6) + 'deg'"
+               role="img"
+               [attr.aria-label]="'3D efficiency donut chart showing ' + averageEfficiency + '% average collaboration efficiency'"
+               tabindex="0">
+            <!-- Background Ring -->
+            <div class="donut-ring donut-background"></div>
+            
+            <!-- Progress Ring -->
+            <div class="donut-ring donut-progress"></div>
+            
+            <!-- Gradient Overlay for 3D Effect -->
+            <div class="donut-gradient-overlay"></div>
+            
+            <!-- Inner Content -->
+            <div class="donut-inner-content">
               <div class="efficiency-value">{{ averageEfficiency }}%</div>
               <div class="efficiency-label-inner">Avg Efficiency</div>
+              <div class="efficiency-subtitle">Human-AI Synergy</div>
             </div>
+            
+            <!-- 3D Shadow -->
+            <div class="donut-shadow"></div>
           </div>
         </div>
       </div>
