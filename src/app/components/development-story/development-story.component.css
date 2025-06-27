@@ -1356,419 +1356,413 @@ html[cds-theme="dark"] .keep-it-dark [cds-icon] {
   color: rgba(102, 209, 255, 1) !important;
 }
 
-/* Dark Theme Adjustments */
-/* Responsive Design */
-@media (max-width: 768px) {
-  .development-story-container {
-    padding: 1rem;
-  }
-  
-  .hero-title {
-    font-size: 2rem;
-  }
-  
-  .metrics-grid {
-    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  }
-  
-  .phase-header {
-    flex-direction: column;
-    text-align: center;
-    gap: 1rem;
-  }
-  
-  .phase-details {
-    grid-template-columns: 1fr;
-  }
-  
-  .strengths-comparison {
-    grid-template-columns: 1fr;
-  }
-  
-  .learning-categories {
-    grid-template-columns: 1fr;
-  }
-  
-  .time-item {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 1rem;
-  }
-  
-  .activity-info {
-    min-width: auto;
-    text-align: center;
-  }
+/* Accessibility */
+.visually-hidden {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
 }
 
-@media (max-width: 768px) {
-  .donut-3d-chart {
-    width: 140px;
-    height: 140px;
-  }
-  
-  .donut-inner-content {
-    width: 90px;
-    height: 90px;
-  }
-  
-  .efficiency-value {
-    font-size: 1.6rem;
-  }
-  
-  .efficiency-label-inner {
-    font-size: 0.7rem;
-  }
-  
-  .efficiency-subtitle {
-    font-size: 0.6rem;
-  }
+/* Hero Executive Summary (integrated within hero) */
+.hero-executive-summary {
+  margin-top: 2rem;
+  margin-bottom: 2rem;
+  border-left: 4px solid var(--clr-color-success-600);
+  backdrop-filter: blur(3px);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  border-radius: 12px;
 }
 
-@media (max-width: 480px) {
-  .donut-3d-chart {
-    width: 120px;
-    height: 120px;
-  }
-  
-  .donut-inner-content {
-    width: 80px;
-    height: 80px;
-  }
-  
-  .efficiency-value {
-    font-size: 1.4rem;
-  }
-  
-  .donut-ring {
-    border-width: 20px;
-  }
-  
-  .donut-progress::before {
-    top: -20px;
-    left: -20px;
-    right: -20px;
-    bottom: -20px;
-    mask: radial-gradient(circle, transparent 40px, black 40px, black 60px, transparent 60px);
-    -webkit-mask: radial-gradient(circle, transparent 40px, black 40px, black 60px, transparent 60px);
-  }
+.hero-executive-summary .summary-content {
+  padding: 1.5rem;
 }
 
-/* Dark Theme Adjustments */
-[data-theme="dark"] .donut-inner-content {
-  background: linear-gradient(
-    145deg,
-    var(--clr-color-neutral-800) 0%,
-    var(--clr-color-neutral-900) 100%
-  );
-  border-color: var(--clr-color-primary-200);
-  box-shadow: 
-    0 8px 32px rgba(0, 0, 0, 0.3),
-    inset 0 2px 8px rgba(255, 255, 255, 0.1),
-    inset 0 -2px 8px rgba(0, 0, 0, 0.2);
+.hero-executive-summary .summary-highlight {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 1.1rem;
+  line-height: 1.6;
+  color: var(--clr-color-neutral-900);
 }
 
-[data-theme="dark"] .efficiency-label-inner {
-  color: var(--clr-color-neutral-300);
+.hero-executive-summary .summary-highlight cds-icon {
+  color: var(--clr-color-success-600);
+  flex-shrink: 0;
 }
 
-[data-theme="dark"] .efficiency-subtitle {
+/* Dark theme for hero executive summary */
+[cds-theme="dark"] .hero-executive-summary {
+  background: rgba(23, 31, 44, 0.95);
+  border-left-color: var(--clr-color-success-500);
+}
+
+[cds-theme="dark"] .hero-executive-summary .summary-highlight {
+  color: var(--clr-color-neutral-0);
+}
+
+[cds-theme="dark"] .hero-executive-summary .summary-highlight cds-icon {
+  color: var(--clr-color-success-500);
+}
+
+/* ROI Section */
+.roi-section {
+  margin-bottom: 4rem;
+}
+
+.roi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.roi-card {
+  text-align: center;
+  padding: 2rem;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.roi-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+}
+
+.roi-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.roi-icon {
+  color: var(--clr-color-success-600);
+}
+
+.roi-metric {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--clr-color-success-600);
+  margin-bottom: 1rem;
+}
+
+.roi-card h3 {
+  margin: 0;
+  font-size: 1.25rem;
+  color: var(--clr-color-neutral-900);
+}
+
+.roi-card p {
+  margin: 0;
+  color: var(--clr-color-neutral-600);
+  line-height: 1.5;
+}
+
+/* Competitive Advantage Section */
+.advantage-section {
+  margin-bottom: 4rem;
+}
+
+.advantages-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.advantage-card {
+  padding: 2rem;
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.advantage-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+}
+
+.advantage-icon {
+  color: var(--clr-color-action-600);
+  margin-bottom: 1rem;
+}
+
+.advantage-card h3 {
+  margin: 1rem 0;
+  font-size: 1.25rem;
+  color: var(--clr-color-neutral-900);
+}
+
+.advantage-card p {
+  margin: 0;
+  color: var(--clr-color-neutral-600);
+  line-height: 1.5;
+}
+
+/* Dark theme adaptations */
+[cds-theme="dark"] .executive-summary {
+  background: var(--clr-color-neutral-1000);
+  border-left-color: var(--clr-color-success-500);
+}
+
+[cds-theme="dark"] .summary-highlight cds-icon {
+  color: var(--clr-color-success-500);
+}
+
+[cds-theme="dark"] .roi-icon {
+  color: var(--clr-color-success-500);
+}
+
+[cds-theme="dark"] .roi-metric {
+  color: var(--clr-color-success-500);
+}
+
+[cds-theme="dark"] .roi-card h3,
+[cds-theme="dark"] .advantage-card h3 {
+  color: var(--clr-color-neutral-0);
+}
+
+[cds-theme="dark"] .roi-card p,
+[cds-theme="dark"] .advantage-card p {
   color: var(--clr-color-neutral-400);
 }
 
-[data-theme="dark"] .donut-background {
-  border-color: var(--clr-color-neutral-600);
-  opacity: 0.4;
+[cds-theme="dark"] .advantage-icon {
+  color: var(--clr-color-action-500);
 }
 
-/* Dark theme support for warning badges */
-[data-theme="dark"] .status-fair {
-  color: var(--clr-color-warning-200);
-  background: var(--clr-color-warning-800);
-  border-color: var(--clr-color-warning-600);
-}
-
-/* Dark theme support for good status badges (blue theme) */
-[data-theme="dark"] .status-good {
-  color: var(--clr-color-info-200);
-  background: var(--clr-color-info-800);
-  border-color: var(--clr-color-info-600);
-}
-
-/* Accessibility Enhancements */
-@media (prefers-reduced-motion: reduce) {
-  .donut-3d-chart {
-    animation: none;
+/* Responsive design */
+@media (max-width: 768px) {
+  .roi-grid,
+  .advantages-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
   }
   
-  .donut-3d-chart:hover {
-    transform: none;
-    transition: none;
+  .roi-card,
+  .advantage-card {
+    padding: 1.5rem;
+  }
+  
+  .roi-metric {
+    font-size: 2rem;
+  }
+  
+  .summary-highlight {
+    font-size: 1rem;
   }
 }
 
-/* Focus Styles for Accessibility */
-.donut-3d-chart:focus-within {
-  outline: 2px solid var(--clr-color-primary-500);
-  outline-offset: 4px;
-  border-radius: 50%;
+/* Debug and specific fixes for progress bars */
+/* Removed specific Problem Solving override - let it use proper status-based colors */
+
+/* Specific fixes for Problem Solving section - Force blue colors and visibility */
+.efficiency-segment:nth-child(2) .segment-progress-fill,
+.efficiency-segment:nth-child(2) .segment-progress-fill[data-area="Problem Solving"],
+.efficiency-segment:nth-child(2) .segment-progress-fill[data-efficiency="78"] {
+  background: linear-gradient(90deg, #007bff 0%, #0056b3 100%) !important;
+  width: 78% !important;
+  min-width: 78% !important;
+  transform: scaleX(1) !important;
+  opacity: 1 !important;
+  animation: none !important;
+  transition: none !important;
+  display: block !important;
+  height: 100% !important;
 }
 
-/* Hover Effects for 3D Donut */
-.donut-3d-chart:hover {
-  animation-play-state: paused;
-  transform: rotateY(45deg) rotateX(15deg) scale(1.05);
-  transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+.efficiency-segment:nth-child(2) .status-good,
+.efficiency-segment:nth-child(2) .efficiency-status {
+  background: #cce7ff !important;
+  color: #004085 !important;
+  border: 1px solid #007bff !important;
 }
 
-.donut-3d-chart:hover .donut-inner-content {
-  transform: translate(-50%, -50%) translateZ(20px) scale(1.02);
-  transition: transform 0.6s ease;
+/* Dark theme for Problem Solving section */
+[data-theme="dark"] .efficiency-segment:nth-child(2) .status-good,
+[data-theme="dark"] .efficiency-segment:nth-child(2) .efficiency-status {
+  background: #1a4480 !important;
+  color: #b3d9ff !important;
+  border: 1px solid #4d94ff !important;
 }
 
-.donut-3d-chart:hover .donut-shadow {
-  transform: translateX(-50%) scale(1.1);
-  opacity: 0.6;
-  transition: all 0.6s ease;
-}
+/* Remove any conflicting rules that might override this */
 
-/* Efficiency Breakdown Styles */
-.efficiency-breakdown {
-  margin-top: 3rem;
-  padding: 0 1rem;
-}
-
-.breakdown-title {
-  text-align: center;
-  font-size: 1.125rem;
-  font-weight: 700;
+/* Executive Summary */
+.executive-summary {
   margin-bottom: 2rem;
-  /* color: var(--clr-color-neutral-700); */
-  letter-spacing: 0.3px;
+  background: var(--clr-color-neutral-0);
+  border-left: 4px solid var(--clr-color-success-600);
 }
 
-.efficiency-segments {
+.summary-content {
+  padding: 1.5rem;
+}
+
+.summary-highlight {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 1.1rem;
+  line-height: 1.6;
+}
+
+.summary-highlight cds-icon {
+  color: var(--clr-color-success-600);
+  flex-shrink: 0;
+}
+
+/* ROI Section */
+.roi-section {
+  margin-bottom: 4rem;
+}
+
+.roi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.roi-card {
+  text-align: center;
+  padding: 2rem;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.roi-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+}
+
+.roi-header {
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
-  max-width: 600px;
-  margin: 0 auto;
-}
-
-.efficiency-segment {
-  background: linear-gradient(
-    145deg,
-    var(--clr-color-neutral-0) 0%,
-    var(--clr-color-neutral-50) 100%
-  );
-  border-radius: 16px;
-  padding: 1.5rem;
-  box-shadow: 
-    0 4px 16px rgba(0, 0, 0, 0.08),
-    0 1px 4px rgba(0, 0, 0, 0.04);
-  border: 1px solid var(--clr-color-neutral-100);
-  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-  animation: segmentSlideIn 0.6s ease-out both;
-  position: relative;
-  overflow: hidden;
-}
-
-.efficiency-segment::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 3px;
-  background: linear-gradient(
-    90deg,
-    var(--clr-color-primary-200) 0%,
-    var(--clr-color-primary-400) 50%,
-    var(--clr-color-primary-200) 100%
-  );
-  transform: scaleX(0);
-  animation: topLineGrow 1s ease-out 0.8s both;
-}
-
-.efficiency-segment:hover {
-  transform: translateY(-2px) scale(1.01);
-  box-shadow: 
-    0 8px 24px rgba(0, 0, 0, 0.12),
-    0 2px 8px rgba(0, 0, 0, 0.08);
-}
-
-@keyframes segmentSlideIn {
-  0% {
-    opacity: 0;
-    transform: translateX(-20px);
-  }
-  100% {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
-@keyframes topLineGrow {
-  0% {
-    transform: scaleX(0);
-  }
-  100% {
-    transform: scaleX(1);
-  }
-}
-
-.segment-header {
-  display: flex;
-  justify-content: space-between;
   align-items: center;
+  gap: 1rem;
   margin-bottom: 1rem;
 }
 
-.segment-name {
-  font-size: 1rem;
-  font-weight: 600;
-  color: var(--clr-color-neutral-800);
-  letter-spacing: 0.2px;
+.roi-icon {
+  color: var(--clr-color-success-600);
 }
 
-.segment-value {
-  font-size: 1.25rem;
-  font-weight: 800;
-  background: linear-gradient(
-    135deg,
-    var(--clr-color-primary-600) 0%,
-    var(--clr-color-primary-400) 100%
-  );
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-.segment-progress-container {
-  margin-bottom: 1rem;
-}
-
-.segment-progress-track {
-  height: 12px;
-  background: var(--clr-color-neutral-200);
-  border-radius: 6px;
-  overflow: hidden;
-  position: relative;
-  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
-}
-
-.segment-progress-fill {
-  height: 100%;
-  border-radius: 6px;
-  position: relative;
-  transition: width 1.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-  transform-origin: left;
-  animation: progressFill 2s ease-out 1s both;
-  overflow: hidden;
-  min-width: 2px; /* Ensure there's always a minimum visible width */
-}
-
-/* Fallback for any progress bars that might not be showing */
-.segment-progress-fill[style*="width: 0"] {
-  min-width: 2px !important;
-  opacity: 0.3;
-}
-
-/* Remove the conflicting nth-child rule that was overriding Problem Solving */
-/* .efficiency-segment:nth-child(2) .segment-progress-fill { ... } - REMOVED */
-
-
-
-.efficiency-status {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-size: 0.875rem;
-  font-weight: 600;
-  padding: 0.5rem 1rem;
-  border-radius: 20px;
-  width: fit-content;
-  margin-top: 0.4rem;
-}
-
-.status-excellent {
-  background: var(--clr-color-success-100);
-  border: 1px solid var(--clr-color-success-300);
-}
-
-.status-good {
-  background: var(--clr-color-info-100);
-  color: var(--clr-color-info-700);
-  border: 1px solid var(--clr-color-info-400);
-}
-
-.status-fair {
-  background: var(--clr-color-warning-200);
-  border: 1px solid var(--clr-color-warning-400);
+.roi-metric {
+  font-size: 2.5rem;
   font-weight: 700;
+  color: var(--clr-color-success-600);
+  margin-bottom: 1rem;
 }
 
-.status-needs-improvement {
-  background: var(--clr-color-danger-100);
-  border: 1px solid var(--clr-color-danger-300);
+.roi-card h3 {
+  margin: 0;
+  font-size: 1.25rem;
+  color: var(--clr-color-neutral-900);
 }
 
-/* Dark Theme Support for Segments */
-[data-theme="dark"] .efficiency-segment {
-  background: linear-gradient(
-    145deg,
-    var(--clr-color-neutral-800) 0%,
-    var(--clr-color-neutral-900) 100%
-  );
-  border-color: var(--clr-color-neutral-600);
+.roi-card p {
+  margin: 0;
+  color: var(--clr-color-neutral-600);
+  line-height: 1.5;
 }
 
-[data-theme="dark"] .segment-name {
-  color: var(--clr-color-neutral-200);
+/* Competitive Advantage Section */
+.advantage-section {
+  margin-bottom: 4rem;
 }
 
-[data-theme="dark"] .breakdown-title {
-  color: var(--clr-color-neutral-200);
+.advantages-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+  margin-top: 2rem;
 }
 
-[data-theme="dark"] .segment-progress-track {
-  background: var(--clr-color-neutral-700);
+.advantage-card {
+  padding: 2rem;
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-/* Responsive Design for Segments */
+.advantage-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+}
+
+.advantage-icon {
+  color: var(--clr-color-action-600);
+  margin-bottom: 1rem;
+}
+
+.advantage-card h3 {
+  margin: 1rem 0;
+  font-size: 1.25rem;
+  color: var(--clr-color-neutral-900);
+}
+
+.advantage-card p {
+  margin: 0;
+  color: var(--clr-color-neutral-600);
+  line-height: 1.5;
+}
+
+/* Dark theme adaptations */
+[cds-theme="dark"] .executive-summary {
+  background: var(--clr-color-neutral-1000);
+  border-left-color: var(--clr-color-success-500);
+}
+
+[cds-theme="dark"] .summary-highlight cds-icon {
+  color: var(--clr-color-success-500);
+}
+
+[cds-theme="dark"] .roi-icon {
+  color: var(--clr-color-success-500);
+}
+
+[cds-theme="dark"] .roi-metric {
+  color: var(--clr-color-success-500);
+}
+
+[cds-theme="dark"] .roi-card h3,
+[cds-theme="dark"] .advantage-card h3 {
+  color: var(--clr-color-neutral-0);
+}
+
+[cds-theme="dark"] .roi-card p,
+[cds-theme="dark"] .advantage-card p {
+  color: var(--clr-color-neutral-400);
+}
+
+[cds-theme="dark"] .advantage-icon {
+  color: var(--clr-color-action-500);
+}
+
+/* Responsive design */
 @media (max-width: 768px) {
-  .efficiency-breakdown {
-    margin-top: 2rem;
-    padding: 0;
+  .roi-grid,
+  .advantages-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
   }
   
-  .efficiency-segment {
-    padding: 1rem;
+  .roi-card,
+  .advantage-card {
+    padding: 1.5rem;
   }
   
-  .segment-header {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.5rem;
+  .roi-metric {
+    font-size: 2rem;
   }
   
-  .segment-value {
-    font-size: 1.125rem;
-  }
-}
-
-@media (max-width: 480px) {
-  .efficiency-segments {
-    gap: 1rem;
-  }
-  
-  .efficiency-segment {
-    padding: 0.875rem;
-  }
-  
-  .breakdown-title {
+  .summary-highlight {
     font-size: 1rem;
-    margin-bottom: 1.5rem;
   }
 }
 

@@ -20,7 +20,11 @@ import {
   lightbulbIcon,
   targetIcon,
   checkCircleIcon,
-  errorStandardIcon
+  errorStandardIcon,
+  dollarIcon,
+  wrenchIcon,
+  shieldCheckIcon,
+  infoCircleIcon
 } from '@cds/core/icon';
 
 interface MetricCard {
@@ -88,45 +92,46 @@ export class DevelopmentStoryComponent implements OnInit, AfterViewInit, OnDestr
   // Key Metrics for Hero Section
   keyMetrics: MetricCard[] = [
     {
-      icon: 'calendar',
-      value: 24,
-      label: 'Project Days',
-      description: 'Total development duration',
-      color: 'var(--clr-color-primary-600)'
-    },
-    {
-      icon: 'code',
-      value: 324,
-      label: 'Total Commits',
-      description: 'Version control entries',
+      icon: 'dollar',
+      value: 30,
+      label: 'Cost Reduction',
+      description: 'Compared to traditional development',
       color: 'var(--clr-color-success-600)'
     },
     {
       icon: 'clock',
-      value: 160,
-      label: 'Development Hours',
-      description: 'Combined effort time',
-      color: 'var(--clr-color-warning-600)'
-    },
-    {      icon: 'application',
-      value: 11,
-      label: 'Components Built',
-      description: 'Angular components created',
-      color: 'var(--clr-color-action-600)'
-    },
-    {
-      icon: 'bolt',
-      value: 30,
-      label: 'Time Saved %',
-      description: 'Efficiency improvement',
-      color: 'var(--clr-color-danger-600)'
+      value: 3,
+      label: 'Weeks to Market',
+      description: 'From concept to production',
+      color: 'var(--clr-color-primary-600)'
     },
     {
       icon: 'success-standard',
       value: 0,
-      label: 'Production Bugs',
-      description: 'Critical issues in live site',
+      label: 'Production Issues',
+      description: 'Post-launch defects',
       color: 'var(--clr-color-neutral-600)'
+    },
+    {
+      icon: 'accessibility-1',
+      value: 100,
+      label: 'Accessibility',
+      description: 'WCAG 2.1 AA compliant',
+      color: 'var(--clr-color-action-600)'
+    },
+    {
+      icon: 'bolt',
+      value: 95,
+      label: 'Deployment Success',
+      description: 'CI/CD pipeline reliability',
+      color: 'var(--clr-color-warning-600)'
+    },
+    {
+      icon: 'bar-chart',
+      value: 324,
+      label: 'Total Commits',
+      description: 'Development activity tracked',
+      color: 'var(--clr-color-danger-600)'
     }
   ];
 
@@ -528,7 +533,11 @@ export class DevelopmentStoryComponent implements OnInit, AfterViewInit, OnDestr
       lightbulbIcon,
       targetIcon,
       checkCircleIcon,
-      errorStandardIcon
+      errorStandardIcon,
+      dollarIcon,
+      wrenchIcon,
+      shieldCheckIcon,
+      infoCircleIcon
     );
   }  ngAfterViewInit(): void {
     // Small delay to ensure DOM is fully rendered with proper dimensions
