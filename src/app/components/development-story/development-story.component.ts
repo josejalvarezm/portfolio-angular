@@ -31,7 +31,7 @@ import {
 
 interface MetricCard {
   icon: string;
-  value: number;
+  value: number | string;
   label: string;
   description: string;
   color: string;
@@ -550,51 +550,39 @@ export class DevelopmentStoryComponent implements OnInit, AfterViewInit, OnDestr
   private updateKeyMetricsWithRealData(): void {
     if (!this.realMetrics) return;
     
-    // Update the key metrics with real data
-    this.keyMetrics = [
-      {
-        icon: 'clock',
-        value: this.realMetrics.timeline.totalDays,
-        label: 'Development Days',
-        description: `${this.realMetrics.timeline.startDate} to ${this.realMetrics.timeline.latestUpdate}`,
-        color: 'var(--clr-color-primary-600)'
-      },
-      {
-        icon: 'bar-chart',
-        value: this.realMetrics.codeStatistics.totalCommits,
-        label: 'Total Commits',
-        description: 'Development activity tracked',
-        color: 'var(--clr-color-danger-600)'
-      },
-      {
-        icon: 'code',
-        value: this.realMetrics.codeStatistics.totalLinesOfCode,
-        label: 'Lines of Code',
-        description: 'TS, HTML, CSS combined',
-        color: 'var(--clr-color-success-600)'
-      },
-      {
-        icon: 'application',
-        value: this.realMetrics.architecture.components,
-        label: 'Components Built',
-        description: 'Angular feature components',
-        color: 'var(--clr-color-action-600)'
-      },
-      {
-        icon: 'bolt',
-        value: this.realMetrics.timeline.activeDays,
-        label: 'Active Days',
-        description: `Out of ${this.realMetrics.timeline.totalDays} total days`,
-        color: 'var(--clr-color-warning-600)'
-      },
-      {
-        icon: 'users',
-        value: this.averageEfficiency,
-        label: 'AI Efficiency',
-        description: 'Human-AI collaboration score',
-        color: 'var(--clr-color-neutral-600)'
-      }
-    ];
+    // Use the enhanced key metrics from the service
+    this.keyMetrics = this.realMetrics.keyMetrics.map(metric => ({
+      icon: metric.icon,
+      value: metric.value,
+      label: metric.label,
+      description: metric.description,
+      color: this.getIconColor(metric.icon)
+    }));
+  }
+
+  private getIconColor(iconName: string): string {
+    const colorMap: { [key: string]: string } = {
+      'dollar': 'var(--clr-color-success-600)',
+      'trending-up': 'var(--clr-color-primary-600)',
+      'clock': 'var(--clr-color-warning-600)',
+      'shield-check': 'var(--clr-color-action-600)',
+      'cloud': 'var(--clr-color-neutral-600)',
+      'accessibility': 'var(--clr-color-danger-600)'
+    };
+    return colorMap[iconName] || 'var(--clr-color-primary-600)';
+  }
+
+  // Expose business value metrics for template
+  get businessValue() {
+    return this.realMetrics?.businessValue;
+  }
+
+  get competitiveAdvantages() {
+    return this.realMetrics?.competitiveAdvantages;
+  }
+
+  get costSavings() {
+    return this.realMetrics?.realROI.costSavings;
   }  ngAfterViewInit(): void {
     // Small delay to ensure DOM is fully rendered with proper dimensions
     setTimeout(() => {

@@ -42,29 +42,74 @@
     <div class="roi-grid">
       <div class="roi-card clr-card">
         <div class="roi-header">
-          <cds-icon shape="clock" size="32" class="roi-icon" aria-hidden="true"></cds-icon>
-          <h3>Development Velocity</h3>
+          <cds-icon shape="dollar" size="32" class="roi-icon" aria-hidden="true"></cds-icon>
+          <h3>Cost Savings</h3>
         </div>
-        <div class="roi-metric">14.6</div>
-        <p>Avg commits per day</p>
+        <div class="roi-metric">${{ costSavings?.totalSaved | number:'1.0-0' }}</div>
+        <p>{{ realMetrics?.realROI?.hoursSaved }} hours saved</p>
       </div>
       
       <div class="roi-card clr-card">
         <div class="roi-header">
-          <cds-icon shape="success-standard" size="32" class="roi-icon" aria-hidden="true"></cds-icon>
-          <h3>Peak Productivity</h3>
+          <cds-icon shape="trending-up" size="32" class="roi-icon" aria-hidden="true"></cds-icon>
+          <h3>Productivity Boost</h3>
         </div>
-        <div class="roi-metric">55</div>
-        <p>Commits in single day</p>
+        <div class="roi-metric">{{ realMetrics?.realROI?.productivityMultiplier }}x</div>
+        <p>{{ businessValue?.timeToMarket }}</p>
       </div>
       
       <div class="roi-card clr-card">
         <div class="roi-header">
-          <cds-icon shape="code" size="32" class="roi-icon" aria-hidden="true"></cds-icon>
-          <h3>Code Quality</h3>
+          <cds-icon shape="shield-check" size="32" class="roi-icon" aria-hidden="true"></cds-icon>
+          <h3>Quality Score</h3>
         </div>
-        <div class="roi-metric">30</div>
-        <p>Lines per commit</p>
+        <div class="roi-metric">{{ realMetrics?.realROI?.qualityScore }}%</div>
+        <p>{{ businessValue?.maintenanceCost }} maintenance</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Business Impact Section -->
+  <section class="business-impact-section" aria-labelledby="business-title">
+    <div class="section-header">
+      <h2 id="business-title">Business Impact & ROI</h2>
+    </div>
+    
+    <div class="business-metrics-grid">
+      <div class="business-metric-card clr-card">
+        <div class="metric-header">
+          <cds-icon shape="trending-up" size="24" aria-hidden="true"></cds-icon>
+          <h4>Productivity Multiplier</h4>
+        </div>
+        <div class="metric-value">{{ realMetrics?.realROI?.productivityMultiplier }}x</div>
+        <p>{{ businessValue?.timeToMarket }} time-to-market</p>
+      </div>
+      
+      <div class="business-metric-card clr-card">
+        <div class="metric-header">
+          <cds-icon shape="dollar" size="24" aria-hidden="true"></cds-icon>
+          <h4>Annual Savings</h4>
+        </div>
+        <div class="metric-value">${{ competitiveAdvantages?.traditionalAlternativeCost | number }}</div>
+        <p>Infrastructure cost avoidance</p>
+      </div>
+      
+      <div class="business-metric-card clr-card">
+        <div class="metric-header">
+          <cds-icon shape="shield" size="24" aria-hidden="true"></cds-icon>
+          <h4>Technical Debt</h4>
+        </div>
+        <div class="metric-value">{{ businessValue?.technicalDebtRatio | percent:'1.0-1' }}</div>
+        <p>Exceptionally low for rapid development</p>
+      </div>
+      
+      <div class="business-metric-card clr-card">
+        <div class="metric-header">
+          <cds-icon shape="cloud" size="24" aria-hidden="true"></cds-icon>
+          <h4>Operational Cost</h4>
+        </div>
+        <div class="metric-value">${{ competitiveAdvantages?.monthlyOperationalCost }}</div>
+        <p>Monthly hosting & maintenance</p>
       </div>
     </div>
   </section>
@@ -77,21 +122,21 @@
     
     <div class="advantages-grid">
       <div class="advantage-card clr-card">
-        <cds-icon shape="bolt" size="32" class="advantage-icon" aria-hidden="true"></cds-icon>
-        <h3>Consistent Velocity</h3>
-        <p>23 active days with steady progress</p>
+        <cds-icon shape="cloud" size="32" class="advantage-icon" aria-hidden="true"></cds-icon>
+        <h3>Zero Infrastructure Cost</h3>
+        <p>{{ competitiveAdvantages?.hostingStrategy }} - {{ competitiveAdvantages?.costAvoidance }} cost avoidance</p>
       </div>
       
       <div class="advantage-card clr-card">
         <cds-icon shape="shield-check" size="32" class="advantage-icon" aria-hidden="true"></cds-icon>
-        <h3>Quality Collaboration</h3>
-        <p>{{ averageEfficiency }}% human-AI efficiency</p>
+        <h3>Quality & Scalability</h3>
+        <p>{{ realMetrics?.realROI?.qualityScore }}% quality score, {{ businessValue?.scalabilityScore }}% scalability ready</p>
       </div>
       
       <div class="advantage-card clr-card">
         <cds-icon shape="bar-chart" size="32" class="advantage-icon" aria-hidden="true"></cds-icon>
-        <h3>Scalable Architecture</h3>
-        <p>9 components, {{ totalLinesOfCode }} lines delivered</p>
+        <h3>Technical Excellence</h3>
+        <p>{{ totalLinesOfCode | number }} lines, {{ activeDevelopmentDays }} active days, {{ totalCommits }} commits</p>
       </div>
     </div>
   </section>
