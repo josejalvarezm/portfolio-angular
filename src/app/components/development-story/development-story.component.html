@@ -318,6 +318,10 @@
               <clr-progress-bar
                 [clrValue]="insight.efficiency"
                 clrMax="100"
+                [clrSuccess]="insight.efficiency >= 85"
+                [clrInfo]="insight.efficiency >= 75 && insight.efficiency < 85"
+                [clrWarning]="insight.efficiency >= 65 && insight.efficiency < 75"
+                [clrDanger]="insight.efficiency < 65"
                 [attr.aria-label]="'Efficiency: ' + insight.efficiency + '%'"
                 role="meter"
                 aria-valuemin="0"
