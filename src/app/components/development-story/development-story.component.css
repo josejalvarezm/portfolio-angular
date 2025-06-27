@@ -1575,6 +1575,7 @@ html[cds-theme="dark"] .progress-item {
   padding: 0.5rem 1rem;
   border-radius: 20px;
   width: fit-content;
+  margin-top: 0.4rem;
 }
 
 .status-excellent {

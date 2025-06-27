@@ -315,17 +315,16 @@
               </div>
               
               <!-- Animated Progress Bar -->
-              <div class="segment-progress-container">
-                <div class="segment-progress-track">
-                  <div class="segment-progress-fill"
-                       [style.width.%]="insight.efficiency"
-                       [style.background]="getEfficiencyGradient(insight.efficiency)"
-                       [attr.data-efficiency]="insight.efficiency"
-                       [attr.data-area]="insight.area">
-                    <div class="progress-shine"></div>
-                  </div>
-                </div>
-              </div>
+              <clr-progress-bar
+                [clrValue]="insight.efficiency"
+                clrMax="100"
+                [attr.aria-label]="'Efficiency: ' + insight.efficiency + '%'"
+                role="meter"
+                aria-valuemin="0"
+                aria-valuemax="100"
+                [attr.aria-valuenow]="insight.efficiency"
+                class="efficiency-progress">
+              </clr-progress-bar>
               
               <!-- Efficiency Status -->
               <div class="efficiency-status" 
