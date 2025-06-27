@@ -1270,7 +1270,7 @@ html[cds-theme="dark"] .progress-item {
   background-color: rgba(255, 255, 255, 0.1) !important;
   border: 1px solid rgba(255, 255, 255, 0.2) !important;
   color: white !important;
-  backdrop-filter: blur(10px);
+  backdrop-filter: blur(3.7px);
 }
 
 .keep-it-dark .metric-value,
