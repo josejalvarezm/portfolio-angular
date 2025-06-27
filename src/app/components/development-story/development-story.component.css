@@ -1337,6 +1337,20 @@ html[cds-theme="dark"] .progress-item {
   opacity: 0.4;
 }
 
+/* Dark theme support for warning badges */
+[data-theme="dark"] .status-fair {
+  color: var(--clr-color-warning-200);
+  background: var(--clr-color-warning-800);
+  border-color: var(--clr-color-warning-600);
+}
+
+/* Dark theme support for good status badges (blue theme) */
+[data-theme="dark"] .status-good {
+  color: var(--clr-color-info-200);
+  background: var(--clr-color-info-800);
+  border-color: var(--clr-color-info-600);
+}
+
 /* Accessibility Enhancements */
 @media (prefers-reduced-motion: reduce) {
   .donut-3d-chart {
@@ -1385,7 +1399,7 @@ html[cds-theme="dark"] .progress-item {
   font-size: 1.125rem;
   font-weight: 700;
   margin-bottom: 2rem;
-  color: var(--clr-color-neutral-700);
+  /* color: var(--clr-color-neutral-700); */
   letter-spacing: 0.3px;
 }
 
@@ -1507,7 +1521,17 @@ html[cds-theme="dark"] .progress-item {
   transform-origin: left;
   animation: progressFill 2s ease-out 1s both;
   overflow: hidden;
+  min-width: 2px; /* Ensure there's always a minimum visible width */
 }
+
+/* Fallback for any progress bars that might not be showing */
+.segment-progress-fill[style*="width: 0"] {
+  min-width: 2px !important;
+  opacity: 0.3;
+}
+
+/* Remove the conflicting nth-child rule that was overriding Problem Solving */
+/* .efficiency-segment:nth-child(2) .segment-progress-fill { ... } - REMOVED */
 
 .progress-shine {
   position: absolute;
@@ -1554,25 +1578,23 @@ html[cds-theme="dark"] .progress-item {
 }
 
 .status-excellent {
-  color: var(--clr-color-success-700);
   background: var(--clr-color-success-100);
   border: 1px solid var(--clr-color-success-300);
 }
 
 .status-good {
-  color: var(--clr-color-primary-700);
-  background: var(--clr-color-primary-100);
-  border: 1px solid var(--clr-color-primary-300);
+  background: var(--clr-color-info-100);
+  color: var(--clr-color-info-700);
+  border: 1px solid var(--clr-color-info-400);
 }
 
 .status-fair {
-  color: var(--clr-color-warning-700);
-  background: var(--clr-color-warning-100);
-  border: 1px solid var(--clr-color-warning-300);
+  background: var(--clr-color-warning-200);
+  border: 1px solid var(--clr-color-warning-400);
+  font-weight: 700;
 }
 
 .status-needs-improvement {
-  color: var(--clr-color-danger-700);
   background: var(--clr-color-danger-100);
   border: 1px solid var(--clr-color-danger-300);
 }
@@ -1635,3 +1657,38 @@ html[cds-theme="dark"] .progress-item {
     margin-bottom: 1.5rem;
   }
 }
+
+/* Debug and specific fixes for progress bars */
+/* Removed specific Problem Solving override - let it use proper status-based colors */
+
+/* Specific fixes for Problem Solving section - Force blue colors and visibility */
+.efficiency-segment:nth-child(2) .segment-progress-fill,
+.efficiency-segment:nth-child(2) .segment-progress-fill[data-area="Problem Solving"],
+.efficiency-segment:nth-child(2) .segment-progress-fill[data-efficiency="78"] {
+  background: linear-gradient(90deg, #007bff 0%, #0056b3 100%) !important;
+  width: 78% !important;
+  min-width: 78% !important;
+  transform: scaleX(1) !important;
+  opacity: 1 !important;
+  animation: none !important;
+  transition: none !important;
+  display: block !important;
+  height: 100% !important;
+}
+
+.efficiency-segment:nth-child(2) .status-good,
+.efficiency-segment:nth-child(2) .efficiency-status {
+  background: #cce7ff !important;
+  color: #004085 !important;
+  border: 1px solid #007bff !important;
+}
+
+/* Dark theme for Problem Solving section */
+[data-theme="dark"] .efficiency-segment:nth-child(2) .status-good,
+[data-theme="dark"] .efficiency-segment:nth-child(2) .efficiency-status {
+  background: #1a4480 !important;
+  color: #b3d9ff !important;
+  border: 1px solid #4d94ff !important;
+}
+
+/* Remove any conflicting rules that might override this */

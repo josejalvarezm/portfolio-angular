@@ -305,7 +305,8 @@
           <div class="efficiency-segments">
             <div class="efficiency-segment" 
                  *ngFor="let insight of collaborationInsights; let i = index"
-                 [style.animation-delay.ms]="i * 200">
+                 [style.animation-delay.ms]="i * 200"
+                 [attr.data-area]="insight.area">
               
               <!-- Segment Header -->
               <div class="segment-header">
@@ -318,7 +319,9 @@
                 <div class="segment-progress-track">
                   <div class="segment-progress-fill"
                        [style.width.%]="insight.efficiency"
-                       [style.background]="getEfficiencyGradient(insight.efficiency)">
+                       [style.background]="getEfficiencyGradient(insight.efficiency)"
+                       [attr.data-efficiency]="insight.efficiency"
+                       [attr.data-area]="insight.area">
                     <div class="progress-shine"></div>
                   </div>
                 </div>

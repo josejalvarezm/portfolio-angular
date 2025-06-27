@@ -448,10 +448,11 @@ export class DevelopmentStoryComponent implements OnInit, AfterViewInit, OnDestr
 
   // Efficiency visualization helper methods
   getEfficiencyGradient(efficiency: number): string {
+    console.log(`Getting gradient for efficiency: ${efficiency}`);
     if (efficiency >= 85) {
       return 'linear-gradient(90deg, var(--clr-color-success-400) 0%, var(--clr-color-success-600) 100%)';
     } else if (efficiency >= 75) {
-      return 'linear-gradient(90deg, var(--clr-color-primary-400) 0%, var(--clr-color-primary-600) 100%)';
+      return 'linear-gradient(90deg, var(--clr-color-info-400) 0%, var(--clr-color-info-600) 100%)';
     } else if (efficiency >= 65) {
       return 'linear-gradient(90deg, var(--clr-color-warning-400) 0%, var(--clr-color-warning-600) 100%)';
     } else {
