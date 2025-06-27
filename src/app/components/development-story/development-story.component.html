@@ -331,7 +331,7 @@
               <div class="efficiency-status" 
                    [class]="getEfficiencyClass(insight.efficiency)">
                 <cds-icon [shape]="getEfficiencyIcon(insight.efficiency)" size="14" aria-hidden="true"></cds-icon>
-                <span>{{ getEfficiencyLabel(insight.efficiency) }}</span>
+                <span [style.color]="'black'">{{ getEfficiencyLabel(insight.efficiency) }}</span>
               </div>
             </div>
           </div>
@@ -348,7 +348,8 @@
         <div class="area-header">
           <h3>{{ insight.area }}</h3>
           <div class="efficiency-badge"
-               [style.background-color]="'var(--clr-color-success-' + (insight.efficiency > 80 ? '600' : insight.efficiency > 70 ? '500' : '400') + ')'">
+              [style.background-color]="insight.efficiency > 80 ? 'var(--clr-color-success-100)' : insight.efficiency > 70 ? '#cce7ff' : 'var(--clr-color-success-700)'"
+              [style.color]="'black'">
             {{ insight.efficiency }}%
           </div>
         </div>
