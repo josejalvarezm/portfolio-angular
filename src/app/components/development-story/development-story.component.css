@@ -1243,6 +1243,89 @@ html[cds-theme="dark"] .progress-item {
   left: 0;
 }
 
+/* Keep It Dark - Override theme toggling for specific sections */
+.keep-it-dark {
+  color: white !important;
+  background-color: #1a1a1a !important;
+}
+
+.keep-it-dark *,
+.keep-it-dark h1,
+.keep-it-dark h2,
+.keep-it-dark h3,
+.keep-it-dark p,
+.keep-it-dark span,
+.keep-it-dark div {
+  color: white !important;
+}
+
+.keep-it-dark .hero-badge {
+  background-color: rgba(255, 255, 255, 0.1) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  color: white !important;
+  backdrop-filter: blur(10px);
+}
+
+.keep-it-dark .metric-card {
+  background-color: rgba(255, 255, 255, 0.1) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  color: white !important;
+  backdrop-filter: blur(10px);
+}
+
+.keep-it-dark .metric-value,
+.keep-it-dark .metric-label {
+  color: white !important;
+}
+
+.keep-it-dark .metric-description {
+  color: rgba(255, 255, 255, 0.8) !important;
+}
+
+/* Force icon colors to be bright blue regardless of inline styles */
+.keep-it-dark cds-icon,
+.keep-it-dark .metric-icon,
+.keep-it-dark .metric-icon cds-icon {
+  color: #007bff !important;
+}
+
+/* Override Clarity's light theme specifically for keep-it-dark sections */
+[cds-theme="light"] .keep-it-dark,
+body[cds-theme="light"] .keep-it-dark,
+html[cds-theme="light"] .keep-it-dark {
+  color: white !important;
+  background-color: #1a1a1a !important;
+}
+
+[cds-theme="light"] .keep-it-dark *,
+[cds-theme="light"] .keep-it-dark h1,
+[cds-theme="light"] .keep-it-dark h2,
+[cds-theme="light"] .keep-it-dark h3,
+[cds-theme="light"] .keep-it-dark p,
+[cds-theme="light"] .keep-it-dark span,
+[cds-theme="light"] .keep-it-dark div,
+body[cds-theme="light"] .keep-it-dark *,
+html[cds-theme="light"] .keep-it-dark * {
+  color: white !important;
+}
+
+[cds-theme="light"] .keep-it-dark cds-icon,
+[cds-theme="light"] .keep-it-dark .metric-icon,
+[cds-theme="light"] .keep-it-dark .metric-icon cds-icon,
+body[cds-theme="light"] .keep-it-dark cds-icon,
+html[cds-theme="light"] .keep-it-dark cds-icon {
+  color: #007bff !important;
+}
+
+/* Additional overrides for any stubborn elements */
+.keep-it-dark .metric-icon[style] {
+  color: #007bff !important;
+}
+
+.keep-it-dark .metric-icon[style] cds-icon {
+  color: #007bff !important;
+}
+
 /* Dark Theme Adjustments */
 /* Responsive Design */
 @media (max-width: 768px) {

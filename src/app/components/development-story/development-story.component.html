@@ -2,7 +2,7 @@
 <div class="development-story-container" role="main" aria-label="Development Story Analysis">
 
   <!-- Hero Section with Key Metrics -->
-  <section class="hero-section" aria-labelledby="hero-title">
+  <section class="hero-section keep-it-dark" aria-labelledby="hero-title">
     <div class="hero-background-image" aria-hidden="true"></div>
     <div class="hero-content">
       <div class="hero-badge clr-card">
@@ -21,7 +21,7 @@
              role="listitem"
              [attr.aria-label]="metric.label + ': ' + metric.value"
              [style.animation-delay.ms]="i * 150">
-          <div class="metric-icon" [style.color]="metric.color">
+          <div class="metric-icon">
             <cds-icon [attr.shape]="metric.icon" size="32" aria-hidden="true"></cds-icon>
           </div>
           <div class="metric-value">{{ metric.value }}</div>
