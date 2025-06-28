@@ -75,6 +75,7 @@ ClarityIcons.addIcons(
 export class HomeComponent implements OnInit, OnDestroy {
   private destroy$ = new Subject<void>();
   content: HomeContent | null = null;
+  projectMetrics: any = null;
 
   constructor(private homeContentService: HomeContentService) {}
 
@@ -87,6 +88,17 @@ export class HomeComponent implements OnInit, OnDestroy {
         },
         error: (error) => {
           console.error('Error loading home content:', error);
+        }
+      });
+
+    this.homeContentService.getProjectMetricsContent()
+      .pipe(takeUntil(this.destroy$))
+      .subscribe({
+        next: (metrics) => {
+          this.projectMetrics = metrics;
+        },
+        error: (error) => {
+          console.error('Error loading project metrics:', error);
         }
       });
   }
@@ -125,6 +137,12 @@ export class HomeComponent implements OnInit, OnDestroy {
   trackByCallToActionItem(index: number, item: any): string {
     return item.title || index.toString();
   }
+
+  // TrackBy function for project metrics
+  trackByMetric(index: number, metric: any): any {
+    return metric.label || index;
+  }
+
   // Method to scroll to features section
   scrollToFeatures(): void {
     const featuresElement = document.getElementById('features');

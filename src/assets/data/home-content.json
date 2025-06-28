@@ -33,7 +33,7 @@
         "title": "AI-Augmented Development",
         "description": "Demonstrated 2.5x productivity gains building production systems. Delivered this portfolio in 32 days vs 3-4 months traditional timeline.",
         "linkText": "See Case Study →",
-        "linkRoute": "/profile#ai-case-study",
+        "linkRoute": "/development-story",
         "ariaLabel": "View AI development case study"
       },
       {
@@ -193,8 +193,8 @@
           "title": "AI Case Study:",
           "description": "How I built this portfolio 75% faster with AI",
           "linkText": "Read Full Story",
-          "linkRoute": "/profile",
-          "ariaLabel": "Navigate to profile and AI case study"
+          "linkRoute": "/development-story",
+          "ariaLabel": "Navigate to development story and AI case study"
         }
       ],
       "buttons": {

@@ -1,6 +1,6 @@
-import { Injectable } from '@angular/core';
+  import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Observable, BehaviorSubject } from 'rxjs';
+import { Observable, BehaviorSubject, of } from 'rxjs';
 import { map, tap } from 'rxjs/operators';
 
 export interface ButtonConfig {
@@ -89,6 +89,21 @@ export interface CallToActionItem {
   ariaLabel: string;
 }
 
+export interface ProjectMetric {
+  icon: string;
+  value: string;
+  label: string;
+  description: string;
+}
+
+export interface RealWorldAchievement {
+  icon: string;
+  title: string;
+  description: string;
+  metric?: string;
+  timeframe?: string;
+}
+
 export interface HomeContent {
   banner: {
     heading: string;
@@ -101,6 +116,12 @@ export interface HomeContent {
   features: {
     sectionTitle: string;
     items: FeatureItem[];
+  };
+  projectMetrics: {
+    sectionTitle: string;
+    subtitle: string;
+    keyMetrics: ProjectMetric[];
+    realWorldAchievements: RealWorldAchievement[];
   };
   cvSection: {
     sectionTitle: string;
@@ -179,6 +200,119 @@ export class HomeContentService {
     return this.content$.pipe(
       map(content => content?.cvSection || null)
     );
+  }
+
+  // New convenience method for project metrics
+  getProjectMetricsContent(): Observable<HomeContent['projectMetrics'] | null> {
+    return this.content$.pipe(
+      map(content => content?.projectMetrics || null)
+    );
+  }
+
+  // Method to get real-world achievements
+  getRealWorldAchievements(): Observable<RealWorldAchievement[]> {
+    return this.content$.pipe(
+      map(content => content?.projectMetrics?.realWorldAchievements || [])
+    );
+  }
+
+  // Method to get key project metrics
+  getKeyProjectMetrics(): Observable<ProjectMetric[]> {
+    return this.content$.pipe(
+      map(content => content?.projectMetrics?.keyMetrics || [])
+    );
+  }
+
+  // Method to get production deployment info
+  getProductionDeploymentInfo(): Observable<any> {
+    const deploymentInfo = {
+      deploymentDate: '2025-06-03',
+      daysToProduction: 8,
+      domain: 'Custom Cloudflare Domain',
+      hosting: 'Azure Static Web Apps',
+      status: 'Live and Stable',
+      daysSinceLaunch: this.calculateDaysSince('2025-06-03'),
+      achievements: [
+        'Zero downtime since launch',
+        'Continuous deployment pipeline',
+        'Production-grade performance',
+        '24/7 availability'
+      ]
+    };
+
+    return of(deploymentInfo);
+  }
+
+  // Method to calculate business impact metrics
+  getBusinessImpactMetrics(): Observable<any> {
+    const businessMetrics = {
+      costSavings: {
+        totalSaved: '$35,000',
+        percentageSaved: '73%',
+        hoursSaved: 350,
+        productivityMultiplier: '3.5x'
+      },
+      timeToMarket: {
+        actualDays: 8,
+        traditionalDays: 90,
+        improvement: '92% faster'
+      },
+      operationalCosts: {
+        monthly: '$1',
+        annual: '$12',
+        traditionalAlternative: '$1,212',
+        savings: '99%'
+      },
+      qualityMetrics: {
+        productionQuality: '94%',
+        maintainabilityScore: '94%',
+        scalabilityScore: '92%',
+        uptime: '100%'
+      }
+    };
+
+    return of(businessMetrics);
+  }
+
+  // Helper method to calculate days since a date
+  private calculateDaysSince(dateString: string): number {
+    const startDate = new Date(dateString);
+    const currentDate = new Date();
+    const timeDifference = currentDate.getTime() - startDate.getTime();
+    return Math.floor(timeDifference / (1000 * 3600 * 24));
+  }
+
+  // Method to get development timeline
+  getDevelopmentTimeline(): Observable<any> {
+    const timeline = [
+      {
+        phase: 'Initialization',
+        date: '2025-05-26',
+        duration: '1 day',
+        description: 'Project setup and foundation'
+      },
+      {
+        phase: 'Core Development',
+        date: '2025-05-27',
+        duration: '2 days',
+        description: 'Peak productivity: 84 commits'
+      },
+      {
+        phase: 'Production Deployment',
+        date: '2025-06-03',
+        duration: '8 days total',
+        description: '🚀 Live website with custom domain',
+        milestone: true
+      },
+      {
+        phase: 'Live Enhancements',
+        date: '2025-06-04',
+        duration: 'Ongoing',
+        description: 'Continuous improvements to live site'
+      }
+    ];
+
+    return of(timeline);
   }
 
   // Method to reload content (useful for content management)
