@@ -1,7 +1,9 @@
-﻿import { Component} from '@angular/core';
+﻿import { Component, OnInit, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ClarityModule, ClrIconModule } from '@clr/angular';
 import { RouterModule } from '@angular/router';
+import { Subject } from 'rxjs';
+import { takeUntil } from 'rxjs/operators';
 import {
   ClarityIcons,
   userIcon,
@@ -21,7 +23,8 @@ import {
   shieldIcon,
   boltIcon
 } from '@cds/core/icon';
-import {ThemedImageComponent} from '../../shared/themed-image/themed-image.component';
+import { ThemedImageComponent } from '../../shared/themed-image/themed-image.component';
+import { HomeContentService, HomeContent } from '../../services/home-content.service';
 
 // Register the icons
 ClarityIcons.addIcons(
@@ -51,19 +54,58 @@ ClarityIcons.addIcons(
   styleUrls: ['./home.component.scss'],
   // encapsulation: ViewEncapsulation.None,
 })
-export class HomeComponent {  profileData = {
-    name: 'Jose Joaquín Álvarez Muñoz',
-    title: 'Senior Full-Stack Software Developer',
-    summary: 'Experienced full-stack developer focused on delivering high-quality, scalable solutions that drive business success. I excel at transforming complex requirements into elegant technical solutions while maintaining strong collaboration with stakeholders and development teams.'
-  };
-  // Method to open email client
-  openEmailClient(): void {
-    const email = '{YOUR_EMAIL}';
-    const subject = 'Professional Inquiry';
-    const body = 'Hello Jose,\n\nI found your profile and would like to discuss...';
+export class HomeComponent implements OnInit, OnDestroy {
+  private destroy$ = new Subject<void>();
+  content: HomeContent | null = null;
 
-    const mailtoLink = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    window.open(mailtoLink, '_self');
+  constructor(private homeContentService: HomeContentService) {}
+
+  ngOnInit(): void {
+    this.homeContentService.getContent()
+      .pipe(takeUntil(this.destroy$))
+      .subscribe({
+        next: (content) => {
+          this.content = content;
+        },
+        error: (error) => {
+          console.error('Error loading home content:', error);
+        }
+      });
+  }
+
+  ngOnDestroy(): void {
+    this.destroy$.next();
+    this.destroy$.complete();
+  }
+
+  // Method to open email client - delegated to service
+  openEmailClient(): void {
+    this.homeContentService.openEmailClient();
+  }
+
+  // TrackBy function for features
+  trackByFeature(index: number, feature: any): string {
+    return feature.title || index;
+  }
+
+  // TrackBy function for profile highlights
+  trackByHighlight(index: number, highlight: any): string {
+    return highlight.title || index;
+  }
+
+  // TrackBy function for skills
+  trackBySkill(index: number, skill: string): string {
+    return skill || index.toString();
+  }
+
+  // TrackBy function for achievements
+  trackByAchievement(index: number, achievement: any): string {
+    return achievement.title || index.toString();
+  }
+
+  // TrackBy function for call-to-action items
+  trackByCallToActionItem(index: number, item: any): string {
+    return item.title || index.toString();
   }
   // Method to scroll to features section
   scrollToFeatures(): void {

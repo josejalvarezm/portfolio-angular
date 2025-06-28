@@ -1,0 +1,208 @@
+{
+  "banner": {
+    "heading": "Welcome",
+    "description": "24+ years delivering mission-critical systems for political campaigns, government platforms, and enterprise applications, I provide reliable, scalable solutions that drive measurable business impact",
+    "buttons": {
+      "primary": {
+        "text": "View My Experience",
+        "route": "/experience",
+        "ariaDescription": "Navigate to detailed professional experience and achievements"
+      },
+      "secondary": {
+        "text": "Learn More",
+        "ariaDescription": "Scroll to features section on this page"
+      }
+    }
+  },
+  "features": {
+    "sectionTitle": "The Value I Offer",
+    "items": [
+      {
+        "icon": "bullseye",
+        "title": "Mission-Critical Results",
+        "description": "Reduced system downtime by 95% and improved application performance by 300% for high-stakes political campaigns",
+        "linkText": "View my impact →",
+        "linkRoute": "/experience",
+        "ariaLabel": "View detailed impact and achievements"
+      },
+      {
+        "icon": "library",
+        "title": "Future-Proof Solutions",
+        "description": "Transform legacy systems into modern, maintainable platforms that reduce technical debt and accelerate feature delivery",
+        "linkText": "See my modernization approach →",
+        "linkRoute": "/technologies",
+        "ariaLabel": "Learn about modernization approach and technologies"
+      },
+      {
+        "icon": "thin-client",
+        "title": "Seamless Team Integration",
+        "description": "Deliver consistent results working autonomously or collaboratively, with proven remote collaboration across time zones",
+        "linkText": "Learn about my work style →",
+        "linkRoute": "/experience",
+        "ariaLabel": "Learn about work style and collaboration experience"
+      }
+    ]
+  },
+  "cvSection": {
+    "sectionTitle": "Curriculum Vitae at a Glance",
+    "contact": {
+      "cardTitle": "Contact Information",
+      "name": "Jose Joaquin Alvarez Munoz",
+      "emailButton": {
+        "text": "Get in touch via email",
+        "ariaLabel": "Open email client to send professional inquiry"
+      },
+      "linkedin": {
+        "text": "View LinkedIn Profile",
+        "url": "https://www.linkedin.com/in/jose-joaquin-alvarez-munoz-5330b72a",
+        "ariaLabel": "View LinkedIn profile (opens in new tab)"
+      }
+    },
+    "profile": {
+      "cardTitle": "Profile",
+      "description": "Senior Full-Stack Developer with 24+ years of experience delivering mission-critical systems for political organizations and enterprise clients. Expert in C#/.NET ecosystem, Angular, and SQL Server with demonstrated success in modernizing legacy systems, implementing microservices architecture, optimizing database performance, and architecting scalable solutions. Proven adaptability through multiple technology evolution cycles, from VB6 to modern web technologies, with a track record of successful system migrations and performance improvements in high-stakes environments.",
+      "highlights": {
+        "title": "Key Highlights",
+        "items": [
+          {
+            "icon": "refresh",
+            "title": "Platform Migration Expert:",
+            "description": "Successfully migrated 4 major platforms (Angular 17 ← AngularJS ← WebForms ← Silverlight)"
+          },
+          {
+            "icon": "shield",
+            "title": "Security & Compliance Specialist:",
+            "description": "Built GDPR-compliant systems handling sensitive voter data and confidential political information"
+          },
+          {
+            "icon": "bolt",
+            "title": "Database Performance Engineer:",
+            "description": "Optimized 50+ stored procedures with 300% performance improvements using advanced T-SQL techniques"
+          },
+          {
+            "icon": "network-globe",
+            "title": "Microservices Architecture Expert:",
+            "description": "Proven experience implementing scalable microservices at CCHQ, with active research in event-driven patterns and message queuing",
+            "link": {
+              "url": "https://fennec.{YOUR_DOMAIN}",
+              "text": "Case study coming soon",
+              "ariaLabel": "View case study (opens in new tab)"
+            }
+          }
+        ]
+      }
+    },
+    "skills": {
+      "cardTitle": "Skills",
+      "currentStack": {
+        "title": "Current Production Stack",
+        "items": [
+          "<strong>Frontend:</strong> Angular 17, TypeScript, JavaScript, HTML5/CSS3",
+          "<strong>Backend:</strong> C#, ASP.NET Core (Web API, MVC), .NET Framework, Microservices Architecture",
+          "<strong>Database:</strong> SQL Server (T-SQL, optimization, design)",
+          "<strong>Cloud/DevOps:</strong> Azure DevOps, Azure CDN, CI/CD pipelines",
+          "<strong>Tools:</strong> Git, Visual Studio, SSMS, Postman"
+        ]
+      },
+      "researchStack": {
+        "title": "Research & Side Projects",
+        "items": [
+          "<strong>Modern Frontend:</strong> Angular 19, React, NgRx",
+          "<strong>Message Queuing:</strong> RabbitMQ, Akka.NET",
+          "<strong>Data & Caching:</strong> Redis, Dapper, Entity Framework",
+          "<strong>Containerization:</strong> Docker, Kubernetes",
+          "<strong>Architecture:</strong> Event-driven, CQRS, Domain-driven design"
+        ]
+      },
+      "note": {
+        "text": "Explore the comprehensive technology timeline and detailed expertise in the Technologies section.",
+        "linkText": "View detailed technology expertise and timeline →",
+        "linkRoute": "/technologies",
+        "ariaLabel": "Navigate to detailed technology expertise and timeline"
+      }
+    },
+    "experience": {
+      "cardTitle": "Career Highlights",
+      "currentRole": {
+        "title": "Senior Full-Stack Developer – Major UK Political Organization (2013 - present)",
+        "description": "Leading development of mission-critical CRM platform for election campaigns, handling large-scale voter data and campaign management systems.",
+        "achievements": [
+          {
+            "icon": "refresh",
+            "title": "Platform Evolution:",
+            "description": "Guided complete modernization from Web Forms to modern Angular applications"
+          },
+          {
+            "icon": "bolt",
+            "title": "Performance Optimization:",
+            "description": "Implemented parallel processing and database tuning for enhanced system performance"
+          },
+          {
+            "icon": "shield",
+            "title": "API Integration:",
+            "description": "Automated confidential processes through secure third-party integrations"
+          },
+          {
+            "icon": "organization",
+            "title": "Team Leadership:",
+            "description": "Technical interviewing, mentoring junior developers, and architectural guidance"
+          }
+        ]
+      },
+      "previousExperience": "Previous employment: Wairbut S.A (September 2000 - February 2013)",
+      "cta": {
+        "text": "View complete professional experience and detailed achievements →",
+        "route": "/experience",
+        "ariaLabel": "Navigate to complete professional experience and detailed achievements"
+      }
+    },
+    "education": {
+      "cardTitle": "Education",
+      "institution": "University of Oviedo",
+      "description": "Engineering with focus on Software Methodology, Algebra, Mathematical Analysis, Electronics and Physics."
+    },
+    "callToAction": {
+      "cardTitle": "Ready to Learn More?",
+      "description": "Explore my professional experience, technical skills, and education by navigating through the sections in the menu.",
+      "navigationLabel": "Section navigation",
+      "items": [
+        {
+          "icon": "briefcase",
+          "title": "Professional Experience:",
+          "description": "Discover my career journey and key achievements",
+          "linkText": "View experience",
+          "linkRoute": "/experience",
+          "ariaLabel": "Navigate to professional experience section"
+        },
+        {
+          "icon": "code",
+          "title": "Technical Skills:",
+          "description": "Explore my technology stack and expertise",
+          "linkText": "View skills",
+          "linkRoute": "/technologies",
+          "ariaLabel": "Navigate to technical skills and technologies section"
+        },
+        {
+          "icon": "library",
+          "title": "Education:",
+          "description": "Learn about my academic background and qualifications",
+          "linkText": "View education",
+          "linkRoute": "/education",
+          "ariaLabel": "Navigate to education and qualifications section"
+        }
+      ],
+      "buttons": {
+        "primary": {
+          "text": "View Profile",
+          "route": "/profile",
+          "ariaLabel": "View complete professional profile"
+        },
+        "secondary": {
+          "text": "Contact Me",
+          "route": "/contact",
+          "ariaLabel": "Get in touch via contact form"
+        }
+      }
+    }
+  }
+}

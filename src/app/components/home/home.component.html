@@ -1,12 +1,22 @@
 ﻿<section class="home-page-section">
   <div class="home-page-banner" role="banner">
     <div class="banner-content-wrapper">      <div cds-layout="p-t:xl" class="home-page-banner-headings">
-        <h1 cds-text="display">Welcome</h1>
-        <p cds-layout="m-t:xl" cds-text="section">24+ years delivering mission-critical systems for political campaigns, government platforms, and enterprise applications, I provide reliable, scalable solutions that drive measurable business impact</p><div cds-layout="m-t:xl">
-          <button class="btn btn-primary" routerLink="/experience" tabindex="0" aria-describedby="experience-description">View My Experience</button>
-          <button class="btn btn-outline" (click)="scrollToFeatures()" tabindex="0" aria-describedby="features-description">Learn More</button>
-          <span id="experience-description" class="sr-only">Navigate to detailed professional experience and achievements</span>
-          <span id="features-description" class="sr-only">Scroll to features section on this page</span>
+        <h1 cds-text="display">{{ content?.banner?.heading || 'Welcome' }}</h1>
+        <p cds-layout="m-t:xl" cds-text="section">{{ content?.banner?.description || 'Loading...' }}</p><div cds-layout="m-t:xl">
+          <button class="btn btn-primary" 
+                  [routerLink]="content?.banner?.buttons?.primary?.route || '/experience'" 
+                  tabindex="0" 
+                  [attr.aria-describedby]="content?.banner?.buttons?.primary?.ariaDescription ? 'experience-description' : null">
+            {{ content?.banner?.buttons?.primary?.text || 'View My Experience' }}
+          </button>
+          <button class="btn btn-outline" 
+                  (click)="scrollToFeatures()" 
+                  tabindex="0" 
+                  [attr.aria-describedby]="content?.banner?.buttons?.secondary?.ariaDescription ? 'features-description' : null">
+            {{ content?.banner?.buttons?.secondary?.text || 'Learn More' }}
+          </button>
+          <span id="experience-description" class="sr-only">{{ content?.banner?.buttons?.primary?.ariaDescription || 'Navigate to detailed professional experience and achievements' }}</span>
+          <span id="features-description" class="sr-only">{{ content?.banner?.buttons?.secondary?.ariaDescription || 'Scroll to features section on this page' }}</span>
         </div>
       </div>
       <app-themed-image
@@ -25,98 +35,58 @@
   <main id="main-content" class="main-content">
     <div class="home-page-content-wrapper">
       <div class="home-panel">        <section class="features-section" id="features" aria-labelledby="features-heading" role="region">
-          <h2 id="features-heading" class="section-title">The Value I Offer</h2>
+          <h2 id="features-heading" class="section-title">{{ content?.features?.sectionTitle || 'The Value I Offer' }}</h2>
           <div class="clr-row">
-            <div class="clr-col-lg-4 clr-col-md-6 clr-col-12">
+            <div class="clr-col-lg-4 clr-col-md-6 clr-col-12" *ngFor="let feature of content?.features?.items; trackBy: trackByFeature">
               <div class="card">
                 <div class="card-block">                  <div class="card-media-block">
                     <div class="card-media" aria-hidden="true">
-                      <cds-icon shape="bullseye"></cds-icon>
+                      <cds-icon [attr.shape]="feature.icon"></cds-icon>
                     </div>
                     <div class="card-media-description">
-                      <span class="card-title">Mission-Critical Results</span>
-                      <span class="card-media-text">
-                  Reduced system downtime by 95% and improved application performance by 300% for high-stakes political campaigns
-                </span>
+                      <span class="card-title">{{ feature.title }}</span>
+                      <span class="card-media-text">{{ feature.description }}</span>
                     </div>
                   </div>
                 </div>
                 <div class="card-footer">
-                  <a class="card-link" routerLink="/experience" aria-label="View detailed impact and achievements">View my impact →</a>
-                </div>
-              </div>
-            </div>
-
-            <!-- Feature 2 -->
-            <div class="clr-col-lg-4 clr-col-md-6 clr-col-12">
-              <div class="card">
-                <div class="card-block">                  <div class="card-media-block">
-                    <div class="card-media" aria-hidden="true">
-                      <cds-icon shape="library"></cds-icon>
-                    </div>
-                    <div class="card-media-description">
-                      <span class="card-title">Future-Proof Solutions</span>
-                      <span class="card-media-text">
-                  Transform legacy systems into modern, maintainable platforms that reduce technical debt and accelerate feature delivery
-                </span>
-                    </div>
-                  </div>
-                </div>
-                <div class="card-footer">
-                  <a class="card-link" routerLink="/technologies" aria-label="Learn about modernization approach and technologies">See my modernization approach →</a>
-                </div>
-              </div>
-            </div>
-
-            <!-- Feature 3 -->
-            <div class="clr-col-lg-4 clr-col-md-6 clr-col-12">
-              <div class="card">
-                <div class="card-block">                  <div class="card-media-block">
-                    <div class="card-media" aria-hidden="true">
-                      <cds-icon shape="thin-client"></cds-icon>
-                    </div>
-                    <div class="card-media-description">
-                      <span class="card-title">Seamless Team Integration</span>
-                      <span class="card-media-text">
-                  Deliver consistent results working autonomously or collaboratively, with proven remote collaboration across time zones
-                </span>
-                    </div>
-                  </div>
-                </div>
-                <div class="card-footer">
-                  <a class="card-link" routerLink="/experience" aria-label="Learn about work style and collaboration experience">Learn about my work style →</a>
+                  <a class="card-link" 
+                     [routerLink]="feature.linkRoute" 
+                     [attr.aria-label]="feature.ariaLabel">{{ feature.linkText }}</a>
                 </div>
               </div>
             </div>
           </div>
         </section>        <section class="cv-compact-section" aria-labelledby="cv-heading" role="complementary">
-          <h2 id="cv-heading" class="section-title">Curriculum Vitae at a Glance</h2>
+          <h2 id="cv-heading" class="section-title">{{ content?.cvSection?.sectionTitle || 'Curriculum Vitae at a Glance' }}</h2>
 
           <!-- Contact Information -->
           <div class="clr-row">
             <div class="clr-col-lg-4 clr-col-md-6 clr-col-12">
               <div class="card">
                 <div class="card-header">
-                  Contact Information
+                  {{ content?.cvSection?.contact?.cardTitle || 'Contact Information' }}
                 </div>
                 <div class="card-block">                  <div class="cv-contact-item">
                     <cds-icon shape="user" aria-hidden="true"></cds-icon>
-                    <span>Jose Joaquin Alvarez Munoz</span>
+                    <span>{{ content?.cvSection?.contact?.name || 'Jose Joaquin Alvarez Munoz' }}</span>
                   </div>
                   <div class="cv-contact-item">
                     <cds-icon shape="envelope" aria-hidden="true"></cds-icon>
-                    <button class="btn btn-link contact-btn" (click)="openEmailClient()" aria-label="Open email client to send professional inquiry">
-                      Get in touch via email
+                    <button class="btn btn-link contact-btn" 
+                            (click)="openEmailClient()" 
+                            [attr.aria-label]="content?.cvSection?.contact?.emailButton?.ariaLabel">
+                      {{ content?.cvSection?.contact?.emailButton?.text || 'Get in touch via email' }}
                     </button>
                   </div>
                   <div class="cv-contact-item">
                     <cds-icon shape="network-globe" aria-hidden="true"></cds-icon>
-                    <a href="https://www.linkedin.com/in/jose-joaquin-alvarez-munoz-5330b72a"
+                    <a [href]="content?.cvSection?.contact?.linkedin?.url || 'https://www.linkedin.com/in/jose-joaquin-alvarez-munoz-5330b72a'"
                        target="_blank"
                        rel="noopener noreferrer"
                        class="card-link"
-                       aria-label="View LinkedIn profile (opens in new tab)">
-                      View LinkedIn Profile
+                       [attr.aria-label]="content?.cvSection?.contact?.linkedin?.ariaLabel">
+                      {{ content?.cvSection?.contact?.linkedin?.text || 'View LinkedIn Profile' }}
                     </a>
                   </div>
                 </div>
@@ -127,15 +97,23 @@
             <div class="clr-col-lg-8 clr-col-md-6 clr-col-12">
               <div class="card">
                 <div class="card-header">
-                  Profile
+                  {{ content?.cvSection?.profile?.cardTitle || 'Profile' }}
                 </div>
                 <div class="card-block">
-                  <span>Senior Full-Stack Developer with 24+ years of experience delivering mission-critical systems for political organizations and enterprise clients. Expert in C#/.NET ecosystem, Angular, and SQL Server with demonstrated success in modernizing legacy systems, implementing microservices architecture, optimizing database performance, and architecting scalable solutions. Proven adaptability through multiple technology evolution cycles, from VB6 to modern web technologies, with a track record of successful system migrations and performance improvements in high-stakes environments.</span><div class="profile-highlights">
-                  <h4>Key Highlights</h4>
-                  <ul class="list-unstyled">                    <li><cds-icon shape="refresh" aria-hidden="true"></cds-icon> <span><strong>Platform Migration Expert:</strong> Successfully migrated 4 major platforms (Angular 17 ← AngularJS ← WebForms ← Silverlight)</span></li>
-                    <li><cds-icon shape="shield" aria-hidden="true"></cds-icon> <span><strong>Security & Compliance Specialist:</strong> Built GDPR-compliant systems handling sensitive voter data and confidential political information</span></li>
-                    <li><cds-icon shape="bolt" aria-hidden="true"></cds-icon> <span><strong>Database Performance Engineer:</strong> Optimized 50+ stored procedures with 300% performance improvements using advanced T-SQL techniques</span></li>
-                    <li><cds-icon shape="network-globe" aria-hidden="true"></cds-icon> <span><strong>Microservices Architecture Expert:</strong> Proven experience implementing scalable microservices at CCHQ, with active research in event-driven patterns and message queuing <a href="https://fennec.{YOUR_DOMAIN}" class="card-link" target="_blank" rel="noopener noreferrer" aria-label="View case study (opens in new tab)">Case study coming soon</a></span></li>
+                  <span>{{ content?.cvSection?.profile?.description || 'Loading profile...' }}</span><div class="profile-highlights">
+                  <h4>{{ content?.cvSection?.profile?.highlights?.title || 'Key Highlights' }}</h4>
+                  <ul class="list-unstyled">                    <li *ngFor="let highlight of content?.cvSection?.profile?.highlights?.items; trackBy: trackByHighlight">
+                      <cds-icon [attr.shape]="highlight.icon" aria-hidden="true"></cds-icon> 
+                      <span>
+                        <strong>{{ highlight.title }}</strong> {{ highlight.description }}
+                        <a *ngIf="highlight.link" 
+                           [href]="highlight.link.url" 
+                           class="card-link" 
+                           target="_blank" 
+                           rel="noopener noreferrer" 
+                           [attr.aria-label]="highlight.link.ariaLabel">{{ highlight.link.text }}</a>
+                      </span>
+                    </li>
                   </ul>
                 </div>
                 </div>
@@ -148,31 +126,29 @@
             <div class="clr-col-12">
               <div class="card">
                 <div class="card-header">
-                  Skills
+                  {{ content?.cvSection?.skills?.cardTitle || 'Skills' }}
                 </div>        <div class="card-block">
                 <div class="clr-row">
                   <div class="clr-col-lg-6 clr-col-md-12">
-                    <h4>Current Production Stack</h4>
+                    <h4>{{ content?.cvSection?.skills?.currentStack?.title || 'Current Production Stack' }}</h4>
                     <ul class="list">
-                      <li><strong>Frontend:</strong> Angular 17, TypeScript, JavaScript, HTML5/CSS3</li>
-                      <li><strong>Backend:</strong> C#, ASP.NET Core (Web API, MVC), .NET Framework, Microservices Architecture</li>
-                      <li><strong>Database:</strong> SQL Server (T-SQL, optimization, design)</li>
-                      <li><strong>Cloud/DevOps:</strong> Azure DevOps, Azure CDN, CI/CD pipelines</li>
-                      <li><strong>Tools:</strong> Git, Visual Studio, SSMS, Postman</li>
+                      <li *ngFor="let skill of content?.cvSection?.skills?.currentStack?.items; trackBy: trackBySkill" 
+                          [innerHTML]="skill"></li>
                     </ul>
                   </div>
                   <div class="clr-col-lg-6 clr-col-md-12">
-                    <h4>Research & Side Projects</h4>
+                    <h4>{{ content?.cvSection?.skills?.researchStack?.title || 'Research & Side Projects' }}</h4>
                     <ul class="list">
-                      <li><strong>Modern Frontend:</strong> Angular 19, React, NgRx</li>
-                      <li><strong>Message Queuing:</strong> RabbitMQ, Akka.NET</li>
-                      <li><strong>Data & Caching:</strong> Redis, Dapper, Entity Framework</li>
-                      <li><strong>Containerization:</strong> Docker, Kubernetes</li>
-                      <li><strong>Architecture:</strong> Event-driven, CQRS, Domain-driven design</li>
+                      <li *ngFor="let skill of content?.cvSection?.skills?.researchStack?.items; trackBy: trackBySkill" 
+                          [innerHTML]="skill"></li>
                     </ul>
                   </div>          </div>                <div class="tech-note">
-                  <p><em>Explore the comprehensive technology timeline and detailed expertise in the Technologies section.</em></p>
-                  <a class="card-link" routerLink="/technologies" aria-label="Navigate to detailed technology expertise and timeline">View detailed technology expertise and timeline →</a>
+                  <p><em>{{ content?.cvSection?.skills?.note?.text || 'Explore the comprehensive technology timeline and detailed expertise in the Technologies section.' }}</em></p>
+                  <a class="card-link" 
+                     [routerLink]="content?.cvSection?.skills?.note?.linkRoute || '/technologies'" 
+                     [attr.aria-label]="content?.cvSection?.skills?.note?.ariaLabel">
+                    {{ content?.cvSection?.skills?.note?.linkText || 'View detailed technology expertise and timeline →' }}
+                  </a>
                 </div>
               </div>
               </div>
@@ -183,32 +159,24 @@
             <div class="clr-col-12">
               <div class="card">
                 <div class="card-header">
-                  Career Highlights
+                  {{ content?.cvSection?.experience?.cardTitle || 'Career Highlights' }}
                 </div>
                 <div class="card-block">
                   <div class="experience-summary">
-                    <h4>Senior Full-Stack Developer – Major UK Political Organization (2013 - present)</h4>
-                    <p>Leading development of mission-critical CRM platform for election campaigns, handling large-scale voter data and campaign management systems.</p>                    <div class="key-achievements">
-                      <div class="achievement-item">
-                        <cds-icon shape="refresh" aria-hidden="true"></cds-icon>
-                        <span><strong>Platform Evolution:</strong> Guided complete modernization from Web Forms to modern Angular applications</span>
-                      </div>
-                      <div class="achievement-item">
-                        <cds-icon shape="bolt" aria-hidden="true"></cds-icon>
-                        <span><strong>Performance Optimization:</strong> Implemented parallel processing and database tuning for enhanced system performance</span>
-                      </div>
-                      <div class="achievement-item">
-                        <cds-icon shape="shield" aria-hidden="true"></cds-icon>
-                        <span><strong>API Integration:</strong> Automated confidential processes through secure third-party integrations</span>
-                      </div>
-                      <div class="achievement-item">
-                        <cds-icon shape="organization" aria-hidden="true"></cds-icon>
-                        <span><strong>Team Leadership:</strong> Technical interviewing, mentoring junior developers, and architectural guidance</span>
+                    <h4>{{ content?.cvSection?.experience?.currentRole?.title || 'Senior Full-Stack Developer – Major UK Political Organization (2013 - present)' }}</h4>
+                    <p>{{ content?.cvSection?.experience?.currentRole?.description || 'Leading development of mission-critical CRM platform for election campaigns, handling large-scale voter data and campaign management systems.' }}</p>                    <div class="key-achievements">
+                      <div class="achievement-item" *ngFor="let achievement of content?.cvSection?.experience?.currentRole?.achievements; trackBy: trackByAchievement">
+                        <cds-icon [attr.shape]="achievement.icon" aria-hidden="true"></cds-icon>
+                        <span><strong>{{ achievement.title }}</strong> {{ achievement.description }}</span>
                       </div>
                     </div>
 
-                    <p class="previous-experience">Previous employment: Wairbut S.A (September 2000 - February 2013)</p>                    <div class="experience-cta">
-                      <a class="card-link" routerLink="/experience" aria-label="Navigate to complete professional experience and detailed achievements">View complete professional experience and detailed achievements →</a>
+                    <p class="previous-experience">{{ content?.cvSection?.experience?.previousExperience || 'Previous employment: Wairbut S.A (September 2000 - February 2013)' }}</p>                    <div class="experience-cta">
+                      <a class="card-link" 
+                         [routerLink]="content?.cvSection?.experience?.cta?.route || '/experience'" 
+                         [attr.aria-label]="content?.cvSection?.experience?.cta?.ariaLabel">
+                        {{ content?.cvSection?.experience?.cta?.text || 'View complete professional experience and detailed achievements →' }}
+                      </a>
                     </div>
                   </div>
                 </div>
@@ -221,11 +189,11 @@
             <div class="clr-col-12">
               <div class="card">
                 <div class="card-header">
-                  Education
+                  {{ content?.cvSection?.education?.cardTitle || 'Education' }}
                 </div>
                 <div class="card-block">
-                  <div class="card-text">University of Oviedo</div>
-                  <div>Engineering with focus on Software Methodology, Algebra, Mathematical Analysis, Electronics and Physics.</div>
+                  <div class="card-text">{{ content?.cvSection?.education?.institution || 'University of Oviedo' }}</div>
+                  <div>{{ content?.cvSection?.education?.description || 'Engineering with focus on Software Methodology, Algebra, Mathematical Analysis, Electronics and Physics.' }}</div>
                 </div>
               </div>
             </div>
@@ -235,39 +203,35 @@
           <div class="clr-row">
             <div class="clr-col-12">              <div class="card" role="contentinfo">
                 <div class="card-header">
-                  Ready to Learn More?
+                  {{ content?.cvSection?.callToAction?.cardTitle || 'Ready to Learn More?' }}
                 </div>
                 <div class="card-block">
                   <div class="card-text">
-                    <p>Explore my professional experience, technical skills, and education by navigating through the sections in the menu.</p>
+                    <p>{{ content?.cvSection?.callToAction?.description || 'Explore my professional experience, technical skills, and education by navigating through the sections in the menu.' }}</p>
 
-                    <div class="learn-more-links" role="navigation" aria-label="Section navigation">                      <div class="learn-more-item">
-                        <cds-icon shape="briefcase" aria-hidden="true"></cds-icon>                        <div class="learn-more-content">
-                          <span><strong>Professional Experience:</strong> Discover my career journey and key achievements</span>
-                          <a class="card-link" routerLink="/experience" aria-label="Navigate to professional experience section">View experience</a>
-                        </div>
-                      </div>
-
-                      <div class="learn-more-item">
-                        <cds-icon shape="code" aria-hidden="true"></cds-icon>
-                        <div class="learn-more-content">
-                          <span><strong>Technical Skills:</strong> Explore my technology stack and expertise</span>
-                          <a class="card-link" routerLink="/technologies" aria-label="Navigate to technical skills and technologies section">View skills</a>
-                        </div>
-                      </div>
-
-                      <div class="learn-more-item">
-                        <cds-icon shape="library" aria-hidden="true"></cds-icon>
-                        <div class="learn-more-content">
-                          <span><strong>Education:</strong> Learn about my academic background and qualifications</span>
-                          <a class="card-link" routerLink="/education" aria-label="Navigate to education and qualifications section">View education</a>
+                    <div class="learn-more-links" 
+                         role="navigation" 
+                         [attr.aria-label]="content?.cvSection?.callToAction?.navigationLabel || 'Section navigation'">                      <div class="learn-more-item" *ngFor="let item of content?.cvSection?.callToAction?.items; trackBy: trackByCallToActionItem">
+                        <cds-icon [attr.shape]="item.icon" aria-hidden="true"></cds-icon>                        <div class="learn-more-content">
+                          <span><strong>{{ item.title }}</strong> {{ item.description }}</span>
+                          <a class="card-link" 
+                             [routerLink]="item.linkRoute" 
+                             [attr.aria-label]="item.ariaLabel">{{ item.linkText }}</a>
                         </div>
                       </div>
                     </div>
                   </div>
                 </div>                <div class="card-footer">
-                  <a class="btn btn-primary" routerLink="/profile" aria-label="View complete professional profile">View Profile</a>
-                  <a class="btn btn-outline" routerLink="/contact" aria-label="Get in touch via contact form">Contact Me</a>
+                  <a class="btn btn-primary" 
+                     [routerLink]="content?.cvSection?.callToAction?.buttons?.primary?.route || '/profile'" 
+                     [attr.aria-label]="content?.cvSection?.callToAction?.buttons?.primary?.ariaLabel">
+                    {{ content?.cvSection?.callToAction?.buttons?.primary?.text || 'View Profile' }}
+                  </a>
+                  <a class="btn btn-outline" 
+                     [routerLink]="content?.cvSection?.callToAction?.buttons?.secondary?.route || '/contact'" 
+                     [attr.aria-label]="content?.cvSection?.callToAction?.buttons?.secondary?.ariaLabel">
+                    {{ content?.cvSection?.callToAction?.buttons?.secondary?.text || 'Contact Me' }}
+                  </a>
                 </div>
               </div>
             </div>
