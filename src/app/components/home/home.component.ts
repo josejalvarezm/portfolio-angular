@@ -21,7 +21,16 @@ import {
   networkGlobeIcon,
   refreshIcon,
   shieldIcon,
-  boltIcon
+  boltIcon,
+  buildingIcon,
+  dashboardIcon,
+  successStandardIcon,
+  applicationsIcon,
+  storageIcon,
+  cloudScaleIcon,
+  rackServerIcon,
+  pieChartIcon,
+  repeatIcon
 } from '@cds/core/icon';
 import { ThemedImageComponent } from '../../shared/themed-image/themed-image.component';
 import { HomeContentService, HomeContent } from '../../services/home-content.service';
@@ -43,7 +52,16 @@ ClarityIcons.addIcons(
   networkGlobeIcon,
   refreshIcon,
   shieldIcon,
-  boltIcon
+  boltIcon,
+  buildingIcon,
+  dashboardIcon,
+  successStandardIcon,
+  applicationsIcon,
+  storageIcon,
+  cloudScaleIcon,
+  rackServerIcon,
+  pieChartIcon,
+  repeatIcon
 );
 
 @Component({

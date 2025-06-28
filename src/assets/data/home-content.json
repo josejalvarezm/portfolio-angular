@@ -1,206 +1,212 @@
 {
   "banner": {
-    "heading": "Welcome",
-    "description": "24+ years delivering mission-critical systems for political campaigns, government platforms, and enterprise applications, I provide reliable, scalable solutions that drive measurable business impact",
+    "heading": "José Joaquín Álvarez Muñoz",
+    "description": "Senior Full-Stack Developer with 24+ years delivering mission-critical systems. Expert in C#/.NET, Angular, and SQL Server. Recently achieved 2.5x productivity gains through AI-augmented development.",
     "buttons": {
       "primary": {
         "text": "View My Experience",
         "route": "/experience",
-        "ariaDescription": "Navigate to detailed professional experience and achievements"
+        "ariaDescription": "Navigate to detailed professional experience spanning 24 years"
       },
       "secondary": {
-        "text": "Learn More",
-        "ariaDescription": "Scroll to features section on this page"
+        "text": "Explore My Work",
+        "route": "#features",
+        "ariaDescription": "Scroll to see my technical expertise and achievements"
       }
     }
   },
   "features": {
-    "sectionTitle": "The Value I Offer",
+    "sectionTitle": "What I Bring to Your Team",
     "items": [
       {
-        "icon": "bullseye",
-        "title": "Mission-Critical Results",
-        "description": "Reduced system downtime by 95% and improved application performance by 300% for high-stakes political campaigns",
-        "linkText": "View my impact →",
+        "id": "enterprise-delivery",
+        "icon": "building",
+        "title": "Enterprise-Scale Delivery",
+        "description": "30+ applications delivered for government ministries and political organizations. Proven ability to handle 10,000+ concurrent users in mission-critical environments.",
+        "linkText": "View Experience →",
         "linkRoute": "/experience",
-        "ariaLabel": "View detailed impact and achievements"
+        "ariaLabel": "Navigate to professional experience section"
       },
       {
-        "icon": "library",
-        "title": "Future-Proof Solutions",
-        "description": "Transform legacy systems into modern, maintainable platforms that reduce technical debt and accelerate feature delivery",
-        "linkText": "See my modernization approach →",
+        "id": "ai-productivity",
+        "icon": "bolt",
+        "title": "AI-Augmented Development",
+        "description": "Demonstrated 2.5x productivity gains building production systems. Delivered this portfolio in 32 days vs 3-4 months traditional timeline.",
+        "linkText": "See Case Study →",
+        "linkRoute": "/profile#ai-case-study",
+        "ariaLabel": "View AI development case study"
+      },
+      {
+        "id": "performance-optimization",
+        "icon": "dashboard",
+        "title": "Performance Engineering",
+        "description": "Achieved 300% performance improvements through database optimization. Reduced page load times by 40% in CRM modernization projects.",
+        "linkText": "Technical Details →",
         "linkRoute": "/technologies",
-        "ariaLabel": "Learn about modernization approach and technologies"
-      },
-      {
-        "icon": "thin-client",
-        "title": "Seamless Team Integration",
-        "description": "Deliver consistent results working autonomously or collaboratively, with proven remote collaboration across time zones",
-        "linkText": "Learn about my work style →",
-        "linkRoute": "/experience",
-        "ariaLabel": "Learn about work style and collaboration experience"
+        "ariaLabel": "Explore technical expertise"
       }
     ]
   },
   "cvSection": {
-    "sectionTitle": "Curriculum Vitae at a Glance",
+    "sectionTitle": "Professional Overview",
     "contact": {
       "cardTitle": "Contact Information",
-      "name": "Jose Joaquin Alvarez Munoz",
+      "name": "José Joaquín Álvarez Muñoz",
       "emailButton": {
-        "text": "Get in touch via email",
-        "ariaLabel": "Open email client to send professional inquiry"
+        "text": "{YOUR_EMAIL}",
+        "ariaLabel": "Send email to José Joaquín Álvarez Muñoz"
       },
       "linkedin": {
-        "text": "View LinkedIn Profile",
+        "text": "LinkedIn Profile",
         "url": "https://www.linkedin.com/in/jose-joaquin-alvarez-munoz-5330b72a",
-        "ariaLabel": "View LinkedIn profile (opens in new tab)"
-      }
+        "ariaLabel": "View José Joaquín Álvarez Muñoz's LinkedIn profile in a new window"
+      },
+      "location": "Merstham, UK • Full Remote",
+      "authorization": "UK Indefinite Leave to Remain"
     },
     "profile": {
-      "cardTitle": "Profile",
-      "description": "Senior Full-Stack Developer with 24+ years of experience delivering mission-critical systems for political organizations and enterprise clients. Expert in C#/.NET ecosystem, Angular, and SQL Server with demonstrated success in modernizing legacy systems, implementing microservices architecture, optimizing database performance, and architecting scalable solutions. Proven adaptability through multiple technology evolution cycles, from VB6 to modern web technologies, with a track record of successful system migrations and performance improvements in high-stakes environments.",
+      "cardTitle": "Professional Summary",
+      "description": "Senior Full-Stack Developer with 24+ years of experience delivering mission-critical systems for political organizations and enterprise clients. Expert in C#/.NET ecosystem, Angular, and SQL Server with demonstrated success in modernizing legacy systems and implementing microservices architecture.",
       "highlights": {
-        "title": "Key Highlights",
+        "title": "Recent Achievements",
         "items": [
           {
-            "icon": "refresh",
-            "title": "Platform Migration Expert:",
-            "description": "Successfully migrated 4 major platforms (Angular 17 ← AngularJS ← WebForms ← Silverlight)"
-          },
-          {
-            "icon": "shield",
-            "title": "Security & Compliance Specialist:",
-            "description": "Built GDPR-compliant systems handling sensitive voter data and confidential political information"
-          },
-          {
-            "icon": "bolt",
-            "title": "Database Performance Engineer:",
-            "description": "Optimized 50+ stored procedures with 300% performance improvements using advanced T-SQL techniques"
-          },
-          {
-            "icon": "network-globe",
-            "title": "Microservices Architecture Expert:",
-            "description": "Proven experience implementing scalable microservices at CCHQ, with active research in event-driven patterns and message queuing",
+            "icon": "success-standard",
+            "title": "AI Productivity Pioneer:",
+            "description": "2.5x productivity gains building this portfolio with AI collaboration",
             "link": {
-              "url": "https://fennec.{YOUR_DOMAIN}",
-              "text": "Case study coming soon",
-              "ariaLabel": "View case study (opens in new tab)"
+              "text": "(Live at {YOUR_DOMAIN})",
+              "url": "https://{YOUR_DOMAIN}",
+              "ariaLabel": "View live portfolio site"
             }
+          },
+          {
+            "icon": "organization",
+            "title": "11+ Years at CCHQ:",
+            "description": "Senior developer on mission-critical CRM platform"
+          },
+          {
+            "icon": "pie-chart",
+            "title": "Performance Expert:",
+            "description": "300% improvements through database optimization"
+          },
+          {
+            "icon": "applications",
+            "title": "Technology Evolution Leader:",
+            "description": "4 major platform migrations successfully completed"
           }
         ]
       }
     },
     "skills": {
-      "cardTitle": "Skills",
+      "cardTitle": "Technical Expertise",
       "currentStack": {
-        "title": "Current Production Stack",
+        "title": "Core Production Stack (Daily Use)",
         "items": [
-          "<strong>Frontend:</strong> Angular 17, TypeScript, JavaScript, HTML5/CSS3",
-          "<strong>Backend:</strong> C#, ASP.NET Core (Web API, MVC), .NET Framework, Microservices Architecture",
-          "<strong>Database:</strong> SQL Server (T-SQL, optimization, design)",
-          "<strong>Cloud/DevOps:</strong> Azure DevOps, Azure CDN, CI/CD pipelines",
-          "<strong>Tools:</strong> Git, Visual Studio, SSMS, Postman"
+          "<strong>C#/.NET</strong> (20+ years) - ASP.NET Core, Microservices",
+          "<strong>Angular</strong> (3+ years) - Migrated 3 major CRM applications",
+          "<strong>SQL Server</strong> (15+ years) - Performance tuning expert",
+          "<strong>TypeScript</strong> (6+ years) - Modern web applications",
+          "<strong>Azure DevOps</strong> (5+ years) - CI/CD implementation"
         ]
       },
       "researchStack": {
-        "title": "Research & Side Projects",
+        "title": "Innovation & Research",
         "items": [
-          "<strong>Modern Frontend:</strong> Angular 19, React, NgRx",
-          "<strong>Message Queuing:</strong> RabbitMQ, Akka.NET",
-          "<strong>Data & Caching:</strong> Redis, Dapper, Entity Framework",
-          "<strong>Containerization:</strong> Docker, Kubernetes",
-          "<strong>Architecture:</strong> Event-driven, CQRS, Domain-driven design"
+          "<strong>AI-Augmented Development</strong> - 2.5x productivity proven",
+          "<strong>Zero-Cost Architecture</strong> - Azure Static Web Apps + Cloudflare",
+          "<strong>Container Orchestration</strong> - Docker for .NET applications",
+          "<strong>Event-Driven Systems</strong> - RabbitMQ with Akka.NET",
+          "<strong>Modern State Management</strong> - NgRx for Angular apps"
         ]
       },
       "note": {
-        "text": "Explore the comprehensive technology timeline and detailed expertise in the Technologies section.",
-        "linkText": "View detailed technology expertise and timeline →",
+        "text": "Currently focused on AI-augmented development methodologies and modern cloud architectures.",
+        "linkText": "View complete technology timeline →",
         "linkRoute": "/technologies",
-        "ariaLabel": "Navigate to detailed technology expertise and timeline"
+        "ariaLabel": "Navigate to detailed technology expertise"
       }
     },
     "experience": {
       "cardTitle": "Career Highlights",
       "currentRole": {
-        "title": "Senior Full-Stack Developer – Major UK Political Organization (2013 - present)",
-        "description": "Leading development of mission-critical CRM platform for election campaigns, handling large-scale voter data and campaign management systems.",
+        "title": "Senior Full-Stack Developer – Conservative Party HQ (2013 - Present)",
+        "description": "11+ years developing mission-critical CRM platform for UK political campaigns. Managing high-volume systems serving 10,000+ concurrent users during peak periods.",
         "achievements": [
           {
-            "icon": "refresh",
-            "title": "Platform Evolution:",
-            "description": "Guided complete modernization from Web Forms to modern Angular applications"
+            "icon": "repeat",
+            "title": "4 Platform Migrations:",
+            "description": "Led evolution from Silverlight to modern Angular/.NET Core"
           },
           {
-            "icon": "bolt",
-            "title": "Performance Optimization:",
-            "description": "Implemented parallel processing and database tuning for enhanced system performance"
+            "icon": "storage",
+            "title": "Database Excellence:",
+            "description": "Optimized 50+ stored procedures with 300% improvements"
           },
           {
-            "icon": "shield",
-            "title": "API Integration:",
-            "description": "Automated confidential processes through secure third-party integrations"
+            "icon": "cloud-scale",
+            "title": "Microservices Architecture:",
+            "description": "Designed scalable systems for 10,000+ concurrent users"
           },
           {
-            "icon": "organization",
-            "title": "Team Leadership:",
-            "description": "Technical interviewing, mentoring junior developers, and architectural guidance"
+            "icon": "code",
+            "title": "API Development:",
+            "description": "Built secure RESTful APIs and payment integrations"
           }
         ]
       },
-      "previousExperience": "Previous employment: Wairbut S.A (September 2000 - February 2013)",
+      "previousExperience": "Previous: Wairbut S.A (2000-2013) - 30+ applications for Spanish Government ministries",
       "cta": {
-        "text": "View complete professional experience and detailed achievements →",
+        "text": "View complete 24-year career journey →",
         "route": "/experience",
-        "ariaLabel": "Navigate to complete professional experience and detailed achievements"
+        "ariaLabel": "Navigate to detailed professional experience"
       }
     },
     "education": {
       "cardTitle": "Education",
-      "institution": "University of Oviedo",
-      "description": "Engineering with focus on Software Methodology, Algebra, Mathematical Analysis, Electronics and Physics."
+      "institution": "University of Oviedo - Spain",
+      "description": "Engineering Studies (Merchant Fleet Chief Engineer) - Strong foundation in Software Methodology, Mathematical Analysis, and Electronics that established my analytical approach to software development."
     },
     "callToAction": {
-      "cardTitle": "Ready to Learn More?",
-      "description": "Explore my professional experience, technical skills, and education by navigating through the sections in the menu.",
-      "navigationLabel": "Section navigation",
+      "cardTitle": "Let's Connect",
+      "description": "Explore my 24-year journey in software development, from VB6 to modern cloud architectures, with proven expertise in enterprise-scale delivery and AI-augmented development.",
+      "navigationLabel": "Detailed section navigation",
       "items": [
         {
           "icon": "briefcase",
           "title": "Professional Experience:",
-          "description": "Discover my career journey and key achievements",
-          "linkText": "View experience",
+          "description": "24 years across government and political organizations",
+          "linkText": "View Career Timeline",
           "linkRoute": "/experience",
           "ariaLabel": "Navigate to professional experience section"
         },
         {
-          "icon": "code",
-          "title": "Technical Skills:",
-          "description": "Explore my technology stack and expertise",
-          "linkText": "View skills",
+          "icon": "rack-server",
+          "title": "Technical Deep Dive:",
+          "description": "From legacy systems to modern microservices",
+          "linkText": "Explore Technologies",
           "linkRoute": "/technologies",
-          "ariaLabel": "Navigate to technical skills and technologies section"
+          "ariaLabel": "Navigate to technologies section"
         },
         {
-          "icon": "library",
-          "title": "Education:",
-          "description": "Learn about my academic background and qualifications",
-          "linkText": "View education",
-          "linkRoute": "/education",
-          "ariaLabel": "Navigate to education and qualifications section"
+          "icon": "user",
+          "title": "AI Case Study:",
+          "description": "How I built this portfolio 75% faster with AI",
+          "linkText": "Read Full Story",
+          "linkRoute": "/profile",
+          "ariaLabel": "Navigate to profile and AI case study"
         }
       ],
       "buttons": {
         "primary": {
-          "text": "View Profile",
-          "route": "/profile",
-          "ariaLabel": "View complete professional profile"
+          "text": "Download CV (PDF)",
+          "route": "/assets/docs/jose_alvarez_cv.pdf",
+          "ariaLabel": "Download José Álvarez's CV as PDF"
         },
         "secondary": {
-          "text": "Contact Me",
+          "text": "Get In Touch",
           "route": "/contact",
-          "ariaLabel": "Get in touch via contact form"
+          "ariaLabel": "Navigate to contact form"
         }
       }
     }
