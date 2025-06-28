@@ -7,7 +7,6 @@
       <div class="card-block">
         <div class="card-title" aria-label="Name">{{profileData.name}}</div>
         <div class="card-text" aria-label="Professional Title">{{profileData.title}}</div>
-
         <hr class="card-divider">
 
         <div class="card-text">
@@ -18,6 +17,37 @@
           <ul class="achievement-list" role="list" aria-labelledby="achievements-heading">
             <li *ngFor="let achievement of profileData.keyAchievements" role="listitem">{{achievement}}</li>
           </ul>
+
+          <!-- AI Case Study Section -->
+          <h4 id="ai-case-study-heading">AI-Augmented Development Case Study</h4>
+          <div class="ai-case-study" aria-labelledby="ai-case-study-heading">
+            <div class="case-study-header">
+              <h5>{{profileData.aiCaseStudy?.title}}</h5>
+              <p><strong>{{profileData.aiCaseStudy?.period}}</strong></p>
+              <p><strong>Live Production:</strong> <a href="https://{YOUR_DOMAIN}" target="_blank" rel="noopener noreferrer">{{profileData.aiCaseStudy?.liveUrl}}</a></p>
+            </div>
+            
+            <p>{{profileData.aiCaseStudy?.description}}</p>
+            
+            <h6>Measurable Results:</h6>
+            <ul class="results-list" role="list">
+              <li *ngFor="let result of profileData.aiCaseStudy?.results" role="listitem">{{result}}</li>
+            </ul>
+            
+            <h6>Technical Implementation:</h6>
+            <ul class="technical-list" role="list">
+              <li *ngFor="let tech of profileData.aiCaseStudy?.technicalImplementation" role="listitem">{{tech}}</li>
+            </ul>
+            
+            <h6>Business Impact:</h6>
+            <ul class="business-impact-list" role="list">
+              <li *ngFor="let impact of profileData.aiCaseStudy?.businessImpact" role="listitem">{{impact}}</li>
+            </ul>
+            
+            <div class="case-study-conclusion">
+              <p><em>{{profileData.aiCaseStudy?.conclusion}}</em></p>
+            </div>
+          </div>
 
           <h4 id="differentiators-heading">Professional Differentiators</h4>
           <ul class="differentiator-list" role="list" aria-labelledby="differentiators-heading">
