@@ -12,7 +12,7 @@
         A modern portfolio showcasing the intersection of professional expertise and cutting-edge technology,
         crafted through collaborative human-AI development.
       </p>
-      <div class="hero-stats" role="list" aria-label="Project Statistics">
+      <div class="hero-stats" role="list" aria-label="Project Statistics" *ngIf="projectStats">
         <div class="stat-item clr-card" role="listitem" aria-label="Portfolio version">
           <cds-icon shape="code" size="18" aria-hidden="true"></cds-icon>
           <span>{{ projectStats.version }}</span>
@@ -171,11 +171,11 @@
         <span>Our Coding Adventure</span>
       </div>
       <h2>Human-AI Collaboration Story</h2>
-      <p class="collaboration-intro">{{ aiCollaborationStory.introduction }}</p>
+      <p class="collaboration-intro" *ngIf="aiCollaborationStory">{{ aiCollaborationStory.introduction }}</p>
     </div>
 
     <!-- Journey Timeline -->
-    <div class="journey-timeline">
+    <div class="journey-timeline" *ngIf="aiCollaborationStory">
       <div class="timeline-item" *ngFor="let phase of aiCollaborationStory.journey; let i = index">
         <div class="timeline-marker">
           <div class="timeline-number">{{ i + 1 }}</div>
@@ -190,7 +190,7 @@
         </div>
       </div>
     </div>    <!-- Collaboration Insight -->
-    <div class="collaboration-insight">
+    <div class="collaboration-insight" *ngIf="aiCollaborationStory">
       <div class="insight-content clr-card">
         <cds-icon shape="heart" size="32" class="insight-icon"></cds-icon>
         <blockquote>

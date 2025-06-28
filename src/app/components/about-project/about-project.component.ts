@@ -1,6 +1,15 @@
-import { Component } from '@angular/core';
+import { Component, OnInit, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ClarityModule, ClrModalModule } from '@clr/angular';
+import { Subscription } from 'rxjs';
+import { 
+  AboutProjectService, 
+  ProjectStats, 
+  TechStackItem, 
+  ArchitectureDecision, 
+  ProjectFeature, 
+  AICollaborationStory 
+} from '../../services/about-project.service';
 import {
   ClarityIcons,
   codeIcon,
@@ -42,8 +51,22 @@ import {
   templateUrl: './about-project.component.html',
   styleUrl: './about-project.component.css'
 })
-export class AboutProjectComponent {
-  constructor() {    // Register the icons
+export class AboutProjectComponent implements OnInit, OnDestroy {
+  // Component properties
+  projectStats: ProjectStats | null = null;
+  techStack: TechStackItem[] = [];
+  architectureDecisions: ArchitectureDecision[] = [];
+  features: ProjectFeature[] = [];
+  aiCollaborationStory: AICollaborationStory | null = null;
+  githubUrl = '#';
+  liveUrl = 'https://{YOUR_DOMAIN}';
+
+  // Modal state
+  showGitHubModal = false;
+
+  private subscription = new Subscription();
+
+  constructor(private aboutProjectService: AboutProjectService) {    // Register the icons
     ClarityIcons.addIcons(
       codeIcon,
       gridViewIcon,
@@ -62,7 +85,8 @@ export class AboutProjectComponent {
       successStandardIcon,
       heartIcon,
       worldIcon,
-      popOutIcon,      infoCircleIcon,
+      popOutIcon,
+      infoCircleIcon,
       userIcon,
       cogIcon,
       twoWayArrowsIcon,
@@ -76,141 +100,88 @@ export class AboutProjectComponent {
       timesIcon,
       checkIcon
     );
-  }  projectStats = {
-    version: 'v1.0',
-    createdDate: 'June 2025',
-    lastUpdated: 'June 2025',
-    framework: 'Angular 19',
-    designSystem: 'VMware Clarity',
-    language: 'TypeScript',
-    deployment: 'Azure Static Web Apps ({YOUR_DOMAIN})',
-    cicd: 'Azure DevOps Pipelines with Manual Approval Gates'
-  };techStack = [
-    { 
-      name: 'Angular 19', 
-      icon: 'code', 
-      description: 'Modern TypeScript framework with standalone components',
-      details: {
-        version: '19.x',
-        features: ['Standalone Components', 'Signals', 'Control Flow Syntax'],
-        reasoning: 'Latest Angular features for optimal performance and developer experience'
-      }
-    },
-    { 
-      name: 'VMware Clarity', 
-      icon: 'grid-view', 
-      description: 'Enterprise-grade design system for clean, professional UI',
-      details: {
-        version: '17.x',
-        features: ['Accessibility-first', 'Dark/Light Theme', 'Responsive Components'],
-        reasoning: 'Professional design system with built-in accessibility and theming'
-      }
-    },
-    { 
-      name: 'TypeScript', 
-      icon: 'code', 
-      description: 'Type-safe JavaScript for robust development',
-      details: {
-        version: '5.x',
-        features: ['Strict Type Checking', 'Advanced Generics', 'Decorators'],
-        reasoning: 'Enhanced code quality, better IDE support, and reduced runtime errors'
-      }
-    },
-    { 
-      name: 'SCSS/CSS Grid', 
-      icon: 'layers', 
-      description: 'Modern CSS architecture with advanced layout systems',
-      details: {
-        version: 'Latest',
-        features: ['CSS Grid', 'CSS Custom Properties', 'Container Queries'],
-        reasoning: 'Future-proof styling with excellent browser support and maintainability'
-      }
-    },    { 
-      name: 'Azure Static Web Apps', 
-      icon: 'cloud', 
-      description: 'Production hosting with global CDN at {YOUR_DOMAIN}',
-      details: {
-        version: 'Latest',
-        features: ['Global CDN', 'Custom Domain', 'Auto-scaling', 'HTTPS'],
-        reasoning: 'Professional deployment with enterprise-grade performance and security'
-      }
-    },
-    { 
-      name: 'Azure DevOps', 
-      icon: 'building', 
-      description: 'Enterprise CI/CD with manual approval gates for production',
-      details: {
-        version: 'Cloud',
-        features: ['YAML Pipelines', 'Manual Approval Gates', 'Multi-stage Deployment'],
-        reasoning: 'Controlled deployment workflow with quality gates before production'
-      }
-    }
-  ];
+  }
 
-  architectureDecisions = [
-    {
-      decision: 'Standalone Components Architecture',
-      reasoning: 'Enables tree-shaking, reduces bundle size, and simplifies testing',
-      impact: 'Faster load times and better developer experience',
-      icon: 'layers'
-    },
-    {
-      decision: 'VMware Clarity Design System',
-      reasoning: 'Enterprise-grade accessibility, consistent UX, and professional appearance',
-      impact: 'WCAG compliance and cohesive user interface',
-      icon: 'grid-view'
-    },    {
-      decision: 'Azure Static Web Apps',
-      reasoning: 'Serverless architecture, global CDN, and seamless GitHub integration with custom domain',
-      impact: 'High performance at {YOUR_DOMAIN} with low latency worldwide',
-      icon: 'cloud'
-    },
-    {
-      decision: 'CSS Grid + Flexbox Hybrid',
-      reasoning: 'Modern layout systems for responsive design without framework dependencies',
-      impact: 'Optimal rendering performance and maintainable styles',
-      icon: 'grid-view'
-    }
-  ];
+  ngOnInit(): void {
+    // Load project stats
+    this.subscription.add(
+      this.aboutProjectService.getProjectStats().subscribe({
+        next: (stats) => {
+          this.projectStats = stats;
+        },
+        error: (error) => {
+          console.error('Error loading project stats:', error);
+        }
+      })
+    );
 
-  features = [
-    { title: 'Responsive Design', description: 'Optimized for all devices and screen sizes', icon: 'mobile' },    { title: 'Dark Mode Support', description: 'Seamless theme switching for user preference', icon: 'moon' },
-    { title: 'Performance Optimized', description: 'Lazy loading and efficient bundle splitting', icon: 'bolt' },
-    { title: 'Accessibility Ready', description: 'WCAG compliant with semantic HTML structure', icon: 'accessibility-1' },
-    { title: 'Privacy Focused', description: 'Protected from search engine indexing and crawling', icon: 'shield-check' },
-    { title: 'Type Safe', description: 'Full TypeScript coverage for reliability', icon: 'code' }
-  ];
+    // Load tech stack
+    this.subscription.add(
+      this.aboutProjectService.getTechStack().subscribe({
+        next: (techStack) => {
+          this.techStack = techStack;
+        },
+        error: (error) => {
+          console.error('Error loading tech stack:', error);
+        }
+      })
+    );
 
-  aiCollaborationStory = {
-    introduction: "This portfolio represents a unique collaboration between human creativity and AI assistance. Together, we've crafted a professional showcase that blends technical excellence with thoughtful design.",
-    journey: [
-      {
-        phase: 'Conceptualization',
-        description: 'We started with my vision for a modern, professional portfolio that would stand out in the competitive tech landscape.',
-        achievement: 'Defined the architecture using Angular 19 with standalone components and Clarity design system.'
-      },
-      {
-        phase: 'Development',
-        description: 'Through iterative collaboration, we built each component with attention to detail, ensuring clean code and optimal user experience.',
-        achievement: 'Created responsive components with advanced features like theme switching and mobile optimization.'
-      },
-      {
-        phase: 'Enhancement',
-        description: 'We continuously refined the application, adding sophisticated styling, accessibility features, and performance optimizations.',
-        achievement: 'Achieved enterprise-grade quality with comprehensive CI/CD pipeline and Azure deployment.'
-      },
-      {
-        phase: 'Innovation',
-        description: 'Our partnership demonstrates how AI can enhance human capabilities, creating solutions that neither could achieve alone.',
-        achievement: 'Built a showcase that represents the future of human-AI collaboration in software development.'
-      }
-    ],
-    collaboration: "What makes this project special is our collaborative approach. I brought the vision, requirements, and human insight, while AI contributed technical expertise, best practices, and implementation efficiency. Together, we created something that showcases not just my professional skills, but also the potential of thoughtful human-AI partnership."
-  };  githubUrl = '#'; // Private repository - available upon request
-  liveUrl = 'https://{YOUR_DOMAIN}'; // Production deployment URL
+    // Load architecture decisions
+    this.subscription.add(
+      this.aboutProjectService.getArchitectureDecisions().subscribe({
+        next: (decisions) => {
+          this.architectureDecisions = decisions;
+        },
+        error: (error) => {
+          console.error('Error loading architecture decisions:', error);
+        }
+      })
+    );
 
-  // Modal state
-  showGitHubModal = false;  // Method to handle GitHub link click
+    // Load features
+    this.subscription.add(
+      this.aboutProjectService.getFeatures().subscribe({
+        next: (features) => {
+          this.features = features;
+        },
+        error: (error) => {
+          console.error('Error loading features:', error);
+        }
+      })
+    );
+
+    // Load AI collaboration story
+    this.subscription.add(
+      this.aboutProjectService.getAICollaborationStory().subscribe({
+        next: (story) => {
+          this.aiCollaborationStory = story;
+        },
+        error: (error) => {
+          console.error('Error loading AI collaboration story:', error);
+        }
+      })
+    );
+
+    // Load URLs
+    this.subscription.add(
+      this.aboutProjectService.getUrls().subscribe({
+        next: (urls) => {
+          if (urls) {
+            this.githubUrl = urls.github;
+            this.liveUrl = urls.live;
+          }
+        },
+        error: (error) => {
+          console.error('Error loading URLs:', error);
+        }
+      })
+    );
+  }
+
+  ngOnDestroy(): void {
+    this.subscription.unsubscribe();
+  }  // Method to handle GitHub link click
   onGitHubClick(event: Event): void {
     event.preventDefault();
     this.showGitHubModal = true;

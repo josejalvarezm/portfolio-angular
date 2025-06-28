@@ -1,0 +1,162 @@
+{
+  "projectStats": {
+    "version": "v1.0",
+    "createdDate": "June 2025",
+    "lastUpdated": "June 2025",
+    "framework": "Angular 19",
+    "designSystem": "VMware Clarity",
+    "language": "TypeScript",
+    "deployment": "Azure Static Web Apps ({YOUR_DOMAIN})",
+    "cicd": "Azure DevOps Pipelines with Manual Approval Gates"
+  },
+  "techStack": [
+    {
+      "name": "Angular 19",
+      "icon": "code",
+      "description": "Modern TypeScript framework with standalone components",
+      "details": {
+        "version": "19.x",
+        "features": ["Standalone Components", "Signals", "Control Flow Syntax"],
+        "reasoning": "Latest Angular features for optimal performance and developer experience"
+      }
+    },
+    {
+      "name": "VMware Clarity",
+      "icon": "grid-view",
+      "description": "Enterprise-grade design system for clean, professional UI",
+      "details": {
+        "version": "17.x",
+        "features": ["Accessibility-first", "Dark/Light Theme", "Responsive Components"],
+        "reasoning": "Professional design system with built-in accessibility and theming"
+      }
+    },
+    {
+      "name": "TypeScript",
+      "icon": "code",
+      "description": "Type-safe JavaScript for robust development",
+      "details": {
+        "version": "5.x",
+        "features": ["Strict Type Checking", "Advanced Generics", "Decorators"],
+        "reasoning": "Enhanced code quality, better IDE support, and reduced runtime errors"
+      }
+    },
+    {
+      "name": "SCSS/CSS Grid",
+      "icon": "layers",
+      "description": "Modern CSS architecture with advanced layout systems",
+      "details": {
+        "version": "Latest",
+        "features": ["CSS Grid", "CSS Custom Properties", "Container Queries"],
+        "reasoning": "Future-proof styling with excellent browser support and maintainability"
+      }
+    },
+    {
+      "name": "Azure Static Web Apps",
+      "icon": "cloud",
+      "description": "Production hosting with global CDN at {YOUR_DOMAIN}",
+      "details": {
+        "version": "Latest",
+        "features": ["Global CDN", "Custom Domain", "Auto-scaling", "HTTPS"],
+        "reasoning": "Professional deployment with enterprise-grade performance and security"
+      }
+    },
+    {
+      "name": "Azure DevOps",
+      "icon": "building",
+      "description": "Enterprise CI/CD with manual approval gates for production",
+      "details": {
+        "version": "Cloud",
+        "features": ["YAML Pipelines", "Manual Approval Gates", "Multi-stage Deployment"],
+        "reasoning": "Controlled deployment workflow with quality gates before production"
+      }
+    }
+  ],
+  "architectureDecisions": [
+    {
+      "decision": "Standalone Components Architecture",
+      "reasoning": "Enables tree-shaking, reduces bundle size, and simplifies testing",
+      "impact": "Faster load times and better developer experience",
+      "icon": "layers"
+    },
+    {
+      "decision": "VMware Clarity Design System",
+      "reasoning": "Enterprise-grade accessibility, consistent UX, and professional appearance",
+      "impact": "WCAG compliance and cohesive user interface",
+      "icon": "grid-view"
+    },
+    {
+      "decision": "Azure Static Web Apps",
+      "reasoning": "Serverless architecture, global CDN, and seamless GitHub integration with custom domain",
+      "impact": "High performance at {YOUR_DOMAIN} with low latency worldwide",
+      "icon": "cloud"
+    },
+    {
+      "decision": "CSS Grid + Flexbox Hybrid",
+      "reasoning": "Modern layout systems for responsive design without framework dependencies",
+      "impact": "Optimal rendering performance and maintainable styles",
+      "icon": "grid-view"
+    }
+  ],
+  "features": [
+    {
+      "title": "Responsive Design",
+      "description": "Optimized for all devices and screen sizes",
+      "icon": "mobile"
+    },
+    {
+      "title": "Dark Mode Support",
+      "description": "Seamless theme switching for user preference",
+      "icon": "moon"
+    },
+    {
+      "title": "Performance Optimized",
+      "description": "Lazy loading and efficient bundle splitting",
+      "icon": "bolt"
+    },
+    {
+      "title": "Accessibility Ready",
+      "description": "WCAG compliant with semantic HTML structure",
+      "icon": "accessibility-1"
+    },
+    {
+      "title": "Privacy Focused",
+      "description": "Protected from search engine indexing and crawling",
+      "icon": "shield-check"
+    },
+    {
+      "title": "Type Safe",
+      "description": "Full TypeScript coverage for reliability",
+      "icon": "code"
+    }
+  ],
+  "aiCollaborationStory": {
+    "introduction": "This portfolio represents a unique collaboration between human creativity and AI assistance. Together, we've crafted a professional showcase that blends technical excellence with thoughtful design.",
+    "journey": [
+      {
+        "phase": "Conceptualization",
+        "description": "We started with my vision for a modern, professional portfolio that would stand out in the competitive tech landscape.",
+        "achievement": "Defined the architecture using Angular 19 with standalone components and Clarity design system."
+      },
+      {
+        "phase": "Development",
+        "description": "Through iterative collaboration, we built each component with attention to detail, ensuring clean code and optimal user experience.",
+        "achievement": "Created responsive components with advanced features like theme switching and mobile optimization."
+      },
+      {
+        "phase": "Enhancement",
+        "description": "We continuously refined the application, adding sophisticated styling, accessibility features, and performance optimizations.",
+        "achievement": "Achieved enterprise-grade quality with comprehensive CI/CD pipeline and Azure deployment."
+      },
+      {
+        "phase": "Innovation",
+        "description": "Our partnership demonstrates how AI can enhance human capabilities, creating solutions that neither could achieve alone.",
+        "achievement": "Built a showcase that represents the future of human-AI collaboration in software development."
+      }
+    ],
+    "collaboration": "What makes this project special is our collaborative approach. I brought the vision, requirements, and human insight, while AI contributed technical expertise, best practices, and implementation efficiency. Together, we created something that showcases not just my professional skills, but also the potential of thoughtful human-AI partnership."
+  },
+  "urls": {
+    "github": "#",
+    "live": "https://{YOUR_DOMAIN}"
+  }
+}
