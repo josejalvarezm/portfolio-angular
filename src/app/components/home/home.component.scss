@@ -1185,3 +1185,59 @@ clr-timeline {
     }
   }
 }
+
+// Override Clarity timeline component text colors for light theme
+:host-context(body[cds-theme="light"]) ::ng-deep .project-showcase-section {
+  clr-timeline {
+    clr-timeline-step {
+      .clr-timeline-step-header,
+      .clr-timeline-step-title,
+      .clr-timeline-step-description {
+        color: white !important;
+      }
+    }
+  }
+  
+  // Additional selectors for timeline content
+  .timeline-showcase {
+    clr-timeline-step-header,
+    clr-timeline-step-title,
+    clr-timeline-step-description {
+      color: white !important;
+    }
+    
+    // Target the actual rendered elements
+    .clr-timeline-step-header,
+    .clr-timeline-step-title,
+    .clr-timeline-step-description {
+      color: white !important;
+    }
+  }
+}
+
+// More comprehensive timeline styling for light theme
+:host-context(body[cds-theme="light"]) ::ng-deep {
+  .project-showcase-section {
+    // Target all possible timeline element variations
+    clr-timeline,
+    clr-timeline-step,
+    clr-timeline-step-header,
+    clr-timeline-step-title,
+    clr-timeline-step-description {
+      color: white !important;
+      
+      * {
+        color: white !important;
+      }
+    }
+    
+    // Ensure nested elements also get white text
+    .timeline-showcase {
+      clr-timeline {
+        * {
+          color: white !important;
+        }
+      }
+    }
+  }
+}
