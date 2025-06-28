@@ -23,9 +23,9 @@
     },
     {
       "icon": "curve-chart",
-      "value": "95%",
-      "label": "AI Accuracy Rate",
-      "description": "First-attempt success of AI suggestions",
+      "value": "92%",
+      "label": "Communication Clarity",
+      "description": "Clear requirements leading to correct solutions",
       "color": "var(--clr-color-action-600)"
     },
     {
@@ -37,16 +37,16 @@
     },
     {
       "icon": "target",
-      "value": "2.3x",
-      "label": "Speed Advantage",
-      "description": "vs traditional solo development",
+      "value": "1.2",
+      "label": "Iterations/Feature",
+      "description": "Average attempts to reach working solution",
       "color": "var(--clr-color-success-700)"
     },
     {
       "icon": "shield-check",
-      "value": "8%",
-      "label": "Rework Rate",
-      "description": "Code requiring significant revision",
+      "value": "6%",
+      "label": "Framework Conflicts",
+      "description": "Issues requiring custom CSS overrides",
       "color": "var(--clr-color-neutral-600)"
     }
   ],
@@ -228,113 +228,106 @@
   ],
   "collaborationInsights": [
     {
-      "area": "Code Generation",
-      "humanStrengths": ["Requirements definition", "Quality standards", "Final approval"],
-      "aiStrengths": ["Rapid implementation", "Pattern consistency", "Boilerplate generation"],
-      "synergy": "AI speed + Human quality = 12,461 lines in 34 days",
-      "efficiency": 95
+      "area": "Systematic Problem Solving",
+      "humanStrengths": ["Clear constraint definition", "Framework expertise", "Quality gates"],
+      "aiStrengths": ["Code analysis", "Pattern matching", "Multiple solution attempts"],
+      "synergy": "Human constraints + AI exploration = Clean, maintainable solutions",
+      "efficiency": 92
     },
     {
-      "area": "Peak Performance",
-      "humanStrengths": ["Sprint planning", "Priority setting", "Energy management"],
-      "aiStrengths": ["Sustained output", "Parallel processing", "Instant recall"],
-      "synergy": "Human direction + AI execution = Peak: 55 commits/day",
-      "efficiency": 90
+      "area": "Framework-First Development",
+      "humanStrengths": ["Clarity Design mastery", "Architecture decisions", "Best practice enforcement"],
+      "aiStrengths": ["Rapid implementation", "Component generation", "Grid system application"],
+      "synergy": "Human framework knowledge + AI speed = 12,461 lines in 34 days",
+      "efficiency": 89
     },
     {
-      "area": "Architecture Evolution",
-      "humanStrengths": ["Strategic vision", "Long-term planning", "Business alignment"],
-      "aiStrengths": ["Best practices", "Implementation speed", "Refactoring efficiency"],
-      "synergy": "Human vision + AI expertise = Service architecture in 3 days",
-      "efficiency": 85
+      "area": "Iterative Refinement",
+      "humanStrengths": ["Specific feedback", "Visual assessment", "Real-time validation"],
+      "aiStrengths": ["Quick iteration", "Multiple approaches", "Learning from corrections"],
+      "synergy": "Human guidance + AI adaptation = 1.2 iterations per feature",
+      "efficiency": 87
     },
     {
-      "area": "Continuous Improvement",
-      "humanStrengths": ["User feedback", "Quality assurance", "Feature prioritization"],
-      "aiStrengths": ["Consistent delivery", "Technical excellence", "Documentation"],
-      "synergy": "Human insight + AI consistency = 65.7% post-production work",
-      "efficiency": 88
+      "area": "Code Reuse Mastery",
+      "humanStrengths": ["Pattern recognition", "Maintenance mindset", "'Don't break working code'"],
+      "aiStrengths": ["Class discovery", "Structure analysis", "Implementation consistency"],
+      "synergy": "Human wisdom + AI analysis = Zero custom CSS for alignment",
+      "efficiency": 94
     }
   ],
   "timeAllocation": [
     {
-      "activity": "Component Development",
-      "aiHours": 80,
-      "humanHours": 20,
-      "percentage": 35,
+      "activity": "Interactive Development",
+      "aiHours": 70,
+      "humanHours": 30,
+      "percentage": 40,
       "color": "var(--clr-color-primary-500)"
     },
     {
-      "activity": "Post-Production Enhancement",
-      "aiHours": 60,
-      "humanHours": 15,
-      "percentage": 26,
+      "activity": "Problem Solving Sessions",
+      "aiHours": 35,
+      "humanHours": 25,
+      "percentage": 24,
       "color": "var(--clr-color-success-500)"
     },
     {
-      "activity": "Architecture & Refactoring",
-      "aiHours": 40,
-      "humanHours": 10,
-      "percentage": 17,
+      "activity": "Code Review & Refinement",
+      "aiHours": 20,
+      "humanHours": 20,
+      "percentage": 16,
       "color": "var(--clr-color-action-500)"
     },
     {
-      "activity": "Testing & Integration",
-      "aiHours": 25,
+      "activity": "Architecture Discussions",
+      "aiHours": 15,
       "humanHours": 25,
-      "percentage": 17,
+      "percentage": 16,
       "color": "var(--clr-color-warning-500)"
     },
     {
-      "activity": "Documentation & Review",
-      "aiHours": 15,
-      "humanHours": 5,
-      "percentage": 7,
-      "color": "var(--clr-color-info-500)"
-    },
-    {
-      "activity": "Context Switching",
-      "aiHours": 2,
-      "humanHours": 8,
+      "activity": "Framework Learning",
+      "aiHours": 8,
+      "humanHours": 2,
       "percentage": 4,
-      "color": "var(--clr-color-neutral-500)"
+      "color": "var(--clr-color-info-500)"
     }
   ],
   "aiEvolutionMetrics": [
     {
-      "category": "Pattern Recognition",
-      "week1": 65,
+      "category": "Framework Preference Learning",
+      "week1": 40,
+      "week5": 88,
+      "improvement": 48,
+      "description": "Learning to suggest Clarity-native solutions over custom CSS"
+    },
+    {
+      "category": "Constraint Recognition",
+      "week1": 55,
       "week5": 92,
-      "improvement": 27,
-      "description": "AI's ability to recognize and apply coding patterns"
+      "improvement": 37,
+      "description": "Understanding 'don't change working code' principles"
     },
     {
-      "category": "Context Retention",
-      "week1": 70,
-      "week5": 89,
-      "improvement": 19,
-      "description": "Maintaining project context across sessions"
-    },
-    {
-      "category": "Code Quality",
-      "week1": 80,
-      "week5": 95,
-      "improvement": 15,
-      "description": "First-attempt code meeting standards"
-    },
-    {
-      "category": "Architecture Understanding",
-      "week1": 45,
+      "category": "Pattern Reuse Discovery",
+      "week1": 30,
       "week5": 85,
-      "improvement": 40,
-      "description": "Grasping project structure and dependencies"
+      "improvement": 55,
+      "description": "Finding existing CSS classes vs creating new ones"
     },
     {
-      "category": "Problem Solving Speed",
+      "category": "Root Cause Analysis",
+      "week1": 65,
+      "week5": 90,
+      "improvement": 25,
+      "description": "Identifying CSS conflicts vs structural issues"
+    },
+    {
+      "category": "Communication Accuracy",
       "week1": 75,
-      "week5": 94,
-      "improvement": 19,
-      "description": "Time to generate working solutions"
+      "week5": 92,
+      "improvement": 17,
+      "description": "Understanding specific requirements and constraints"
     }
   ]
 }
