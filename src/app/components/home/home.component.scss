@@ -703,6 +703,11 @@
         :host-context(body[cds-theme="light"]) & {
           color: white;
         }
+        
+        // Dark theme: white text
+        :host-context(body[cds-theme="dark"]) & {
+          color: white;
+        }
       }
     }
 
@@ -770,12 +775,22 @@
             font-weight: 600;
             margin: 0.5rem 0 0.25rem 0;
             color: var(--cds-global-typography-color-500);
+            
+            // Dark theme: white text
+            :host-context(body[cds-theme="dark"]) & {
+              color: white;
+            }
           }
 
           .metric-description {
             font-size: 0.875rem;
             color: var(--cds-global-typography-color-400);
             line-height: 1.4;
+            
+            // Dark theme: white text
+            :host-context(body[cds-theme="dark"]) & {
+              color: white;
+            }
           }
         }
 
@@ -805,12 +820,22 @@
         :host-context(body[cds-theme="light"]) & {
           color: white;
         }
+        
+        // Dark theme: white text
+        :host-context(body[cds-theme="dark"]) & {
+          color: white;
+        }
 
         .section-icon {
           color: var(--cds-alias-status-info);
           
           // Light theme: white icon
           :host-context(body[cds-theme="light"]) & {
+            color: white;
+          }
+          
+          // Dark theme: white icon
+          :host-context(body[cds-theme="dark"]) & {
             color: white;
           }
         }
@@ -946,12 +971,22 @@ clr-timeline {
         :host-context(body[cds-theme="light"]) & {
           color: white;
         }
+        
+        // Dark theme: white text
+        :host-context(body[cds-theme="dark"]) & {
+          color: white;
+        }
 
         .section-icon {
           color: var(--cds-alias-status-info);
           
           // Light theme: white icon
           :host-context(body[cds-theme="light"]) & {
+            color: white;
+          }
+          
+          // Dark theme: white icon
+          :host-context(body[cds-theme="dark"]) & {
             color: white;
           }
         }
@@ -1071,16 +1106,46 @@ clr-timeline {
             font-size: 1.5rem;
             font-weight: 700;
             line-height: 1.2;
+            
+            // Light theme: white text
+            :host-context(body[cds-theme="light"]) & {
+              color: white;
+            }
+            
+            // Dark theme: white text
+            :host-context(body[cds-theme="dark"]) & {
+              color: white;
+            }
           }
 
           .impact-label {
             font-weight: 600;
             margin: 0.25rem 0;
+            
+            // Light theme: white text
+            :host-context(body[cds-theme="light"]) & {
+              color: white;
+            }
+            
+            // Dark theme: white text
+            :host-context(body[cds-theme="dark"]) & {
+              color: white;
+            }
           }
 
           .impact-detail {
             font-size: 0.875rem;
             color: var(--cds-global-typography-color-400);
+            
+            // Light theme: white text
+            :host-context(body[cds-theme="light"]) & {
+              color: white;
+            }
+            
+            // Dark theme: white text
+            :host-context(body[cds-theme="dark"]) & {
+              color: white;
+            }
           }
         }
       }
@@ -1106,12 +1171,32 @@ clr-timeline {
         h3 {
           margin-bottom: 0.5rem;
           color: var(--cds-global-typography-color-500);
+          
+          // Light theme: white text
+          :host-context(body[cds-theme="light"]) & {
+            color: white;
+          }
+          
+          // Dark theme: white text
+          :host-context(body[cds-theme="dark"]) & {
+            color: white;
+          }
         }
 
         p {
           color: var(--cds-global-typography-color-400);
           max-width: 500px;
           margin: 0 auto;
+          
+          // Light theme: white text
+          :host-context(body[cds-theme="light"]) & {
+            color: white;
+          }
+          
+          // Dark theme: white text
+          :host-context(body[cds-theme="dark"]) & {
+            color: white;
+          }
         }
       }
 
