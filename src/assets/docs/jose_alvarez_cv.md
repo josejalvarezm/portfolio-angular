@@ -5,7 +5,7 @@
 
 ### Contact Information
 **Email:** {YOUR_EMAIL}  
-**Portfolio:** [{YOUR_DOMAIN}](https://{YOUR_DOMAIN}) (interactive CV website)  
+**Portfolio:** [{YOUR_DOMAIN}](https://{YOUR_DOMAIN}) (AI-built interactive CV - see metrics below)  
 **Location:** Merstham, UK  
 **LinkedIn:** [jose-joaquin-alvarez-munoz](https://www.linkedin.com/in/jose-joaquin-alvarez-munoz-5330b72a)  
 **Work Authorization:** UK Indefinite Leave to Remain  
@@ -15,7 +15,7 @@
 
 ### Professional Summary
 
-Senior Full-Stack Developer with **24+ years** of experience delivering mission-critical systems for political organizations and enterprise clients. Expert in **C#/.NET ecosystem**, **Angular**, and **SQL Server** with demonstrated success in modernizing legacy systems, implementing microservices architecture, optimizing database performance, and architecting scalable solutions.
+Senior Full-Stack Developer with **24+ years** of experience delivering mission-critical systems for political organizations and enterprise clients. **Expert in AI-augmented development** with proven 2.5x productivity gains while maintaining enterprise-quality standards. Expert in **C#/.NET ecosystem**, **Angular**, and **SQL Server** with demonstrated success in modernizing legacy systems, implementing microservices architecture, and architecting scalable solutions.
 
 Proven adaptability through multiple technology evolution cycles, from VB6 to modern web technologies, with a track record of successful system migrations and performance improvements in high-stakes environments.
 
@@ -23,6 +23,7 @@ Proven adaptability through multiple technology evolution cycles, from VB6 to mo
 
 ### Key Achievements
 
+- **AI-Augmented Development Expert:** Achieved 2.5x productivity multiplier building production systems with AI collaboration (May-June 2025)
 - **Technology Evolution Leadership:** Successfully navigated 4 major platform migrations (Silverlight → WebForms/MVC → AngularJS → Angular)
 - **Performance Optimization:** Modernized 3 major CRM applications, reducing page load times by 40%
 - **Database Excellence:** Optimized 50+ stored procedures, achieving up to 300% performance improvements
@@ -38,6 +39,9 @@ Proven adaptability through multiple technology evolution cycles, from VB6 to mo
 - **SQL Server & T-SQL** (15+ years) | **Angular** (3+ years)
 - **TypeScript** (6+ years) | **Azure DevOps** (5+ years)
 
+#### Modern Development Practices
+**AI-Augmented Development** • **Zero-Cost Infrastructure Design** • **Component Architecture** • **Azure Static Web Apps** • **Cloudflare DNS/CDN**
+
 #### Frontend Development
 **Angular** (3+ years) • **AngularJS** (10 years) • **TypeScript** • **JavaScript** (20+ years) • **Bootstrap** (8+ years) • **Clarity Design**
 
@@ -48,10 +52,42 @@ Proven adaptability through multiple technology evolution cycles, from VB6 to mo
 **SQL Server** (15+ years) • **T-SQL Performance Tuning** • **DAAB/Enterprise Library** (11+ years) • **Entity Framework** (3 years) • **Oracle** (5+ years)
 
 #### Cloud & DevOps
-**Azure DevOps** (5+ years) • **Azure CDN** (3+ years) • **Git** (8+ years) • **CI/CD Pipelines** • **AppDynamics** (9+ years)
+**Azure DevOps** (5+ years) • **Azure Static Web Apps** • **Azure CDN** (3+ years) • **Git** (8+ years) • **CI/CD Pipelines** • **AppDynamics** (9+ years) • **Cloudflare DNS/CDN** • **Zero-Infrastructure Architecture**
 
-#### Currently Learning
-**Docker & Kubernetes** • **RabbitMQ with Akka.NET** • **NgRx State Management** • **Dapper ORM** • **Angular 19 & React** • **Redis Caching**
+#### Continuous Innovation
+Actively experimenting with next-generation technologies through proof-of-concept projects:
+- **Container Orchestration:** Docker containerization for .NET applications
+- **Event-Driven Architecture:** RabbitMQ with Akka.NET for distributed systems
+- **Modern State Management:** NgRx implementation for complex Angular applications
+- **Performance Optimization:** Redis caching strategies and Dapper micro-ORM
+---
+
+### AI-Augmented Development Case Study
+
+**Interactive Portfolio Project** | *May 26 - June 27, 2025*  
+**Live Production:** [{YOUR_DOMAIN}](https://{YOUR_DOMAIN}) (launched to production in just 8 days - June 3, 2025)
+
+Demonstrated next-generation development capabilities by building a full-featured Angular 18 application using AI collaboration:
+
+**Measurable Results:**
+- **2.5x Productivity:** Delivered 10,000+ lines of production code in 32 days (vs 3-4 months traditional)
+- **$28K Cost Savings:** 280 development hours saved through AI collaboration
+- **92% Quality Score:** Maintained enterprise standards with 100% accessibility compliance
+- **Zero Infrastructure Cost:** Architected using Azure Static Web Apps free tier + Cloudflare
+- **75% Faster to Market:** From concept to production in 32 days
+
+**Technical Implementation:**
+- Built with Angular 19, TypeScript, and Clarity Design System
+- Deployed via Azure Static Web Apps with custom Cloudflare domain
+- 336 commits across 89 files with consistent daily progress
+- Component-based architecture with 9 reusable components
+
+**Business Impact:**
+- Proven ability to deliver enterprise-quality solutions 75% faster than traditional teams
+- Demonstrated cost-effective architecture decisions saving 100% on infrastructure
+- Validated approach for future AI-augmented development initiatives
+
+This project validates the future of software development: experienced developers leveraging AI to deliver exceptional results at unprecedented speed.
 
 ---
 
@@ -109,7 +145,7 @@ Successfully migrated 3 major CRM applications from AngularJS to Angular, achiev
 Delivered 300% performance improvements through advanced T-SQL optimization, index restructuring, and execution plan analysis.
 
 **Modern CI/CD Implementation**  
-Implemented comprehensive CI/CD pipelines with Azure DevOps, reducing deployment time by 80% and improving release reliability.
+Implemented comprehensive CI/CD pipelines with Azure DevOps featuring manual approval gates for production deployments, reducing deployment time by 80% while maintaining enterprise-grade change management controls and improving release reliability.
 
 **Enterprise Architecture Design**  
 Designed and implemented scalable microservices architecture at CCHQ successfully serving 10,000+ concurrent users during peak operational periods.

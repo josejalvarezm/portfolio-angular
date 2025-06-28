@@ -56,3 +56,4 @@ yarn-error.log
 .serverless/
 .fusebox/
 .dynamodb/
+src/assets/docs/bT.md
