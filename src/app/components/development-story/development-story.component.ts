@@ -4,8 +4,17 @@ import { ClarityModule } from '@clr/angular';
 import { CdsCardModule } from '@cds/angular/card';
 import { CdsBadgeModule } from '@cds/angular/badge';
 import { Chart, registerables } from 'chart.js';
+import { Subscription } from 'rxjs';
 import { RealProjectMetricsService, RealProjectMetrics } from '../../services/real-project-metrics.service';
 import { 
+  DevelopmentStoryService,
+  MetricCard,
+  DevelopmentPhase,
+  TechDebtMetric,
+  CollaborationInsight,
+  TimeAllocation
+} from '../../services/development-story.service';
+import {
   ClarityIcons,
   calendarIcon, 
   codeIcon, 
@@ -35,51 +44,6 @@ import {
   cloudNetworkIcon
 } from '@cds/core/icon';
 
-interface MetricCard {
-  icon: string;
-  value: number | string;
-  label: string;
-  description: string;
-  color: string;
-}
-
-interface DevelopmentPhase {
-  phase: string;
-  period: string;
-  duration: string;
-  commits: number;
-  focusAreas: string[];
-  aiContribution: number;
-  humanContribution: number;
-  keyAchievements: string[];
-  technicalChallenges: string[];
-}
-
-interface TechDebtMetric {
-  category: string;
-  aiGenerated: number;
-  humanIntroduced: number;
-  collaborative: number;
-  resolved: number;
-  color: string;
-}
-
-interface CollaborationInsight {
-  area: string;
-  humanStrengths: string[];
-  aiStrengths: string[];
-  synergy: string;
-  efficiency: number;
-}
-
-interface TimeAllocation {
-  activity: string;
-  aiHours: number;
-  humanHours: number;
-  percentage: number;
-  color: string;
-}
-
 @Component({
   selector: 'app-development-story',
   standalone: true,
@@ -96,326 +60,23 @@ interface TimeAllocation {
 export class DevelopmentStoryComponent implements OnInit, AfterViewInit, OnDestroy {
   @ViewChild('timelineChart') timelineChart!: ElementRef<HTMLCanvasElement>;
   private chart: Chart | null = null;
+  private subscriptions = new Subscription();
 
   // Real project metrics from service
   realMetrics: RealProjectMetrics | null = null;
   realTimelinePhases: any[] = [];
   productivityInsights: any = null;
 
-  // Key Metrics for Hero Section - Now using real data
-  keyMetrics: MetricCard[] = [
-    {
-      icon: 'clock',
-      value: 32,
-      label: 'Development Days',
-      description: 'May 26 - June 27, 2025',
-      color: 'var(--clr-color-primary-600)'
-    },
-    {
-      icon: 'bar-chart',
-      value: 336,
-      label: 'Total Commits',
-      description: 'Development activity tracked',
-      color: 'var(--clr-color-danger-600)'
-    },
-    {
-      icon: 'code',
-      value: 10108,
-      label: 'Lines of Code',
-      description: 'TS, HTML, CSS combined',
-      color: 'var(--clr-color-success-600)'
-    },
-    {
-      icon: 'application',
-      value: 9,
-      label: 'Components Built',
-      description: 'Angular feature components',
-      color: 'var(--clr-color-action-600)'
-    },
-    {
-      icon: 'bolt',
-      value: 23,
-      label: 'Active Days',
-      description: 'Out of 32 total days',
-      color: 'var(--clr-color-warning-600)'
-    },
-    {
-      icon: 'users',
-      value: 87,
-      label: 'AI Efficiency',
-      description: 'Human-AI collaboration score',
-      color: 'var(--clr-color-neutral-600)'
-    }
-  ];
+  // Data from DevelopmentStoryService
+  keyMetrics: MetricCard[] = [];
+  developmentPhases: DevelopmentPhase[] = [];
+  techDebtMetrics: TechDebtMetric[] = [];
+  collaborationInsights: CollaborationInsight[] = [];
+  timeAllocation: TimeAllocation[] = [];
+  timelineChartData: any = null;
+  timelineChartOptions: any = null;
 
-  // Development Phases Timeline - Real data based phases
-  developmentPhases: DevelopmentPhase[] = [
-    {
-      phase: 'Project Initialization',
-      period: 'May 26, 2025',
-      duration: '1 day',
-      commits: 9,
-      focusAreas: ['Angular setup', 'Initial structure', 'Git repository'],
-      aiContribution: 95,
-      humanContribution: 5,
-      keyAchievements: [
-        'Created Angular 19 project',
-        'Set up repository structure',
-        'Initial commit and version control'
-      ],
-      technicalChallenges: [
-        'Project scaffolding',
-        'Development environment setup',
-        'Tool configuration'
-      ]
-    },
-    {
-      phase: 'Core Development Sprint',
-      period: 'May 27-28, 2025',
-      duration: '2 days',
-      commits: 84,
-      focusAreas: ['Component architecture', 'Clarity Design integration', 'Core functionality'],
-      aiContribution: 88,
-      humanContribution: 12,
-      keyAchievements: [
-        'Built primary components',
-        'Integrated Clarity Design System',
-        'Established navigation structure',
-        'Peak productivity: 55 commits in one day'
-      ],
-      technicalChallenges: [
-        'Clarity Design System integration',
-        'Component architecture decisions',
-        'High-velocity development'
-      ]
-    },
-    {
-      phase: 'Feature Implementation',
-      period: 'May 30 - June 17, 2025',
-      duration: '15+ days',
-      commits: 162,
-      focusAreas: ['Feature development', 'Content creation', 'Responsive design'],
-      aiContribution: 85,
-      humanContribution: 15,
-      keyAchievements: [
-        'Implemented all major features',
-        'Created comprehensive content',
-        'Added interactive elements',
-        'Consistent daily progress'
-      ],
-      technicalChallenges: [
-        'Complex feature interactions',
-        'Content management',
-        'Responsive design patterns'
-      ]
-    },
-    {
-      phase: 'Refinement & Polish',
-      period: 'June 19-27, 2025',
-      duration: '6+ days',
-      commits: 81,
-      focusAreas: ['Performance optimization', 'Accessibility', 'Final polish'],
-      aiContribution: 75,
-      humanContribution: 25,
-      keyAchievements: [
-        'Enhanced user experience',
-        'Improved accessibility',
-        'Performance optimizations',
-        'Final content refinements'
-      ],
-      technicalChallenges: [
-        'Performance bottlenecks',
-        'Accessibility compliance',
-        'Cross-browser compatibility'
-      ]
-    }
-  ];
-
-  // Technical Debt Analysis
-  techDebtMetrics: TechDebtMetric[] = [
-    {
-      category: 'Mixed Clarity Versions',
-      aiGenerated: 1,
-      humanIntroduced: 0,
-      collaborative: 0,
-      resolved: 0,
-      color: 'var(--clr-color-danger-400)'
-    },
-    {
-      category: 'Large CSS Files',
-      aiGenerated: 1,
-      humanIntroduced: 0,
-      collaborative: 0,
-      resolved: 1,
-      color: 'var(--clr-color-warning-400)'
-    },
-    {
-      category: 'Unused Code',
-      aiGenerated: 1,
-      humanIntroduced: 0,
-      collaborative: 0,
-      resolved: 0,
-      color: 'var(--clr-color-action-400)'
-    },
-    {
-      category: 'Console Logging',
-      aiGenerated: 1,
-      humanIntroduced: 0,
-      collaborative: 0,
-      resolved: 1,
-      color: 'var(--clr-color-success-400)'
-    },
-    {
-      category: 'Theme Implementation',
-      aiGenerated: 0,
-      humanIntroduced: 1,
-      collaborative: 0,
-      resolved: 0,
-      color: 'var(--clr-color-primary-400)'
-    },
-    {
-      category: 'Bundle Optimization',
-      aiGenerated: 0,
-      humanIntroduced: 0,
-      collaborative: 1,
-      resolved: 0,
-      color: 'var(--clr-color-neutral-400)'
-    }
-  ];
-
-  // Collaboration Insights - Based on real development patterns
-  collaborationInsights: CollaborationInsight[] = [
-    {
-      area: 'Code Generation',
-      humanStrengths: ['Requirements definition', 'Code review', 'Quality assurance'],
-      aiStrengths: ['Rapid prototyping', 'Pattern implementation', 'Boilerplate generation'],
-      synergy: 'AI speed + Human quality = 10,108 lines in 32 days',
-      efficiency: 95
-    },
-    {
-      area: 'Problem Solving',
-      humanStrengths: ['Root cause analysis', 'Creative solutions', 'Context understanding'],
-      aiStrengths: ['Pattern recognition', 'Documentation search', 'Alternative approaches'],
-      synergy: 'Human insight + AI knowledge = Peak day: 55 commits',
-      efficiency: 80
-    },
-    {
-      area: 'Architecture',
-      humanStrengths: ['Strategic decisions', 'Business requirements', 'Long-term vision'],
-      aiStrengths: ['Best practices', 'Pattern suggestions', 'Implementation details'],
-      synergy: 'Human vision + AI expertise = 9 solid components',
-      efficiency: 85
-    },
-    {
-      area: 'Consistency',
-      humanStrengths: ['Quality standards', 'User perspective', 'Testing approach'],
-      aiStrengths: ['Code consistency', 'Pattern adherence', 'Documentation'],
-      synergy: 'Human standards + AI consistency = 336 quality commits',
-      efficiency: 88
-    }
-  ];
-
-  // Time Allocation Breakdown - Based on real 32-day development
-  timeAllocation: TimeAllocation[] = [
-    {
-      activity: 'Component Development',
-      aiHours: 80,
-      humanHours: 20,
-      percentage: 35,
-      color: 'var(--clr-color-primary-500)'
-    },
-    {
-      activity: 'Integration & Testing',
-      aiHours: 20,
-      humanHours: 40,
-      percentage: 21,
-      color: 'var(--clr-color-success-500)'
-    },
-    {
-      activity: 'Content Creation',
-      aiHours: 30,
-      humanHours: 30,
-      percentage: 21,
-      color: 'var(--clr-color-action-500)'
-    },
-    {
-      activity: 'Styling & Design',
-      aiHours: 35,
-      humanHours: 15,
-      percentage: 17,
-      color: 'var(--clr-color-warning-500)'
-    },
-    {
-      activity: 'Strategic Planning',
-      aiHours: 5,
-      humanHours: 10,
-      percentage: 5,
-      color: 'var(--clr-color-neutral-500)'
-    }
-  ];
-
-  // Timeline Chart Data for Clarity Charts
-  timelineChartData = {
-    labels: this.developmentPhases.map(phase => phase.phase),
-    datasets: [
-      {
-        label: 'Commits',
-        data: this.developmentPhases.map(phase => phase.commits),
-        backgroundColor: [
-          'var(--clr-color-primary-500)',
-          'var(--clr-color-success-500)', 
-          'var(--clr-color-warning-500)',
-          'var(--clr-color-action-500)',
-          'var(--clr-color-danger-500)'
-        ]
-      },
-      {
-        label: 'AI Contribution %',
-        data: this.developmentPhases.map(phase => phase.aiContribution),
-        backgroundColor: 'var(--clr-color-secondary-400)',
-        borderColor: 'var(--clr-color-secondary-600)',
-        type: 'line'
-      }
-    ]
-  };
-
-  timelineChartOptions = {
-    responsive: true,
-    plugins: {
-      title: {
-        display: true,
-        text: 'Development Timeline: Commits & AI Collaboration'
-      },
-      legend: {
-        display: true,
-        position: 'top' as const
-      }
-    },
-    scales: {
-      y: {
-        beginAtZero: true,
-        title: {
-          display: true,
-          text: 'Commits'
-        }
-      },
-      y1: {
-        type: 'linear' as const,
-        display: true,
-        position: 'right' as const,
-        max: 100,
-        title: {
-          display: true,
-          text: 'AI Contribution %'
-        },
-        grid: {
-          drawOnChartArea: false,
-        },
-      }
-    }
-  };
-
-  // Computed properties for charts - Updated with real data
+  // Computed properties for charts - Updated to use service data
   get totalTechDebtIssues(): number {
     return this.techDebtMetrics.reduce((sum, metric) => 
       sum + metric.aiGenerated + metric.humanIntroduced + metric.collaborative, 0);
@@ -426,10 +87,13 @@ export class DevelopmentStoryComponent implements OnInit, AfterViewInit, OnDestr
   }
 
   get totalCommits(): number {
-    return this.realMetrics?.codeStatistics.totalCommits || 336;
+    // Prefer development story data, fallback to real metrics
+    const serviceCommits = this.developmentPhases.reduce((sum, phase) => sum + phase.commits, 0);
+    return serviceCommits || this.realMetrics?.codeStatistics.totalCommits || 336;
   }
 
   get averageEfficiency(): number {
+    if (this.collaborationInsights.length === 0) return 0;
     return Math.round(
       this.collaborationInsights.reduce((sum, insight) => sum + insight.efficiency, 0) / 
       this.collaborationInsights.length
@@ -437,14 +101,21 @@ export class DevelopmentStoryComponent implements OnInit, AfterViewInit, OnDestr
   }
 
   get totalLinesOfCode(): number {
-    return this.realMetrics?.codeStatistics.totalLinesOfCode || 10108;
+    // Use key metrics data if available, fallback to real metrics
+    const locMetric = this.keyMetrics.find(metric => metric.label === 'Lines of Code');
+    return (locMetric?.value as number) || this.realMetrics?.codeStatistics.totalLinesOfCode || 10108;
   }
 
   get activeDevelopmentDays(): number {
-    return this.realMetrics?.timeline.activeDays || 23;
+    // Use key metrics data if available, fallback to real metrics
+    const activeDaysMetric = this.keyMetrics.find(metric => metric.label === 'Active Days');
+    return (activeDaysMetric?.value as number) || this.realMetrics?.timeline.activeDays || 23;
   }
 
-  constructor(private realProjectMetricsService: RealProjectMetricsService) {}
+  constructor(
+    private realProjectMetricsService: RealProjectMetricsService,
+    private developmentStoryService: DevelopmentStoryService
+  ) {}
 
   // Efficiency visualization helper methods
   getEfficiencyGradient(efficiency: number): string {
@@ -512,21 +183,66 @@ export class DevelopmentStoryComponent implements OnInit, AfterViewInit, OnDestr
     // Register Chart.js components
     Chart.register(...registerables);
     
+    // Load development story data from service
+    this.subscriptions.add(
+      this.developmentStoryService.getKeyMetrics().subscribe(metrics => {
+        this.keyMetrics = metrics;
+      })
+    );
+
+    this.subscriptions.add(
+      this.developmentStoryService.getDevelopmentPhases().subscribe(phases => {
+        this.developmentPhases = phases;
+      })
+    );
+
+    this.subscriptions.add(
+      this.developmentStoryService.getTechDebtMetrics().subscribe(metrics => {
+        this.techDebtMetrics = metrics;
+      })
+    );
+
+    this.subscriptions.add(
+      this.developmentStoryService.getCollaborationInsights().subscribe(insights => {
+        this.collaborationInsights = insights;
+      })
+    );
+
+    this.subscriptions.add(
+      this.developmentStoryService.getTimeAllocation().subscribe(allocation => {
+        this.timeAllocation = allocation;
+      })
+    );
+
+    this.subscriptions.add(
+      this.developmentStoryService.getTimelineChartData().subscribe(chartData => {
+        this.timelineChartData = chartData;
+      })
+    );
+
+    // Load chart options
+    this.timelineChartOptions = this.developmentStoryService.getTimelineChartOptions();
+    
     // Load real project metrics
-    this.realProjectMetricsService.getRealMetrics().subscribe(metrics => {
-      this.realMetrics = metrics;
-      // Update key metrics with real data
-      this.updateKeyMetricsWithRealData();
-    });
+    this.subscriptions.add(
+      this.realProjectMetricsService.getRealMetrics().subscribe(metrics => {
+        this.realMetrics = metrics;
+        // Update key metrics with real data if needed
+        this.updateKeyMetricsWithRealData();
+      })
+    );
 
-    this.realProjectMetricsService.calculateRealTimelinePhases().subscribe(phases => {
-      this.realTimelinePhases = phases;
-      this.developmentPhases = phases; // Use real phases for timeline
-    });
+    this.subscriptions.add(
+      this.realProjectMetricsService.calculateRealTimelinePhases().subscribe(phases => {
+        this.realTimelinePhases = phases;
+      })
+    );
 
-    this.realProjectMetricsService.getProductivityInsights().subscribe(insights => {
-      this.productivityInsights = insights;
-    });
+    this.subscriptions.add(
+      this.realProjectMetricsService.getProductivityInsights().subscribe(insights => {
+        this.productivityInsights = insights;
+      })
+    );
     
     // Register icons needed for this component
     ClarityIcons.addIcons(
@@ -885,6 +601,7 @@ export class DevelopmentStoryComponent implements OnInit, AfterViewInit, OnDestr
     if (this.chart) {
       this.chart.destroy();
     }
+    this.subscriptions.unsubscribe();
   }
 
   // Method to refresh chart when theme changes

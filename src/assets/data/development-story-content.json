@@ -1,0 +1,244 @@
+{
+  "keyMetrics": [
+    {
+      "icon": "clock",
+      "value": 32,
+      "label": "Development Days",
+      "description": "May 26 - June 27, 2025",
+      "color": "var(--clr-color-primary-600)"
+    },
+    {
+      "icon": "bar-chart",
+      "value": 336,
+      "label": "Total Commits",
+      "description": "Development activity tracked",
+      "color": "var(--clr-color-danger-600)"
+    },
+    {
+      "icon": "code",
+      "value": 10108,
+      "label": "Lines of Code",
+      "description": "TS, HTML, CSS combined",
+      "color": "var(--clr-color-success-600)"
+    },
+    {
+      "icon": "application",
+      "value": 9,
+      "label": "Components Built",
+      "description": "Angular feature components",
+      "color": "var(--clr-color-action-600)"
+    },
+    {
+      "icon": "bolt",
+      "value": 23,
+      "label": "Active Days",
+      "description": "Out of 32 total days",
+      "color": "var(--clr-color-warning-600)"
+    },
+    {
+      "icon": "users",
+      "value": 87,
+      "label": "AI Efficiency",
+      "description": "Human-AI collaboration score",
+      "color": "var(--clr-color-neutral-600)"
+    }
+  ],
+  "developmentPhases": [
+    {
+      "phase": "Project Initialization",
+      "period": "May 26, 2025",
+      "duration": "1 day",
+      "commits": 9,
+      "focusAreas": ["Angular setup", "Initial structure", "Git repository"],
+      "aiContribution": 95,
+      "humanContribution": 5,
+      "keyAchievements": [
+        "Created Angular 19 project",
+        "Set up repository structure",
+        "Initial commit and version control"
+      ],
+      "technicalChallenges": [
+        "Project scaffolding",
+        "Development environment setup",
+        "Tool configuration"
+      ]
+    },
+    {
+      "phase": "Core Development Sprint",
+      "period": "May 27-28, 2025",
+      "duration": "2 days",
+      "commits": 84,
+      "focusAreas": ["Component architecture", "Clarity Design integration", "Core functionality"],
+      "aiContribution": 88,
+      "humanContribution": 12,
+      "keyAchievements": [
+        "Built primary components",
+        "Integrated Clarity Design System",
+        "Established navigation structure",
+        "Peak productivity: 55 commits in one day"
+      ],
+      "technicalChallenges": [
+        "Clarity Design System integration",
+        "Component architecture decisions",
+        "High-velocity development"
+      ]
+    },
+    {
+      "phase": "Feature Implementation",
+      "period": "May 30 - June 17, 2025",
+      "duration": "15+ days",
+      "commits": 162,
+      "focusAreas": ["Feature development", "Content creation", "Responsive design"],
+      "aiContribution": 85,
+      "humanContribution": 15,
+      "keyAchievements": [
+        "Implemented all major features",
+        "Created comprehensive content",
+        "Added interactive elements",
+        "Consistent daily progress"
+      ],
+      "technicalChallenges": [
+        "Complex feature interactions",
+        "Content management",
+        "Responsive design patterns"
+      ]
+    },
+    {
+      "phase": "Refinement & Polish",
+      "period": "June 19-27, 2025",
+      "duration": "6+ days",
+      "commits": 81,
+      "focusAreas": ["Performance optimization", "Accessibility", "Final polish"],
+      "aiContribution": 75,
+      "humanContribution": 25,
+      "keyAchievements": [
+        "Enhanced user experience",
+        "Improved accessibility",
+        "Performance optimizations",
+        "Final content refinements"
+      ],
+      "technicalChallenges": [
+        "Performance bottlenecks",
+        "Accessibility compliance",
+        "Cross-browser compatibility"
+      ]
+    }
+  ],
+  "techDebtMetrics": [
+    {
+      "category": "Mixed Clarity Versions",
+      "aiGenerated": 1,
+      "humanIntroduced": 0,
+      "collaborative": 0,
+      "resolved": 0,
+      "color": "var(--clr-color-danger-400)"
+    },
+    {
+      "category": "Large CSS Files",
+      "aiGenerated": 1,
+      "humanIntroduced": 0,
+      "collaborative": 0,
+      "resolved": 1,
+      "color": "var(--clr-color-warning-400)"
+    },
+    {
+      "category": "Unused Code",
+      "aiGenerated": 1,
+      "humanIntroduced": 0,
+      "collaborative": 0,
+      "resolved": 0,
+      "color": "var(--clr-color-action-400)"
+    },
+    {
+      "category": "Console Logging",
+      "aiGenerated": 1,
+      "humanIntroduced": 0,
+      "collaborative": 0,
+      "resolved": 1,
+      "color": "var(--clr-color-success-400)"
+    },
+    {
+      "category": "Theme Implementation",
+      "aiGenerated": 0,
+      "humanIntroduced": 1,
+      "collaborative": 0,
+      "resolved": 0,
+      "color": "var(--clr-color-primary-400)"
+    },
+    {
+      "category": "Bundle Optimization",
+      "aiGenerated": 0,
+      "humanIntroduced": 0,
+      "collaborative": 1,
+      "resolved": 0,
+      "color": "var(--clr-color-neutral-400)"
+    }
+  ],
+  "collaborationInsights": [
+    {
+      "area": "Code Generation",
+      "humanStrengths": ["Requirements definition", "Code review", "Quality assurance"],
+      "aiStrengths": ["Rapid prototyping", "Pattern implementation", "Boilerplate generation"],
+      "synergy": "AI speed + Human quality = 10,108 lines in 32 days",
+      "efficiency": 95
+    },
+    {
+      "area": "Problem Solving",
+      "humanStrengths": ["Root cause analysis", "Creative solutions", "Context understanding"],
+      "aiStrengths": ["Pattern recognition", "Documentation search", "Alternative approaches"],
+      "synergy": "Human insight + AI knowledge = Peak day: 55 commits",
+      "efficiency": 80
+    },
+    {
+      "area": "Architecture",
+      "humanStrengths": ["Strategic decisions", "Business requirements", "Long-term vision"],
+      "aiStrengths": ["Best practices", "Pattern suggestions", "Implementation details"],
+      "synergy": "Human vision + AI expertise = 9 solid components",
+      "efficiency": 85
+    },
+    {
+      "area": "Consistency",
+      "humanStrengths": ["Quality standards", "User perspective", "Testing approach"],
+      "aiStrengths": ["Code consistency", "Pattern adherence", "Documentation"],
+      "synergy": "Human standards + AI consistency = 336 quality commits",
+      "efficiency": 88
+    }
+  ],
+  "timeAllocation": [
+    {
+      "activity": "Component Development",
+      "aiHours": 80,
+      "humanHours": 20,
+      "percentage": 35,
+      "color": "var(--clr-color-primary-500)"
+    },
+    {
+      "activity": "Integration & Testing",
+      "aiHours": 20,
+      "humanHours": 40,
+      "percentage": 21,
+      "color": "var(--clr-color-success-500)"
+    },
+    {
+      "activity": "Content Creation",
+      "aiHours": 30,
+      "humanHours": 30,
+      "percentage": 21,
+      "color": "var(--clr-color-action-500)"
+    },
+    {
+      "activity": "Styling & Design",
+      "aiHours": 35,
+      "humanHours": 15,
+      "percentage": 17,
+      "color": "var(--clr-color-warning-500)"
+    },
+    {
+      "activity": "Strategic Planning",
+      "aiHours": 5,
+      "humanHours": 10,
+      "percentage": 5,
+      "color": "var(--clr-color-neutral-500)"
+    }
+  ]
+}

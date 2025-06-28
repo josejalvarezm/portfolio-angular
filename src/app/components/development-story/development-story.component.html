@@ -16,7 +16,7 @@
         <strong>{{ totalLinesOfCode }} lines of code</strong>, and <strong>{{ averageEfficiency }}% collaboration efficiency</strong>—achieving consistent daily progress across {{ activeDevelopmentDays }} active days.
       </p>
       <!-- Key Metrics Grid -->
-      <div class="metrics-grid" role="list" aria-label="Key Project Metrics">
+      <div class="metrics-grid" role="list" aria-label="Key Project Metrics" *ngIf="keyMetrics && keyMetrics.length > 0">
         <div class="metric-card clr-card"
              *ngFor="let metric of keyMetrics; let i = index"
              role="listitem"
@@ -179,7 +179,7 @@
       </div>
     </div>
 
-    <div class="phases-timeline" role="list" aria-label="Development Phases">
+    <div class="phases-timeline" role="list" aria-label="Development Phases" *ngIf="developmentPhases && developmentPhases.length > 0">
       <div class="phase-item clr-card"
            *ngFor="let phase of developmentPhases; let i = index"
            role="listitem"
@@ -295,7 +295,7 @@
 
     <!-- Debt Breakdown Chart -->
     <div class="debt-breakdown clr-card">
-      <h3>Issue Attribution & Resolution</h3>      <div class="debt-chart" role="group" aria-label="Technical debt breakdown by source">
+      <h3>Issue Attribution & Resolution</h3>      <div class="debt-chart" role="group" aria-label="Technical debt breakdown by source" *ngIf="techDebtMetrics && techDebtMetrics.length > 0">
         <div class="debt-item" *ngFor="let debt of techDebtMetrics">
           <div class="debt-category">{{ debt.category }}</div>
 
@@ -413,7 +413,7 @@
         <!-- Detailed Efficiency Breakdown -->
         <div class="efficiency-breakdown">
           <h4 class="breakdown-title">Collaboration Efficiency by Area</h4>
-          <div class="efficiency-segments">
+          <div class="efficiency-segments" *ngIf="collaborationInsights && collaborationInsights.length > 0">
             <div class="efficiency-segment" 
                  *ngFor="let insight of collaborationInsights; let i = index"
                  [style.animation-delay.ms]="i * 200"
@@ -439,7 +439,7 @@
     </div>
 
     <!-- Collaboration Areas -->
-    <div class="collaboration-areas">
+    <div class="collaboration-areas" *ngIf="collaborationInsights && collaborationInsights.length > 0">
       <div class="collaboration-area clr-card"
            *ngFor="let insight of collaborationInsights"
            [attr.aria-label]="insight.area + ' collaboration analysis'">
@@ -489,7 +489,7 @@
     </div>
 
     <div class="time-breakdown clr-card">
-      <div class="time-chart" role="img" aria-label="Time allocation breakdown">        <div class="time-item" *ngFor="let allocation of timeAllocation">
+      <div class="time-chart" role="img" aria-label="Time allocation breakdown" *ngIf="timeAllocation && timeAllocation.length > 0">        <div class="time-item" *ngFor="let allocation of timeAllocation">
           <div class="activity-info">
             <div class="activity-name">{{ allocation.activity }}</div>
             <div class="activity-percentage">{{ allocation.percentage }}%</div>
