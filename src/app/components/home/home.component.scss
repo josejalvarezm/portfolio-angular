@@ -754,6 +754,21 @@
         }
       }
 
+.timeline-center-wrapper {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    text-align: center !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    margin: 2rem auto !important; /* Ensures horizontal centering */
+}
+
+clr-timeline {
+    margin: 0 !important;
+    width: fit-content !important; /* Ensures it doesn't stretch unnecessarily */
+}
+
       // Center the Clarity timeline component
       clr-timeline {
         display: flex;
