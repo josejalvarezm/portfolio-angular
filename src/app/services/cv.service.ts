@@ -16,6 +16,16 @@ export interface CVData {
   };
   summary: string;
   keyAchievements: string[];
+  aiCaseStudy?: {
+    title: string;
+    period: string;
+    liveUrl: string;
+    description: string;
+    results: string[];
+    technicalImplementation: string[];
+    businessImpact: string[];
+    conclusion: string;
+  };
   professionalDifferentiators: string[];
   coreSkills: {
     primary: Array<{ name: string; experience: string; level: string }>;
@@ -59,7 +69,7 @@ export class CvService {
         name: 'Jose Joaquín Álvarez Muñoz',
         title: 'Senior Full-Stack Software Developer',
         email: '{YOUR_EMAIL}',
-        portfolio: '{YOUR_DOMAIN} (interactive CV website)',
+        portfolio: '{YOUR_DOMAIN} (AI-built interactive CV - see metrics below)',
         phone: '+44 07498 316052',
         location: 'Merstham, UK',
         linkedin: 'https://www.linkedin.com/in/jose-joaquin-alvarez-munoz-5330b72a',
@@ -68,14 +78,39 @@ export class CvService {
         address: '8 Bletchingley Road, Merstham, RH1 3PH',
         availability: 'Immediately'
       },
-      summary: 'Senior Full-Stack Developer with 24+ years of experience delivering mission-critical systems for political organizations and enterprise clients. Expert in C#/.NET ecosystem, Angular, and SQL Server with demonstrated success in modernizing legacy systems, implementing microservices architecture, optimizing database performance, and architecting scalable solutions. Proven adaptability through multiple technology evolution cycles, from VB6 to modern web technologies, with a track record of successful system migrations and performance improvements in high-stakes environments.',      keyAchievements: [
+      summary: 'Senior Full-Stack Developer with 24+ years of experience delivering mission-critical systems for political organizations and enterprise clients. Expert in C#/.NET ecosystem, Angular, and SQL Server with demonstrated success in modernizing legacy systems, implementing microservices architecture, and architecting scalable solutions. Recently proven expertise in AI-augmented development with 2.5x productivity gains while maintaining enterprise-quality standards. Proven adaptability through multiple technology evolution cycles, from VB6 to modern web technologies, with a track record of successful system migrations and performance improvements in high-stakes environments.',      keyAchievements: [
+        'Enterprise Delivery: Delivered 30+ applications for Spanish Government ministries',
         'Technology Evolution Leadership: Successfully navigated 4 major platform migrations (Silverlight → WebForms/MVC → AngularJS → Angular)',
         'Performance Optimization: Modernized 3 major CRM applications, reducing page load times by 40%',
         'Database Excellence: Optimized 50+ stored procedures, achieving up to 300% performance improvements',
-        'Enterprise Delivery: Delivered 30+ applications for Spanish Government ministries',
-        'Microservices Architecture: Designed and implemented scalable microservices architecture at CCHQ serving 10,000+ concurrent users',
-        'Architecture Modernization: Migrated monolithic .NET Framework systems to modular .NET Core architecture'
+        'Architecture Modernization: Migrated monolithic .NET Framework systems to modular .NET Core architecture',
+        'AI-Augmented Development Expert: Achieved 2.5x productivity multiplier building production systems with AI collaboration (May-June 2025)'
       ],
+      aiCaseStudy: {
+        title: 'AI-Augmented Development Case Study',
+        period: 'May 26 - June 27, 2025',
+        liveUrl: '{YOUR_DOMAIN} (launched to production in just 8 days - June 3, 2025)',
+        description: 'Demonstrated next-generation development capabilities by building a full-featured Angular 18 application using AI collaboration',
+        results: [
+          '2.5x Productivity: Delivered 10,000+ lines of production code in 32 days (vs 3-4 months traditional)',
+          '$28K Cost Savings: 280 development hours saved through AI collaboration',
+          '92% Quality Score: Maintained enterprise standards with 100% accessibility compliance',
+          'Zero Infrastructure Cost: Architected using Azure Static Web Apps free tier + Cloudflare',
+          '75% Faster to Market: From concept to production in 32 days'
+        ],
+        technicalImplementation: [
+          'Built with Angular 19, TypeScript, and Clarity Design System',
+          'Deployed via Azure Static Web Apps with custom Cloudflare domain',
+          '336 commits across 89 files with consistent daily progress',
+          'Component-based architecture with 9 reusable components'
+        ],
+        businessImpact: [
+          'Proven ability to deliver enterprise-quality solutions 75% faster than traditional teams',
+          'Demonstrated cost-effective architecture decisions saving 100% on infrastructure',
+          'Validated approach for future AI-augmented development initiatives'
+        ],
+        conclusion: 'This project validates the future of software development: experienced developers leveraging AI to deliver exceptional results at unprecedented speed.'
+      },
       professionalDifferentiators: [
         'Technology Evolution Specialist: Proven adaptability through 4 major platform transitions over 24 years',
         'Government & Enterprise Security: Deep experience with secure, compliant systems for sensitive environments',
@@ -91,25 +126,28 @@ export class CvService {
           { name: 'Angular', experience: '3+ years', level: 'Advanced' },
           { name: 'TypeScript', experience: '6+ years', level: 'Advanced' },
           { name: 'Azure DevOps', experience: '5+ years', level: 'Advanced' }
-        ],        frontend: [
-          'Angular (3+ years)', 'AngularJS (10 years, 2015-2025)', 'TypeScript', 'JavaScript (20+ years)',
-          'Bootstrap (8+ years)', 'Clarity Design (Current)'
+        ],
+        frontend: [
+          'Angular (3+ years)', 'AngularJS (10 years)', 'TypeScript', 'JavaScript (20+ years)',
+          'Bootstrap (8+ years)', 'Clarity Design'
         ],
         backend: [
-          'C#', 'ASP.NET Core', '.NET 6+', 'RESTful APIs (10+ years)', 'Microservices Architecture (5+ years, CCHQ)',
+          'ASP.NET Core', '.NET 6+', 'RESTful APIs (10+ years)', 'Microservices Architecture (5+ years, CCHQ)',
           'Windows Services (8+ years)', 'WCF (5 years)', '.NET Framework (10+ years)'
         ],
         database: [
-          'SQL Server (15+ years)', 'T-SQL & Performance Tuning', 'DAAB/Enterprise Library (11+ years)',
-          'Stored Procedures', 'Entity Framework (3 years)', 'Oracle (5+ years)'
+          'SQL Server (15+ years)', 'T-SQL Performance Tuning', 'DAAB/Enterprise Library (11+ years)',
+          'Entity Framework (3 years)', 'Oracle (5+ years)'
         ],
         cloudDevOps: [
-          'Azure DevOps (5+ years)', 'Azure CDN (3+ years)', 'Git (8+ years)',
-          'CI/CD Pipelines', 'AppDynamics (9+ years)'
+          'Azure DevOps (5+ years)', 'Azure Static Web Apps', 'Azure CDN (3+ years)', 'Git (8+ years)',
+          'CI/CD Pipelines', 'AppDynamics (9+ years)', 'Cloudflare DNS/CDN', 'Zero-Infrastructure Architecture'
         ],
         currentlyLearning: [
-          'Docker & Kubernetes', 'RabbitMQ with Akka.NET', 'NgRx State Management',
-          'Dapper ORM', 'Angular 19 & React', 'Redis Caching'
+          'Container Orchestration: Docker containerization for .NET applications',
+          'Event-Driven Architecture: RabbitMQ with Akka.NET for distributed systems',
+          'Modern State Management: NgRx implementation for complex Angular applications',
+          'Performance Optimization: Redis caching strategies and Dapper micro-ORM'
         ]
       },
       experience: [
@@ -204,6 +242,24 @@ ${cv.summary}
 KEY ACHIEVEMENTS
 ----------------
 ${cv.keyAchievements.map(achievement => `• ${achievement}`).join('\n')}
+
+AI-AUGMENTED DEVELOPMENT CASE STUDY
+-----------------------------------
+${cv.aiCaseStudy?.title || 'AI-Augmented Development Case Study'}
+${cv.aiCaseStudy?.period || ''} | Live Production: ${cv.aiCaseStudy?.liveUrl || ''}
+
+${cv.aiCaseStudy?.description || ''}
+
+Measurable Results:
+${cv.aiCaseStudy?.results.map(result => `• ${result}`).join('\n') || ''}
+
+Technical Implementation:
+${cv.aiCaseStudy?.technicalImplementation.map(tech => `• ${tech}`).join('\n') || ''}
+
+Business Impact:
+${cv.aiCaseStudy?.businessImpact.map(impact => `• ${impact}`).join('\n') || ''}
+
+${cv.aiCaseStudy?.conclusion || ''}
 
 PROFESSIONAL DIFFERENTIATORS
 -----------------------------
@@ -546,7 +602,7 @@ Immediately
                 <span class="contact-label">Email:</span> <a href="mailto:${cv.personalInfo.email}" class="contact-link">${cv.personalInfo.email}</a>
             </div>
             <div class="contact-item">
-                <span class="contact-label">Portfolio:</span> <a href="https://{YOUR_DOMAIN}" target="_blank" rel="noopener noreferrer" class="contact-link">{YOUR_DOMAIN}</a> (interactive CV website)
+                <span class="contact-label">Portfolio:</span> <a href="https://{YOUR_DOMAIN}" target="_blank" rel="noopener noreferrer" class="contact-link">{YOUR_DOMAIN}</a> (AI-built interactive CV - see metrics below)
             </div>
             <div class="contact-item">
                 <span class="contact-label">Location:</span> <span>${cv.personalInfo.location}</span>
@@ -574,6 +630,36 @@ Immediately
             ${cv.keyAchievements.map(achievement => `<li>${achievement}</li>`).join('')}
         </ul>
     </section>
+
+    ${cv.aiCaseStudy ? `
+    <section class="section" aria-labelledby="ai-case-study-heading">
+        <h3 class="section-title" id="ai-case-study-heading">AI-AUGMENTED DEVELOPMENT CASE STUDY</h3>
+        <div class="experience-item">
+            <div class="experience-header">
+                <span>${cv.aiCaseStudy.title} <span class="experience-period">${cv.aiCaseStudy.period}</span></span>
+            </div>
+            <div class="experience-role">Live Production: <a href="https://${cv.aiCaseStudy.liveUrl.split(' ')[0]}" target="_blank" rel="noopener noreferrer" class="contact-link">${cv.aiCaseStudy.liveUrl}</a></div>
+            <div class="experience-description">${cv.aiCaseStudy.description}</div>
+            
+            <div class="skill-category-title">Measurable Results:</div>
+            <ul>
+                ${cv.aiCaseStudy.results.map(result => `<li>${result}</li>`).join('')}
+            </ul>
+            
+            <div class="skill-category-title">Technical Implementation:</div>
+            <ul>
+                ${cv.aiCaseStudy.technicalImplementation.map(tech => `<li>${tech}</li>`).join('')}
+            </ul>
+            
+            <div class="skill-category-title">Business Impact:</div>
+            <ul>
+                ${cv.aiCaseStudy.businessImpact.map(impact => `<li>${impact}</li>`).join('')}
+            </ul>
+            
+            <p><strong>${cv.aiCaseStudy.conclusion}</strong></p>
+        </div>
+    </section>
+    ` : ''}
 
     <section class="section" aria-labelledby="differentiators-heading">
         <h3 class="section-title" id="differentiators-heading">PROFESSIONAL DIFFERENTIATORS</h3>
@@ -674,29 +760,60 @@ Immediately
 CONTACT INFORMATION
 -------------------
 Email:      {YOUR_EMAIL}
-Portfolio:  {YOUR_DOMAIN} (interactive CV website)
+Portfolio:  {YOUR_DOMAIN} (AI-built interactive CV - see metrics below)
 Location:   Merstham, UK
 LinkedIn:   https://www.linkedin.com/in/jose-joaquin-alvarez-munoz-5330b72a
-Work Auth:  UK Indefinite Leave to Remain - Fully authorized to work
+Work Auth:  UK Indefinite Leave to Remain
 Preference: Full Remote
 
 PROFESSIONAL SUMMARY
 --------------------
-Senior Full-Stack Developer with 24+ years of experience building mission-critical
-systems for political organizations and enterprise clients. Specialized in C#/.NET
-ecosystem, Angular, and SQL Server with proven expertise in modernizing legacy systems,
-implementing microservices architecture, optimizing database performance, and delivering
-scalable solutions. Successfully navigated multiple technology evolution cycles from VB6
-to modern web technologies, demonstrating exceptional adaptability in rapidly changing technical landscapes.
+Senior Full-Stack Developer with 24+ years of experience delivering mission-critical
+systems for political organizations and enterprise clients. Expert in C#/.NET ecosystem,
+Angular, and SQL Server with demonstrated success in modernizing legacy systems,
+implementing microservices architecture, and architecting scalable solutions.
+RECENTLY PROVEN EXPERTISE IN AI-AUGMENTED DEVELOPMENT with 2.5x productivity gains
+while maintaining enterprise-quality standards.
+
+Proven adaptability through multiple technology evolution cycles, from VB6 to modern web 
+technologies, with a track record of successful system migrations and performance improvements 
+in high-stakes environments.
 
 KEY ACHIEVEMENTS
 ----------------
-• Contributed to 4 major platform migrations (Silverlight → WebForms/MVC → AngularJS (2015-2025) → Angular)
-• Modernized 3 major CRM applications, reducing page load times by 40%
-• Optimized 50+ stored procedures, improving query performance by up to 300%
-• Delivered 30+ enterprise applications for Spanish Government ministries
-• Designed and implemented scalable microservices architecture at CCHQ serving 10,000+ concurrent users
-• Successfully migrated monolithic .NET Framework systems to modular .NET Core architecture
+• Enterprise Delivery: Delivered 30+ applications for Spanish Government ministries
+• Technology Evolution Leadership: Successfully navigated 4 major platform migrations (Silverlight → WebForms/MVC → AngularJS → Angular)
+• Performance Optimization: Modernized 3 major CRM applications, reducing page load times by 40%
+• Database Excellence: Optimized 50+ stored procedures, achieving up to 300% performance improvements
+• Architecture Modernization: Migrated monolithic .NET Framework systems to modular .NET Core architecture
+• AI-Augmented Development Expert: Achieved 2.5x productivity multiplier building production systems with AI collaboration (May-June 2025)
+
+AI-AUGMENTED DEVELOPMENT CASE STUDY
+-----------------------------------
+Interactive Portfolio Project | May 26 - June 27, 2025
+Live Production: {YOUR_DOMAIN} (launched to production in just 8 days - June 3, 2025)
+
+Demonstrated next-generation development capabilities by building a full-featured Angular 18 application using AI collaboration:
+
+Measurable Results:
+• 2.5x Productivity: Delivered 10,000+ lines of production code in 32 days (vs 3-4 months traditional)
+• $28K Cost Savings: 280 development hours saved through AI collaboration
+• 92% Quality Score: Maintained enterprise standards with 100% accessibility compliance
+• Zero Infrastructure Cost: Architected using Azure Static Web Apps free tier + Cloudflare
+• 75% Faster to Market: From concept to production in 32 days
+
+Technical Implementation:
+• Built with Angular 19, TypeScript, and Clarity Design System
+• Deployed via Azure Static Web Apps with custom Cloudflare domain
+• 336 commits across 89 files with consistent daily progress
+• Component-based architecture with 9 reusable components
+
+Business Impact:
+• Proven ability to deliver enterprise-quality solutions 75% faster than traditional teams
+• Demonstrated cost-effective architecture decisions saving 100% on infrastructure
+• Validated approach for future AI-augmented development initiatives
+
+This project validates the future of software development: experienced developers leveraging AI to deliver exceptional results at unprecedented speed.
 
 PROFESSIONAL DIFFERENTIATORS
 -----------------------------

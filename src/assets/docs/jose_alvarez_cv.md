@@ -15,7 +15,7 @@
 
 ### Professional Summary
 
-Senior Full-Stack Developer with **24+ years** of experience delivering mission-critical systems for political organizations and enterprise clients. **Expert in AI-augmented development** with proven 2.5x productivity gains while maintaining enterprise-quality standards. Expert in **C#/.NET ecosystem**, **Angular**, and **SQL Server** with demonstrated success in modernizing legacy systems, implementing microservices architecture, and architecting scalable solutions.
+Senior Full-Stack Developer with **24+ years** of experience delivering mission-critical systems for political organizations and enterprise clients. Expert in **C#/.NET ecosystem**, **Angular**, and **SQL Server** with demonstrated success in modernizing legacy systems, implementing microservices architecture, and architecting scalable solutions. **Recently proven expertise in AI-augmented development** with 2.5x productivity gains while maintaining enterprise-quality standards.
 
 Proven adaptability through multiple technology evolution cycles, from VB6 to modern web technologies, with a track record of successful system migrations and performance improvements in high-stakes environments.
 
@@ -23,12 +23,12 @@ Proven adaptability through multiple technology evolution cycles, from VB6 to mo
 
 ### Key Achievements
 
-- **AI-Augmented Development Expert:** Achieved 2.5x productivity multiplier building production systems with AI collaboration (May-June 2025)
+- **Enterprise Delivery:** Delivered 30+ applications for Spanish Government ministries
 - **Technology Evolution Leadership:** Successfully navigated 4 major platform migrations (Silverlight → WebForms/MVC → AngularJS → Angular)
 - **Performance Optimization:** Modernized 3 major CRM applications, reducing page load times by 40%
 - **Database Excellence:** Optimized 50+ stored procedures, achieving up to 300% performance improvements
-- **Enterprise Delivery:** Delivered 30+ applications for Spanish Government ministries
 - **Architecture Modernization:** Migrated monolithic .NET Framework systems to modular .NET Core architecture
+- **AI-Augmented Development Expert:** Achieved 2.5x productivity multiplier building production systems with AI collaboration (May-June 2025)
 
 ---
 
