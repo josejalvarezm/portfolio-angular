@@ -620,9 +620,25 @@
   .project-showcase-section {
     margin-top: 3rem;
     padding: 2rem 2rem;
-    background: linear-gradient(135deg, var(--cds-alias-object-container-background) 0%, var(--cds-alias-object-container-background-tint) 100%);
+    position: relative;
+    background: 
+      linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.9) 100%),
+      url('/assets/images/AIModels.webp');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
     border-radius: 0.5rem;
     border: 1px solid var(--cds-alias-object-border-color);
+
+    // Dark theme overlay
+    :host-context(body[cds-theme="dark"]) & {
+      background: 
+        linear-gradient(135deg, rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0.7) 100%),
+        url('/assets/images/AIModels.webp');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
 
     .showcase-header {
       text-align: center;
