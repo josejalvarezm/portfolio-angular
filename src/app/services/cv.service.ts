@@ -90,7 +90,7 @@ export class CvService {
         title: 'AI-Augmented Development Case Study',
         period: 'May 26 - June 27, 2025',
         liveUrl: '{YOUR_DOMAIN} (launched to production in just 8 days - June 3, 2025)',
-        description: 'Demonstrated next-generation development capabilities by building a full-featured Angular 18 application using AI collaboration',
+        description: 'Demonstrated next-generation development capabilities by building a full-featured Angular 19 application using AI collaboration',
         results: [
           '2.5x Productivity: Delivered 10,000+ lines of production code in 32 days (vs 3-4 months traditional)',
           '$28K Cost Savings: 280 development hours saved through AI collaboration',
@@ -793,7 +793,7 @@ AI-AUGMENTED DEVELOPMENT CASE STUDY
 Interactive Portfolio Project | May 26 - June 27, 2025
 Live Production: {YOUR_DOMAIN} (launched to production in just 8 days - June 3, 2025)
 
-Demonstrated next-generation development capabilities by building a full-featured Angular 18 application using AI collaboration:
+Demonstrated next-generation development capabilities by building a full-featured Angular 19 application using AI collaboration:
 
 Measurable Results:
 • 2.5x Productivity: Delivered 10,000+ lines of production code in 32 days (vs 3-4 months traditional)

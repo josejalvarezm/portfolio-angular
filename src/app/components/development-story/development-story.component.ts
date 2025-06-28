@@ -159,7 +159,7 @@ export class DevelopmentStoryComponent implements OnInit, AfterViewInit, OnDestr
       aiContribution: 95,
       humanContribution: 5,
       keyAchievements: [
-        'Created Angular 18 project',
+        'Created Angular 19 project',
         'Set up repository structure',
         'Initial commit and version control'
       ],

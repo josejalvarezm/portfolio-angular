@@ -240,25 +240,25 @@
           </div>
         </section>
 
-        <!-- Project Metrics Section - Moved to bottom with elegant design -->
-        <section class="project-showcase-section" aria-labelledby="showcase-heading" role="region">
+        <!-- Project Metrics Section - Angular 19 with elegant design -->
+        <section class="project-showcase-section" aria-labelledby="showcase-heading" role="region" *ngIf="projectMetrics">
           <div class="showcase-header">
             <div class="showcase-badge">
-              <cds-icon shape="success-standard" class="badge-icon"></cds-icon>
-              <span class="badge-text">Live in Production</span>
+              <cds-icon [attr.shape]="projectMetrics.badge.icon" class="badge-icon"></cds-icon>
+              <span class="badge-text">{{ projectMetrics.badge.text }}</span>
             </div>
             <h2 id="showcase-heading" class="showcase-title">
               <cds-icon shape="bar-chart" class="title-icon"></cds-icon>
-              Real Project Metrics
+              {{ projectMetrics.sectionTitle }}
             </h2>
             <p class="showcase-subtitle">
-              This very website — from concept to production in just 8 days using AI-assisted development
+              {{ projectMetrics.subtitle }}
             </p>
           </div>
 
           <!-- Key Metrics with enhanced design -->
           <div class="metrics-grid">
-            <div class="metric-card-wrapper" *ngFor="let metric of projectMetrics?.keyMetrics; trackBy: trackByMetric">
+            <div class="metric-card-wrapper" *ngFor="let metric of projectMetrics.keyMetrics; trackBy: trackByMetric">
               <div class="metric-card-elegant">
                 <div class="metric-icon-container">
                   <cds-icon [attr.shape]="metric.icon" class="metric-icon"></cds-icon>
@@ -281,28 +281,15 @@
             </h3>
             
             <clr-timeline [clrLayout]="ClrTimelineLayout.HORIZONTAL">
-              <clr-timeline-step [clrState]="ClrTimelineStepState.SUCCESS">
-                <clr-timeline-step-header>May 26, 2025</clr-timeline-step-header>
-                <clr-timeline-step-title>Project Start</clr-timeline-step-title>
+              <clr-timeline-step 
+                *ngFor="let step of projectMetrics.timeline; trackBy: trackByTimelineStep"
+                [clrState]="getTimelineState(step.state)">
+                <clr-timeline-step-header>{{ step.date }}</clr-timeline-step-header>
+                <clr-timeline-step-title>{{ step.title }}</clr-timeline-step-title>
                 <clr-timeline-step-description>
-                  Angular 19 project initialization, repository setup, and foundation architecture
-                </clr-timeline-step-description>
-              </clr-timeline-step>
-
-              <clr-timeline-step [clrState]="ClrTimelineStepState.SUCCESS">
-                <clr-timeline-step-header>June 3, 2025</clr-timeline-step-header>
-                <clr-timeline-step-title>Live Production Deployment</clr-timeline-step-title>
-                <clr-timeline-step-description>
-                  <cds-icon shape="deploy" class="inline-icon"></cds-icon> <span class="timeline-highlight">Just 8 days!</span><br>
-                  Custom Cloudflare domain + Azure Static Web Apps deployment
-                </clr-timeline-step-description>
-              </clr-timeline-step>
-
-              <clr-timeline-step [clrState]="ClrTimelineStepState.CURRENT">
-                <clr-timeline-step-header>Ongoing</clr-timeline-step-header>
-                <clr-timeline-step-title>Continuous Enhancement</clr-timeline-step-title>
-                <clr-timeline-step-description>
-                  Live feature additions, zero downtime deployments, and continuous improvement
+                  <cds-icon *ngIf="step.icon" [attr.shape]="step.icon" class="inline-icon"></cds-icon>
+                  <span *ngIf="step.highlight" class="timeline-highlight">Just 8 days!</span><br *ngIf="step.highlight">
+                  {{ step.description }}
                 </clr-timeline-step-description>
               </clr-timeline-step>
             </clr-timeline>
@@ -315,59 +302,27 @@
               Technology Stack
             </h3>
             <div class="tech-pills-container">
-              <span class="tech-pill primary">
-                <cds-icon shape="file-group" class="pill-icon"></cds-icon>
-                Angular 18
-              </span>
-              <span class="tech-pill secondary">
-                <cds-icon shape="paste" class="pill-icon"></cds-icon>
-                Clarity Design
-              </span>
-              <span class="tech-pill accent">
-                <cds-icon shape="cloud" class="pill-icon"></cds-icon>
-                Azure Static Apps
-              </span>
-              <span class="tech-pill success">
-                <cds-icon shape="network-globe" class="pill-icon"></cds-icon>
-                Cloudflare Domain
-              </span>
-              <span class="tech-pill info">
-                <cds-icon shape="code" class="pill-icon"></cds-icon>
-                TypeScript
-              </span>
-              <span class="tech-pill warning">
-                <cds-icon shape="accessibility-1" class="pill-icon"></cds-icon>
-                WCAG 2.1
+              <span 
+                *ngFor="let tech of projectMetrics.techStack; trackBy: trackByTechStack"
+                class="tech-pill"
+                [ngClass]="tech.type">
+                <cds-icon [attr.shape]="tech.icon" class="pill-icon"></cds-icon>
+                {{ tech.name }}
               </span>
             </div>
           </div>
 
           <!-- Business Impact Summary -->
           <div class="impact-summary">
-            <div class="impact-card cost-savings">
-              <cds-icon shape="dollar" class="impact-icon"></cds-icon>
+            <div 
+              *ngFor="let impact of projectMetrics.businessImpact; trackBy: trackByBusinessImpact"
+              class="impact-card"
+              [ngClass]="impact.type">
+              <cds-icon [attr.shape]="impact.icon" class="impact-icon"></cds-icon>
               <div class="impact-content">
-                <div class="impact-value">$35,000</div>
-                <div class="impact-label">Development Cost Saved</div>
-                <div class="impact-detail">73% savings vs traditional approach</div>
-              </div>
-            </div>
-            
-            <div class="impact-card time-savings">
-              <cds-icon shape="clock" class="impact-icon"></cds-icon>
-              <div class="impact-content">
-                <div class="impact-value">350</div>
-                <div class="impact-label">Hours Saved</div>
-                <div class="impact-detail">3.5x productivity multiplier</div>
-              </div>
-            </div>
-            
-            <div class="impact-card operational">
-              <cds-icon shape="bank" class="impact-icon"></cds-icon>
-              <div class="impact-content">
-                <div class="impact-value">$12/year</div>
-                <div class="impact-label">Total Infrastructure Cost</div>
-                <div class="impact-detail">99% savings vs traditional hosting</div>
+                <div class="impact-value">{{ impact.value }}</div>
+                <div class="impact-label">{{ impact.label }}</div>
+                <div class="impact-detail">{{ impact.detail }}</div>
               </div>
             </div>
           </div>
@@ -375,8 +330,8 @@
           <!-- Call to Action -->
           <div class="showcase-cta">
             <div class="cta-content">
-              <h3>Interested in Similar Results?</h3>
-              <p>See how AI-assisted development and modern architecture can accelerate your projects</p>
+              <h3>{{ projectMetrics.callToAction.heading }}</h3>
+              <p>{{ projectMetrics.callToAction.description }}</p>
             </div>
             <div class="cta-buttons">
               <button class="btn btn-primary" [routerLink]="'/experience'">

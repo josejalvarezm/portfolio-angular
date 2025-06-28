@@ -222,7 +222,7 @@ export class RealProjectMetricsService {
         humanContribution: 5,
         focusAreas: ['Angular setup', 'Initial structure', 'Git repository'],
         keyAchievements: [
-          'Created Angular 18 project',
+          'Created Angular 19 project',
           'Set up repository structure',
           'Initial commit and version control'
         ]

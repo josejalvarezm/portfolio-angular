@@ -173,6 +173,39 @@ export class HomeComponent implements OnInit, OnDestroy {
     return metric.label || index;
   }
 
+  // TrackBy function for timeline steps
+  trackByTimelineStep(index: number, step: any): any {
+    return step.title || index;
+  }
+
+  // TrackBy function for tech stack
+  trackByTechStack(index: number, tech: any): any {
+    return tech.name || index;
+  }
+
+  // TrackBy function for business impact
+  trackByBusinessImpact(index: number, impact: any): any {
+    return impact.label || index;
+  }
+
+  // Method to get timeline state enum value
+  getTimelineState(state: string): ClrTimelineStepState {
+    switch (state) {
+      case 'SUCCESS':
+        return ClrTimelineStepState.SUCCESS;
+      case 'CURRENT':
+        return ClrTimelineStepState.CURRENT;
+      case 'ERROR':
+        return ClrTimelineStepState.ERROR;
+      case 'NOT_STARTED':
+        return ClrTimelineStepState.NOT_STARTED;
+      case 'PROCESSING':
+        return ClrTimelineStepState.PROCESSING;
+      default:
+        return ClrTimelineStepState.NOT_STARTED;
+    }
+  }
+
   // Method to scroll to features section
   scrollToFeatures(): void {
     const featuresElement = document.getElementById('features');

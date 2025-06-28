@@ -526,6 +526,9 @@
       
       .metric-icon {
         color: var(--cds-alias-status-success);
+        --cds-icon-size: 3rem !important;
+        width: 3rem !important;
+        height: 3rem !important;
       }
       
       .metric-value {
@@ -702,7 +705,9 @@
 
           .metric-icon {
             color: var(--cds-alias-status-info);
-            --cds-icon-size: 1.5rem;
+            --cds-icon-size: 3rem !important;
+            width: 3rem !important;
+            height: 3rem !important;
           }
         }
 
@@ -954,7 +959,9 @@ clr-timeline {
         }
 
         .impact-icon {
-          --cds-icon-size: 2.5rem;
+          --cds-icon-size: 3rem;
+          width: 3rem;
+          height: 3rem;
           flex-shrink: 0;
         }
 
@@ -1064,6 +1071,31 @@ clr-timeline {
     .cta-buttons {
       flex-direction: column;
       align-items: center;
+    }
+  }
+}
+
+// Force larger metric icons with maximum specificity
+::ng-deep .project-showcase-section {
+  .metric-icon-container .metric-icon {
+    --cds-icon-size: 3rem !important;
+    width: 3rem !important;
+    height: 3rem !important;
+    
+    svg {
+      width: 3rem !important;
+      height: 3rem !important;
+    }
+  }
+  
+  .metric-card .metric-icon {
+    --cds-icon-size: 3rem !important;
+    width: 3rem !important;
+    height: 3rem !important;
+    
+    svg {
+      width: 3rem !important;
+      height: 3rem !important;
     }
   }
 }
