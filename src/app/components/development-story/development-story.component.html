@@ -300,7 +300,7 @@
         <div class="debt-item" *ngFor="let debt of techDebtMetrics">
           <div class="clr-row">
             <!-- Category Label Column -->
-            <div class="clr-col-2">
+            <div class="clr-col-3">
               <label class="debt-category">{{ debt.category }}</label>
             </div>
             
@@ -498,24 +498,22 @@
     </div>
 
     <div class="time-breakdown clr-card">
-      <div class="time-chart" role="img" aria-label="Time allocation breakdown" *ngIf="timeAllocation && timeAllocation.length > 0">
-        <div class="time-item" *ngFor="let allocation of timeAllocation">
+      <h3>Time Investment Analysis</h3>      
+      <div class="time-chart" role="group" aria-label="Time allocation breakdown by activity" *ngIf="timeAllocation && timeAllocation.length > 0">
+        <div class="debt-item" *ngFor="let allocation of timeAllocation">
           <div class="clr-row">
             <!-- Activity Label Column -->
-            <div class="clr-col-4">
-              <div class="activity-info">
-                <div class="activity-name">{{ allocation.activity }}</div>
-                <div class="activity-percentage">{{ allocation.percentage }}%</div>
-              </div>
+            <div class="clr-col-3">
+              <label class="debt-category">{{ allocation.activity }}</label>
             </div>
             
             <!-- Progress Bars Column -->
-            <div class="clr-col-8">
+            <div class="clr-col-4">
               <!-- AI Time Progress -->
               <div class="time-progress-item">
                 <div class="time-progress-header">
-                  <span class="time-label">AI</span>
-                  <span class="time-value">{{ allocation.aiHours }}h</span>
+                  <span class="time-type">AI Time</span>
+                  <span class="time-count">{{ allocation.aiHours }}h</span>
                 </div>
                 <clr-progress-bar
                   [clrValue]="allocation.aiHours"
@@ -532,8 +530,8 @@
               <!-- Human Time Progress -->
               <div class="time-progress-item">
                 <div class="time-progress-header">
-                  <span class="time-label">Human</span>
-                  <span class="time-value">{{ allocation.humanHours }}h</span>
+                  <span class="time-type">Human Time</span>
+                  <span class="time-count">{{ allocation.humanHours }}h</span>
                 </div>
                 <clr-progress-bar
                   [clrValue]="allocation.humanHours"
@@ -544,6 +542,24 @@
                   aria-valuemax="40"
                   [attr.aria-valuenow]="allocation.humanHours"
                   class="human-time-progress">
+                </clr-progress-bar>
+              </div>
+
+              <!-- Percentage Progress -->
+              <div class="time-progress-item">
+                <div class="time-progress-header">
+                  <span class="time-type">% of Total</span>
+                  <span class="time-count">{{ allocation.percentage }}%</span>
+                </div>
+                <clr-progress-bar
+                  [clrValue]="allocation.percentage"
+                  clrMax="100"
+                  [attr.aria-label]="'Percentage of total time: ' + allocation.percentage + '%'"
+                  role="meter"
+                  aria-valuemin="0"
+                  aria-valuemax="100"
+                  [attr.aria-valuenow]="allocation.percentage"
+                  class="percentage-time-progress">
                 </clr-progress-bar>
               </div>
             </div>
