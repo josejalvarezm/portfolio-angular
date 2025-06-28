@@ -677,8 +677,18 @@
         margin: 1rem 0;
         color: var(--cds-global-typography-color-500);
         
+        // Light theme: white text
+        :host-context(body[cds-theme="light"]) & {
+          color: white;
+        }
+        
         .title-icon {
           color: var(--cds-alias-status-info);
+          
+          // Light theme: white icon
+          :host-context(body[cds-theme="light"]) & {
+            color: white;
+          }
         }
       }
 
@@ -688,6 +698,11 @@
         max-width: 600px;
         margin: 0 auto;
         line-height: 1.6;
+        
+        // Light theme: white text
+        :host-context(body[cds-theme="light"]) & {
+          color: white;
+        }
       }
     }
 
@@ -786,8 +801,18 @@
         margin-bottom: 2rem;
         color: var(--cds-global-typography-color-500);
 
+        // Light theme: white text
+        :host-context(body[cds-theme="light"]) & {
+          color: white;
+        }
+
         .section-icon {
           color: var(--cds-alias-status-info);
+          
+          // Light theme: white icon
+          :host-context(body[cds-theme="light"]) & {
+            color: white;
+          }
         }
       }
 
@@ -877,11 +902,21 @@ clr-timeline {
               font-weight: 600;
               color: var(--cds-global-typography-color-500);
               font-size: 0.875rem;
+              
+              // Light theme: white text
+              :host-context(body[cds-theme="light"]) & {
+                color: white;
+              }
             }
 
             .timeline-label {
               font-weight: 500;
               margin: 0.25rem 0;
+              
+              // Light theme: white text
+              :host-context(body[cds-theme="light"]) & {
+                color: white;
+              }
             }
 
             .timeline-highlight {
