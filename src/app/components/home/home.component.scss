@@ -616,7 +616,7 @@
 
   .project-showcase-section {
     margin-top: 3rem;
-    padding: 2rem 0;
+    padding: 2rem 2rem;
     background: linear-gradient(135deg, var(--cds-alias-object-container-background) 0%, var(--cds-alias-object-container-background-tint) 100%);
     border-radius: 0.5rem;
     border: 1px solid var(--cds-alias-object-border-color);
@@ -751,6 +751,21 @@
 
         .section-icon {
           color: var(--cds-alias-status-info);
+        }
+      }
+
+      // Center the Clarity timeline component
+      clr-timeline {
+        display: flex;
+        justify-content: center;
+        width: 100%;
+        margin: 2rem 0;
+
+        // Ensure horizontal layout is properly centered
+        &[ng-reflect-clr-layout="horizontal"] {
+          max-width: 100%;
+          overflow-x: auto;
+          padding: 1rem;
         }
       }
 

@@ -248,7 +248,7 @@
               <span class="badge-text">Live in Production</span>
             </div>
             <h2 id="showcase-heading" class="showcase-title">
-              <cds-icon shape="analytics" class="title-icon"></cds-icon>
+              <cds-icon shape="bar-chart" class="title-icon"></cds-icon>
               Real Project Metrics
             </h2>
             <p class="showcase-subtitle">
@@ -279,38 +279,33 @@
               <cds-icon shape="timeline" class="section-icon"></cds-icon>
               Development Timeline
             </h3>
-            <div class="timeline-container">
-              <div class="timeline-item timeline-start">
-                <div class="timeline-marker">
-                  <cds-icon shape="play" class="timeline-icon"></cds-icon>
-                </div>
-                <div class="timeline-content">
-                  <div class="timeline-date">May 26, 2025</div>
-                  <div class="timeline-label">Project Start</div>
-                </div>
-              </div>
-              
-              <div class="timeline-item timeline-milestone">
-                <div class="timeline-marker milestone">
-                  <cds-icon shape="rocket" class="timeline-icon"></cds-icon>
-                </div>
-                <div class="timeline-content">
-                  <div class="timeline-date">June 3, 2025</div>
-                  <div class="timeline-label">Live Production</div>
-                  <div class="timeline-highlight">Just 8 days!</div>
-                </div>
-              </div>
-              
-              <div class="timeline-item timeline-ongoing">
-                <div class="timeline-marker">
-                  <cds-icon shape="sync" class="timeline-icon"></cds-icon>
-                </div>
-                <div class="timeline-content">
-                  <div class="timeline-date">Ongoing</div>
-                  <div class="timeline-label">Continuous Enhancement</div>
-                </div>
-              </div>
-            </div>
+            
+            <clr-timeline [clrLayout]="ClrTimelineLayout.HORIZONTAL">
+              <clr-timeline-step [clrState]="ClrTimelineStepState.SUCCESS">
+                <clr-timeline-step-header>May 26, 2025</clr-timeline-step-header>
+                <clr-timeline-step-title>Project Start</clr-timeline-step-title>
+                <clr-timeline-step-description>
+                  Angular 19 project initialization, repository setup, and foundation architecture
+                </clr-timeline-step-description>
+              </clr-timeline-step>
+
+              <clr-timeline-step [clrState]="ClrTimelineStepState.SUCCESS">
+                <clr-timeline-step-header>June 3, 2025</clr-timeline-step-header>
+                <clr-timeline-step-title>Live Production Deployment</clr-timeline-step-title>
+                <clr-timeline-step-description>
+                  <cds-icon shape="deploy" class="inline-icon"></cds-icon> <span class="timeline-highlight">Just 8 days!</span><br>
+                  Custom Cloudflare domain + Azure Static Web Apps deployment
+                </clr-timeline-step-description>
+              </clr-timeline-step>
+
+              <clr-timeline-step [clrState]="ClrTimelineStepState.CURRENT">
+                <clr-timeline-step-header>Ongoing</clr-timeline-step-header>
+                <clr-timeline-step-title>Continuous Enhancement</clr-timeline-step-title>
+                <clr-timeline-step-description>
+                  Live feature additions, zero downtime deployments, and continuous improvement
+                </clr-timeline-step-description>
+              </clr-timeline-step>
+            </clr-timeline>
           </div>
 
           <!-- Technology Stack Highlight -->
@@ -325,7 +320,7 @@
                 Angular 18
               </span>
               <span class="tech-pill secondary">
-                <cds-icon shape="design" class="pill-icon"></cds-icon>
+                <cds-icon shape="paste" class="pill-icon"></cds-icon>
                 Clarity Design
               </span>
               <span class="tech-pill accent">
@@ -341,7 +336,7 @@
                 TypeScript
               </span>
               <span class="tech-pill warning">
-                <cds-icon shape="accessibility-2" class="pill-icon"></cds-icon>
+                <cds-icon shape="accessibility-1" class="pill-icon"></cds-icon>
                 WCAG 2.1
               </span>
             </div>
@@ -350,7 +345,7 @@
           <!-- Business Impact Summary -->
           <div class="impact-summary">
             <div class="impact-card cost-savings">
-              <cds-icon shape="dollar-bill" class="impact-icon"></cds-icon>
+              <cds-icon shape="dollar" class="impact-icon"></cds-icon>
               <div class="impact-content">
                 <div class="impact-value">$35,000</div>
                 <div class="impact-label">Development Cost Saved</div>
@@ -368,7 +363,7 @@
             </div>
             
             <div class="impact-card operational">
-              <cds-icon shape="savings" class="impact-icon"></cds-icon>
+              <cds-icon shape="bank" class="impact-icon"></cds-icon>
               <div class="impact-content">
                 <div class="impact-value">$12/year</div>
                 <div class="impact-label">Total Infrastructure Cost</div>

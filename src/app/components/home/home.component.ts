@@ -1,6 +1,6 @@
 ﻿import { Component, OnInit, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { ClarityModule, ClrIconModule } from '@clr/angular';
+import { ClarityModule, ClrIconModule, ClrTimelineLayout, ClrTimelineStepState } from '@clr/angular';
 import { RouterModule } from '@angular/router';
 import { Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
@@ -30,7 +30,20 @@ import {
   cloudScaleIcon,
   rackServerIcon,
   pieChartIcon,
-  repeatIcon
+  repeatIcon,
+  playIcon,
+  deployIcon,
+  syncIcon,
+  timelineIcon,
+  blocksGroupIcon,
+  fileGroupIcon,
+  pasteIcon,
+  cloudIcon,
+  barChartIcon,
+  dollarIcon,
+  clockIcon,
+  bankIcon,
+  accessibility1Icon
 } from '@cds/core/icon';
 import { ThemedImageComponent } from '../../shared/themed-image/themed-image.component';
 import { HomeContentService, HomeContent } from '../../services/home-content.service';
@@ -61,7 +74,20 @@ ClarityIcons.addIcons(
   cloudScaleIcon,
   rackServerIcon,
   pieChartIcon,
-  repeatIcon
+  repeatIcon,
+  playIcon,
+  deployIcon,
+  syncIcon,
+  timelineIcon,
+  blocksGroupIcon,
+  fileGroupIcon,
+  pasteIcon,
+  cloudIcon,
+  barChartIcon,
+  dollarIcon,
+  clockIcon,
+  bankIcon,
+  accessibility1Icon
 );
 
 @Component({
@@ -73,6 +99,10 @@ ClarityIcons.addIcons(
   // encapsulation: ViewEncapsulation.None,
 })
 export class HomeComponent implements OnInit, OnDestroy {
+  // Timeline enums for template use
+  ClrTimelineLayout = ClrTimelineLayout;
+  ClrTimelineStepState = ClrTimelineStepState;
+  
   private destroy$ = new Subject<void>();
   content: HomeContent | null = null;
   projectMetrics: any = null;
