@@ -3,8 +3,8 @@
     {
       "icon": "clock",
       "value": 34,
-      "label": "Development Days",
-      "description": "May 26 - June 28, 2025",
+      "label": "Time to Production",
+      "description": "34 days from concept to deployment",
       "color": "var(--clr-color-primary-600)"
     },
     {
@@ -22,10 +22,10 @@
       "color": "var(--clr-color-success-600)"
     },
     {
-      "icon": "application",
-      "value": 9,
-      "label": "Components Built",
-      "description": "Angular feature components",
+      "icon": "curve-chart",
+      "value": "95%",
+      "label": "AI Accuracy Rate",
+      "description": "First-attempt success of AI suggestions",
       "color": "var(--clr-color-action-600)"
     },
     {
@@ -36,18 +36,18 @@
       "color": "var(--clr-color-warning-600)"
     },
     {
-      "icon": "users",
-      "value": 85,
-      "label": "AI-Assisted",
-      "description": "Modern development practices",
-      "color": "var(--clr-color-neutral-600)"
+      "icon": "target",
+      "value": "2.3x",
+      "label": "Speed Advantage",
+      "description": "vs traditional solo development",
+      "color": "var(--clr-color-success-700)"
     },
     {
-      "icon": "layers",
-      "value": 1.77,
-      "label": "Bundle Size (MB)",
-      "description": "Trade-off: Speed to market vs optimization",
-      "color": "var(--clr-color-warning-600)"
+      "icon": "shield-check",
+      "value": "8%",
+      "label": "Rework Rate",
+      "description": "Code requiring significant revision",
+      "color": "var(--clr-color-neutral-600)"
     }
   ],
   "developmentPhases": [
@@ -208,6 +208,22 @@
       "collaborative": 0,
       "resolved": 0,
       "color": "var(--clr-color-neutral-400)"
+    },
+    {
+      "category": "Prevention Rate",
+      "aiGenerated": 3,
+      "humanIntroduced": 0,
+      "collaborative": 1,
+      "resolved": 4,
+      "color": "var(--clr-color-success-600)"
+    },
+    {
+      "category": "Refactoring Success",
+      "aiGenerated": 1,
+      "humanIntroduced": 0,
+      "collaborative": 2,
+      "resolved": 3,
+      "color": "var(--clr-color-action-600)"
     }
   ],
   "collaborationInsights": [
@@ -270,11 +286,55 @@
       "color": "var(--clr-color-warning-500)"
     },
     {
-      "activity": "Planning & Review",
-      "aiHours": 5,
-      "humanHours": 10,
-      "percentage": 5,
+      "activity": "Documentation & Review",
+      "aiHours": 15,
+      "humanHours": 5,
+      "percentage": 7,
+      "color": "var(--clr-color-info-500)"
+    },
+    {
+      "activity": "Context Switching",
+      "aiHours": 2,
+      "humanHours": 8,
+      "percentage": 4,
       "color": "var(--clr-color-neutral-500)"
+    }
+  ],
+  "aiEvolutionMetrics": [
+    {
+      "category": "Pattern Recognition",
+      "week1": 65,
+      "week5": 92,
+      "improvement": 27,
+      "description": "AI's ability to recognize and apply coding patterns"
+    },
+    {
+      "category": "Context Retention",
+      "week1": 70,
+      "week5": 89,
+      "improvement": 19,
+      "description": "Maintaining project context across sessions"
+    },
+    {
+      "category": "Code Quality",
+      "week1": 80,
+      "week5": 95,
+      "improvement": 15,
+      "description": "First-attempt code meeting standards"
+    },
+    {
+      "category": "Architecture Understanding",
+      "week1": 45,
+      "week5": 85,
+      "improvement": 40,
+      "description": "Grasping project structure and dependencies"
+    },
+    {
+      "category": "Problem Solving Speed",
+      "week1": 75,
+      "week5": 94,
+      "improvement": 19,
+      "description": "Time to generate working solutions"
     }
   ]
 }

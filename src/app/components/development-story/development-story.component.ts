@@ -12,7 +12,8 @@ import {
   DevelopmentPhase,
   TechDebtMetric,
   CollaborationInsight,
-  TimeAllocation
+  TimeAllocation,
+  AIEvolutionMetric
 } from '../../services/development-story.service';
 import {
   ClarityIcons,
@@ -42,7 +43,9 @@ import {
   lineChartIcon,
   cloudIcon,
   cloudNetworkIcon,
-  layersIcon
+  layersIcon,
+  refreshIcon,
+  shareIcon
 } from '@cds/core/icon';
 
 @Component({
@@ -74,6 +77,7 @@ export class DevelopmentStoryComponent implements OnInit, AfterViewInit, OnDestr
   techDebtMetrics: TechDebtMetric[] = [];
   collaborationInsights: CollaborationInsight[] = [];
   timeAllocation: TimeAllocation[] = [];
+  aiEvolutionMetrics: AIEvolutionMetric[] = [];
   timelineChartData: any = null;
   timelineChartOptions: any = null;
 
@@ -216,6 +220,12 @@ export class DevelopmentStoryComponent implements OnInit, AfterViewInit, OnDestr
     );
 
     this.subscriptions.add(
+      this.developmentStoryService.getAIEvolutionMetrics().subscribe(metrics => {
+        this.aiEvolutionMetrics = metrics;
+      })
+    );
+
+    this.subscriptions.add(
       this.developmentStoryService.getTimelineChartData().subscribe(chartData => {
         this.timelineChartData = chartData;
       })
@@ -273,7 +283,9 @@ export class DevelopmentStoryComponent implements OnInit, AfterViewInit, OnDestr
       lineChartIcon,
       cloudIcon,
       cloudNetworkIcon,
-      layersIcon
+      layersIcon,
+      refreshIcon,
+      shareIcon
     );
   }
 

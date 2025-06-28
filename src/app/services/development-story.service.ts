@@ -64,6 +64,17 @@ export interface TimeAllocation {
 }
 
 /**
+ * Interface for AI evolution metrics
+ */
+export interface AIEvolutionMetric {
+  category: string;
+  week1: number;
+  week5: number;
+  improvement: number;
+  description: string;
+}
+
+/**
  * Interface for timeline chart data
  */
 export interface TimelineChartData {
@@ -80,6 +91,7 @@ export interface DevelopmentStoryContent {
   techDebtMetrics: TechDebtMetric[];
   collaborationInsights: CollaborationInsight[];
   timeAllocation: TimeAllocation[];
+  aiEvolutionMetrics: AIEvolutionMetric[];
 }
 
 /**
@@ -167,6 +179,15 @@ export class DevelopmentStoryService {
   getTimeAllocation(): Observable<TimeAllocation[]> {
     return this.content$.pipe(
       map(content => content?.timeAllocation || [])
+    );
+  }
+
+  /**
+   * Get AI evolution metrics
+   */
+  getAIEvolutionMetrics(): Observable<AIEvolutionMetric[]> {
+    return this.content$.pipe(
+      map(content => content?.aiEvolutionMetrics || [])
     );
   }
 
