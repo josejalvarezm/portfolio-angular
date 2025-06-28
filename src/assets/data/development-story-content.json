@@ -41,6 +41,13 @@
       "label": "AI-Assisted",
       "description": "Modern development practices",
       "color": "var(--clr-color-neutral-600)"
+    },
+    {
+      "icon": "layers",
+      "value": 1.77,
+      "label": "Bundle Size (MB)",
+      "description": "Trade-off: Speed to market vs optimization",
+      "color": "var(--clr-color-warning-600)"
     }
   ],
   "developmentPhases": [
@@ -184,7 +191,15 @@
       "humanIntroduced": 1,
       "collaborative": 0,
       "resolved": 0,
-      "color": "var(--clr-color-warning-400)"
+      "color": "var(--clr-color-warning-400)",
+      "description": "Strategic decision: After multiple optimization attempts led to visual regressions, chose stability over size reduction",
+      "details": {
+        "currentSize": "1.77MB (955kB CSS)",
+        "optimizationAttempts": 3,
+        "timeInvested": "~8 hours",
+        "decision": "Deferred optimization to maintain visual integrity and development velocity",
+        "plannedApproach": "Component-by-component optimization with visual regression testing"
+      }
     },
     {
       "category": "Test Coverage",

@@ -41,7 +41,8 @@ import {
   curveChartIcon,
   lineChartIcon,
   cloudIcon,
-  cloudNetworkIcon
+  cloudNetworkIcon,
+  layersIcon
 } from '@cds/core/icon';
 
 @Component({
@@ -271,7 +272,8 @@ export class DevelopmentStoryComponent implements OnInit, AfterViewInit, OnDestr
       curveChartIcon,
       lineChartIcon,
       cloudIcon,
-      cloudNetworkIcon
+      cloudNetworkIcon,
+      layersIcon
     );
   }
 
