@@ -542,11 +542,31 @@
         font-weight: 600;
         display: block;
         margin: 0.25rem 0;
+        
+        // Light theme: white text for better contrast
+        :host-context(body[cds-theme="light"]) & {
+          color: white !important;
+        }
+        
+        // Dark theme: white text
+        :host-context(body[cds-theme="dark"]) & {
+          color: white !important;
+        }
       }
       
       .metric-description {
         font-size: 0.875rem;
         color: var(--cds-global-typography-color-400);
+        
+        // Light theme: white text for better contrast
+        :host-context(body[cds-theme="light"]) & {
+          color: white !important;
+        }
+        
+        // Dark theme: white text
+        :host-context(body[cds-theme="dark"]) & {
+          color: white !important;
+        }
       }
     }
 
@@ -776,6 +796,11 @@
             margin: 0.5rem 0 0.25rem 0;
             color: var(--cds-global-typography-color-500);
             
+            // Light theme: white text for better contrast
+            :host-context(body[cds-theme="light"]) & {
+              color: white !important;
+            }
+            
             // Dark theme: white text
             :host-context(body[cds-theme="dark"]) & {
               color: white;
@@ -786,6 +811,11 @@
             font-size: 0.875rem;
             color: var(--cds-global-typography-color-400);
             line-height: 1.4;
+            
+            // Light theme: white text for better contrast
+            :host-context(body[cds-theme="light"]) & {
+              color: white !important;
+            }
             
             // Dark theme: white text
             :host-context(body[cds-theme="dark"]) & {
