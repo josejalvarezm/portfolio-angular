@@ -642,7 +642,7 @@
       background-size: cover;
       background-position: center;
       background-repeat: no-repeat;
-      filter: contrast(1.1) saturate(0.8) brightness(1.0);
+      filter: brightness(1.7);
     }
 
     .showcase-header {
@@ -714,7 +714,7 @@
 
       .metric-card-elegant {
         position: relative;
-        background: rgba(255, 255, 255, 0.4);
+        background: rgba(255, 255, 255, 0.2);
         backdrop-filter: blur(15px);
         border: 1px solid rgba(255, 255, 255, 0.2);
         border-radius: 0.75rem;
@@ -724,17 +724,17 @@
 
         // Dark theme styling
         :host-context(body[cds-theme="dark"]) & {
-          background: rgba(0, 0, 0, 0.4);
+          background: rgba(0, 0, 0, 0.2);
           border: 1px solid rgba(255, 255, 255, 0.1);
         }
 
         &:hover {
           transform: translateY(-4px);
           box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
-          background: rgba(255, 255, 255, 0.6);
+          background: rgba(255, 255, 255, 0.3);
           
           :host-context(body[cds-theme="dark"]) & {
-            background: rgba(0, 0, 0, 0.6);
+            background: rgba(0, 0, 0, 0.3);
           }
         }
 
@@ -942,8 +942,18 @@ clr-timeline {
         gap: 0.5rem;
         margin-bottom: 1.5rem;
 
+        // Light theme: white text
+        :host-context(body[cds-theme="light"]) & {
+          color: white;
+        }
+
         .section-icon {
           color: var(--cds-alias-status-info);
+          
+          // Light theme: white icon
+          :host-context(body[cds-theme="light"]) & {
+            color: white;
+          }
         }
       }
 
@@ -1015,7 +1025,7 @@ clr-timeline {
         align-items: center;
         gap: 1rem;
         padding: 1.5rem;
-        background: rgba(255, 255, 255, 0.35);
+        background: rgba(255, 255, 255, 0.15);
         backdrop-filter: blur(12px);
         border: 1px solid rgba(255, 255, 255, 0.2);
         border-radius: 0.5rem;
@@ -1023,17 +1033,17 @@ clr-timeline {
 
         // Dark theme styling
         :host-context(body[cds-theme="dark"]) & {
-          background: rgba(0, 0, 0, 0.35);
+          background: rgba(0, 0, 0, 0.15);
           border: 1px solid rgba(255, 255, 255, 0.1);
         }
 
         &:hover {
           transform: translateY(-2px);
           box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-          background: rgba(255, 255, 255, 0.55);
+          background: rgba(255, 255, 255, 0.25);
           
           :host-context(body[cds-theme="dark"]) & {
-            background: rgba(0, 0, 0, 0.55);
+            background: rgba(0, 0, 0, 0.25);
           }
         }
 
@@ -1079,14 +1089,14 @@ clr-timeline {
     .showcase-cta {
       text-align: center;
       padding: 2rem;
-      background: rgba(255, 255, 255, 0.4);
+      background: rgba(255, 255, 255, 0.2);
       backdrop-filter: blur(3px);
       border-radius: 0.5rem;
       border: 1px solid rgba(255, 255, 255, 0.2);
 
       // Dark theme styling
       :host-context(body[cds-theme="dark"]) & {
-        background: rgba(0, 0, 0, 0.4);
+        background: rgba(0, 0, 0, 0.2);
         border: 1px solid rgba(255, 255, 255, 0.1);
       }
 
