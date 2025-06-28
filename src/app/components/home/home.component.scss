@@ -120,7 +120,7 @@
   }
 
   .home-page-content-wrapper {
-    max-width: baselinePx(1134); // design spec
+    max-width: 1134px; // design spec
 
     .home-panel {
       padding: tokens.$cds-global-layout-space-lg;
@@ -130,69 +130,11 @@
       border-radius: tokens.$cds-alias-object-border-radius-100;
     }
 
-    .highlights {
-      display: flex;
 
-      @media screen and (max-width: map.get(clarity-vars.$clr-grid-breakpoints, xl)) {
-        flex-direction: column;
-      }
-
-      .highlight {
-        flex: 1 1;
-        display: flex;
-        gap: tokens.$cds-global-layout-space-lg;
-
-        .highlight-content {
-          display: flex;
-          flex-direction: column;
-
-          gap: tokens.$cds-global-layout-space-xs;
-          h2 {
-            display: inherit;
-          }
-          a {
-            line-height: tokens.$cds-global-space-9;
-            font-size: tokens.$cds-global-typography-font-size-5;
-          }
-        }
-      }
-    }
-
-    .centered-panel {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-
-      .centered-buttons > a {
-        margin: 0;
-      }
-    }
   }
 }
 
-.home-nested-list {
-  list-style-type: disc;
-}
 
-.home-list {
-  --clr-list-item-margin-left: #{tokens.$cds-global-space-9};
-  display: flex;
-  gap: tokens.$cds-global-layout-space-xl;
-
-  .list-item {
-    flex: 1;
-  }
-
-  @media screen and (max-width: map.get(clarity-vars.$clr-grid-breakpoints, xl)) {
-    gap: tokens.$cds-global-layout-space-lg;
-    flex-wrap: wrap;
-
-    .list-item {
-      flex: 0 0 100%;
-    }
-  }
-}
 
 :host {
   /* Ensure the Welcome heading uses Metropolis font */
@@ -207,78 +149,9 @@
 
 
 
-  .onboarding-wrapper {
-    margin-bottom: 1.5rem;
-    border: 1px solid var(--clr-color-neutral-400);
-    border-radius: .125rem;
 
-    .nav {
-      display: flex;
-      justify-content: space-between;
-      padding: .5rem;
-      border-bottom: 1px solid var(--clr-color-neutral-400);
-    }
 
-    .nav-item {
-      flex: 1;
-      text-align: center;
-    }
 
-    .nav-link {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding: .5rem;
-
-      cds-icon {
-        margin-bottom: .25rem;
-      }
-
-      &.active {
-        color: var(--clr-color-action-600);
-        font-weight: 700;
-      }
-    }
-  }
-
-  .onboarding-content {
-    padding: 1rem;
-  }
-
-  .onboarding-panel {
-    display: none;
-
-    &.active {
-      display: block;
-    }
-  }
-
-  @media (max-width: 768px) {
-    .onboarding-wrapper {
-      .nav {
-        flex-direction: column;
-      }
-
-      .nav-item {
-        margin-bottom: .5rem;
-      }
-    }
-  }
-
-  clr-accordion-content {
-    .content-area {
-      padding: .75rem 1.5rem;
-    }
-
-    ul.list {
-      padding-left: 1.5rem;
-      margin-top: .5rem;
-
-      li {
-        margin-bottom: .5rem;
-      }
-    }
-  }
 
   :host-context(body[cds-theme="dark"]) .home-page-banner {
     background-color: var(--cds-alias-object-interaction-info-secondary-hover);
@@ -317,42 +190,7 @@
     }
   }
 
-  /* Legacy hero styles for backward compatibility */
-  .hero {
-    padding: 1rem 0;
-    text-align: left;
-    margin: 0;
-    width: 100%;
-    box-sizing: border-box;
-    margin-top: -.05rem;
-  }
 
-  /* Background polygon theme-aware styles */
-  // :host-context(body[cds-theme="dark"]) #background-polygon {
-  //   background: transparent;
-  // }
-
-  // :host-context(body[cds-theme="light"]) #background-polygon {
-  //   background: transparent;
-  // }
-
-  // :host-context(body[cds-theme="dark"]) .hero {
-  //   background-color: var(--cds-alias-object-interaction-info-secondary-hover);
-  // }
-
-  :host-context(body[cds-theme="light"]) .hero {
-    background-color: var(--clr-color-action-50);
-  }
-
-  .hero-content {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    justify-content: flex-start;
-    gap: 10px;
-    max-width: 1200px;
-    margin: 0 auto;
-  }
   /* Features section */
   .features-section {
     padding: 1rem 0;
@@ -510,132 +348,7 @@
     }
   }
 
-  .project-metrics-section {
-    margin: 2rem 0;
-    
-    .section-subtitle {
-      text-align: center;
-      color: var(--cds-alias-status-info);
-      font-style: italic;
-      margin-bottom: 2rem;
-    }
 
-    .metric-card {
-      height: 100%;
-      border-left: 4px solid var(--cds-alias-status-success);
-      
-      .metric-icon {
-        color: var(--cds-alias-status-success);
-        --cds-icon-size: 3rem !important;
-        width: 3rem !important;
-        height: 3rem !important;
-      }
-      
-      .metric-value {
-        font-size: 1.5rem;
-        font-weight: bold;
-        color: var(--cds-alias-status-success);
-        display: block;
-      }
-      
-      .metric-label {
-        font-weight: 600;
-        display: block;
-        margin: 0.25rem 0;
-        
-        // Light theme: white text for better contrast
-        :host-context(body[cds-theme="light"]) & {
-          color: white !important;
-        }
-        
-        // Dark theme: white text
-        :host-context(body[cds-theme="dark"]) & {
-          color: white !important;
-        }
-      }
-      
-      .metric-description {
-        font-size: 0.875rem;
-        color: var(--cds-global-typography-color-400);
-        
-        // Light theme: white text for better contrast
-        :host-context(body[cds-theme="light"]) & {
-          color: white !important;
-        }
-        
-        // Dark theme: white text
-        :host-context(body[cds-theme="dark"]) & {
-          color: white !important;
-        }
-      }
-    }
-
-    .achievements-section {
-      margin-top: 2rem;
-      
-      h3 {
-        text-align: center;
-        margin-bottom: 1.5rem;
-      }
-      
-      .achievement-item {
-        display: flex;
-        align-items: flex-start;
-        padding: 1rem;
-        background: var(--cds-alias-object-container-background);
-        border-radius: 0.25rem;
-        margin-bottom: 1rem;
-        
-        cds-icon {
-          margin-right: 1rem;
-          color: var(--cds-alias-status-success);
-          flex-shrink: 0;
-        }
-        
-        .achievement-content {
-          .achievement-title {
-            font-weight: 600;
-            display: block;
-          }
-          
-          .achievement-description {
-            display: block;
-            margin: 0.25rem 0;
-          }
-          
-          .achievement-metric {
-            font-weight: bold;
-            color: var(--cds-alias-status-success);
-            display: block;
-          }
-          
-          .achievement-timeframe {
-            font-size: 0.875rem;
-            color: var(--cds-global-typography-color-400);
-            display: block;
-          }
-        }
-      }
-    }
-
-    .live-status-badge {
-      text-align: center;
-      padding: 1rem;
-      background: var(--cds-alias-status-success-tint);
-      border-radius: 0.25rem;
-      margin-top: 2rem;
-      
-      cds-icon {
-        color: var(--cds-alias-status-success);
-        margin-right: 0.5rem;
-      }
-      
-      span {
-        font-weight: 600;
-        color: var(--cds-alias-status-success-shade);
-      }
-    }
-  }
 
   .project-showcase-section {
     margin-top: 3rem;
@@ -871,120 +584,7 @@
         }
       }
 
-.timeline-center-wrapper {
-    display: flex !important;
-    justify-content: center !important;
-    align-items: center !important;
-    text-align: center !important;
-    flex-direction: column !important;
-    width: 100% !important;
-    margin: 2rem auto !important; /* Ensures horizontal centering */
-}
 
-clr-timeline {
-    margin: 0 !important;
-    width: fit-content !important; /* Ensures it doesn't stretch unnecessarily */
-}
-
-      // Center the Clarity timeline component
-      clr-timeline {
-        display: flex;
-        justify-content: center;
-        width: 100%;
-        margin: 2rem 0;
-
-        // Ensure horizontal layout is properly centered
-        &[ng-reflect-clr-layout="horizontal"] {
-          max-width: 100%;
-          overflow-x: auto;
-          padding: 1rem;
-        }
-      }
-
-      .timeline-container {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        gap: 2rem;
-        flex-wrap: wrap;
-
-        .timeline-item {
-          display: flex;
-          flex-direction: column;
-          align-items: center;
-          position: relative;
-
-          &:not(:last-child)::after {
-            content: '';
-            position: absolute;
-            top: 1.5rem;
-            right: -1rem;
-            width: 2rem;
-            height: 2px;
-            background: var(--cds-alias-object-border-color);
-          }
-
-          .timeline-marker {
-            width: 3rem;
-            height: 3rem;
-            border-radius: 50%;
-            background: var(--cds-alias-object-container-background);
-            border: 2px solid var(--cds-alias-status-info);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-bottom: 0.75rem;
-
-            &.milestone {
-              background: var(--cds-alias-status-success);
-              border-color: var(--cds-alias-status-success);
-              box-shadow: 0 0 0 4px var(--cds-alias-status-success-tint);
-            }
-
-            .timeline-icon {
-              color: var(--cds-alias-status-info);
-
-              .milestone & {
-                color: white;
-              }
-            }
-          }
-
-          .timeline-content {
-            text-align: center;
-
-            .timeline-date {
-              font-weight: 600;
-              color: var(--cds-global-typography-color-500);
-              font-size: 0.875rem;
-              
-              // Light theme: white text
-              :host-context(body[cds-theme="light"]) & {
-                color: white;
-              }
-            }
-
-            .timeline-label {
-              font-weight: 500;
-              margin: 0.25rem 0;
-              
-              // Light theme: white text
-              :host-context(body[cds-theme="light"]) & {
-                color: white;
-              }
-            }
-
-            .timeline-highlight {
-              background: var(--cds-alias-status-success-tint);
-              color: var(--cds-alias-status-success-shade);
-              padding: 0.25rem 0.5rem;
-              border-radius: 1rem;
-              font-size: 0.75rem;
-              font-weight: 600;
-            }
-          }
-        }
-      }
     }
 
     .tech-stack-highlight {
@@ -1266,15 +866,6 @@ clr-timeline {
 // Responsive adjustments
 @media (max-width: 768px) {
   .project-showcase-section {
-    .timeline-container {
-      flex-direction: column;
-      gap: 1.5rem;
-
-      .timeline-item:not(:last-child)::after {
-        display: none;
-      }
-    }
-
     .tech-pills-container {
       justify-content: flex-start;
     }
