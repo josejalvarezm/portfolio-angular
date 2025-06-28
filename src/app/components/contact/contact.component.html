@@ -7,7 +7,7 @@
       <div class="card-block">
         <h4 class="card-title" id="contact-title">Contact Details</h4>
         <div class="card-text">
-          <dl class="contact-grid" role="list">
+          <dl class="contact-grid" role="list" *ngIf="contactInfo">
             <div class="contact-item" role="listitem">
               <cds-icon shape="user" class="contact-icon" aria-hidden="true"></cds-icon>
               <div class="contact-content">

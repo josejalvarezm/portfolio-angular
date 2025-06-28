@@ -1,7 +1,9 @@
-﻿import { Component } from '@angular/core';
+﻿import { Component, OnInit, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ClarityModule } from '@clr/angular';
 import { RouterModule } from '@angular/router';
+import { Subscription } from 'rxjs';
+import { ContactService, ContactInfo } from '../../services/contact.service';
 
 @Component({
   selector: 'app-contact',
@@ -10,24 +12,40 @@ import { RouterModule } from '@angular/router';
   templateUrl: './contact.component.html',
   styleUrl: './contact.component.css'
 })
-export class ContactComponent {
-  contactInfo = {
-    name: 'Jose Joaquín Álvarez Muñoz',
-    phone: '+4407498316052',
-    email: '{YOUR_EMAIL}',
-    linkedin: 'https://www.linkedin.com/in/jose-joaquin-alvarez-munoz-5330b72a',
-    availability: 'Immediately',
-    residency: 'Indefinite Leave to Remain (ILR) in the UK, fully authorized to live and work',
-    address: '8 Bletchingley Road, Merstham, RH1 3PH'
-  };
+export class ContactComponent implements OnInit, OnDestroy {
+  contactInfo: ContactInfo | null = null;
+  private subscription = new Subscription();
 
-  // Method to open email client
+  constructor(private contactService: ContactService) {}
+
+  ngOnInit(): void {
+    this.subscription.add(
+      this.contactService.getContactInfo().subscribe({
+        next: (contactInfo) => {
+          this.contactInfo = contactInfo;
+        },
+        error: (error) => {
+          console.error('Error loading contact info:', error);
+        }
+      })
+    );
+  }
+
+  ngOnDestroy(): void {
+    this.subscription.unsubscribe();
+  }
+
+  // Method to open email client using service-generated mailto link
   openEmailClient(): void {
-    const email = '{YOUR_EMAIL}';
-    const subject = 'Professional Inquiry';
-    const body = 'Hello Jose,\n\nI found your profile and would like to discuss...';
-
-    const mailtoLink = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    window.open(mailtoLink, '_self');
+    this.contactService.generateMailtoLink().subscribe({
+      next: (mailtoLink) => {
+        if (mailtoLink) {
+          window.open(mailtoLink, '_self');
+        }
+      },
+      error: (error) => {
+        console.error('Error generating mailto link:', error);
+      }
+    });
   }
 }

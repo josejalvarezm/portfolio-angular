@@ -130,9 +130,9 @@ IT consulting company serving Spanish government ministries and enterprise clien
 
 **University of Oviedo** - Oviedo, Spain  
 **Engineering Studies** - Merchant Fleet Chief Engineer  
-*Focus Areas: Software Methodology, Mathematical Analysis, Electronics*
+*Focus Areas: Software Methodology, Mathematical Analysis, Algebra, Electronics*
 
-Engineering education providing comprehensive foundation in software methodology, mathematical analysis, and electronics. This academic background established the analytical thinking and systematic problem-solving approach that has been fundamental throughout my 24+ year software development career.
+Engineering education providing comprehensive foundation in software methodology, mathematical analysis, algebra, and electronics. This academic background established the analytical thinking and systematic problem-solving approach that has been fundamental throughout my 24+ year software development career.
 
 ---
 

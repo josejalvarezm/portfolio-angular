@@ -4,7 +4,7 @@
       <div class="card-header">
         <div id="education-header" role="heading" aria-level="2">Education</div>
       </div>
-      <div class="card-block">
+      <div class="card-block" *ngIf="education">
         <div class="card-title" role="heading" aria-level="3">{{education.institution}}</div>
         <div class="card-text">
           <span class="degree" role="text" aria-label="Degree information">{{education.degree}}</span>

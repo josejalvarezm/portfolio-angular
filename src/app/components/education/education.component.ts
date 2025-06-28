@@ -1,6 +1,8 @@
-﻿import { Component } from '@angular/core';
+﻿import { Component, OnInit, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ClarityModule } from '@clr/angular';
+import { Subscription } from 'rxjs';
+import { EducationService, Education } from '../../services/education.service';
 
 @Component({
   selector: 'app-education',
@@ -9,15 +11,26 @@ import { ClarityModule } from '@clr/angular';
   templateUrl: './education.component.html',
   styleUrl: './education.component.css'
 })
-export class EducationComponent {  education = {
-    institution: 'University of Oviedo',
-    degree: 'Engineering Studies - Merchant Fleet Chief Engineer. ',
-    location: 'Oviedo, Spain',
-    focusAreas: [
-      'Software Methodology',
-      'Mathematical Analysis', 
-      'Electronics'
-    ],
-    description: 'Engineering education providing strong foundation in software methodology, mathematical analysis, and electronics. This academic background established the analytical thinking and problem-solving skills essential throughout my 24+ year software development career.'
-  };
+export class EducationComponent implements OnInit, OnDestroy {
+  education: Education | null = null;
+  private subscription = new Subscription();
+
+  constructor(private educationService: EducationService) {}
+
+  ngOnInit(): void {
+    this.subscription.add(
+      this.educationService.getEducation().subscribe({
+        next: (education) => {
+          this.education = education;
+        },
+        error: (error) => {
+          console.error('Error loading education:', error);
+        }
+      })
+    );
+  }
+
+  ngOnDestroy(): void {
+    this.subscription.unsubscribe();
+  }
 }

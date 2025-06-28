@@ -190,8 +190,8 @@ export class CvService {
         institution: 'University of Oviedo',
         degree: 'Engineering Studies - Merchant Fleet Chief Engineer',
         location: 'Oviedo, Spain',
-        focusAreas: ['Software Methodology', 'Mathematical Analysis', 'Electronics'],
-        description: 'Engineering education providing strong foundation in software methodology, mathematical analysis, and electronics. This academic background established the analytical thinking and problem-solving skills essential throughout my 24+ year software development career.'
+        focusAreas: ['Software Methodology', 'Mathematical Analysis', 'Algebra', 'Electronics'],
+        description: 'Engineering education providing strong foundation in software methodology, mathematical analysis, algebra, and electronics. This academic background established the analytical thinking and problem-solving skills essential throughout my 24+ year software development career.'
       },
       technicalAchievements: [
         {          title: 'Legacy System Modernization',
