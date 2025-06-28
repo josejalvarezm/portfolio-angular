@@ -295,80 +295,89 @@
 
     <!-- Debt Breakdown Chart -->
     <div class="debt-breakdown clr-card">
-      <h3>Issue Attribution & Resolution</h3>      <div class="debt-chart" role="group" aria-label="Technical debt breakdown by source" *ngIf="techDebtMetrics && techDebtMetrics.length > 0">
+      <h3>Issue Attribution & Resolution</h3>      
+      <div class="debt-chart" role="group" aria-label="Technical debt breakdown by source" *ngIf="techDebtMetrics && techDebtMetrics.length > 0">
         <div class="debt-item" *ngFor="let debt of techDebtMetrics">
-          <div class="debt-category">{{ debt.category }}</div>
-
-          <!-- AI Generated Issues -->
-          <div class="debt-progress-item" *ngIf="debt.aiGenerated > 0">
-            <div class="debt-progress-header">
-              <span class="debt-type">AI Generated</span>
-              <span class="debt-count">{{ debt.aiGenerated }}</span>
+          <div class="clr-row">
+            <!-- Category Label Column -->
+            <div class="clr-col-2">
+              <label class="debt-category">{{ debt.category }}</label>
             </div>
-            <clr-progress-bar
-              [clrValue]="debt.aiGenerated"
-              clrMax="5"
-              [attr.aria-label]="'AI generated issues: ' + debt.aiGenerated"
-              role="meter"
-              aria-valuemin="0"
-              aria-valuemax="5"
-              [attr.aria-valuenow]="debt.aiGenerated"
-              class="ai-debt-progress">
-            </clr-progress-bar>
-          </div>
+            
+            <!-- Progress Bars Column -->
+            <div class="clr-col-4">
+              <!-- AI Generated Issues -->
+              <div class="debt-progress-item" *ngIf="debt.aiGenerated > 0">
+                <div class="debt-progress-header">
+                  <span class="debt-type">AI Generated</span>
+                  <span class="debt-count">{{ debt.aiGenerated }}</span>
+                </div>
+                <clr-progress-bar
+                  [clrValue]="debt.aiGenerated"
+                  clrMax="5"
+                  [attr.aria-label]="'AI generated issues: ' + debt.aiGenerated"
+                  role="meter"
+                  aria-valuemin="0"
+                  aria-valuemax="5"
+                  [attr.aria-valuenow]="debt.aiGenerated"
+                  class="ai-debt-progress">
+                </clr-progress-bar>
+              </div>
 
-          <!-- Human Introduced Issues -->
-          <div class="debt-progress-item" *ngIf="debt.humanIntroduced > 0">
-            <div class="debt-progress-header">
-              <span class="debt-type">Human Introduced</span>
-              <span class="debt-count">{{ debt.humanIntroduced }}</span>
-            </div>
-            <clr-progress-bar
-              [clrValue]="debt.humanIntroduced"
-              clrMax="5"
-              [attr.aria-label]="'Human introduced issues: ' + debt.humanIntroduced"
-              role="meter"
-              aria-valuemin="0"
-              aria-valuemax="5"
-              [attr.aria-valuenow]="debt.humanIntroduced"
-              class="human-debt-progress">
-            </clr-progress-bar>
-          </div>
+              <!-- Human Introduced Issues -->
+              <div class="debt-progress-item" *ngIf="debt.humanIntroduced > 0">
+                <div class="debt-progress-header">
+                  <span class="debt-type">Human Introduced</span>
+                  <span class="debt-count">{{ debt.humanIntroduced }}</span>
+                </div>
+                <clr-progress-bar
+                  [clrValue]="debt.humanIntroduced"
+                  clrMax="5"
+                  [attr.aria-label]="'Human introduced issues: ' + debt.humanIntroduced"
+                  role="meter"
+                  aria-valuemin="0"
+                  aria-valuemax="5"
+                  [attr.aria-valuenow]="debt.humanIntroduced"
+                  class="human-debt-progress">
+                </clr-progress-bar>
+              </div>
 
-          <!-- Collaborative Issues -->
-          <div class="debt-progress-item" *ngIf="debt.collaborative > 0">
-            <div class="debt-progress-header">
-              <span class="debt-type">Collaborative</span>
-              <span class="debt-count">{{ debt.collaborative }}</span>
-            </div>
-            <clr-progress-bar
-              [clrValue]="debt.collaborative"
-              clrMax="5"
-              [attr.aria-label]="'Collaborative issues: ' + debt.collaborative"
-              role="meter"
-              aria-valuemin="0"
-              aria-valuemax="5"
-              [attr.aria-valuenow]="debt.collaborative"
-              class="collaborative-debt-progress">
-            </clr-progress-bar>
-          </div>
+              <!-- Collaborative Issues -->
+              <div class="debt-progress-item" *ngIf="debt.collaborative > 0">
+                <div class="debt-progress-header">
+                  <span class="debt-type">Collaborative</span>
+                  <span class="debt-count">{{ debt.collaborative }}</span>
+                </div>
+                <clr-progress-bar
+                  [clrValue]="debt.collaborative"
+                  clrMax="5"
+                  [attr.aria-label]="'Collaborative issues: ' + debt.collaborative"
+                  role="meter"
+                  aria-valuemin="0"
+                  aria-valuemax="5"
+                  [attr.aria-valuenow]="debt.collaborative"
+                  class="collaborative-debt-progress">
+                </clr-progress-bar>
+              </div>
 
-          <!-- Resolved Issues -->
-          <div class="debt-progress-item" *ngIf="debt.resolved > 0">
-            <div class="debt-progress-header">
-              <span class="debt-type">✓ Resolved</span>
-              <span class="debt-count">{{ debt.resolved }}</span>
+              <!-- Resolved Issues -->
+              <div class="debt-progress-item" *ngIf="debt.resolved > 0">
+                <div class="debt-progress-header">
+                  <span class="debt-type">✓ Resolved</span>
+                  <span class="debt-count">{{ debt.resolved }}</span>
+                </div>
+                <clr-progress-bar
+                  [clrValue]="debt.resolved"
+                  clrMax="5"
+                  [attr.aria-label]="'Resolved issues: ' + debt.resolved"
+                  role="meter"
+                  aria-valuemin="0"
+                  aria-valuemax="5"
+                  [attr.aria-valuenow]="debt.resolved"
+                  class="resolved-debt-progress">
+                </clr-progress-bar>
+              </div>
             </div>
-            <clr-progress-bar
-              [clrValue]="debt.resolved"
-              clrMax="5"
-              [attr.aria-label]="'Resolved issues: ' + debt.resolved"
-              role="meter"
-              aria-valuemin="0"
-              aria-valuemax="5"
-              [attr.aria-valuenow]="debt.resolved"
-              class="resolved-debt-progress">
-            </clr-progress-bar>
           </div>
         </div>
       </div>
@@ -489,46 +498,55 @@
     </div>
 
     <div class="time-breakdown clr-card">
-      <div class="time-chart" role="img" aria-label="Time allocation breakdown" *ngIf="timeAllocation && timeAllocation.length > 0">        <div class="time-item" *ngFor="let allocation of timeAllocation">
-          <div class="activity-info">
-            <div class="activity-name">{{ allocation.activity }}</div>
-            <div class="activity-percentage">{{ allocation.percentage }}%</div>
-          </div>
-
-          <!-- AI Time Progress -->
-          <div class="time-progress-item">
-            <div class="time-progress-header">
-              <span class="time-label">AI</span>
-              <span class="time-value">{{ allocation.aiHours }}h</span>
+      <div class="time-chart" role="img" aria-label="Time allocation breakdown" *ngIf="timeAllocation && timeAllocation.length > 0">
+        <div class="time-item" *ngFor="let allocation of timeAllocation">
+          <div class="clr-row">
+            <!-- Activity Label Column -->
+            <div class="clr-col-4">
+              <div class="activity-info">
+                <div class="activity-name">{{ allocation.activity }}</div>
+                <div class="activity-percentage">{{ allocation.percentage }}%</div>
+              </div>
             </div>
-            <clr-progress-bar
-              [clrValue]="allocation.aiHours"
-              clrMax="40"
-              [attr.aria-label]="'AI time: ' + allocation.aiHours + ' hours'"
-              role="meter"
-              aria-valuemin="0"
-              aria-valuemax="40"
-              [attr.aria-valuenow]="allocation.aiHours"
-              class="ai-time-progress">
-            </clr-progress-bar>
-          </div>
+            
+            <!-- Progress Bars Column -->
+            <div class="clr-col-8">
+              <!-- AI Time Progress -->
+              <div class="time-progress-item">
+                <div class="time-progress-header">
+                  <span class="time-label">AI</span>
+                  <span class="time-value">{{ allocation.aiHours }}h</span>
+                </div>
+                <clr-progress-bar
+                  [clrValue]="allocation.aiHours"
+                  clrMax="40"
+                  [attr.aria-label]="'AI time: ' + allocation.aiHours + ' hours'"
+                  role="meter"
+                  aria-valuemin="0"
+                  aria-valuemax="40"
+                  [attr.aria-valuenow]="allocation.aiHours"
+                  class="ai-time-progress">
+                </clr-progress-bar>
+              </div>
 
-          <!-- Human Time Progress -->
-          <div class="time-progress-item">
-            <div class="time-progress-header">
-              <span class="time-label">Human</span>
-              <span class="time-value">{{ allocation.humanHours }}h</span>
+              <!-- Human Time Progress -->
+              <div class="time-progress-item">
+                <div class="time-progress-header">
+                  <span class="time-label">Human</span>
+                  <span class="time-value">{{ allocation.humanHours }}h</span>
+                </div>
+                <clr-progress-bar
+                  [clrValue]="allocation.humanHours"
+                  clrMax="40"
+                  [attr.aria-label]="'Human time: ' + allocation.humanHours + ' hours'"
+                  role="meter"
+                  aria-valuemin="0"
+                  aria-valuemax="40"
+                  [attr.aria-valuenow]="allocation.humanHours"
+                  class="human-time-progress">
+                </clr-progress-bar>
+              </div>
             </div>
-            <clr-progress-bar
-              [clrValue]="allocation.humanHours"
-              clrMax="40"
-              [attr.aria-label]="'Human time: ' + allocation.humanHours + ' hours'"
-              role="meter"
-              aria-valuemin="0"
-              aria-valuemax="40"
-              [attr.aria-valuenow]="allocation.humanHours"
-              class="human-time-progress">
-            </clr-progress-bar>
           </div>
         </div>
       </div>

@@ -827,10 +827,7 @@ html[cds-theme="dark"] .progress-item {
 }
 
 .debt-item {
-  display: flex;
-  align-items: center;
-  gap: 1.5rem;
-  padding: 1rem 0;
+  padding: 1.5rem 0;
   border-bottom: 1px solid var(--clr-color-neutral-100);
 }
 
@@ -839,9 +836,15 @@ html[cds-theme="dark"] .progress-item {
 }
 
 .debt-category {
-  min-width: 180px;
-  font-weight: 600;
+  font-weight: 700;
   font-size: 0.875rem;
+  color: var(--clr-color-neutral-700);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  display: flex;
+  align-items: center;
+  height: 100%;
+  padding-right: 1rem;
 }
 
 .debt-bars {
