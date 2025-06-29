@@ -75,7 +75,7 @@ export class CvService {
         linkedin: 'https://www.linkedin.com/in/jose-joaquin-alvarez-munoz-5330b72a',
         workAuth: 'UK Indefinite Leave to Remain',
         preference: 'Full Remote',
-        address: '8 Bletchingley Road, Merstham, RH1 3PH',
+        address: 'Merstham, Surrey, UK',
         availability: 'Immediately'
       },
       summary: 'Senior Full-Stack Developer with 24+ years of experience delivering mission-critical systems for political organizations and enterprise clients. Expert in C#/.NET ecosystem, Angular, and SQL Server with demonstrated success in modernizing legacy systems, implementing microservices architecture, and architecting scalable solutions. Recently proven expertise in AI-augmented development with 3.5x productivity gains while maintaining enterprise-quality standards. Proven adaptability through multiple technology evolution cycles, from VB6 to modern web technologies, with a track record of successful system migrations and performance improvements in high-stakes environments.',      keyAchievements: [

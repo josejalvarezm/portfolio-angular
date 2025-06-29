@@ -6,7 +6,7 @@
 ### Contact Information
 **Email:** {YOUR_EMAIL}  
 **Portfolio:** [{YOUR_DOMAIN}](https://{YOUR_DOMAIN}) (AI-built interactive CV - see metrics below)  
-**Location:** Merstham, UK  
+**Location:** Merstham, Surrey, UK  
 **LinkedIn:** [jose-joaquin-alvarez-munoz](https://www.linkedin.com/in/jose-joaquin-alvarez-munoz-5330b72a)  
 **Work Authorization:** UK Indefinite Leave to Remain  
 **Preference:** Full Remote  
