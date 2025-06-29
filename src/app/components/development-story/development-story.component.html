@@ -178,13 +178,13 @@
       <h2 id="timeline-title">Development Timeline</h2>
     </div>    <!-- Timeline Chart Visualization -->
     <div class="timeline-chart-container clr-card" aria-labelledby="chart-title">
-      <h3 id="chart-title">Human-AI Collaboration Evolution & Activity</h3>
+      <h3 id="chart-title">Development Timeline & Activity</h3>
       <div class="chart-wrapper">
         <canvas
           #timelineChart
           id="timeline-chart"
           role="img"
-          [attr.aria-label]="'Chart showing collaboration balance between Human and AI contributions across 5 development phases, with ' + totalCommits + ' total commits'"
+          [attr.aria-label]="'Chart showing development progress across 5 phases with ' + totalCommits + ' total commits'"
           style="width: 100%; height: 400px;">
         </canvas>
       </div>      
@@ -323,75 +323,40 @@
 
     <!-- Debt Breakdown Chart -->
     <div class="debt-breakdown clr-card">
-      <h3>Issue Attribution & Resolution</h3>      
-      <div class="debt-chart" role="group" aria-label="Technical debt breakdown by source" *ngIf="techDebtMetrics && techDebtMetrics.length > 0">
+      <h3>Quality Metrics & Resolution Status</h3>      
+      <div class="debt-chart" role="group" aria-label="Technical debt breakdown by category" *ngIf="techDebtMetrics && techDebtMetrics.length > 0">
         <div class="debt-item" *ngFor="let debt of techDebtMetrics">
           <div class="clr-row">
             <!-- Category Label Column -->
-            <div class="clr-col-3">
+            <div class="clr-col-4">
               <label class="debt-category">{{ debt.category }}</label>
+              <div class="debt-description" *ngIf="debt.description">{{ debt.description }}</div>
             </div>
             
             <!-- Progress Bars Column -->
-            <div class="clr-col-4">
-              <!-- AI Generated Issues -->
-              <div class="debt-progress-item" *ngIf="debt.aiGenerated > 0">
+            <div class="clr-col-6">
+              <!-- Total Issues -->
+              <div class="debt-progress-item">
                 <div class="debt-progress-header">
-                  <span class="debt-type">AI Generated</span>
-                  <span class="debt-count">{{ debt.aiGenerated }}</span>
+                  <span class="debt-type">Total Issues</span>
+                  <span class="debt-count">{{ debt.total }}</span>
                 </div>
                 <clr-progress-bar
-                  [clrValue]="debt.aiGenerated"
+                  [clrValue]="debt.total"
                   clrMax="5"
-                  [attr.aria-label]="'AI generated issues: ' + debt.aiGenerated"
+                  [attr.aria-label]="'Total issues: ' + debt.total"
                   role="meter"
                   aria-valuemin="0"
                   aria-valuemax="5"
-                  [attr.aria-valuenow]="debt.aiGenerated"
-                  class="ai-debt-progress">
-                </clr-progress-bar>
-              </div>
-
-              <!-- Human Introduced Issues -->
-              <div class="debt-progress-item" *ngIf="debt.humanIntroduced > 0">
-                <div class="debt-progress-header">
-                  <span class="debt-type">Human Introduced</span>
-                  <span class="debt-count">{{ debt.humanIntroduced }}</span>
-                </div>
-                <clr-progress-bar
-                  [clrValue]="debt.humanIntroduced"
-                  clrMax="5"
-                  [attr.aria-label]="'Human introduced issues: ' + debt.humanIntroduced"
-                  role="meter"
-                  aria-valuemin="0"
-                  aria-valuemax="5"
-                  [attr.aria-valuenow]="debt.humanIntroduced"
-                  class="human-debt-progress">
-                </clr-progress-bar>
-              </div>
-
-              <!-- Collaborative Issues -->
-              <div class="debt-progress-item" *ngIf="debt.collaborative > 0">
-                <div class="debt-progress-header">
-                  <span class="debt-type">Collaborative</span>
-                  <span class="debt-count">{{ debt.collaborative }}</span>
-                </div>
-                <clr-progress-bar
-                  [clrValue]="debt.collaborative"
-                  clrMax="5"
-                  [attr.aria-label]="'Collaborative issues: ' + debt.collaborative"
-                  role="meter"
-                  aria-valuemin="0"
-                  aria-valuemax="5"
-                  [attr.aria-valuenow]="debt.collaborative"
-                  class="collaborative-debt-progress">
+                  [attr.aria-valuenow]="debt.total"
+                  class="total-debt-progress">
                 </clr-progress-bar>
               </div>
 
               <!-- Resolved Issues -->
-              <div class="debt-progress-item" *ngIf="debt.resolved > 0">
+              <div class="debt-progress-item">
                 <div class="debt-progress-header">
-                  <span class="debt-type">✓ Resolved</span>
+                  <span class="debt-type">✅ Resolved</span>
                   <span class="debt-count">{{ debt.resolved }}</span>
                 </div>
                 <clr-progress-bar
@@ -403,6 +368,24 @@
                   aria-valuemax="5"
                   [attr.aria-valuenow]="debt.resolved"
                   class="resolved-debt-progress">
+                </clr-progress-bar>
+              </div>
+              
+              <!-- Resolution Percentage -->
+              <div class="debt-progress-item">
+                <div class="debt-progress-header">
+                  <span class="debt-type">Resolution Rate</span>
+                  <span class="debt-count">{{ ((debt.resolved / debt.total) * 100).toFixed(0) }}%</span>
+                </div>
+                <clr-progress-bar
+                  [clrValue]="(debt.resolved / debt.total) * 100"
+                  clrMax="100"
+                  [attr.aria-label]="'Resolution rate: ' + ((debt.resolved / debt.total) * 100).toFixed(0) + '%'"
+                  role="meter"
+                  aria-valuemin="0"
+                  aria-valuemax="100"
+                  [attr.aria-valuenow]="(debt.resolved / debt.total) * 100"
+                  class="percentage-debt-progress">
                 </clr-progress-bar>
               </div>
             </div>
@@ -531,52 +514,16 @@
         <div class="debt-item" *ngFor="let allocation of timeAllocation">
           <div class="clr-row">
             <!-- Activity Label Column -->
-            <div class="clr-col-3">
+            <div class="clr-col-4">
               <label class="debt-category">{{ allocation.activity }}</label>
             </div>
             
             <!-- Progress Bars Column -->
-            <div class="clr-col-4">
-              <!-- AI Time Progress -->
-              <div class="time-progress-item">
-                <div class="time-progress-header">
-                  <span class="time-type">AI Time</span>
-                  <span class="time-count">{{ allocation.aiHours }}h</span>
-                </div>
-                <clr-progress-bar
-                  [clrValue]="allocation.aiHours"
-                  clrMax="40"
-                  [attr.aria-label]="'AI time: ' + allocation.aiHours + ' hours'"
-                  role="meter"
-                  aria-valuemin="0"
-                  aria-valuemax="40"
-                  [attr.aria-valuenow]="allocation.aiHours"
-                  class="ai-time-progress">
-                </clr-progress-bar>
-              </div>
-
-              <!-- Human Time Progress -->
-              <div class="time-progress-item">
-                <div class="time-progress-header">
-                  <span class="time-type">Human Time</span>
-                  <span class="time-count">{{ allocation.humanHours }}h</span>
-                </div>
-                <clr-progress-bar
-                  [clrValue]="allocation.humanHours"
-                  clrMax="40"
-                  [attr.aria-label]="'Human time: ' + allocation.humanHours + ' hours'"
-                  role="meter"
-                  aria-valuemin="0"
-                  aria-valuemax="40"
-                  [attr.aria-valuenow]="allocation.humanHours"
-                  class="human-time-progress">
-                </clr-progress-bar>
-              </div>
-
+            <div class="clr-col-6">
               <!-- Percentage Progress -->
               <div class="time-progress-item">
                 <div class="time-progress-header">
-                  <span class="time-type">% of Total</span>
+                  <span class="time-type">% of Total Time</span>
                   <span class="time-count">{{ allocation.percentage }}%</span>
                 </div>
                 <clr-progress-bar
@@ -600,72 +547,37 @@
   <!-- AI Evolution Metrics -->
   <section class="ai-evolution-section" aria-labelledby="ai-evolution-title">
     <div class="section-header">
-      <h2 id="ai-evolution-title">AI Learning & Evolution</h2>
+      <h2 id="ai-evolution-title">AI Partnership Excellence</h2>
     </div>
 
     <div class="ai-evolution-breakdown clr-card">
-      <h3>AI Partnership Development</h3>      
-      <div class="ai-evolution-chart" role="group" aria-label="AI learning progression metrics" *ngIf="aiEvolutionMetrics && aiEvolutionMetrics.length > 0">
+      <h3>AI Collaboration Quality Metrics</h3>      
+      <div class="ai-evolution-chart" role="group" aria-label="AI collaboration quality metrics" *ngIf="aiEvolutionMetrics && aiEvolutionMetrics.length > 0">
         <div class="debt-item" *ngFor="let metric of aiEvolutionMetrics">
           <div class="clr-row">
             <!-- Metric Label Column -->
-            <div class="clr-col-3">
+            <div class="clr-col-4">
               <label class="debt-category">{{ metric.category }}</label>
+              <div class="metric-description">{{ metric.description }}</div>
             </div>
             
             <!-- Progress Bars Column -->
-            <div class="clr-col-5">
-              <!-- Initial Progress -->
+            <div class="clr-col-6">
+              <!-- Current Efficiency -->
               <div class="time-progress-item">
                 <div class="time-progress-header">
-                  <span class="time-type">Week 1</span>
-                  <span class="time-count">{{ metric.week1 }}%</span>
+                  <span class="time-type">Current Efficiency</span>
+                  <span class="time-count">{{ metric.efficiency }}%</span>
                 </div>
                 <clr-progress-bar
-                  [clrValue]="metric.week1"
+                  [clrValue]="metric.efficiency"
                   clrMax="100"
-                  [attr.aria-label]="'Week 1: ' + metric.week1 + '%'"
+                  [attr.aria-label]="'Current efficiency: ' + metric.efficiency + '%'"
                   role="meter"
                   aria-valuemin="0"
                   aria-valuemax="100"
-                  [attr.aria-valuenow]="metric.week1"
-                  class="ai-initial-progress">
-                </clr-progress-bar>
-              </div>
-
-              <!-- Current Progress -->
-              <div class="time-progress-item">
-                <div class="time-progress-header">
-                  <span class="time-type">Week 5</span>
-                  <span class="time-count">{{ metric.week5 }}%</span>
-                </div>
-                <clr-progress-bar
-                  [clrValue]="metric.week5"
-                  clrMax="100"
-                  [attr.aria-label]="'Week 5: ' + metric.week5 + '%'"
-                  role="meter"
-                  aria-valuemin="0"
-                  aria-valuemax="100"
-                  [attr.aria-valuenow]="metric.week5"
+                  [attr.aria-valuenow]="metric.efficiency"
                   class="ai-current-progress">
-                </clr-progress-bar>
-              </div>
-
-              <!-- Improvement Progress -->
-              <div class="time-progress-item">
-                <div class="time-progress-header">
-                  <span class="time-type">Improvement</span>
-                  <span class="time-count">+{{ metric.improvement }}%</span>
-                </div>
-                <clr-progress-bar
-                  [clrValue]="metric.improvement"
-                  clrMax="50"
-                  [attr.aria-label]="'Improvement: ' + metric.improvement + '%'"
-                  role="meter"
-                  aria-valuemin="0"
-                  aria-valuemax="50"
-                  [attr.aria-valuenow]="metric.improvement"
-                  class="ai-improvement-progress">
                 </clr-progress-bar>
               </div>
             </div>

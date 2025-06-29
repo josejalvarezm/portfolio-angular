@@ -84,7 +84,7 @@ export class DevelopmentStoryComponent implements OnInit, AfterViewInit, OnDestr
   // Computed properties for charts - Updated to use service data
   get totalTechDebtIssues(): number {
     return this.techDebtMetrics.reduce((sum, metric) => 
-      sum + metric.aiGenerated + metric.humanIntroduced + metric.collaborative, 0);
+      sum + metric.total, 0);
   }
 
   get resolvedTechDebtIssues(): number {

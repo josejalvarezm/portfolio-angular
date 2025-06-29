@@ -34,11 +34,10 @@ export interface DevelopmentPhase {
  */
 export interface TechDebtMetric {
   category: string;
-  aiGenerated: number;
-  humanIntroduced: number;
-  collaborative: number;
   resolved: number;
+  total: number;
   color: string;
+  description?: string;
 }
 
 /**
@@ -57,8 +56,6 @@ export interface CollaborationInsight {
  */
 export interface TimeAllocation {
   activity: string;
-  aiHours: number;
-  humanHours: number;
   percentage: number;
   color: string;
 }
@@ -68,9 +65,7 @@ export interface TimeAllocation {
  */
 export interface AIEvolutionMetric {
   category: string;
-  week1: number;
-  week5: number;
-  improvement: number;
+  efficiency: number;
   description: string;
 }
 
@@ -277,7 +272,7 @@ export class DevelopmentStoryService {
       map(content => {
         if (!content?.techDebtMetrics) return 0;
         return content.techDebtMetrics.reduce((sum, metric) => 
-          sum + metric.aiGenerated + metric.humanIntroduced + metric.collaborative, 0);
+          sum + metric.total, 0);
       })
     );
   }
