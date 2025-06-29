@@ -42,6 +42,9 @@ $light-theme-bg: rgba(255, 255, 255, 0.2);
 
 @mixin white-text {
   color: $light-theme-color;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
 
 // Host-level styles with responsive design
@@ -974,6 +977,53 @@ clr-dropdown-menu {
       clr-timeline-step-description,
       .timeline-showcase clr-timeline * {
         @include white-text;
+      }
+      
+      // Increase timeline font sizes
+      clr-timeline-step-header {
+        font-size: 1.1rem !important;
+        font-weight: 600 !important;
+      }
+      
+      clr-timeline-step-title {
+        font-size: 1.2rem !important;
+        font-weight: 700 !important;
+      }
+      
+      clr-timeline-step-description {
+        font-size: 1rem !important;
+        line-height: 1.5 !important;
+      }
+    }
+  }
+
+  // Dark theme timeline styling
+  @include dark-theme {
+    .project-showcase-section {
+      // Apply white text to all timeline elements
+      clr-timeline,
+      clr-timeline-step,
+      clr-timeline-step-header,
+      clr-timeline-step-title,
+      clr-timeline-step-description,
+      .timeline-showcase clr-timeline * {
+        @include white-text;
+      }
+      
+      // Increase timeline font sizes
+      clr-timeline-step-header {
+        font-size: 1.1rem !important;
+        font-weight: 600 !important;
+      }
+      
+      clr-timeline-step-title {
+        font-size: 1.2rem !important;
+        font-weight: 700 !important;
+      }
+      
+      clr-timeline-step-description {
+        font-size: 1rem !important;
+        line-height: 1.5 !important;
       }
     }
   }
