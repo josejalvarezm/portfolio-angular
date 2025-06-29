@@ -76,7 +76,7 @@
     ],
     "cloudDevOps": [
       "Azure DevOps (5+ years)", "Azure Static Web Apps", "Azure CDN (3+ years)", "Git (8+ years)",
-      "CI/CD Pipelines", "AppDynamics (9+ years)", "Cloudflare DNS/CDN", "Zero-Infrastructure Architecture"
+      "CI/CD Pipelines", "AppDynamics (9+ years)", "Cloudflare DNS/CDN", "Low-Cost Infrastructure Architecture"
     ],
     "currentlyLearning": [
       "Container Orchestration: Docker containerization for .NET applications",
