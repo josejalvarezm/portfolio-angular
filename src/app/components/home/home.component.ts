@@ -1,7 +1,7 @@
 ﻿import { Component, OnInit, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ClarityModule, ClrIconModule, ClrTimelineLayout, ClrTimelineStepState } from '@clr/angular';
-import { RouterModule } from '@angular/router';
+import { RouterModule, Router } from '@angular/router';
 import { Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
 import {
@@ -43,7 +43,10 @@ import {
   dollarIcon,
   clockIcon,
   bankIcon,
-  accessibility1Icon
+  accessibility1Icon,
+  downloadIcon,
+  angleIcon,
+  fileIcon
 } from '@cds/core/icon';
 import { ThemedImageComponent } from '../../shared/themed-image/themed-image.component';
 import { HomeContentService, HomeContent } from '../../services/home-content.service';
@@ -88,7 +91,10 @@ ClarityIcons.addIcons(
   dollarIcon,
   clockIcon,
   bankIcon,
-  accessibility1Icon
+  accessibility1Icon,
+  downloadIcon,
+  angleIcon,
+  fileIcon
 );
 
 @Component({
@@ -108,7 +114,11 @@ export class HomeComponent implements OnInit, OnDestroy {
   content: HomeContent | null = null;
   projectMetrics: any = null;
 
-  constructor(private homeContentService: HomeContentService, private cvService: CvService) {}
+  constructor(
+    private homeContentService: HomeContentService, 
+    private cvService: CvService,
+    private router: Router
+  ) {}
 
   ngOnInit(): void {
     this.homeContentService.getContent()
@@ -144,9 +154,25 @@ export class HomeComponent implements OnInit, OnDestroy {
     this.homeContentService.openEmailClient();
   }
 
-  // Method to download CV (opens print preview)
-  downloadCV(): void {
-    this.cvService.openPrintableCV();
+  // Method to download CV (executive or extended)
+  downloadCV(type: 'executive' | 'extended' = 'executive'): void {
+    const fileName = type === 'executive' 
+      ? 'José Joaquín Álvarez Muñoz - Executive CV.pdf'
+      : 'José Joaquín Álvarez Muñoz - Extended CV.pdf';
+    
+    const filePath = type === 'executive' 
+      ? 'assets/docs/ExecutiveCV/José Joaquín Álvarez Muñoz - Executive CV.pdf'
+      : 'assets/docs/ExtendedCV/José Joaquín Álvarez Muñoz - Extended CV.pdf';
+    
+    const link = document.createElement('a');
+    link.href = filePath;
+    link.download = fileName;
+    link.click();
+  }
+
+  // Method to view compact CV
+  viewCompactCV(): void {
+    this.router.navigate(['/compact-cv']);
   }
 
   // TrackBy function for features

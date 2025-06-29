@@ -9,7 +9,10 @@ import {
   downloadIcon,
   printerIcon,
   fileIcon,
-  worldIcon
+  worldIcon,
+  fileZipIcon,
+  fileGroupIcon,
+  infoCircleIcon
 } from '@cds/core/icon';
 
 // Register the icons
@@ -17,7 +20,10 @@ ClarityIcons.addIcons(
   downloadIcon,
   printerIcon,
   fileIcon,
-  worldIcon
+  worldIcon,
+  fileZipIcon,
+  fileGroupIcon,
+  infoCircleIcon
 );
 
 @Component({
@@ -73,5 +79,26 @@ export class CompactCvComponent implements OnInit {
 
   getCurrentDate(): string {
     return new Date().toLocaleDateString('en-GB');
+  }
+
+  downloadCompactPDF(): void {
+    // This would generate a PDF from the current compact CV content
+    // For now, we'll use the executive CV as the compact version
+    this.downloadFullCV('executive');
+  }
+
+  downloadFullCV(type: 'executive' | 'extended'): void {
+    const fileName = type === 'executive' 
+      ? 'José Joaquín Álvarez Muñoz - Executive CV.pdf'
+      : 'José Joaquín Álvarez Muñoz - Extended CV.pdf';
+    
+    const filePath = type === 'executive' 
+      ? 'assets/docs/ExecutiveCV/José Joaquín Álvarez Muñoz - Executive CV.pdf'
+      : 'assets/docs/ExtendedCV/José Joaquín Álvarez Muñoz - Extended CV.pdf';
+    
+    const link = document.createElement('a');
+    link.href = filePath;
+    link.download = fileName;
+    link.click();
   }
 }

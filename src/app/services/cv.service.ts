@@ -971,4 +971,20 @@ Generated from {YOUR_DOMAIN} - ${currentDate}
     window.URL.revokeObjectURL(url);
 
   }
+
+  // Method to download full CV PDFs
+  downloadFullCV(type: 'executive' | 'extended'): void {
+    const fileName = type === 'executive' 
+      ? 'José Joaquín Álvarez Muñoz - Executive CV.pdf'
+      : 'José Joaquín Álvarez Muñoz - Extended CV.pdf';
+    
+    const filePath = type === 'executive' 
+      ? 'assets/docs/ExecutiveCV/José Joaquín Álvarez Muñoz - Executive CV.pdf'
+      : 'assets/docs/ExtendedCV/José Joaquín Álvarez Muñoz - Extended CV.pdf';
+    
+    const link = document.createElement('a');
+    link.href = filePath;
+    link.download = fileName;
+    link.click();
+  }
 }

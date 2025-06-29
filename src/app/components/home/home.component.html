@@ -226,16 +226,33 @@
                   </div>
                 </div>                
                 <div class="card-footer">
-                  <button class="btn btn-primary" 
-                     (click)="downloadCV()" 
-                     [attr.aria-label]="content?.cvSection?.callToAction?.buttons?.primary?.ariaLabel">
-                    {{ content?.cvSection?.callToAction?.buttons?.primary?.text || 'Download CV' }}
-                  </button>
-                  <a class="btn btn-outline" 
-                     [routerLink]="content?.cvSection?.callToAction?.buttons?.secondary?.route || '/contact'" 
-                     [attr.aria-label]="content?.cvSection?.callToAction?.buttons?.secondary?.ariaLabel">
-                    {{ content?.cvSection?.callToAction?.buttons?.secondary?.text || 'Contact Me' }}
-                  </a>
+                  <div class="download-options">
+                    <div class="btn-group" role="group" aria-label="Download CV options">
+                      <button class="btn btn-primary" 
+                         (click)="downloadCV('executive')" 
+                         [attr.aria-label]="content?.cvSection?.callToAction?.buttons?.primary?.ariaLabel">
+                        <cds-icon shape="download" class="btn-icon"></cds-icon>
+                        {{ content?.cvSection?.callToAction?.buttons?.primary?.text || 'Executive CV' }}
+                      </button>
+                      <button class="btn btn-outline" 
+                         (click)="downloadCV('extended')" 
+                         aria-label="Download extended CV">
+                        <cds-icon shape="file-group" class="btn-icon"></cds-icon>
+                        Extended CV
+                      </button>
+                      <button class="btn btn-outline" 
+                         (click)="viewCompactCV()" 
+                         aria-label="View compact CV">
+                        <cds-icon shape="file" class="btn-icon"></cds-icon>
+                        View Compact
+                      </button>
+                    </div>
+                    <a class="btn btn-outline" 
+                       [routerLink]="content?.cvSection?.callToAction?.buttons?.secondary?.route || '/contact'" 
+                       [attr.aria-label]="content?.cvSection?.callToAction?.buttons?.secondary?.ariaLabel">
+                      {{ content?.cvSection?.callToAction?.buttons?.secondary?.text || 'Contact Me' }}
+                    </a>
+                  </div>
                 </div>
               </div>
             </div>

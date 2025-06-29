@@ -876,6 +876,66 @@ $light-theme-bg: rgba(255, 255, 255, 0.2);
   }
 }
 
+// Download options styling
+.download-options {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  flex-wrap: wrap;
+  
+  .btn-group {
+    margin: 0;
+    
+    .btn {
+      margin-right: 0;
+    }
+    
+    .btn:not(:last-child) {
+      border-top-right-radius: 0;
+      border-bottom-right-radius: 0;
+      border-right: none;
+    }
+    
+    .btn:not(:first-child) {
+      border-top-left-radius: 0;
+      border-bottom-left-radius: 0;
+    }
+  }
+  
+  .btn-icon {
+    margin-right: 0.25rem;
+  }
+}
+
+// Responsive design for download options
+@media (max-width: 768px) {
+  .download-options {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.5rem;
+    
+    .btn-group {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      
+      .btn {
+        border-radius: 0.125rem !important;
+        border: 1px solid var(--clr-color-neutral-600) !important;
+        margin-bottom: 0.25rem;
+      }
+      
+      .btn:last-child {
+        margin-bottom: 0;
+      }
+    }
+    
+    .btn-outline {
+      margin-top: 0.5rem;
+    }
+  }
+}
+
 // Responsive adjustments
 @media (max-width: 768px) {
   .project-showcase-section {

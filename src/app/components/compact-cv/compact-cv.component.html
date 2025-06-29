@@ -11,7 +11,7 @@
 
           <div class="download-options">
             <div class="clr-row">
-              <div class="clr-col-12 clr-col-md-4">
+              <div class="clr-col-12 clr-col-md-3">
                 <div class="download-card">
                   <div class="download-icon">
                     <cds-icon shape="file" size="48"></cds-icon>
@@ -26,7 +26,7 @@
                     Download TXT
                   </button>
                 </div>
-              </div>              <div class="clr-col-12 clr-col-md-4">
+              </div>              <div class="clr-col-12 clr-col-md-3">
                 <div class="download-card">
                   <div class="download-icon">
                     <cds-icon shape="world" size="48"></cds-icon>
@@ -43,7 +43,24 @@
                 </div>
               </div>
 
-              <div class="clr-col-12 clr-col-md-4">
+              <div class="clr-col-12 clr-col-md-3">
+                <div class="download-card">
+                  <div class="download-icon">
+                    <cds-icon shape="file-zip" size="48"></cds-icon>
+                  </div>
+                  <h4>PDF Version</h4>
+                  <p>Professional PDF format, ideal for sharing and applications</p>
+                  <button
+                    class="btn btn-primary btn-block"
+                    (click)="downloadCompactPDF()"
+                    aria-label="Download CV as PDF file">
+                    <cds-icon shape="download"></cds-icon>
+                    Download PDF
+                  </button>
+                </div>
+              </div>
+
+              <div class="clr-col-12 clr-col-md-3">
                 <div class="download-card">
                   <div class="download-icon">
                     <cds-icon shape="printer" size="48"></cds-icon>
@@ -99,6 +116,84 @@
         <!-- Fallback if no content -->
         <div *ngIf="!isLoading && !error && !htmlContent" class="no-content">
           <p>No CV content available at the moment.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Full CV Downloads Card -->
+    <div class="card" role="region" aria-label="Full CV Download Options">
+      <div class="card-header">
+        <h3>Complete CV Downloads</h3>
+      </div>
+      <div class="card-block">
+        <div class="card-text">
+          <p>Download the complete versions of my professional CV:</p>
+
+          <div class="cv-download-options">
+            <div class="clr-row">
+              <div class="clr-col-12 clr-col-md-6">
+                <div class="cv-option-card">
+                  <div class="card-header">
+                    <cds-icon shape="file-zip" class="card-icon"></cds-icon>
+                    Executive Summary
+                  </div>
+                  <div class="card-block">
+                    <p class="card-text">
+                      <strong>2 pages</strong> • Perfect for recruiters and initial reviews
+                    </p>
+                    <ul class="list compact">
+                      <li>Key achievements & metrics</li>
+                      <li>Core technology stack</li>
+                      <li>Recent project highlights</li>
+                      <li>Contact information</li>
+                    </ul>
+                  </div>
+                  <div class="card-footer">
+                    <button class="btn btn-primary btn-block" 
+                            (click)="downloadFullCV('executive')"
+                            aria-label="Download executive summary CV">
+                      <cds-icon shape="download"></cds-icon>
+                      Download Executive CV
+                    </button>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="clr-col-12 clr-col-md-6">
+                <div class="cv-option-card">
+                  <div class="card-header">
+                    <cds-icon shape="file-group" class="card-icon"></cds-icon>
+                    Extended CV
+                  </div>
+                  <div class="card-block">
+                    <p class="card-text">
+                      <strong>8+ pages</strong> • Comprehensive professional history
+                    </p>
+                    <ul class="list compact">
+                      <li>Complete work experience</li>
+                      <li>Detailed project descriptions</li>
+                      <li>Full technology timeline</li>
+                      <li>Education & certifications</li>
+                    </ul>
+                  </div>
+                  <div class="card-footer">
+                    <button class="btn btn-outline btn-block" 
+                            (click)="downloadFullCV('extended')"
+                            aria-label="Download extended CV">
+                      <cds-icon shape="download"></cds-icon>
+                      Download Extended CV
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Information Notice -->
+            <div class="cv-preview-notice">
+              <cds-icon shape="info-circle"></cds-icon>
+              <span>Both CVs are optimized for ATS systems and include clickable links when viewed digitally.</span>
+            </div>
+          </div>
         </div>
       </div>
     </div>
