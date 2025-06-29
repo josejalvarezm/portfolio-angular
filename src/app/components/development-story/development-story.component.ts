@@ -302,7 +302,7 @@ export class DevelopmentStoryComponent implements OnInit, AfterViewInit, OnDestr
     if (!this.realMetrics) return;
     
     // Use the enhanced key metrics from the service
-    this.keyMetrics = this.realMetrics.keyMetrics.map(metric => ({
+    this.keyMetrics = this.realMetrics.realKeyMetrics.map(metric => ({
       icon: metric.icon,
       value: metric.value,
       label: metric.label,
