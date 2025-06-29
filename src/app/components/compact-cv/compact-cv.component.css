@@ -316,10 +316,10 @@
   min-width: auto;
 }
 
-.cv-content-card .card-footer {
+/* .cv-content-card .card-footer {
   background-color: var(--clr-global-app-background, #f5f5f5);
   border-top: 1px solid var(--clr-global-bordercolor, #ddd);
-}
+} */
 
 .export-options {
   display: flex;
@@ -332,7 +332,7 @@
   margin: 0;
   font-size: 0.875rem;
   font-weight: 500;
-  color: var(--clr-global-font-color-secondary, #666);
+  /* color: var(--clr-global-font-color-secondary, #666); */
 }
 
 .export-options .btn-group {
@@ -431,7 +431,7 @@
 .card-features .label {
   font-size: 0.65rem;
   padding: 0.125rem 0.5rem;
-  background-color: var(--clr-global-hover-bg-color, #f0f0f0);
+  /* background-color: var(--clr-global-hover-bg-color, #f0f0f0); */
   border: 1px solid var(--clr-global-bordercolor, #ddd);
   border-radius: 0.125rem;
 }
@@ -466,7 +466,185 @@
   color: var(--clr-global-font-color-secondary, #666);
 }
 
-/* Responsive adjustments for reorganized layout */
+/* Professional Download Section */
+.professional-download-section {
+  margin-bottom: 3rem;
+  padding: 2rem;
+  /* background: linear-gradient(135deg, #f8f9ff 0%, #e8f2ff 100%); */
+  border-radius: 0.5rem;
+  border: 1px solid var(--clr-global-bordercolor, #e0e0e0);
+}
+
+.section-title {
+  text-align: center;
+  margin-bottom: 0.5rem;
+  color: var(--clr-global-font-color, #313131);
+  font-size: 1.75rem;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.section-title cds-icon {
+  color: var(--clr-global-info-color, #007cbb);
+}
+
+.section-subtitle {
+  text-align: center;
+  /* color: var(--clr-global-font-color-secondary, #666); */
+  margin-bottom: 2rem;
+  font-size: 1rem;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Card Media Blocks - Following Clarity Design System */
+/* Removed custom card styles - using default Clarity styles */
+
+/* Card Media Block Structure - Following Clarity Design System */
+.card-media-block {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 1rem;
+}
+
+.icon-placeholder.card-media-image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  margin-right: 1rem;
+  flex-shrink: 0;
+}
+
+.executive-download-card .icon-placeholder.card-media-image {
+  background: linear-gradient(135deg, #007cbb, #0056a3);
+}
+
+.extended-download-card .icon-placeholder.card-media-image {
+  background: linear-gradient(135deg, #9b56bb, #7a3d94);
+}
+
+.executive-icon,
+.extended-icon {
+  color: white !important;
+}
+
+/* .card-media-description {
+  flex: 1;
+  min-width: 0;
+}
+
+.card-media-title {
+  display: block;
+  margin: 0 0 0.25rem 0;
+  color: var(--clr-global-font-color, #313131);
+  font-size: 1.25rem;
+  font-weight: 500;
+  font-family: inherit;
+}
+
+.card-media-text {
+  display: block;
+  color: var(--clr-global-font-color-secondary, #666);
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.4;
+} */
+
+/* .card-text {
+  color: var(--clr-global-font-color-secondary, #666);
+  margin-bottom: 1rem;
+  line-height: 1.5;
+}
+
+.card-features {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.card-features .label {
+  font-size: 0.75rem;
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.25rem;
+  font-weight: 500;
+} */
+
+.label-purple {
+  background-color: #9b56bb;
+  color: white;
+}
+
+.executive-btn,
+.extended-btn {
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.executive-btn {
+  background-color: var(--clr-global-info-color, #007cbb);
+  border-color: var(--clr-global-info-color, #007cbb);
+}
+
+.executive-btn:hover {
+  background-color: #005c8a;
+  border-color: #005c8a;
+}
+
+.extended-btn {
+  border-color: #9b56bb;
+  color: #9b56bb;
+}
+
+.extended-btn:hover {
+  background-color: #9b56bb;
+  border-color: #9b56bb;
+  color: white;
+}
+
+/* Improved Section Divider */
+.section-divider {
+  display: flex;
+  align-items: center;
+  margin: 3rem 0;
+  gap: 1rem;
+}
+
+.divider-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--clr-global-bordercolor, #ddd), transparent);
+}
+
+.divider-content {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  background-color: var(--clr-global-app-background, #fafafa);
+  border: 1px solid var(--clr-global-bordercolor, #ddd);
+  border-radius: 2rem;
+  /* color: var(--clr-global-font-color-secondary, #666); */
+  font-weight: 500;
+  font-size: 0.875rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.divider-content cds-icon {
+  color: var(--clr-global-info-color, #007cbb);
+}
+
+/* Responsive adjustments for new card media design */
 @media (max-width: 768px) {
   .export-options {
     flex-direction: column;
@@ -490,4 +668,52 @@
     gap: 0.5rem;
     align-items: flex-start;
   }
+  
+  .professional-download-section {
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+  }
+  
+  .section-title {
+    font-size: 1.5rem;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  
+  .card-media-block {
+    flex-direction: column;
+    text-align: center;
+    align-items: center;
+  }
+  
+  .icon-placeholder.card-media-image {
+    margin-right: 0;
+    margin-bottom: 1rem;
+  }
+  
+  .card-media-description {
+    text-align: center;
+  }
+  
+  .card-features {
+    justify-content: center;
+  }
+  
+  .section-divider {
+    margin: 2rem 0;
+  }
+  
+  .divider-content {
+    padding: 0.5rem 1rem;
+    font-size: 0.8rem;
+  }
+}
+
+/* Card Footer Padding Fixes */
+/* Removed custom card footer styles for professional download cards - using default Clarity styles */
+
+.cv-content-card .card-footer {
+  padding: 1rem !important;
+  background-color: var(--clr-global-app-background, #f5f5f5);
+  border-top: 1px solid var(--clr-global-bordercolor, #ddd);
 }

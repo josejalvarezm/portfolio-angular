@@ -14,7 +14,9 @@ import {
   fileGroupIcon,
   infoCircleIcon,
   refreshIcon,
-  infoStandardIcon
+  infoStandardIcon,
+  certificateIcon,
+  viewListIcon
 } from '@cds/core/icon';
 
 // Register the icons
@@ -27,7 +29,9 @@ ClarityIcons.addIcons(
   fileGroupIcon,
   infoCircleIcon,
   refreshIcon,
-  infoStandardIcon
+  infoStandardIcon,
+  certificateIcon,
+  viewListIcon
 );
 
 @Component({

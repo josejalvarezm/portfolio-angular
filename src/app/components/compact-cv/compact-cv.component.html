@@ -1,30 +1,87 @@
 <div class="clr-row">
   <div class="clr-col-12">
-    <!-- Professional CV Options - MOVED TO TOP -->
-    <div class="quick-download-section">
+    <div class="professional-download-section">
+      <h2 class="section-title">
+        <cds-icon shape="download"></cds-icon>
+        Professional CV Downloads
+      </h2>
+      <p class="section-subtitle">Ready-to-share PDF versions optimized for recruiters and hiring managers</p>
+      
       <div class="clr-row">
-        <div class="clr-col-12">
-          <h2 class="section-title">Download Professional CV</h2>
-          <div class="cv-quick-options">
-            <button class="btn btn-primary btn-block executive-btn" 
-                    (click)="downloadFullCV('executive')">
-              <cds-icon shape="file-zip"></cds-icon>
-              Executive Summary (2 pages)
-              <span class="btn-subtitle">For recruiters & quick review</span>
-            </button>
-            <button class="btn btn-outline btn-block extended-btn" 
-                    (click)="downloadFullCV('extended')">
-              <cds-icon shape="file-group"></cds-icon>
-              Extended CV (8+ pages)
-              <span class="btn-subtitle">Complete professional history</span>
-            </button>
+        <div class="clr-col-md-6">
+          <div class="card executive-download-card">
+            <div class="card-block">
+              <div class="card-media-block">
+                <div class="icon-placeholder card-media-image">
+                  <cds-icon shape="certificate" size="48" class="executive-icon"></cds-icon>
+                </div>
+                <div class="card-media-description">
+                  <span class="card-media-title">Executive Summary</span>
+                  <span class="card-media-text">Concise 2-page professional overview</span>
+                </div>
+              </div>
+              <p class="card-text">
+                Perfect for initial screening and recruiter review. Includes key achievements, 
+                core competencies, and professional highlights.
+              </p>
+              <div class="card-features">
+                <span class="label label-info">2 Pages</span>
+                <span class="label label-success">ATS Optimized</span>
+                <span class="label">Quick Review</span>
+              </div>
+            </div>
+            <div class="card-footer">
+              <button class="btn btn-primary btn-sm" 
+                      (click)="downloadFullCV('executive')">
+                <cds-icon shape="download"></cds-icon>
+                Download Executive CV
+              </button>
+            </div>
+          </div>
+        </div>
+        
+        <div class="clr-col-md-6">
+          <div class="card extended-download-card">
+            <div class="card-block">
+              <div class="card-media-block">
+                <div class="icon-placeholder card-media-image">
+                  <cds-icon shape="file-group" size="48" class="extended-icon"></cds-icon>
+                </div>
+                <div class="card-media-description">
+                  <span class="card-media-title">Extended CV</span>
+                  <span class="card-media-text">Comprehensive 8+ page detailed history</span>
+                </div>
+              </div>
+              <p class="card-text">
+                Complete professional portfolio with detailed project descriptions, 
+                full work history, and comprehensive technical skills.
+              </p>
+              <div class="card-features">
+                <span class="label label-purple">8+ Pages</span>
+                <span class="label label-warning">Detailed</span>
+                <span class="label">Complete History</span>
+              </div>
+            </div>
+            <div class="card-footer">
+              <button class="btn btn-outline btn-sm extended-btn" 
+                      (click)="downloadFullCV('extended')">
+                <cds-icon shape="download"></cds-icon>
+                Download Extended CV
+              </button>
+            </div>
           </div>
         </div>
       </div>
     </div>
 
-    <div class="divider-or">
-      <span>OR</span>
+    <!-- Section Divider -->
+    <div class="section-divider">
+      <div class="divider-line"></div>
+      <div class="divider-content">
+        <cds-icon shape="view-list"></cds-icon>
+        <span>Interactive Preview</span>
+      </div>
+      <div class="divider-line"></div>
     </div>
 
     <!-- CV Preview Section -->
