@@ -48,6 +48,7 @@ import {
   refreshIcon,
   shareIcon,
   launchpadIcon
+  
 } from '@cds/core/icon';
 
 @Component({

@@ -107,7 +107,8 @@
         "chartTitle": "Quality Metrics & Resolution Status",
         "progressLabels": {
           "totalIssues": "Total Issues",
-          "resolved": "✅ Resolved",
+          "resolved": "Resolved",
+          "resolvedIcon": "success-standard",
           "resolutionRate": "Resolution Rate"
         }
       },

@@ -354,7 +354,13 @@
               <!-- Resolved Issues -->
               <div class="debt-progress-item">
                 <div class="debt-progress-header">
-                  <span class="debt-type">{{ pageContent?.sections?.qualityAssurance?.progressLabels?.resolved || '✅ Resolved' }}</span>
+                  <span class="debt-type">
+                    <cds-icon [attr.shape]="pageContent?.sections?.qualityAssurance?.progressLabels?.resolvedIcon || 'success-standard'" 
+                              size="16" 
+                              aria-hidden="true"
+                              class="resolved-icon"></cds-icon>
+                    {{ pageContent?.sections?.qualityAssurance?.progressLabels?.resolved || 'Resolved' }}
+                  </span>
                   <span class="debt-count">{{ debt.resolved }}</span>
                 </div>
                 <clr-progress-bar
