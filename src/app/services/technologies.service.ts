@@ -148,9 +148,6 @@ export class TechnologiesService {
 
   private loadContent(): void {
     this.http.get<TechnologiesContent>('/assets/data/technologies-content.json')
-      .pipe(
-        tap(content => console.log('Technologies content loaded:', content))
-      )
       .subscribe({
         next: (content) => this.contentSubject.next(content),
         error: (error) => {

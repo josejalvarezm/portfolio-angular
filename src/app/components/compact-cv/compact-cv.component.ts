@@ -41,16 +41,12 @@ export class CompactCvComponent implements OnInit {
   async loadMarkdownContent(): Promise<void> {
     this.isLoading = true;
     this.error = '';
-    
-    console.log('🔄 Loading Markdown content...');
-    
+
     try {
       const response = await this.http.get('assets/docs/jose_alvarez_cv.md', { responseType: 'text' }).toPromise();
       this.markdownContent = response || '';
-      console.log('✅ Markdown loaded successfully:', this.markdownContent.substring(0, 100) + '...');
-      
+
       this.htmlContent = await marked(this.markdownContent);
-      console.log('✅ HTML converted successfully:', this.htmlContent.substring(0, 100) + '...');
     } catch (err) {
       this.error = 'Failed to load CV content. Please try again later.';
       console.error('❌ Error loading markdown:', err);

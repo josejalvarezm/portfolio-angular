@@ -353,16 +353,16 @@ Immediately
             size: A4;
             margin: 0.5in;
         }
-        
+
         @media print {
-            body { 
-                margin: 0; 
+            body {
+                margin: 0;
                 -webkit-print-color-adjust: exact;
                 color-adjust: exact;
             }
             .no-print { display: none; }
             .page-break { page-break-before: always; }
-            
+
             /* Ensure text is selectable in PDF */
             * {
                 -webkit-user-select: text !important;
@@ -372,7 +372,7 @@ Immediately
                 -webkit-touch-callout: text !important;
             }
         }
-        
+
         body {
             font-family: 'Arial', 'Helvetica', sans-serif;
             line-height: 1.5;
@@ -382,14 +382,14 @@ Immediately
             font-size: 11pt;
             -webkit-font-smoothing: antialiased;
             -moz-osx-font-smoothing: grayscale;
-            
+
             /* Ensure text is always selectable */
             -webkit-user-select: text !important;
             -moz-user-select: text !important;
             -ms-user-select: text !important;
             user-select: text !important;
         }
-        
+
         /* Global text selection for all elements */
         *, *::before, *::after {
             -webkit-user-select: text !important;
@@ -404,7 +404,7 @@ Immediately
             padding-bottom: 15px;
             margin-bottom: 20px;
         }
-        
+
         .header h1 {
             margin: 0;
             font-size: 18pt;
@@ -425,7 +425,7 @@ Immediately
             margin-bottom: 20px;
             page-break-inside: avoid;
         }
-        
+
         .section-title, h3 {
             font-size: 12pt;
             font-weight: bold;
@@ -640,22 +640,22 @@ Immediately
             </div>
             <div class="experience-role">Live Production: <a href="https://${cv.aiCaseStudy.liveUrl.split(' ')[0]}" target="_blank" rel="noopener noreferrer" class="contact-link">${cv.aiCaseStudy.liveUrl}</a></div>
             <div class="experience-description">${cv.aiCaseStudy.description}</div>
-            
+
             <div class="skill-category-title">Measurable Results:</div>
             <ul>
                 ${cv.aiCaseStudy.results.map(result => `<li>${result}</li>`).join('')}
             </ul>
-            
+
             <div class="skill-category-title">Technical Implementation:</div>
             <ul>
                 ${cv.aiCaseStudy.technicalImplementation.map(tech => `<li>${tech}</li>`).join('')}
             </ul>
-            
+
             <div class="skill-category-title">Business Impact:</div>
             <ul>
                 ${cv.aiCaseStudy.businessImpact.map(impact => `<li>${impact}</li>`).join('')}
             </ul>
-            
+
             <p><strong>${cv.aiCaseStudy.conclusion}</strong></p>
         </div>
     </section>
@@ -775,8 +775,8 @@ implementing microservices architecture, and architecting scalable solutions.
 RECENTLY PROVEN EXPERTISE IN AI-AUGMENTED DEVELOPMENT with 3.5x productivity gains
 while maintaining enterprise-quality standards.
 
-Proven adaptability through multiple technology evolution cycles, from VB6 to modern web 
-technologies, with a track record of successful system migrations and performance improvements 
+Proven adaptability through multiple technology evolution cycles, from VB6 to modern web
+technologies, with a track record of successful system migrations and performance improvements
 in high-stakes environments.
 
 KEY ACHIEVEMENTS
@@ -855,18 +855,18 @@ Generated from {YOUR_DOMAIN} - ${currentDate}
   openPrintableCV(): void {
     const htmlContent = this.generateHtmlCV();
     const printWindow = window.open('', '_blank', 'width=800,height=600,scrollbars=yes,toolbar=yes,menubar=yes');
-    
+
     if (printWindow) {
       printWindow.document.open();
       printWindow.document.write(htmlContent);
       printWindow.document.title = 'Jose Joaquin Alvarez Muñoz - CV (PDF Optimized)';
       printWindow.document.close();
-      
+
       // Wait for content to fully load before focusing
       printWindow.addEventListener('load', () => {
         // Set document properties for better PDF generation
         printWindow.document.documentElement.setAttribute('lang', 'en');
-        
+
         // Inject additional PDF optimization styles
         const style = printWindow.document.createElement('style');
         style.textContent = `
@@ -880,7 +880,7 @@ Generated from {YOUR_DOMAIN} - ${currentDate}
             -webkit-font-feature-settings: "kern" 1 !important;
             font-feature-settings: "kern" 1 !important;
           }
-          
+
           body {
             -webkit-font-smoothing: subpixel-antialiased !important;
             -moz-osx-font-smoothing: auto !important;
@@ -890,17 +890,17 @@ Generated from {YOUR_DOMAIN} - ${currentDate}
           }
         `;
         printWindow.document.head.appendChild(style);
-        
+
         // Ensure text selection is enabled for all content
         const allElements = printWindow.document.querySelectorAll('*');
         allElements.forEach(element => {
           (element as HTMLElement).style.userSelect = 'text';
           (element as HTMLElement).style.webkitUserSelect = 'text';
         });
-        
+
         // Focus the window for user interaction
         printWindow.focus();
-        
+
       });
     }
   }
@@ -935,14 +935,14 @@ Generated from {YOUR_DOMAIN} - ${currentDate}
             -webkit-font-feature-settings: "kern" 1 !important;
             font-feature-settings: "kern" 1 !important;
         }
-        
+
         /* Ensure body uses optimal PDF settings */
         body {
             -webkit-print-color-adjust: exact !important;
             print-color-adjust: exact !important;
             color-adjust: exact !important;
         }
-        
+
         /* Global text selection for all elements */`
       )
       // Make contact links clickable in PDF
@@ -970,6 +970,5 @@ Generated from {YOUR_DOMAIN} - ${currentDate}
     document.body.removeChild(link);
     window.URL.revokeObjectURL(url);
 
-    console.log('PDF-optimized HTML generated for Angular static web app - file downloaded successfully');
   }
 }

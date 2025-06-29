@@ -116,9 +116,6 @@ export class AboutProjectService {
 
   private loadContent(): void {
     this.http.get<AboutProjectContent>('/assets/data/about-project-content.json')
-      .pipe(
-        tap(content => console.log('About project content loaded:', content))
-      )
       .subscribe({
         next: (content) => this.contentSubject.next(content),
         error: (error) => {
@@ -214,15 +211,15 @@ export class AboutProjectService {
     return this.content$.pipe(
       map(content => {
         if (!content?.techStack) return [];
-        
+
         const categoryMap: { [key: string]: string[] } = {
           'frontend': ['Angular', 'TypeScript', 'SCSS'],
           'design': ['VMware Clarity'],
           'deployment': ['Azure Static Web Apps', 'Azure DevOps']
         };
-        
+
         const categoryTechs = categoryMap[category.toLowerCase()] || [];
-        return content.techStack.filter(tech => 
+        return content.techStack.filter(tech =>
           categoryTechs.some(cat => tech.name.toLowerCase().includes(cat.toLowerCase()))
         );
       })

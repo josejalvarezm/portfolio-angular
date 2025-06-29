@@ -201,9 +201,6 @@ export class HomeContentService {
 
   private loadContent(): void {
     this.http.get<HomeContent>('/assets/data/home-content.json')
-      .pipe(
-        tap(content => console.log('Home content loaded:', content))
-      )
       .subscribe({
         next: (content) => this.contentSubject.next(content),
         error: (error) => {
@@ -262,10 +259,10 @@ export class HomeContentService {
     return this.content$.pipe(
       map(content => {
         if (!content?.projectMetrics) return null;
-        
+
         const timeline = content.projectMetrics.timeline;
         const deploymentEntry = timeline?.find(t => t.title.includes('Production Deployment'));
-        
+
         return {
           deploymentDate: deploymentEntry?.date || '2025-06-03',
           daysToProduction: 8,
@@ -283,7 +280,7 @@ export class HomeContentService {
     return this.content$.pipe(
       map(content => {
         if (!content?.projectMetrics) return null;
-        
+
         // Extract business metrics from existing JSON structure
         const projectMetrics = content.projectMetrics;
         return {

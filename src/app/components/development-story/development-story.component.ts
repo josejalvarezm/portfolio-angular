@@ -6,7 +6,7 @@ import { CdsBadgeModule } from '@cds/angular/badge';
 import { Chart, registerables } from 'chart.js';
 import { Subscription } from 'rxjs';
 import { RealProjectMetricsService, RealProjectMetrics } from '../../services/real-project-metrics.service';
-import { 
+import {
   DevelopmentStoryService,
   MetricCard,
   DevelopmentPhase,
@@ -18,10 +18,10 @@ import {
 } from '../../services/development-story.service';
 import {
   ClarityIcons,
-  calendarIcon, 
-  codeIcon, 
-  clockIcon, 
-  applicationIcon, 
+  calendarIcon,
+  codeIcon,
+  clockIcon,
+  applicationIcon,
   boltIcon,
   successStandardIcon,
   barChartIcon,
@@ -54,9 +54,9 @@ import {
   selector: 'app-development-story',
   standalone: true,
   imports: [
-    CommonModule, 
-    ClarityModule, 
-    CdsCardModule, 
+    CommonModule,
+    ClarityModule,
+    CdsCardModule,
     CdsBadgeModule
   ],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
@@ -86,7 +86,7 @@ export class DevelopmentStoryComponent implements OnInit, AfterViewInit, OnDestr
 
   // Computed properties for charts - Updated to use service data
   get totalTechDebtIssues(): number {
-    return this.techDebtMetrics.reduce((sum, metric) => 
+    return this.techDebtMetrics.reduce((sum, metric) =>
       sum + metric.total, 0);
   }
 
@@ -103,7 +103,7 @@ export class DevelopmentStoryComponent implements OnInit, AfterViewInit, OnDestr
   get averageEfficiency(): number {
     if (this.collaborationInsights.length === 0) return 0;
     return Math.round(
-      this.collaborationInsights.reduce((sum, insight) => sum + insight.efficiency, 0) / 
+      this.collaborationInsights.reduce((sum, insight) => sum + insight.efficiency, 0) /
       this.collaborationInsights.length
     );
   }
@@ -127,7 +127,6 @@ export class DevelopmentStoryComponent implements OnInit, AfterViewInit, OnDestr
 
   // Efficiency visualization helper methods
   getEfficiencyGradient(efficiency: number): string {
-    console.log(`Getting gradient for efficiency: ${efficiency}`);
     if (efficiency >= 85) {
       return 'linear-gradient(90deg, var(--clr-color-success-400) 0%, var(--clr-color-success-600) 100%)';
     } else if (efficiency >= 75) {
@@ -190,14 +189,14 @@ export class DevelopmentStoryComponent implements OnInit, AfterViewInit, OnDestr
   ngOnInit(): void {
     // Register Chart.js components
     Chart.register(...registerables);
-    
+
     // Load page content from service
     this.subscriptions.add(
       this.developmentStoryService.getPageContent().subscribe(content => {
         this.pageContent = content;
       })
     );
-    
+
     // Load development story data from service
     this.subscriptions.add(
       this.developmentStoryService.getKeyMetrics().subscribe(metrics => {
@@ -243,7 +242,7 @@ export class DevelopmentStoryComponent implements OnInit, AfterViewInit, OnDestr
 
     // Load chart options
     this.timelineChartOptions = this.developmentStoryService.getTimelineChartOptions();
-    
+
     // Load real project metrics
     this.subscriptions.add(
       this.realProjectMetricsService.getRealMetrics().subscribe(metrics => {
@@ -264,7 +263,7 @@ export class DevelopmentStoryComponent implements OnInit, AfterViewInit, OnDestr
         this.productivityInsights = insights;
       })
     );
-    
+
     // Register icons needed for this component
     ClarityIcons.addIcons(
       calendarIcon,
@@ -302,7 +301,7 @@ export class DevelopmentStoryComponent implements OnInit, AfterViewInit, OnDestr
 
   private updateKeyMetricsWithRealData(): void {
     if (!this.realMetrics) return;
-    
+
     // Use the enhanced key metrics from the service
     this.keyMetrics = this.realMetrics.realKeyMetrics.map(metric => ({
       icon: metric.icon,
@@ -341,39 +340,37 @@ export class DevelopmentStoryComponent implements OnInit, AfterViewInit, OnDestr
     setTimeout(() => {
       this.initializeTimelineChart();
     }, 100);
-    
+
     // Initialize any charts or animations after view is ready
     this.initializeChartAnimations();
-    
+
     // Enhanced theme change listener with multiple observers
     const observer = new MutationObserver((mutations) => {
       mutations.forEach((mutation) => {
-        if (mutation.type === 'attributes' && 
+        if (mutation.type === 'attributes' &&
             (mutation.attributeName === 'cds-theme' || mutation.attributeName === 'class')) {
-          console.log('Theme or class changed, refreshing chart...', mutation);
           this.forceChartRefresh();
         }
       });
     });
-    
+
     // Observe both body and document element for theme changes
     observer.observe(document.body, {
       attributes: true,
       attributeFilter: ['cds-theme', 'class']
     });
-    
+
     observer.observe(document.documentElement, {
       attributes: true,
       attributeFilter: ['cds-theme', 'class']
     });
-    
+
     // Also listen for system theme changes
     const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
     mediaQuery.addEventListener('change', () => {
-      console.log('System theme changed, refreshing chart...');
       setTimeout(() => this.forceChartRefresh(), 100);
     });
-    
+
     // Listen for window resize to properly resize chart
     window.addEventListener('resize', () => {
       if (this.chart) {
@@ -394,37 +391,29 @@ export class DevelopmentStoryComponent implements OnInit, AfterViewInit, OnDestr
       if (wrapper) {
         ctx.width = wrapper.clientWidth - 64; // Account for padding
         ctx.height = 400; // Fixed height
-        
+
         // Set canvas background to transparent
         ctx.style.backgroundColor = 'transparent';
       }
-      
+
       // Enhanced theme detection with multiple fallbacks
       const bodyTheme = document.body.getAttribute('cds-theme');
       const documentTheme = document.documentElement.getAttribute('cds-theme');
       const bodyClasses = document.body.className;
       const isDarkTheme = bodyTheme === 'dark' ||
                          documentTheme === 'dark' ||
-                         document.body.classList.contains('dark-theme') || 
+                         document.body.classList.contains('dark-theme') ||
                          document.documentElement.classList.contains('dark-theme') ||
                          window.matchMedia('(prefers-color-scheme: dark)').matches;
-      
-      console.log('Enhanced theme detection:', { 
-        bodyTheme, 
-        documentTheme, 
-        bodyClasses, 
-        isDarkTheme,
-        mediaQuery: window.matchMedia('(prefers-color-scheme: dark)').matches,
-        canvasSize: { width: ctx.width, height: ctx.height }
-      });
-      
+
+
       // Define colors based on theme with maximum contrast for dark theme
       const textColor = isDarkTheme ? '#ffffff' : '#181818';
       const axisTextColor = isDarkTheme ? '#f0f0f0' : '#373737';
       const gridColor = isDarkTheme ? 'rgba(255, 255, 255, 0.2)' : 'rgba(0, 0, 0, 0.1)';
       const tooltipBgColor = isDarkTheme ? 'rgba(40, 40, 40, 0.98)' : 'rgba(255, 255, 255, 0.98)';
       const tooltipTextColor = isDarkTheme ? '#ffffff' : '#1a1a1a';      const tooltipBorderColor = isDarkTheme ? 'rgba(255, 255, 255, 0.4)' : 'rgba(0, 0, 0, 0.2)';
-      
+
       // Custom plugin to ensure transparent background
       const transparentBackgroundPlugin = {
         id: 'transparentBackground',
@@ -488,7 +477,6 @@ export class DevelopmentStoryComponent implements OnInit, AfterViewInit, OnDestr
             }
           },
           onResize: (chart: any, size: any) => {
-            console.log('Chart resized:', size);
           },plugins: {            title: {
               display: true,
               text: 'Development Timeline: Human-AI Collaboration & Activity',
@@ -625,14 +613,14 @@ export class DevelopmentStoryComponent implements OnInit, AfterViewInit, OnDestr
   // Helper method to interpolate text with dynamic values
   getInterpolatedText(template: string | undefined): string {
     if (!template) {
-      return '34-day human-AI collaboration that delivered a production-ready Angular application with ' + 
-             this.totalCommits + ' commits, ' + 
-             this.totalLinesOfCode + ' lines of code, and ' + 
+      return '34-day human-AI collaboration that delivered a production-ready Angular application with ' +
+             this.totalCommits + ' commits, ' +
+             this.totalLinesOfCode + ' lines of code, and ' +
              this.averageEfficiency + '% collaboration efficiency—achieving ' +
-             '95% AI accuracy rate and 2.3x development speed across ' + 
+             '95% AI accuracy rate and 2.3x development speed across ' +
              this.activeDevelopmentDays + ' active days.';
     }
-    
+
     return template
       .replace('{{totalCommits}}', this.totalCommits.toString())
       .replace('{{totalLinesOfCode}}', this.totalLinesOfCode.toString())
@@ -665,7 +653,6 @@ export class DevelopmentStoryComponent implements OnInit, AfterViewInit, OnDestr
   }
   // Enhanced method to force chart refresh on theme change
   forceChartRefresh(): void {
-    console.log('Force refreshing chart for theme change...');
     if (this.chart) {
       this.chart.destroy();
     }
@@ -678,7 +665,7 @@ export class DevelopmentStoryComponent implements OnInit, AfterViewInit, OnDestr
         canvas.style.display = 'none';
         canvas.offsetHeight; // trigger reflow
         canvas.style.display = 'block';
-        
+
         // Initialize chart with proper timing
         setTimeout(() => {
           this.initializeTimelineChart();
@@ -687,16 +674,16 @@ export class DevelopmentStoryComponent implements OnInit, AfterViewInit, OnDestr
     }, 200);
   }
 
-  // Method to detect current theme programmatically 
+  // Method to detect current theme programmatically
   getCurrentTheme(): 'light' | 'dark' {
     const bodyTheme = document.body.getAttribute('cds-theme');
     const documentTheme = document.documentElement.getAttribute('cds-theme');
     const isDarkTheme = bodyTheme === 'dark' ||
                        documentTheme === 'dark' ||
-                       document.body.classList.contains('dark-theme') || 
+                       document.body.classList.contains('dark-theme') ||
                        document.documentElement.classList.contains('dark-theme') ||
                        window.matchMedia('(prefers-color-scheme: dark)').matches;
-    
+
     return isDarkTheme ? 'dark' : 'light';
   }
 }

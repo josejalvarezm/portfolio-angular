@@ -54,9 +54,6 @@ export class ContactService {
 
   private loadContent(): void {
     this.http.get<ContactContent>('/assets/data/contact-content.json')
-      .pipe(
-        tap(content => console.log('Contact content loaded:', content))
-      )
       .subscribe({
         next: (content) => this.contentSubject.next(content),
         error: (error) => {
@@ -125,7 +122,7 @@ export class ContactService {
     return this.content$.pipe(
       map(content => {
         if (!content) return '';
-        
+
         const email = content.contactInfo.email;
         const subject = content.emailDefaults.subject;
         const body = content.emailDefaults.body;

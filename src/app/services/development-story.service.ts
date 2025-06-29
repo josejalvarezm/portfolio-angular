@@ -179,9 +179,6 @@ export class DevelopmentStoryService {
 
   private loadContent(): void {
     this.http.get<DevelopmentStoryContent>('/assets/data/development-story-content.json')
-      .pipe(
-        tap(content => console.log('Development story content loaded:', content))
-      )
       .subscribe({
         next: (content) => this.contentSubject.next(content),
         error: (error) => {
@@ -279,7 +276,7 @@ export class DevelopmentStoryService {
               data: content.developmentPhases.map(phase => phase.commits),
               backgroundColor: [
                 'var(--clr-color-primary-500)',
-                'var(--clr-color-success-500)', 
+                'var(--clr-color-success-500)',
                 'var(--clr-color-warning-500)',
                 'var(--clr-color-action-500)',
                 'var(--clr-color-danger-500)'
@@ -346,7 +343,7 @@ export class DevelopmentStoryService {
     return this.content$.pipe(
       map(content => {
         if (!content?.techDebtMetrics) return 0;
-        return content.techDebtMetrics.reduce((sum, metric) => 
+        return content.techDebtMetrics.reduce((sum, metric) =>
           sum + metric.total, 0);
       })
     );
@@ -406,7 +403,7 @@ export class DevelopmentStoryService {
     return this.content$.pipe(
       map(content => {
         if (!content?.developmentPhases) return [];
-        return content.developmentPhases.filter(phase => 
+        return content.developmentPhases.filter(phase =>
           phase.commits >= minCommits && phase.commits <= maxCommits
         );
       })
@@ -420,7 +417,7 @@ export class DevelopmentStoryService {
     return this.content$.pipe(
       map(content => {
         if (!content?.timeAllocation) return undefined;
-        return content.timeAllocation.find(allocation => 
+        return content.timeAllocation.find(allocation =>
           allocation.activity.toLowerCase().includes(activity.toLowerCase())
         );
       })

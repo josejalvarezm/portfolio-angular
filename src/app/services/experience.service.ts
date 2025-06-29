@@ -62,9 +62,6 @@ export class ExperienceService {
 
   private loadContent(): void {
     this.http.get<ExperienceContent>('/assets/data/experience-content.json')
-      .pipe(
-        tap(content => console.log('Experience content loaded:', content))
-      )
       .subscribe({
         next: (content) => this.contentSubject.next(content),
         error: (error) => {
@@ -97,7 +94,7 @@ export class ExperienceService {
    */
   getExperienceByCompany(companyName: string): Observable<Experience | undefined> {
     return this.content$.pipe(
-      map(content => content?.experiences.find(exp => 
+      map(content => content?.experiences.find(exp =>
         exp.company.toLowerCase().includes(companyName.toLowerCase())
       ))
     );
@@ -111,12 +108,12 @@ export class ExperienceService {
     return this.content$.pipe(
       map(content => {
         if (!content?.experiences) return [];
-        
+
         const allTechs = content.experiences
           .map(exp => exp.technologies.split(', '))
           .flat()
           .map(tech => tech.trim());
-        
+
         return [...new Set(allTechs)].sort();
       })
     );
@@ -130,7 +127,7 @@ export class ExperienceService {
     return this.content$.pipe(
       map(content => {
         if (!content?.experiences) return 0;
-        
+
         // Calculate based on the periods - this is a simplified calculation
         // For a more accurate calculation, you might want to parse the actual dates
         return content.experiences.reduce((total, exp) => {
@@ -150,7 +147,7 @@ export class ExperienceService {
     return this.content$.pipe(
       map(content => {
         if (!content?.experiences) return [];
-        
+
         const achievements: Achievement[] = [];
         content.experiences.forEach(exp => {
           exp.categories.forEach(category => {
@@ -159,7 +156,7 @@ export class ExperienceService {
             }
           });
         });
-        
+
         return achievements;
       })
     );

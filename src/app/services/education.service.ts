@@ -43,9 +43,6 @@ export class EducationService {
 
   private loadContent(): void {
     this.http.get<EducationContent>('/assets/data/education-content.json')
-      .pipe(
-        tap(content => console.log('Education content loaded:', content))
-      )
       .subscribe({
         next: (content) => this.contentSubject.next(content),
         error: (error) => {
