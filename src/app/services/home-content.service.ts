@@ -96,6 +96,29 @@ export interface ProjectMetric {
   description: string;
 }
 
+export interface TimelineItem {
+  date: string;
+  title: string;
+  description: string;
+  state: string;
+  highlight?: boolean;
+  icon?: string;
+}
+
+export interface TechStackItem {
+  name: string;
+  icon: string;
+  type: string;
+}
+
+export interface BusinessImpactItem {
+  icon: string;
+  value: string;
+  label: string;
+  detail: string;
+  type: string;
+}
+
 export interface RealWorldAchievement {
   icon: string;
   title: string;
@@ -120,7 +143,18 @@ export interface HomeContent {
   projectMetrics: {
     sectionTitle: string;
     subtitle: string;
+    badge?: {
+      icon: string;
+      text: string;
+    };
     keyMetrics: ProjectMetric[];
+    timeline?: TimelineItem[];
+    techStack?: TechStackItem[];
+    businessImpact?: BusinessImpactItem[];
+    callToAction?: {
+      heading: string;
+      description: string;
+    };
     realWorldAchievements: RealWorldAchievement[];
   };
   cvSection: {
@@ -223,55 +257,44 @@ export class HomeContentService {
     );
   }
 
-  // Method to get production deployment info
+  // Method to get production deployment info from JSON data
   getProductionDeploymentInfo(): Observable<any> {
-    const deploymentInfo = {
-      deploymentDate: '2025-06-03',
-      daysToProduction: 8,
-      domain: 'Custom Cloudflare Domain',
-      hosting: 'Azure Static Web Apps',
-      status: 'Live and Stable',
-      daysSinceLaunch: this.calculateDaysSince('2025-06-03'),
-      achievements: [
-        'Zero downtime since launch',
-        'Continuous deployment pipeline',
-        'Production-grade performance',
-        '24/7 availability'
-      ]
-    };
-
-    return of(deploymentInfo);
+    return this.content$.pipe(
+      map(content => {
+        if (!content?.projectMetrics) return null;
+        
+        const timeline = content.projectMetrics.timeline;
+        const deploymentEntry = timeline?.find(t => t.title.includes('Production Deployment'));
+        
+        return {
+          deploymentDate: deploymentEntry?.date || '2025-06-03',
+          daysToProduction: 8,
+          description: deploymentEntry?.description || 'Production deployment complete',
+          status: 'Live and Stable',
+          daysSinceLaunch: this.calculateDaysSince(deploymentEntry?.date || '2025-06-03'),
+          techStack: content.projectMetrics.techStack || []
+        };
+      })
+    );
   }
 
-  // Method to calculate business impact metrics
+  // Method to get business impact metrics from JSON data
   getBusinessImpactMetrics(): Observable<any> {
-    const businessMetrics = {
-      costSavings: {
-        totalSaved: '$35,000',
-        percentageSaved: '73%',
-        hoursSaved: 350,
-        productivityMultiplier: '3.5x'
-      },
-      timeToMarket: {
-        actualDays: 8,
-        traditionalDays: 90,
-        improvement: '92% faster'
-      },
-      operationalCosts: {
-        monthly: '$1',
-        annual: '$12',
-        traditionalAlternative: '$1,212',
-        savings: '99%'
-      },
-      qualityMetrics: {
-        productionQuality: '94%',
-        maintainabilityScore: '94%',
-        scalabilityScore: '92%',
-        uptime: '100%'
-      }
-    };
-
-    return of(businessMetrics);
+    return this.content$.pipe(
+      map(content => {
+        if (!content?.projectMetrics) return null;
+        
+        // Extract business metrics from existing JSON structure
+        const projectMetrics = content.projectMetrics;
+        return {
+          costSavings: projectMetrics.keyMetrics?.find(m => m.label === 'Cost Savings'),
+          productivity: projectMetrics.keyMetrics?.find(m => m.label === 'Productivity Gain'),
+          timeline: projectMetrics.keyMetrics?.find(m => m.label === 'MVP to Production'),
+          uptime: projectMetrics.keyMetrics?.find(m => m.label === 'Uptime'),
+          achievements: projectMetrics.realWorldAchievements
+        };
+      })
+    );
   }
 
   // Helper method to calculate days since a date
@@ -282,37 +305,11 @@ export class HomeContentService {
     return Math.floor(timeDifference / (1000 * 3600 * 24));
   }
 
-  // Method to get development timeline
-  getDevelopmentTimeline(): Observable<any> {
-    const timeline = [
-      {
-        phase: 'Initialization',
-        date: '2025-05-26',
-        duration: '1 day',
-        description: 'Project setup and foundation'
-      },
-      {
-        phase: 'Core Development',
-        date: '2025-05-27',
-        duration: '2 days',
-        description: 'Peak productivity: 84 commits'
-      },
-      {
-        phase: 'Production Deployment',
-        date: '2025-06-03',
-        duration: '8 days total',
-        description: '🚀 Live website with custom domain',
-        milestone: true
-      },
-      {
-        phase: 'Live Enhancements',
-        date: '2025-06-04',
-        duration: 'Ongoing',
-        description: 'Continuous improvements to live site'
-      }
-    ];
-
-    return of(timeline);
+  // Method to get development timeline from JSON data
+  getDevelopmentTimeline(): Observable<TimelineItem[]> {
+    return this.content$.pipe(
+      map(content => content?.projectMetrics?.timeline || [])
+    );
   }
 
   // Method to reload content (useful for content management)
