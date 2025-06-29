@@ -573,7 +573,7 @@
       }
     },
     "businessValue": {
-      "timeToMarket": "92% faster",
+      "timeToMarket": "71% faster",
       "maintenanceCost": "60% lower",
       "technicalDebtRatio": 0.05,
       "scalabilityScore": 92,
@@ -607,9 +607,9 @@
       },
       {
         "icon": "clock",
-        "value": "92%",
+        "value": "71%",
         "label": "Faster to Market",
-        "description": "8 days vs 3-4 months"
+        "description": "8 days vs 28 days traditional"
       },
       {
         "icon": "shield-check",
