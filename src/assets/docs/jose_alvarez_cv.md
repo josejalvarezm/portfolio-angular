@@ -33,7 +33,7 @@ Demonstrated next-generation development capabilities by building a full-feature
 - **$35K Cost Savings:** 350 development hours saved through AI collaboration
 - **94% Quality Score:** Maintained enterprise standards with 100% accessibility compliance
 - **Low Infrastructure Cost:** $1/month using Azure Static Web Apps free tier + Cloudflare domain
-- **92% Faster to Market:** From concept to production in 8 days vs traditional timeline
+- **71% Faster to Market:** From concept to production in 8 days vs traditional timeline
 
 **Technical Implementation:**
 - Built with Angular 19, TypeScript, and Clarity Design System

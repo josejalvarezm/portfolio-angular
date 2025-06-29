@@ -525,16 +525,16 @@
           "technologies": [
             { "name": "Azure Static Web Apps", "experience": "2024-Present" },
             { "name": "Cloudflare CDN/DNS", "experience": "2024-Present" },
-            { "name": "Zero Infrastructure Cost", "experience": "2024-Present" },
+            { "name": "Low Infrastructure Cost", "experience": "2024-Present" },
             { "name": "Custom Domain Integration", "experience": "2024-Present" }
           ]
         }
       ],
       "highlights": [
         "Achieved 3.5x productivity multiplier through AI collaboration",
-        "Delivered production application in 32 days (vs 3-4 months traditional)",
-        "Saved $28K in development costs through AI-augmented workflows",
-        "Maintained 92% quality score with enterprise standards"
+        "Delivered production application in 32 days (vs 28 days traditional)",
+        "Saved $35K in development costs through AI-augmented workflows",
+        "Maintained 94% quality score with enterprise standards"
       ]
     },
     {

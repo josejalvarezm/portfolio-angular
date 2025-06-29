@@ -63,8 +63,8 @@
         "title": "Key Success Factors",
         "cards": {
           "zeroInfrastructure": {
-            "title": "Zero Infrastructure Cost",
-            "description": "Azure Static Web Apps (Free) - $3,600/year cost avoidance"
+            "title": "Low Infrastructure Cost",
+            "description": "Azure Static Web Apps (Free) + Domain ($12/year) = $1/month"
           },
           "qualityScalability": {
             "title": "Quality & Scalability",
