@@ -970,35 +970,6 @@ Generated from {YOUR_DOMAIN} - ${currentDate}
     document.body.removeChild(link);
     window.URL.revokeObjectURL(url);
 
-    // Show comprehensive PDF generation instructions
-    const instructions = `✅ PDF-Optimized HTML Downloaded!
-
-🎯 BEST METHODS FOR SEARCHABLE PDF WITH CLICKABLE LINKS:
-
-🔥 RECOMMENDED - Chrome/Edge "Save as PDF" (Best Results):
-1. Open the downloaded HTML file in Chrome or Edge
-2. Press Ctrl+P (Print)
-3. Destination: "Save as PDF" ✅ (Chrome/Edge built-in)
-4. Click "More settings"
-5. Set Graphics: "Normal" (NOT "High quality")
-6. Ensure "Headers and footers" is unchecked
-7. Click Save
-   → This preserves text selectability AND clickable links!
-
-🛠️ PROFESSIONAL - wkhtmltopdf (Highest Quality):
-For the absolute best PDF quality:
-1. Install from: https://wkhtmltopdf.org/downloads.html
-2. Open Command Prompt in Downloads folder
-3. Run: wkhtmltopdf --page-size A4 --margin-top 0.5in --margin-bottom 0.5in --margin-left 0.5in --margin-right 0.5in --enable-local-file-access --print-media-type CV_Jose_Joaquin_Alvarez_Munoz_PDF_Optimized.html CV_Professional.pdf
-
-⚠️ AVOID THESE (Convert text to images):
-❌ "Microsoft Print to PDF" - Converts text to images!
-❌ Firefox built-in PDF generator - Poor text preservation
-❌ Any "Print to PDF" that's NOT Chrome/Edge's "Save as PDF"
-
-💡 Your PDF will have selectable text AND clickable email/LinkedIn/portfolio links!`;
-
-    alert(instructions);
-    console.log('PDF-optimized HTML generated for Angular static web app');
+    console.log('PDF-optimized HTML generated for Angular static web app - file downloaded successfully');
   }
 }

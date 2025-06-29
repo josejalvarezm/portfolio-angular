@@ -47,6 +47,7 @@ import {
 } from '@cds/core/icon';
 import { ThemedImageComponent } from '../../shared/themed-image/themed-image.component';
 import { HomeContentService, HomeContent } from '../../services/home-content.service';
+import { CvService } from '../../services/cv.service';
 
 // Register the icons
 ClarityIcons.addIcons(
@@ -107,7 +108,7 @@ export class HomeComponent implements OnInit, OnDestroy {
   content: HomeContent | null = null;
   projectMetrics: any = null;
 
-  constructor(private homeContentService: HomeContentService) {}
+  constructor(private homeContentService: HomeContentService, private cvService: CvService) {}
 
   ngOnInit(): void {
     this.homeContentService.getContent()
@@ -141,6 +142,11 @@ export class HomeComponent implements OnInit, OnDestroy {
   // Method to open email client - delegated to service
   openEmailClient(): void {
     this.homeContentService.openEmailClient();
+  }
+
+  // Method to download CV (opens print preview)
+  downloadCV(): void {
+    this.cvService.openPrintableCV();
   }
 
   // TrackBy function for features
