@@ -57,3 +57,4 @@ yarn-error.log
 .fusebox/
 .dynamodb/
 src/assets/docs/bT.md
+src/assets/docs/review.txt
