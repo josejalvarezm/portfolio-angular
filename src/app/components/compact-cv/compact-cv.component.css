@@ -16,34 +16,7 @@
   height: 100%;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  background-color: transparent;
-}
-
-.download-card:hover {
-  border-color: #007cbb;
-  box-shadow: 0 4px 8px rgba(0, 124, 187, 0.1);
-  transform: translateY(-2px);
-}
-
-.download-icon {
-  margin-bottom: 15px;
-  color: white
-}
-
-.download-card h4 {
-  /* color: #007cbb; */
-  margin-bottom: 10px;
-}
-
-.download-card p {
-  /* color: #666; */
-  margin-bottom: 20px;
-  font-size: 14px;
-  flex-grow: 1;
-}
-
-.download-card .btn {
+  ju.download-card .btn {
   margin-top: auto;
 }
 
@@ -346,6 +319,24 @@
 
 .export-options .btn cds-icon {
   margin-right: 0.25rem;
+}
+
+/* Export button icon visibility fixes */
+.export-options .btn-outline cds-icon {
+  color: var(--clr-global-font-color, #313131) !important;
+}
+
+.export-options .btn-outline:hover cds-icon {
+  color: var(--clr-global-info-color, #007cbb) !important;
+}
+
+/* Dark theme support for export icons */
+:host-context(body[cds-theme="dark"]) .export-options .btn-outline cds-icon {
+  color: var(--clr-global-font-color, #ffffff) !important;
+}
+
+:host-context(body[cds-theme="dark"]) .export-options .btn-outline:hover cds-icon {
+  color: var(--clr-global-info-color, #007cbb) !important;
 }
 
 /* Professional CVs Section */
