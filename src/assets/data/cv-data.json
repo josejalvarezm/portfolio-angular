@@ -1,0 +1,149 @@
+{
+  "personalInfo": {
+    "name": "Jose Joaquín Álvarez Muñoz",
+    "title": "Senior Full-Stack Software Developer",
+    "email": "{YOUR_EMAIL}",
+    "portfolio": "{YOUR_DOMAIN} (AI-built interactive CV - see metrics below)",
+    "phone": "+44 07498 316052",
+    "location": "Merstham, UK",
+    "linkedin": "https://www.linkedin.com/in/jose-joaquin-alvarez-munoz-5330b72a",
+    "workAuth": "UK Indefinite Leave to Remain",
+    "preference": "Full Remote",
+    "address": "8 Bletchingley Road, Merstham, RH1 3PH",
+    "availability": "Immediately"
+  },
+  "summary": "Senior Full-Stack Developer with 24+ years of experience delivering mission-critical systems for political organizations and enterprise clients. Expert in C#/.NET ecosystem, Angular, and SQL Server with demonstrated success in modernizing legacy systems, implementing microservices architecture, and architecting scalable solutions. Recently proven expertise in AI-augmented development with 3.5x productivity gains while maintaining enterprise-quality standards. Proven adaptability through multiple technology evolution cycles, from VB6 to modern web technologies, with a track record of successful system migrations and performance improvements in high-stakes environments.",
+  "keyAchievements": [
+    "Enterprise Delivery: Delivered 30+ applications for Spanish Government ministries",
+    "Technology Evolution Leadership: Successfully navigated 4 major platform migrations (Silverlight → WebForms/MVC → AngularJS → Angular)",
+    "Performance Optimization: Modernized 3 major CRM applications, reducing page load times by 40%",
+    "Database Excellence: Optimized 50+ stored procedures, achieving up to 300% performance improvements",
+    "Architecture Modernization: Migrated monolithic .NET Framework systems to modular .NET Core architecture",
+    "AI-Augmented Development Expert: Achieved 3.5x productivity multiplier building production systems with AI collaboration (May-June 2025)"
+  ],
+  "aiCaseStudy": {
+    "title": "AI-Augmented Development Case Study",
+    "period": "May 26 - June 27, 2025",
+    "liveUrl": "{YOUR_DOMAIN} (launched to production in just 8 days - June 3, 2025)",
+    "description": "Demonstrated next-generation development capabilities by building a full-featured Angular 19 application using AI collaboration",
+    "results": [
+      "3.5x Productivity: Delivered 10,000+ lines of production code in 32 days (vs 3-4 months traditional)",
+      "$35K Cost Savings: 350 development hours saved through AI collaboration",
+      "94% Quality Score: Maintained enterprise standards with 100% accessibility compliance",
+      "Zero Infrastructure Cost: Architected using Azure Static Web Apps free tier + Cloudflare",
+      "73% Faster to Market: From concept to production in 32 days"
+    ],
+    "technicalImplementation": [
+      "Built with Angular 19, TypeScript, and Clarity Design System",
+      "Deployed via Azure Static Web Apps with custom Cloudflare domain",
+      "336 commits across 89 files with consistent daily progress",
+      "Component-based architecture with 9 reusable components"
+    ],
+    "businessImpact": [
+      "Proven ability to deliver enterprise-quality solutions 73% faster than traditional teams",
+      "Demonstrated cost-effective architecture decisions saving 100% on infrastructure",
+      "Validated approach for future AI-augmented development initiatives"
+    ],
+    "conclusion": "This project validates the future of software development: experienced developers leveraging AI to deliver exceptional results at unprecedented speed."
+  },
+  "professionalDifferentiators": [
+    "Technology Evolution Specialist: Proven adaptability through 4 major platform transitions over 24 years",
+    "Government & Enterprise Security: Deep experience with secure, compliant systems for sensitive environments",
+    "Performance Optimization Expert: Database tuning and system scalability specialist",
+    "Remote Collaboration Veteran: 5+ years successful remote work with distributed teams",
+    "Microservices Architecture Expert: Extensive experience with microservices and scalable design patterns, with active research in modern message queuing systems"
+  ],
+  "coreSkills": {
+    "primary": [
+      { "name": "C#", "experience": "20+ years", "level": "Expert" },
+      { "name": "ASP.NET Core", "experience": "5+ years", "level": "Expert" },
+      { "name": "SQL Server & T-SQL", "experience": "15+ years", "level": "Expert" },
+      { "name": "Angular", "experience": "3+ years", "level": "Advanced" },
+      { "name": "TypeScript", "experience": "6+ years", "level": "Advanced" },
+      { "name": "Azure DevOps", "experience": "5+ years", "level": "Advanced" }
+    ],
+    "frontend": [
+      "Angular (3+ years)", "AngularJS (10 years)", "TypeScript", "JavaScript (20+ years)",
+      "Bootstrap (8+ years)", "Clarity Design"
+    ],
+    "backend": [
+      "ASP.NET Core", ".NET 6+", "RESTful APIs (10+ years)", "Microservices Architecture (5+ years, CCHQ)",
+      "Windows Services (8+ years)", "WCF (5 years)", ".NET Framework (10+ years)"
+    ],
+    "database": [
+      "SQL Server (15+ years)", "T-SQL Performance Tuning", "DAAB/Enterprise Library (11+ years)",
+      "Entity Framework (3 years)", "Oracle (5+ years)"
+    ],
+    "cloudDevOps": [
+      "Azure DevOps (5+ years)", "Azure Static Web Apps", "Azure CDN (3+ years)", "Git (8+ years)",
+      "CI/CD Pipelines", "AppDynamics (9+ years)", "Cloudflare DNS/CDN", "Zero-Infrastructure Architecture"
+    ],
+    "currentlyLearning": [
+      "Container Orchestration: Docker containerization for .NET applications",
+      "Event-Driven Architecture: RabbitMQ with Akka.NET for distributed systems",
+      "Modern State Management: NgRx implementation for complex Angular applications",
+      "Performance Optimization: Redis caching strategies and Dapper micro-ORM"
+    ]
+  },
+  "experience": [
+    {
+      "company": "Conservative Party (CCHQ)",
+      "location": "London, UK",
+      "period": "July 2013 - Present (11+ years)",
+      "role": "Senior Full-Stack Developer",
+      "reporting": "Reporting to Head of Applications",
+      "description": "Senior developer on mission-critical CRM platform serving political campaigns and voter engagement, handling high-volume concurrent users during peak campaign periods.",
+      "highlights": [
+        "Contributed to technical evolution through 4 major technology transitions over 11+ years, adapting from legacy Silverlight/WebForms to modern web frameworks + .NET Core architecture",
+        "Spearheaded migration of 3 major CRM applications from AngularJS to Angular, establishing component-based architecture and reusable libraries",
+        "Transitioned monolithic .NET Framework applications to modular .NET Core services, enabling independent deployments and improved maintainability",
+        "Designed optimized schemas and performance-tuned 50+ stored procedures using execution plan analysis, achieving significant performance improvements in critical query paths",
+        "Resolved critical resource contention through parallel processing implementation in Windows services, significantly improving system throughput",
+        "Built secure RESTful APIs and custom webhooks, automating manual approval processes while maintaining strict confidentiality protocols",
+        "Maintained and integrated payment systems (Braintree, GoCardless), captcha services, and Azure Cognitive Services",
+        "Developed 3 campaign monitoring applications with 2-year migration cycle to .NET Core",
+        "Collaborated with management to evaluate C# developer candidates",
+        "Guided junior developers on ASP.NET Core, frontend frameworks, and SQL Server optimization"
+      ],
+      "technologies": "C#, ASP.NET Core, ASP.NET MVC, ASP.NET WebForms, Microservices Architecture, Angular, AngularJS (2015-2025), TypeScript, JavaScript, SQL Server, DAAB/Microsoft Enterprise Library, WCF (2014-2019), Azure DevOps, WPF, Windows Services, Silverlight, AppDynamics, REST APIs, Azure Cognitive Services"
+    },
+    {
+      "company": "Wairbut S.A",
+      "location": "Madrid, Spain",
+      "period": "Sept 2000 - February 2013 (12+ years)",
+      "role": "Programmer Analyst",
+      "description": "IT consulting company serving Spanish government ministries, including Tragsatec, Indra, SETSI (Secretariat of Telecommunications and Digital Infrastructure), National Statistics Institute (INE), and the Public Health Department of the Community of Madrid, as well as enterprise clients.",
+      "highlights": [
+        "Animal Health Inspection System (2011) - Team lead for cattle traceability system (Government of Aragon) using WPF 3.5, C#, NHibernate with MVVM, IoC patterns",
+        "Einfosagex Platform (2008-2013) - Architect for dual-system solution (Government of Extremadura) combining tablet-based WPF tools with web management portal",
+        "Enterprise Portfolio - Led development of multiple .NET projects across Spanish Government ministries following Métrica 3 methodology and EC compliance"
+      ],
+      "technologies": "C#, VB.NET, WPF, ASP.NET, SQL Server, Oracle, Entity Framework, NHibernate, WebServices"
+    }
+  ],
+  "education": {
+    "institution": "University of Oviedo",
+    "degree": "Engineering Studies - Merchant Fleet Chief Engineer",
+    "location": "Oviedo, Spain",
+    "focusAreas": ["Software Methodology", "Mathematical Analysis", "Algebra", "Electronics"],
+    "description": "Engineering education providing strong foundation in software methodology, mathematical analysis, algebra, and electronics. This academic background established the analytical thinking and problem-solving skills essential throughout my 24+ year software development career."
+  },
+  "technicalAchievements": [
+    {
+      "title": "Legacy System Modernization",
+      "description": "Successfully migrated 3 major CRM applications from AngularJS (2015-2025) to Angular, improving performance by 300%"
+    },
+    {
+      "title": "Database Performance Optimization",
+      "description": "Achieved 300% performance improvements through advanced T-SQL optimization and index restructuring"
+    },
+    {
+      "title": "Modern CI/CD Implementation",
+      "description": "Implemented comprehensive CI/CD pipelines with Azure DevOps, reducing deployment time by 80%"
+    },
+    {
+      "title": "Enterprise Architecture Design",
+      "description": "Designed and implemented scalable microservices architecture at CCHQ serving 10,000+ concurrent users"
+    }
+  ]
+}
