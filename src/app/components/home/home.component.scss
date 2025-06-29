@@ -883,37 +883,8 @@ $light-theme-bg: rgba(255, 255, 255, 0.2);
   align-items: center;
   flex-wrap: wrap;
   
-  .btn-group {
-    margin: 0;
+  clr-dropdown {
     display: flex;
-    align-items: stretch;
-    
-    .btn {
-      margin-right: 0;
-    }
-    
-    .btn:not(:last-child) {
-      border-top-right-radius: 0;
-      border-bottom-right-radius: 0;
-      border-right: none;
-    }
-    
-    .btn:not(:first-child) {
-      border-top-left-radius: 0;
-      border-bottom-left-radius: 0;
-    }
-    
-    clr-dropdown {
-      display: flex;
-      
-      .btn {
-        border-top-left-radius: 0;
-        border-bottom-left-radius: 0;
-        border-left: none;
-        min-width: auto;
-        padding: 0.5rem 0.75rem;
-      }
-    }
   }
   
   .btn-icon {
@@ -939,19 +910,11 @@ clr-dropdown-menu {
     align-items: stretch;
     gap: 0.5rem;
     
-    .btn-group {
+    clr-dropdown {
       width: 100%;
       
       .btn {
-        flex: 1;
-      }
-      
-      clr-dropdown {
-        flex: 0 0 auto;
-        
-        .btn {
-          flex: none;
-        }
+        width: 100%;
       }
     }
     
