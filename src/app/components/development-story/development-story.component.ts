@@ -46,7 +46,8 @@ import {
   cloudNetworkIcon,
   layersIcon,
   refreshIcon,
-  shareIcon
+  shareIcon,
+  launchpadIcon
 } from '@cds/core/icon';
 
 @Component({
@@ -294,7 +295,8 @@ export class DevelopmentStoryComponent implements OnInit, AfterViewInit, OnDestr
       cloudNetworkIcon,
       layersIcon,
       refreshIcon,
-      shareIcon
+      shareIcon,
+      launchpadIcon
     );
   }
 
