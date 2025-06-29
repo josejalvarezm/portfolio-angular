@@ -72,12 +72,10 @@
   margin: 0;
   font-size: 1.1rem;
   font-weight: 600;
-
 }
 
 .skill-experience {
   font-size: 0.875rem;
-
   font-weight: 500;
 }
 
@@ -159,12 +157,7 @@
   flex: 1;
 }
 
-.category-count {
-  font-size: 0.75rem;
-  padding: 0.25rem 0.5rem;
-  border-radius: 12px;
-  font-weight: 500;
-}
+/* Using the more comprehensive .category-count style defined later in the file */
 
 .category-technologies {
   display: flex;
@@ -187,7 +180,6 @@
 
 .tech-name {
   font-weight: 500;
-
   font-size: 0.9rem;
 }
 
@@ -273,26 +265,14 @@
 
 .learning-name {
   font-weight: 600;
-
   font-size: 0.9rem;
 }
 
 .learning-category {
   font-size: 0.75rem;
-
 }
 
-.status-badge {
-  font-size: 0.75rem;
-  padding: 0.4rem 0.75rem;
-  border-radius: 14px;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-  background: var(--clr-color-success-100);
-  color: var(--clr-color-success-700);
-  border: 2px solid var(--clr-color-success-300);
-}
+/* Using the identical .status-badge style defined later in the file */
 
 /* ===== ACHIEVEMENTS SECTION ===== */
 .achievements-section {
@@ -362,7 +342,6 @@
   margin: 0 0 0.5rem 0;
   font-size: 1rem;
   font-weight: 600;
-
 }
 
 .achievement-description {
@@ -431,7 +410,6 @@
   }
 }
 
-
 /* ===== CUSTOM BADGE STYLES ===== */
 
 /* Skill Level Badges */
@@ -446,7 +424,6 @@
   background: transparent;
   transition: all 0.2s ease;
 }
-
 
 /* Category Count Badge */
 .category-count {
@@ -478,4 +455,3 @@
   color: var(--clr-color-success-700);
   border: 2px solid var(--clr-color-success-300);
 }
-
