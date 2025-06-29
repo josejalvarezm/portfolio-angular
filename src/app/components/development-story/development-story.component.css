@@ -1680,10 +1680,6 @@ section {
   color: var(--clr-color-neutral-0);
 }
 
-:host-context(body[cds-theme="dark"]) .metric-header cds-icon {
-  /* color: var(--clr-color-primary-400); */
-}
-
 :host-context(body[cds-theme="dark"]) .business-metric-card .metric-value {
   color: var(--clr-color-primary-400);
 }
@@ -1824,14 +1820,6 @@ section {
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
 }
 
-:host-context(body[cds-theme="dark"]) .quality-metric-card .metric-header h3 {
-  /* color: var(--clr-color-neutral-0); */
-}
-
-:host-context(body[cds-theme="dark"]) .quality-metric-card p {
-  /* color: var(--clr-color-neutral-400); */
-}
-
 /* Responsive design for collaboration quality metrics */
 @media (max-width: 768px) {
   .collaboration-quality-grid {
@@ -1923,10 +1911,6 @@ section {
   background: var(--clr-color-success-800);
   /* color: var(--clr-color-neutral-300); */
   border-left-color: var(--clr-color-primary-400);
-}
-
-:host-context(body[cds-theme="dark"]) .insight-highlight cds-icon {
-  /* color: var(--clr-color-primary-400); */
 }
 
 :host-context(body[cds-theme="dark"]) .insight-highlight strong {
