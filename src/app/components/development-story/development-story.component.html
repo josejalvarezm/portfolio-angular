@@ -7,14 +7,12 @@
     <div class="hero-content">
       <div class="hero-badge clr-card">
         <cds-icon shape="pie-chart" size="24" aria-hidden="true"></cds-icon>
-        <span>Business Impact Analysis</span>
+        <span>{{ pageContent?.hero?.badge || 'Business Impact Analysis' }}</span>
       </div>      
       
-      <h1 id="hero-title" class="hero-title">Real Development Metrics: AI Partnership Success</h1>
+      <h1 id="hero-title" class="hero-title">{{ pageContent?.hero?.title || 'Real Development Metrics: AI Partnership Success' }}</h1>
       <p class="hero-subtitle">
-        34-day human-AI collaboration that delivered a production-ready Angular application with <strong>{{ totalCommits }} commits</strong>, 
-        <strong>{{ totalLinesOfCode }} lines of code</strong>, and <strong>{{ averageEfficiency }}% collaboration efficiency</strong>—achieving 
-        <strong>95% AI accuracy rate</strong> and <strong>2.3x development speed</strong> across {{ activeDevelopmentDays }} active days.
+        {{ getInterpolatedText(pageContent?.hero?.subtitle) }}
       </p>
       <!-- Key Metrics Grid -->
       <div class="metrics-grid" role="list" aria-label="Key Project Metrics" *ngIf="keyMetrics && keyMetrics.length > 0">
@@ -40,44 +38,44 @@
   <!-- Development Performance Metrics Section -->
   <section class="roi-section" aria-labelledby="roi-title">
     <div class="section-header">
-      <h2 id="roi-title">Development Performance Metrics</h2>
+      <h2 id="roi-title">{{ pageContent?.sections?.developmentPerformance?.title || 'Development Performance Metrics' }}</h2>
     </div>
     
     <div class="roi-grid">
       <div class="roi-card clr-card">
         <div class="roi-header">
           <cds-icon shape="dollar" size="32" class="roi-icon" aria-hidden="true"></cds-icon>
-          <h3>Cost Savings</h3>
+          <h3>{{ pageContent?.sections?.developmentPerformance?.cards?.costSavings?.title || 'Cost Savings' }}</h3>
         </div>
         <div class="roi-metric">${{ costSavings?.totalSaved | number:'1.0-0' }}</div>
-        <p>{{ realMetrics?.realROI?.hoursSaved }} hours saved</p>
+        <p>{{ getInterpolatedText(pageContent?.sections?.developmentPerformance?.cards?.costSavings?.description) || realMetrics?.realROI?.hoursSaved + ' hours saved' }}</p>
       </div>
       
       <div class="roi-card clr-card">
         <div class="roi-header">
           <cds-icon shape="line-chart" size="32" class="roi-icon" aria-hidden="true"></cds-icon>
-          <h3>Productivity Boost</h3>
+          <h3>{{ pageContent?.sections?.developmentPerformance?.cards?.productivityBoost?.title || 'Productivity Boost' }}</h3>
         </div>
         <div class="roi-metric">{{ realMetrics?.realROI?.productivityMultiplier }}x</div>
-        <p>{{ businessValue?.timeToMarket }}</p>
+        <p>{{ getInterpolatedText(pageContent?.sections?.developmentPerformance?.cards?.productivityBoost?.description) || businessValue?.timeToMarket }}</p>
       </div>
       
       <div class="roi-card clr-card">
         <div class="roi-header">
           <cds-icon shape="shield-check" size="32" class="roi-icon" aria-hidden="true"></cds-icon>
-          <h3>Quality Score</h3>
+          <h3>{{ pageContent?.sections?.developmentPerformance?.cards?.qualityScore?.title || 'Quality Score' }}</h3>
         </div>
         <div class="roi-metric">{{ realMetrics?.realROI?.qualityScore }}%</div>
-        <p>{{ businessValue?.maintenanceCost }} maintenance</p>
+        <p>{{ getInterpolatedText(pageContent?.sections?.developmentPerformance?.cards?.qualityScore?.description) || businessValue?.maintenanceCost + ' maintenance' }}</p>
       </div>
 
       <div class="roi-card clr-card">
         <div class="roi-header">
           <cds-icon shape="clock" size="32" class="roi-icon" aria-hidden="true"></cds-icon>
-          <h3>Resolution Velocity</h3>
+          <h3>{{ pageContent?.sections?.developmentPerformance?.cards?.resolutionVelocity?.title || 'Resolution Velocity' }}</h3>
         </div>
-        <div class="roi-metric">2.1 days</div>
-        <p>Average time to fix issues</p>
+        <div class="roi-metric">{{ pageContent?.sections?.developmentPerformance?.cards?.resolutionVelocity?.value || '2.1 days' }}</div>
+        <p>{{ pageContent?.sections?.developmentPerformance?.cards?.resolutionVelocity?.description || 'Average time to fix issues' }}</p>
       </div>
     </div>
   </section>
@@ -85,62 +83,62 @@
   <!-- Business Impact Section -->
   <section class="business-impact-section" aria-labelledby="business-title">
     <div class="section-header">
-      <h2 id="business-title">Business Impact & ROI</h2>
+      <h2 id="business-title">{{ pageContent?.sections?.businessImpact?.title || 'Business Impact & ROI' }}</h2>
     </div>
     
     <div class="business-metrics-grid">
       <div class="business-metric-card clr-card">
         <div class="metric-header">
           <cds-icon shape="curve-chart" flip="horizontal" size="24" aria-hidden="true"></cds-icon>
-          <h4>Productivity Multiplier</h4>
+          <h4>{{ pageContent?.sections?.businessImpact?.cards?.productivityMultiplier?.title || 'Productivity Multiplier' }}</h4>
         </div>
         <div class="metric-value">{{ realMetrics?.realROI?.productivityMultiplier }}x</div>
-        <p>{{ businessValue?.timeToMarket }} time-to-market</p>
+        <p>{{ getInterpolatedText(pageContent?.sections?.businessImpact?.cards?.productivityMultiplier?.description) || businessValue?.timeToMarket + ' time-to-market' }}</p>
       </div>
       
       <div class="business-metric-card clr-card">
         <div class="metric-header">
           <cds-icon shape="dollar" size="24" aria-hidden="true"></cds-icon>
-          <h4>Annual Savings</h4>
+          <h4>{{ pageContent?.sections?.businessImpact?.cards?.annualSavings?.title || 'Annual Savings' }}</h4>
         </div>
         <div class="metric-value">${{ competitiveAdvantages?.traditionalAlternativeCost | number }}</div>
-        <p>Infrastructure cost avoidance</p>
+        <p>{{ pageContent?.sections?.businessImpact?.cards?.annualSavings?.description || 'Infrastructure cost avoidance' }}</p>
       </div>
       
       <div class="business-metric-card clr-card">
         <div class="metric-header">
           <cds-icon shape="shield" size="24" aria-hidden="true"></cds-icon>
-          <h4>Technical Debt</h4>
+          <h4>{{ pageContent?.sections?.businessImpact?.cards?.technicalDebt?.title || 'Technical Debt' }}</h4>
         </div>
         <div class="metric-value">{{ businessValue?.technicalDebtRatio | percent:'1.0-1' }}</div>
-        <p>Exceptionally low for rapid development</p>
+        <p>{{ pageContent?.sections?.businessImpact?.cards?.technicalDebt?.description || 'Exceptionally low for rapid development' }}</p>
       </div>
       
       <div class="business-metric-card clr-card">
         <div class="metric-header">
           <cds-icon shape="cloud" size="24" aria-hidden="true"></cds-icon>
-          <h4>Operational Cost</h4>
+          <h4>{{ pageContent?.sections?.businessImpact?.cards?.operationalCost?.title || 'Operational Cost' }}</h4>
         </div>
         <div class="metric-value">${{ competitiveAdvantages?.monthlyOperationalCost }}</div>
-        <p>Monthly hosting & maintenance</p>
+        <p>{{ pageContent?.sections?.businessImpact?.cards?.operationalCost?.description || 'Monthly hosting & maintenance' }}</p>
       </div>
 
       <div class="business-metric-card clr-card">
         <div class="metric-header">
           <cds-icon shape="target" size="24" aria-hidden="true"></cds-icon>
-          <h4>Market Speed</h4>
+          <h4>{{ pageContent?.sections?.businessImpact?.cards?.marketSpeed?.title || 'Market Speed' }}</h4>
         </div>
-        <div class="metric-value">14 weeks</div>
-        <p>Faster than traditional development</p>
+        <div class="metric-value">{{ pageContent?.sections?.businessImpact?.cards?.marketSpeed?.value || '14 weeks' }}</div>
+        <p>{{ pageContent?.sections?.businessImpact?.cards?.marketSpeed?.description || 'Faster than traditional development' }}</p>
       </div>
 
       <div class="business-metric-card clr-card">
         <div class="metric-header">
           <cds-icon shape="bolt" size="24" aria-hidden="true"></cds-icon>
-          <h4>Feature Velocity</h4>
+          <h4>{{ pageContent?.sections?.businessImpact?.cards?.featureVelocity?.title || 'Feature Velocity' }}</h4>
         </div>
-        <div class="metric-value">2.1/week</div>
-        <p>Average features delivered</p>
+        <div class="metric-value">{{ pageContent?.sections?.businessImpact?.cards?.featureVelocity?.value || '2.1/week' }}</div>
+        <p>{{ pageContent?.sections?.businessImpact?.cards?.featureVelocity?.description || 'Average features delivered' }}</p>
       </div>
     </div>
   </section>
@@ -148,26 +146,26 @@
   <!-- Key Success Factors Section -->
   <section class="advantage-section" aria-labelledby="advantage-title">
     <div class="section-header">
-      <h2 id="advantage-title">Key Success Factors</h2>
+      <h2 id="advantage-title">{{ pageContent?.sections?.keySuccessFactors?.title || 'Key Success Factors' }}</h2>
     </div>
     
     <div class="advantages-grid">
       <div class="advantage-card clr-card">
         <cds-icon shape="cloud" size="32" class="advantage-icon" aria-hidden="true"></cds-icon>
-        <h3>Zero Infrastructure Cost</h3>
-        <p>{{ competitiveAdvantages?.hostingStrategy }} - {{ competitiveAdvantages?.costAvoidance }} cost avoidance</p>
+        <h3>{{ pageContent?.sections?.keySuccessFactors?.cards?.zeroInfrastructure?.title || 'Zero Infrastructure Cost' }}</h3>
+        <p>{{ getInterpolatedText(pageContent?.sections?.keySuccessFactors?.cards?.zeroInfrastructure?.description) || competitiveAdvantages?.hostingStrategy + ' - ' + competitiveAdvantages?.costAvoidance + ' cost avoidance' }}</p>
       </div>
       
       <div class="advantage-card clr-card">
         <cds-icon shape="shield-check" size="32" class="advantage-icon" aria-hidden="true"></cds-icon>
-        <h3>Quality & Scalability</h3>
-        <p>{{ realMetrics?.realROI?.qualityScore }}% quality score, {{ businessValue?.scalabilityScore }}% scalability ready</p>
+        <h3>{{ pageContent?.sections?.keySuccessFactors?.cards?.qualityScalability?.title || 'Quality & Scalability' }}</h3>
+        <p>{{ getInterpolatedText(pageContent?.sections?.keySuccessFactors?.cards?.qualityScalability?.description) || realMetrics?.realROI?.qualityScore + '% quality score, ' + businessValue?.scalabilityScore + '% scalability ready' }}</p>
       </div>
       
       <div class="advantage-card clr-card">
         <cds-icon shape="bar-chart" size="32" class="advantage-icon" aria-hidden="true"></cds-icon>
-        <h3>Technical Excellence</h3>
-        <p>{{ totalLinesOfCode | number }} lines, {{ activeDevelopmentDays }} active days, {{ totalCommits }} commits</p>
+        <h3>{{ pageContent?.sections?.keySuccessFactors?.cards?.technicalExcellence?.title || 'Technical Excellence' }}</h3>
+        <p>{{ getInterpolatedText(pageContent?.sections?.keySuccessFactors?.cards?.technicalExcellence?.description) || (totalLinesOfCode | number) + ' lines, ' + activeDevelopmentDays + ' active days, ' + totalCommits + ' commits' }}</p>
       </div>
     </div>
   </section>
@@ -175,10 +173,10 @@
   <!-- Development Phases Timeline -->
   <section class="timeline-section" aria-labelledby="timeline-title">
     <div class="section-header">
-      <h2 id="timeline-title">Development Timeline</h2>
+      <h2 id="timeline-title">{{ pageContent?.sections?.developmentTimeline?.title || 'Development Timeline' }}</h2>
     </div>    <!-- Timeline Chart Visualization -->
     <div class="timeline-chart-container clr-card" aria-labelledby="chart-title">
-      <h3 id="chart-title">Development Timeline & Activity</h3>
+      <h3 id="chart-title">{{ pageContent?.sections?.developmentTimeline?.chartTitle || 'Development Timeline & Activity' }}</h3>
       <div class="chart-wrapper">
         <canvas
           #timelineChart
@@ -190,19 +188,19 @@
       </div>      
       <div class="chart-insights">
         <div class="insight-item">
-          <strong>Rapid Start:</strong> 
-          <span class="mobile-short">Peak: 84 commits in 2 days</span>
-          <span class="mobile-full">Achieved 84 commits in first 2 days with 95% AI accuracy</span>
+          <strong>{{ pageContent?.sections?.developmentTimeline?.chartInsights?.rapidStart?.title || 'Rapid Start' }}:</strong> 
+          <span class="mobile-short">{{ pageContent?.sections?.developmentTimeline?.chartInsights?.rapidStart?.shortDescription || 'Peak: 84 commits in 2 days' }}</span>
+          <span class="mobile-full">{{ pageContent?.sections?.developmentTimeline?.chartInsights?.rapidStart?.fullDescription || 'Achieved 84 commits in first 2 days with 95% AI accuracy' }}</span>
         </div>
         <div class="insight-item">
-          <strong>Consistent Progress:</strong> 
-          <span class="mobile-short">14.6 commits/day avg</span>
-          <span class="mobile-full">Maintained 14.6 commits per day with 8% rework rate across {{ activeDevelopmentDays }} active days</span>
+          <strong>{{ pageContent?.sections?.developmentTimeline?.chartInsights?.consistentProgress?.title || 'Consistent Progress' }}:</strong> 
+          <span class="mobile-short">{{ pageContent?.sections?.developmentTimeline?.chartInsights?.consistentProgress?.shortDescription || '14.6 commits/day avg' }}</span>
+          <span class="mobile-full">{{ getInterpolatedText(pageContent?.sections?.developmentTimeline?.chartInsights?.consistentProgress?.fullDescription) || 'Maintained 14.6 commits per day with 8% rework rate across ' + activeDevelopmentDays + ' active days' }}</span>
         </div>
         <div class="insight-item">
-          <strong>Learning Evolution:</strong> 
-          <span class="mobile-short">Pattern recognition +27%</span>
-          <span class="mobile-full">AI pattern recognition improved 27% from week 1 to week 5, enabling 2.3x speed advantage</span>
+          <strong>{{ pageContent?.sections?.developmentTimeline?.chartInsights?.learningEvolution?.title || 'Learning Evolution' }}:</strong> 
+          <span class="mobile-short">{{ pageContent?.sections?.developmentTimeline?.chartInsights?.learningEvolution?.shortDescription || 'Pattern recognition +27%' }}</span>
+          <span class="mobile-full">{{ pageContent?.sections?.developmentTimeline?.chartInsights?.learningEvolution?.fullDescription || 'AI pattern recognition improved 27% from week 1 to week 5, enabling 2.3x speed advantage' }}</span>
         </div>
       </div>
     </div>
@@ -296,7 +294,7 @@
   <!-- Technical Debt Analysis -->
   <section class="tech-debt-section" aria-labelledby="tech-debt-title">
     <div class="section-header">
-      <h2 id="tech-debt-title">Quality Assurance</h2>
+      <h2 id="tech-debt-title">{{ pageContent?.sections?.qualityAssurance?.title || 'Quality Assurance' }}</h2>
     </div>
 
     <!-- Debt Overview Cards -->
@@ -304,26 +302,26 @@
       <div class="debt-summary clr-card">
         <div class="debt-metric">
           <div class="debt-number">{{ totalTechDebtIssues }}</div>
-          <div class="debt-label">Total Issues</div>
+          <div class="debt-label">{{ pageContent?.sections?.qualityAssurance?.overviewLabels?.totalIssues || 'Total Issues' }}</div>
         </div>
       </div>
       <div class="debt-summary clr-card">
         <div class="debt-metric">
           <div class="debt-number">{{ resolvedTechDebtIssues }}</div>
-          <div class="debt-label">Resolved</div>
+          <div class="debt-label">{{ pageContent?.sections?.qualityAssurance?.overviewLabels?.resolved || 'Resolved' }}</div>
         </div>
       </div>
       <div class="debt-summary clr-card">
         <div class="debt-metric">
           <div class="debt-number">{{ ((resolvedTechDebtIssues / totalTechDebtIssues) * 100).toFixed(0) }}%</div>
-          <div class="debt-label">Resolution Rate</div>
+          <div class="debt-label">{{ pageContent?.sections?.qualityAssurance?.overviewLabels?.resolutionRate || 'Resolution Rate' }}</div>
         </div>
       </div>
     </div>
 
     <!-- Debt Breakdown Chart -->
     <div class="debt-breakdown clr-card">
-      <h3>Quality Metrics & Resolution Status</h3>      
+      <h3>{{ pageContent?.sections?.qualityAssurance?.chartTitle || 'Quality Metrics & Resolution Status' }}</h3>      
       <div class="debt-chart" role="group" aria-label="Technical debt breakdown by category" *ngIf="techDebtMetrics && techDebtMetrics.length > 0">
         <div class="debt-item" *ngFor="let debt of techDebtMetrics">
           <div class="clr-row">
@@ -338,7 +336,7 @@
               <!-- Total Issues -->
               <div class="debt-progress-item">
                 <div class="debt-progress-header">
-                  <span class="debt-type">Total Issues</span>
+                  <span class="debt-type">{{ pageContent?.sections?.qualityAssurance?.progressLabels?.totalIssues || 'Total Issues' }}</span>
                   <span class="debt-count">{{ debt.total }}</span>
                 </div>
                 <clr-progress-bar
@@ -356,7 +354,7 @@
               <!-- Resolved Issues -->
               <div class="debt-progress-item">
                 <div class="debt-progress-header">
-                  <span class="debt-type">✅ Resolved</span>
+                  <span class="debt-type">{{ pageContent?.sections?.qualityAssurance?.progressLabels?.resolved || '✅ Resolved' }}</span>
                   <span class="debt-count">{{ debt.resolved }}</span>
                 </div>
                 <clr-progress-bar
@@ -374,7 +372,7 @@
               <!-- Resolution Percentage -->
               <div class="debt-progress-item">
                 <div class="debt-progress-header">
-                  <span class="debt-type">Resolution Rate</span>
+                  <span class="debt-type">{{ pageContent?.sections?.qualityAssurance?.progressLabels?.resolutionRate || 'Resolution Rate' }}</span>
                   <span class="debt-count">{{ ((debt.resolved / debt.total) * 100).toFixed(0) }}%</span>
                 </div>
                 <clr-progress-bar
@@ -398,7 +396,7 @@
   <!-- Collaboration Insights -->
   <section class="collaboration-section" aria-labelledby="collaboration-title">
     <div class="section-header">
-      <h2 id="collaboration-title">Collaboration Insights</h2>
+      <h2 id="collaboration-title">{{ pageContent?.sections?.collaborationInsights?.title || 'Collaboration Insights' }}</h2>
     </div>
       <!-- Overall Efficiency -->
     <div class="efficiency-overview clr-card">
@@ -421,8 +419,8 @@
             <!-- Inner Content -->
             <div class="donut-inner-content">
               <div class="efficiency-value">{{ averageEfficiency }}%</div>
-              <div class="efficiency-label-inner">Avg Efficiency</div>
-              <div class="efficiency-subtitle">Human-AI Synergy</div>
+              <div class="efficiency-label-inner">{{ pageContent?.sections?.collaborationInsights?.efficiencyLabels?.avgEfficiency || 'Avg Efficiency' }}</div>
+              <div class="efficiency-subtitle">{{ pageContent?.sections?.collaborationInsights?.efficiencyLabels?.humanAiSynergy || 'Human-AI Synergy' }}</div>
             </div>
             
             <!-- 3D Shadow -->
@@ -432,7 +430,7 @@
         
         <!-- Detailed Efficiency Breakdown -->
         <div class="efficiency-breakdown">
-          <h4 class="breakdown-title">Collaboration Efficiency by Area</h4>
+          <h4 class="breakdown-title">{{ pageContent?.sections?.collaborationInsights?.efficiencyLabels?.collaborationEfficiencyByArea || 'Collaboration Efficiency by Area' }}</h4>
           <div class="efficiency-segments" *ngIf="collaborationInsights && collaborationInsights.length > 0">
             <div class="efficiency-segment" 
                  *ngFor="let insight of collaborationInsights; let i = index"
@@ -477,7 +475,7 @@
           <div class="human-strengths">
             <h4>
               <cds-icon shape="user" size="16" aria-hidden="true"></cds-icon>
-              Human Strengths
+              {{ pageContent?.sections?.collaborationInsights?.strengthsLabels?.humanStrengths || 'Human Strengths' }}
             </h4>
             <ul>
               <li *ngFor="let strength of insight.humanStrengths">{{ strength }}</li>
@@ -486,7 +484,7 @@
 
           <div class="ai-strengths">
             <h4>              <cds-icon shape="computer" size="16" aria-hidden="true"></cds-icon>
-              AI Strengths
+              {{ pageContent?.sections?.collaborationInsights?.strengthsLabels?.aiStrengths || 'AI Strengths' }}
             </h4>
             <ul>
               <li *ngFor="let strength of insight.aiStrengths">{{ strength }}</li>
@@ -496,7 +494,7 @@
 
         <div class="synergy-result">
           <cds-icon shape="lightbulb" size="16" aria-hidden="true"></cds-icon>
-          <strong>Combined Impact:</strong> {{ insight.synergy }}
+          <strong>{{ pageContent?.sections?.collaborationInsights?.strengthsLabels?.combinedImpact || 'Combined Impact' }}:</strong> {{ insight.synergy }}
         </div>
       </div>
     </div>
@@ -505,11 +503,11 @@
   <!-- Time Allocation Visualization -->
   <section class="time-allocation-section" aria-labelledby="time-title">
     <div class="section-header">
-      <h2 id="time-title">Time Investment</h2>
+      <h2 id="time-title">{{ pageContent?.sections?.timeInvestment?.title || 'Time Investment' }}</h2>
     </div>
 
     <div class="time-breakdown clr-card">
-      <h3>Time Investment Analysis</h3>      
+      <h3>{{ pageContent?.sections?.timeInvestment?.chartTitle || 'Time Investment Analysis' }}</h3>      
       <div class="time-chart" role="group" aria-label="Time allocation breakdown by activity" *ngIf="timeAllocation && timeAllocation.length > 0">
         <div class="debt-item" *ngFor="let allocation of timeAllocation">
           <div class="clr-row">
@@ -523,7 +521,7 @@
               <!-- Percentage Progress -->
               <div class="time-progress-item">
                 <div class="time-progress-header">
-                  <span class="time-type">% of Total Time</span>
+                  <span class="time-type">{{ pageContent?.sections?.timeInvestment?.progressLabel || '% of Total Time' }}</span>
                   <span class="time-count">{{ allocation.percentage }}%</span>
                 </div>
                 <clr-progress-bar
@@ -547,11 +545,11 @@
   <!-- AI Evolution Metrics -->
   <section class="ai-evolution-section" aria-labelledby="ai-evolution-title">
     <div class="section-header">
-      <h2 id="ai-evolution-title">AI Partnership Excellence</h2>
+      <h2 id="ai-evolution-title">{{ pageContent?.sections?.aiPartnershipExcellence?.title || 'AI Partnership Excellence' }}</h2>
     </div>
 
     <div class="ai-evolution-breakdown clr-card">
-      <h3>AI Collaboration Quality Metrics</h3>      
+      <h3>{{ pageContent?.sections?.aiPartnershipExcellence?.chartTitle || 'AI Collaboration Quality Metrics' }}</h3>      
       <div class="ai-evolution-chart" role="group" aria-label="AI collaboration quality metrics" *ngIf="aiEvolutionMetrics && aiEvolutionMetrics.length > 0">
         <div class="debt-item" *ngFor="let metric of aiEvolutionMetrics">
           <div class="clr-row">
@@ -566,7 +564,7 @@
               <!-- Current Efficiency -->
               <div class="time-progress-item">
                 <div class="time-progress-header">
-                  <span class="time-type">Current Efficiency</span>
+                  <span class="time-type">{{ pageContent?.sections?.aiPartnershipExcellence?.progressLabel || 'Current Efficiency' }}</span>
                   <span class="time-count">{{ metric.efficiency }}%</span>
                 </div>
                 <clr-progress-bar
@@ -590,63 +588,63 @@
   <!-- Human-AI Collaboration Quality -->
   <section class="collaboration-quality-section" aria-labelledby="collaboration-quality-title">
     <div class="section-header">
-      <h2 id="collaboration-quality-title">Collaboration Quality Metrics</h2>
-      <p class="section-subtitle">Measuring the effectiveness of human-AI partnership across key interaction dimensions</p>
+      <h2 id="collaboration-quality-title">{{ pageContent?.sections?.collaborationQuality?.title || 'Collaboration Quality Metrics' }}</h2>
+      <p class="section-subtitle">{{ pageContent?.sections?.collaborationQuality?.subtitle || 'Measuring the effectiveness of human-AI partnership across key interaction dimensions' }}</p>
     </div>
 
     <div class="collaboration-quality-grid">
       <div class="quality-metric-card clr-card">
         <div class="metric-header">
           <cds-icon shape="check-circle" size="40" class="quality-icon" aria-hidden="true"></cds-icon>
-          <h3>Communication Clarity</h3>
+          <h3>{{ pageContent?.sections?.collaborationQuality?.cards?.communicationClarity?.title || 'Communication Clarity' }}</h3>
         </div>
-        <div class="metric-value">91%</div>
-        <p>Successful instruction interpretation and first-attempt understanding</p>
+        <div class="metric-value">{{ pageContent?.sections?.collaborationQuality?.cards?.communicationClarity?.value || '91%' }}</div>
+        <p>{{ pageContent?.sections?.collaborationQuality?.cards?.communicationClarity?.description || 'Successful instruction interpretation and first-attempt understanding' }}</p>
       </div>
 
       <div class="quality-metric-card clr-card">
         <div class="metric-header">
           <cds-icon shape="warning-standard" size="40" class="quality-icon" aria-hidden="true"></cds-icon>
-          <h3>Misunderstanding Rate</h3>
+          <h3>{{ pageContent?.sections?.collaborationQuality?.cards?.misunderstandingRate?.title || 'Misunderstanding Rate' }}</h3>
         </div>
-        <div class="metric-value">5.8%</div>
-        <p>Instances requiring clarification, rework, or additional context</p>
+        <div class="metric-value">{{ pageContent?.sections?.collaborationQuality?.cards?.misunderstandingRate?.value || '5.8%' }}</div>
+        <p>{{ pageContent?.sections?.collaborationQuality?.cards?.misunderstandingRate?.description || 'Instances requiring clarification, rework, or additional context' }}</p>
       </div>
 
       <div class="quality-metric-card clr-card">
         <div class="metric-header">
           <cds-icon shape="refresh" size="40" class="quality-icon" aria-hidden="true"></cds-icon>
-          <h3>Iteration Efficiency</h3>
+          <h3>{{ pageContent?.sections?.collaborationQuality?.cards?.iterationEfficiency?.title || 'Iteration Efficiency' }}</h3>
         </div>
-        <div class="metric-value">2.1</div>
-        <p>Average development cycles needed to complete each feature</p>
+        <div class="metric-value">{{ pageContent?.sections?.collaborationQuality?.cards?.iterationEfficiency?.value || '2.1' }}</div>
+        <p>{{ pageContent?.sections?.collaborationQuality?.cards?.iterationEfficiency?.description || 'Average development cycles needed to complete each feature' }}</p>
       </div>
 
       <div class="quality-metric-card clr-card">
         <div class="metric-header">
           <cds-icon shape="share" size="40" class="quality-icon" aria-hidden="true"></cds-icon>
-          <h3>Context Retention</h3>
+          <h3>{{ pageContent?.sections?.collaborationQuality?.cards?.contextRetention?.title || 'Context Retention' }}</h3>
         </div>
-        <div class="metric-value">89%</div>
-        <p>Maintaining project context and requirements across sessions</p>
+        <div class="metric-value">{{ pageContent?.sections?.collaborationQuality?.cards?.contextRetention?.value || '89%' }}</div>
+        <p>{{ pageContent?.sections?.collaborationQuality?.cards?.contextRetention?.description || 'Maintaining project context and requirements across sessions' }}</p>
       </div>
     </div>
 
     <!-- Quality Insights -->
     <div class="quality-insights clr-card" style="margin-top: 2rem;">
-      <h3>Key Quality Factors</h3>
+      <h3>{{ pageContent?.sections?.collaborationQuality?.qualityInsights?.title || 'Key Quality Factors' }}</h3>
       <div class="insights-summary">
         <div class="insight-highlight">
           <cds-icon shape="lightbulb" size="20" aria-hidden="true"></cds-icon>
-          <strong>High Clarity (94%)</strong> achieved through structured requirements and iterative feedback loops
+          <strong>{{ pageContent?.sections?.collaborationQuality?.qualityInsights?.insights?.highClarity || 'High Clarity (94%) achieved through structured requirements and iterative feedback loops' }}</strong>
         </div>
         <div class="insight-highlight">
           <cds-icon shape="target" size="20" aria-hidden="true"></cds-icon>
-          <strong>Low Rework (1.4 iterations)</strong> demonstrates effective initial understanding and execution
+          <strong>{{ pageContent?.sections?.collaborationQuality?.qualityInsights?.insights?.lowRework || 'Low Rework (1.4 iterations) demonstrates effective initial understanding and execution' }}</strong>
         </div>
         <div class="insight-highlight">
           <cds-icon shape="bar-chart" size="20" aria-hidden="true"></cds-icon>
-          <strong>Strong Context Retention (89%)</strong> enables seamless continuation across development sessions
+          <strong>{{ pageContent?.sections?.collaborationQuality?.qualityInsights?.insights?.strongContext || 'Strong Context Retention (89%) enables seamless continuation across development sessions' }}</strong>
         </div>
       </div>
     </div>
@@ -655,44 +653,44 @@
   <!-- Success Metrics -->
   <section class="success-section" aria-labelledby="success-title">
     <div class="section-header">
-      <h2 id="success-title">Success Metrics</h2>
+      <h2 id="success-title">{{ pageContent?.sections?.successMetrics?.title || 'Success Metrics' }}</h2>
     </div>
 
     <div class="success-grid">
       <div class="success-card clr-card">
         <cds-icon shape="bolt" size="32" class="success-icon" aria-hidden="true"></cds-icon>
-        <h3>2.3x Faster Development</h3>
-        <p>Compared to estimated solo human development time</p>
+        <h3>{{ pageContent?.sections?.successMetrics?.cards?.fasterDevelopment?.title || '2.3x Faster Development' }}</h3>
+        <p>{{ pageContent?.sections?.successMetrics?.cards?.fasterDevelopment?.description || 'Compared to estimated solo human development time' }}</p>
       </div>
 
       <div class="success-card clr-card">
         <cds-icon shape="check-circle" size="32" class="success-icon" aria-hidden="true"></cds-icon>
-        <h3>Zero Production Bugs</h3>
-        <p>No critical issues discovered in the live application</p>
+        <h3>{{ pageContent?.sections?.successMetrics?.cards?.zeroProductionBugs?.title || 'Zero Production Bugs' }}</h3>
+        <p>{{ pageContent?.sections?.successMetrics?.cards?.zeroProductionBugs?.description || 'No critical issues discovered in the live application' }}</p>
       </div>
 
       <div class="success-card clr-card">
         <cds-icon shape="accessibility-1" size="32" class="success-icon" aria-hidden="true"></cds-icon>
-        <h3>WCAG 2.1 AA Compliance</h3>
-        <p>Full accessibility standards achieved through collaboration</p>
+        <h3>{{ pageContent?.sections?.successMetrics?.cards?.wcagCompliance?.title || 'WCAG 2.1 AA Compliance' }}</h3>
+        <p>{{ pageContent?.sections?.successMetrics?.cards?.wcagCompliance?.description || 'Full accessibility standards achieved through collaboration' }}</p>
       </div>
 
       <div class="success-card clr-card">
         <cds-icon shape="bar-chart" size="32" class="success-icon" aria-hidden="true"></cds-icon>
-        <h3>95% CI/CD Success Rate</h3>
-        <p>Reliable deployment pipeline with minimal failures</p>
+        <h3>{{ pageContent?.sections?.successMetrics?.cards?.cicdSuccess?.title || '95% CI/CD Success Rate' }}</h3>
+        <p>{{ pageContent?.sections?.successMetrics?.cards?.cicdSuccess?.description || 'Reliable deployment pipeline with minimal failures' }}</p>
       </div>
 
       <div class="success-card clr-card">
         <cds-icon shape="target" size="32" class="success-icon" aria-hidden="true"></cds-icon>
-        <h3>95% AI Accuracy Rate</h3>
-        <p>First-attempt success of AI suggestions</p>
+        <h3>{{ pageContent?.sections?.successMetrics?.cards?.aiAccuracy?.title || '95% AI Accuracy Rate' }}</h3>
+        <p>{{ pageContent?.sections?.successMetrics?.cards?.aiAccuracy?.description || 'First-attempt success of AI suggestions' }}</p>
       </div>
 
       <div class="success-card clr-card">
         <cds-icon shape="refresh" size="32" class="success-icon" aria-hidden="true"></cds-icon>
-        <h3>8% Rework Rate</h3>
-        <p>Minimal code requiring significant revision</p>
+        <h3>{{ pageContent?.sections?.successMetrics?.cards?.reworkRate?.title || '8% Rework Rate' }}</h3>
+        <p>{{ pageContent?.sections?.successMetrics?.cards?.reworkRate?.description || 'Minimal code requiring significant revision' }}</p>
       </div>
     </div>
   </section>
@@ -700,56 +698,56 @@
   <!-- Key Learnings -->
   <section class="learnings-section" aria-labelledby="learnings-title">
     <div class="section-header">
-      <h2 id="learnings-title">Key Insights & Future Potential</h2>
+      <h2 id="learnings-title">{{ pageContent?.sections?.keyInsights?.title || 'Key Insights & Future Potential' }}</h2>
     </div>
 
     <div class="insights-grid">
       <div class="insight-card clr-card">
         <cds-icon shape="success-standard" size="32" class="insight-icon" aria-hidden="true"></cds-icon>
-        <h3>95%</h3>
-        <p>AI suggestion acceptance rate</p>
+        <h3>{{ pageContent?.sections?.keyInsights?.cards?.aiAcceptance?.title || '95%' }}</h3>
+        <p>{{ pageContent?.sections?.keyInsights?.cards?.aiAcceptance?.description || 'AI suggestion acceptance rate' }}</p>
       </div>
       
       <div class="insight-card clr-card">
         <cds-icon shape="users" size="32" class="insight-icon" aria-hidden="true"></cds-icon>
-        <h3>Perfect Balance</h3>
-        <p>AI speed + Human strategy</p>
+        <h3>{{ pageContent?.sections?.keyInsights?.cards?.perfectBalance?.title || 'Perfect Balance' }}</h3>
+        <p>{{ pageContent?.sections?.keyInsights?.cards?.perfectBalance?.description || 'AI speed + Human strategy' }}</p>
       </div>
       
       <div class="insight-card clr-card">
         <cds-icon shape="shield-check" size="32" class="insight-icon" aria-hidden="true"></cds-icon>
-        <h3>Zero Debt</h3>
-        <p>Systematic review process</p>
+        <h3>{{ pageContent?.sections?.keyInsights?.cards?.zeroDebt?.title || 'Zero Debt' }}</h3>
+        <p>{{ pageContent?.sections?.keyInsights?.cards?.zeroDebt?.description || 'Systematic review process' }}</p>
       </div>
       
       <div class="insight-card clr-card">
         <cds-icon shape="lightbulb" size="32" class="insight-icon" aria-hidden="true"></cds-icon>
-        <h3>Quality Gates</h3>
-        <p>Professional standards maintained</p>
+        <h3>{{ pageContent?.sections?.keyInsights?.cards?.qualityGates?.title || 'Quality Gates' }}</h3>
+        <p>{{ pageContent?.sections?.keyInsights?.cards?.qualityGates?.description || 'Professional standards maintained' }}</p>
       </div>
       
       <div class="insight-card clr-card">
         <cds-icon shape="target" size="32" class="insight-icon" aria-hidden="true"></cds-icon>
-        <h3>1.4 Iterations</h3>
-        <p>Average per feature completion</p>
+        <h3>{{ pageContent?.sections?.keyInsights?.cards?.iterations?.title || '1.4 Iterations' }}</h3>
+        <p>{{ pageContent?.sections?.keyInsights?.cards?.iterations?.description || 'Average per feature completion' }}</p>
       </div>
       
       <div class="insight-card clr-card">
         <cds-icon shape="computer" size="32" class="insight-icon" aria-hidden="true"></cds-icon>
-        <h3>89% Context</h3>
-        <p>AI context retention rate</p>
+        <h3>{{ pageContent?.sections?.keyInsights?.cards?.context?.title || '89% Context' }}</h3>
+        <p>{{ pageContent?.sections?.keyInsights?.cards?.context?.description || 'AI context retention rate' }}</p>
       </div>
 
       <div class="insight-card clr-card">
         <cds-icon shape="clock" size="32" class="insight-icon" aria-hidden="true"></cds-icon>
-        <h3>2.1 Days</h3>
-        <p>Average issue resolution time</p>
+        <h3>{{ pageContent?.sections?.keyInsights?.cards?.resolutionTime?.title || '2.1 Days' }}</h3>
+        <p>{{ pageContent?.sections?.keyInsights?.cards?.resolutionTime?.description || 'Average issue resolution time' }}</p>
       </div>
       
       <div class="insight-card clr-card">
         <cds-icon shape="bar-chart" size="32" class="insight-icon" aria-hidden="true"></cds-icon>
-        <h3>85% Scalability</h3>
-        <p>Future-ready architecture score</p>
+        <h3>{{ pageContent?.sections?.keyInsights?.cards?.scalability?.title || '85% Scalability' }}</h3>
+        <p>{{ pageContent?.sections?.keyInsights?.cards?.scalability?.description || 'Future-ready architecture score' }}</p>
       </div>
     </div>
   </section>

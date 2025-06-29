@@ -13,7 +13,8 @@ import {
   TechDebtMetric,
   CollaborationInsight,
   TimeAllocation,
-  AIEvolutionMetric
+  AIEvolutionMetric,
+  PageContent
 } from '../../services/development-story.service';
 import {
   ClarityIcons,
@@ -72,6 +73,7 @@ export class DevelopmentStoryComponent implements OnInit, AfterViewInit, OnDestr
   productivityInsights: any = null;
 
   // Data from DevelopmentStoryService
+  pageContent: PageContent | null = null;
   keyMetrics: MetricCard[] = [];
   developmentPhases: DevelopmentPhase[] = [];
   techDebtMetrics: TechDebtMetric[] = [];
@@ -187,6 +189,13 @@ export class DevelopmentStoryComponent implements OnInit, AfterViewInit, OnDestr
   ngOnInit(): void {
     // Register Chart.js components
     Chart.register(...registerables);
+    
+    // Load page content from service
+    this.subscriptions.add(
+      this.developmentStoryService.getPageContent().subscribe(content => {
+        this.pageContent = content;
+      })
+    );
     
     // Load development story data from service
     this.subscriptions.add(
@@ -609,6 +618,31 @@ export class DevelopmentStoryComponent implements OnInit, AfterViewInit, OnDestr
   }
   formatPercentage(value: number): string {
     return `${value}%`;
+  }
+
+  // Helper method to interpolate text with dynamic values
+  getInterpolatedText(template: string | undefined): string {
+    if (!template) {
+      return '34-day human-AI collaboration that delivered a production-ready Angular application with ' + 
+             this.totalCommits + ' commits, ' + 
+             this.totalLinesOfCode + ' lines of code, and ' + 
+             this.averageEfficiency + '% collaboration efficiency—achieving ' +
+             '95% AI accuracy rate and 2.3x development speed across ' + 
+             this.activeDevelopmentDays + ' active days.';
+    }
+    
+    return template
+      .replace('{{totalCommits}}', this.totalCommits.toString())
+      .replace('{{totalLinesOfCode}}', this.totalLinesOfCode.toString())
+      .replace('{{averageEfficiency}}', this.averageEfficiency.toString())
+      .replace('{{activeDevelopmentDays}}', this.activeDevelopmentDays.toString())
+      .replace('{{hoursSaved}}', this.realMetrics?.realROI?.hoursSaved?.toString() || '0')
+      .replace('{{timeToMarket}}', this.businessValue?.timeToMarket || '')
+      .replace('{{maintenanceCost}}', this.businessValue?.maintenanceCost || '')
+      .replace('{{qualityScore}}', this.realMetrics?.realROI?.qualityScore?.toString() || '0')
+      .replace('{{scalabilityScore}}', this.businessValue?.scalabilityScore?.toString() || '0')
+      .replace('{{hostingStrategy}}', this.competitiveAdvantages?.hostingStrategy || '')
+      .replace('{{costAvoidance}}', this.competitiveAdvantages?.costAvoidance || '');
   }
 
   ngOnDestroy(): void {

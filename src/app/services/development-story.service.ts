@@ -70,6 +70,71 @@ export interface AIEvolutionMetric {
 }
 
 /**
+ * Interface for page content text
+ */
+export interface PageContent {
+  hero: {
+    badge: string;
+    title: string;
+    subtitle: string;
+  };
+  sections: {
+    developmentPerformance: {
+      title: string;
+      cards: any;
+    };
+    businessImpact: {
+      title: string;
+      cards: any;
+    };
+    keySuccessFactors: {
+      title: string;
+      cards: any;
+    };
+    developmentTimeline: {
+      title: string;
+      chartTitle: string;
+      chartInsights: any;
+    };
+    qualityAssurance: {
+      title: string;
+      overviewLabels: any;
+      chartTitle: string;
+      progressLabels: any;
+    };
+    collaborationInsights: {
+      title: string;
+      efficiencyLabels: any;
+      strengthsLabels: any;
+    };
+    timeInvestment: {
+      title: string;
+      chartTitle: string;
+      progressLabel: string;
+    };
+    aiPartnershipExcellence: {
+      title: string;
+      chartTitle: string;
+      progressLabel: string;
+    };
+    collaborationQuality: {
+      title: string;
+      subtitle: string;
+      cards: any;
+      qualityInsights: any;
+    };
+    successMetrics: {
+      title: string;
+      cards: any;
+    };
+    keyInsights: {
+      title: string;
+      cards: any;
+    };
+  };
+}
+
+/**
  * Interface for timeline chart data
  */
 export interface TimelineChartData {
@@ -81,6 +146,7 @@ export interface TimelineChartData {
  * Main interface for all development story content
  */
 export interface DevelopmentStoryContent {
+  pageContent: PageContent;
   keyMetrics: MetricCard[];
   developmentPhases: DevelopmentPhase[];
   techDebtMetrics: TechDebtMetric[];
@@ -130,6 +196,15 @@ export class DevelopmentStoryService {
    */
   getContent(): Observable<DevelopmentStoryContent | null> {
     return this.content$;
+  }
+
+  /**
+   * Get page content for text and labels
+   */
+  getPageContent(): Observable<PageContent | null> {
+    return this.content$.pipe(
+      map(content => content?.pageContent || null)
+    );
   }
 
   /**
