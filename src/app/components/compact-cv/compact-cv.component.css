@@ -602,14 +602,23 @@
 }
 
 .extended-btn {
-  border-color: #9b56bb;
-  color: #9b56bb;
+  background-color: #9b56bb !important;
+  border-color: #9b56bb !important;
+  color: white !important;
 }
 
 .extended-btn:hover {
-  background-color: #9b56bb;
-  border-color: #9b56bb;
-  color: white;
+  background-color: #7a3d94 !important;
+  border-color: #7a3d94 !important;
+  color: white !important;
+}
+
+.extended-btn cds-icon {
+  color: white !important;
+}
+
+.extended-btn:hover cds-icon {
+  color: white !important;
 }
 
 /* Improved Section Divider */
