@@ -92,6 +92,12 @@ export class AppComponent implements OnInit, AfterViewInit {  title = 'Jose Joaq
     this.router.events.pipe(
       filter(event => event instanceof NavigationEnd)
     ).subscribe(() => {
+      // Scroll to top on route change
+      window.scrollTo(0, 0);
+      // Alternative method for better browser support
+      document.documentElement.scrollTop = 0;
+      document.body.scrollTop = 0;
+      
       // Small delay to ensure component is fully rendered
       setTimeout(() => {
         this.isContentLoaded = true;
