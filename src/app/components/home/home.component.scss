@@ -885,6 +885,8 @@ $light-theme-bg: rgba(255, 255, 255, 0.2);
   
   .btn-group {
     margin: 0;
+    display: flex;
+    align-items: stretch;
     
     .btn {
       margin-right: 0;
@@ -900,10 +902,33 @@ $light-theme-bg: rgba(255, 255, 255, 0.2);
       border-top-left-radius: 0;
       border-bottom-left-radius: 0;
     }
+    
+    clr-dropdown {
+      display: flex;
+      
+      .btn {
+        border-top-left-radius: 0;
+        border-bottom-left-radius: 0;
+        border-left: none;
+        min-width: auto;
+        padding: 0.5rem 0.75rem;
+      }
+    }
   }
   
   .btn-icon {
     margin-right: 0.25rem;
+  }
+  
+  .dropdown-icon {
+    margin-right: 0.5rem;
+  }
+}
+
+// Dropdown menu styling
+clr-dropdown-menu {
+  .dropdown-icon {
+    margin-right: 0.5rem;
   }
 }
 
@@ -916,17 +941,17 @@ $light-theme-bg: rgba(255, 255, 255, 0.2);
     
     .btn-group {
       width: 100%;
-      display: flex;
-      flex-direction: column;
       
       .btn {
-        border-radius: 0.125rem !important;
-        border: 1px solid var(--clr-color-neutral-600) !important;
-        margin-bottom: 0.25rem;
+        flex: 1;
       }
       
-      .btn:last-child {
-        margin-bottom: 0;
+      clr-dropdown {
+        flex: 0 0 auto;
+        
+        .btn {
+          flex: none;
+        }
       }
     }
     

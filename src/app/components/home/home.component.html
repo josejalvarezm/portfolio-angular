@@ -234,18 +234,22 @@
                         <cds-icon shape="download" class="btn-icon"></cds-icon>
                         {{ content?.cvSection?.callToAction?.buttons?.primary?.text || 'Executive CV' }}
                       </button>
-                      <button class="btn btn-outline" 
-                         (click)="downloadCV('extended')" 
-                         aria-label="Download extended CV">
-                        <cds-icon shape="file-group" class="btn-icon"></cds-icon>
-                        Extended CV
-                      </button>
-                      <button class="btn btn-outline" 
-                         (click)="viewCompactCV()" 
-                         aria-label="View compact CV">
-                        <cds-icon shape="file" class="btn-icon"></cds-icon>
-                        View Compact
-                      </button>
+                      <clr-dropdown [clrCloseMenuOnItemClick]="true">
+                        <button class="btn btn-primary" clrDropdownTrigger aria-label="More CV options">
+                          <cds-icon shape="angle" direction="down"></cds-icon>
+                        </button>
+                        <clr-dropdown-menu *clrIfOpen>
+                          <div aria-label="Download extended CV" clrDropdownItem (click)="downloadCV('extended')">
+                            <cds-icon shape="file-group" class="dropdown-icon"></cds-icon>
+                            Extended CV (Detailed)
+                          </div>
+                          <div class="dropdown-divider" role="separator" aria-hidden="true"></div>
+                          <div aria-label="View compact CV" clrDropdownItem (click)="viewCompactCV()">
+                            <cds-icon shape="file" class="dropdown-icon"></cds-icon>
+                            View Compact CV
+                          </div>
+                        </clr-dropdown-menu>
+                      </clr-dropdown>
                     </div>
                     <a class="btn btn-outline" 
                        [routerLink]="content?.cvSection?.callToAction?.buttons?.secondary?.route || '/contact'" 
