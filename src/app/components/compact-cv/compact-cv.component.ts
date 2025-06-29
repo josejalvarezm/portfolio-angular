@@ -12,7 +12,9 @@ import {
   worldIcon,
   fileZipIcon,
   fileGroupIcon,
-  infoCircleIcon
+  infoCircleIcon,
+  refreshIcon,
+  infoStandardIcon
 } from '@cds/core/icon';
 
 // Register the icons
@@ -23,7 +25,9 @@ ClarityIcons.addIcons(
   worldIcon,
   fileZipIcon,
   fileGroupIcon,
-  infoCircleIcon
+  infoCircleIcon,
+  refreshIcon,
+  infoStandardIcon
 );
 
 @Component({
@@ -82,8 +86,8 @@ export class CompactCvComponent implements OnInit {
   }
 
   downloadCompactPDF(): void {
-    // This would generate a PDF from the current compact CV content
-    // For now, we'll use the executive CV as the compact version
+    // Downloads the executive CV PDF from assets (NOT generated from preview content)
+    // This provides recruiters with the professional PDF format
     this.downloadFullCV('executive');
   }
 

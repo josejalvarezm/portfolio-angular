@@ -292,37 +292,202 @@
   color: #007cbb;
 }
 
-/* Dark theme adjustments */
-:host-context(body[cds-theme="dark"]) .cv-info {
-  background-color: var(--clr-color-neutral-1000);
-  border-left-color: var(--clr-color-action-400, #007cbb);
+/* Reorganized Layout Styles */
+
+/* CV Preview Card */
+.cv-content-card {
+  margin-bottom: 2rem;
 }
 
-:host-context(body[cds-theme="dark"]) .features {
-  background-color: var(--clr-color-neutral-1000);
-  border-left-color: var(--clr-color-success-400, #28a745);
+.cv-content-card .card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 
-:host-context(body[cds-theme="dark"]) .download-card {
-  background-color: transparent;
-  border-color: var(--clr-color-neutral-600, #666);
+.cv-content-card .card-header h2 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 500;
 }
 
-:host-context(body[cds-theme="dark"]) .download-card:hover {
-  border-color: var(--clr-color-action-400, #007cbb);
-  background-color: transparent;
+.header-actions .btn {
+  padding: 0.25rem;
+  min-width: auto;
 }
 
-/* Ensure proper contrast in all themes */
-.cv-info h4,
-.features h4 {
-  color: var(--clr-color-action-600, #007cbb);
+.cv-content-card .card-footer {
+  background-color: var(--clr-global-app-background, #f5f5f5);
+  border-top: 1px solid var(--clr-global-bordercolor, #ddd);
 }
 
-:host-context(body[cds-theme="dark"]) .cv-info h4 {
-  color: var(--clr-color-action-400, #4db8ff);
+.export-options {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
 }
 
-:host-context(body[cds-theme="dark"]) .features h4 {
-  color: var(--clr-color-success-400, #5cb85c);
+.export-title {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--clr-global-font-color-secondary, #666);
+}
+
+.export-options .btn-group {
+  margin: 0;
+}
+
+.export-options .btn {
+  padding: 0.25rem 0.5rem;
+  min-width: 60px;
+}
+
+.export-options .btn cds-icon {
+  margin-right: 0.25rem;
+}
+
+/* Professional CVs Section */
+.professional-cvs-section {
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--clr-global-bordercolor, #ddd);
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 2rem;
+  /* color: var(--clr-global-selection-color, #007cbb); */
+  font-size: 1.5rem;
+  font-weight: 400;
+}
+
+.section-header cds-icon {
+  margin-right: 0.5rem;
+  vertical-align: middle;
+}
+
+.cv-option-card {
+  height: 100%;
+  transition: all 0.3s ease;
+  border: 2px solid transparent;
+}
+
+.cv-option-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+}
+
+.executive-card:hover {
+  border-color: var(--clr-global-info-color, #007cbb);
+}
+
+.extended-card:hover {
+  border-color: #9b56bb;
+}
+
+.cv-option-card .card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+}
+
+.card-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 500;
+}
+
+.badge {
+  font-size: 0.75rem;
+  padding: 0.125rem 0.5rem;
+  border-radius: 0.125rem;
+}
+
+.badge-info {
+  background-color: var(--clr-global-info-color, #007cbb);
+  color: white;
+}
+
+.badge-purple {
+  background-color: #9b56bb;
+  color: white;
+}
+
+.card-description {
+  color: var(--clr-global-font-color-secondary, #666);
+  margin-bottom: 1rem;
+}
+
+.card-features {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.card-features .label {
+  font-size: 0.65rem;
+  padding: 0.125rem 0.5rem;
+  background-color: var(--clr-global-hover-bg-color, #f0f0f0);
+  border: 1px solid var(--clr-global-bordercolor, #ddd);
+  border-radius: 0.125rem;
+}
+
+.info-banner {
+  margin-top: 2rem;
+  padding: 1rem;
+  background-color: #e6f4ff;
+  border-radius: 0.125rem;
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+}
+
+.info-banner cds-icon {
+  flex-shrink: 0;
+  color: var(--clr-global-info-color, #007cbb);
+}
+
+.info-content {
+  flex: 1;
+}
+
+.info-content strong {
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+.info-content p {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--clr-global-font-color-secondary, #666);
+}
+
+/* Responsive adjustments for reorganized layout */
+@media (max-width: 768px) {
+  .export-options {
+    flex-direction: column;
+    align-items: stretch !important;
+  }
+  
+  .export-options .btn-group {
+    width: 100%;
+  }
+  
+  .export-options .btn {
+    flex: 1;
+  }
+  
+  .cv-option-card {
+    margin-bottom: 1rem;
+  }
+  
+  .cv-content-card .card-header {
+    flex-direction: column;
+    gap: 0.5rem;
+    align-items: flex-start;
+  }
 }
