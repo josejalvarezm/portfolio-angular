@@ -901,13 +901,6 @@ Generated from {YOUR_DOMAIN} - ${currentDate}
         // Focus the window for user interaction
         printWindow.focus();
         
-        // Show PDF generation instructions
-        setTimeout(() => {
-          const shouldShowTip = confirm('💡 For searchable PDF with clickable links:\n\n✅ Press Ctrl+P\n✅ Choose "Save as PDF" (Chrome/Edge)\n✅ Set Graphics to "Normal"\n✅ Uncheck "Headers and footers"\n\n❌ AVOID "Microsoft Print to PDF"\n\nShow detailed instructions?');
-          if (shouldShowTip) {
-            alert('Perfect! Chrome/Edge "Save as PDF" preserves text selectability and clickable links.\n\n⚠️ NEVER use "Microsoft Print to PDF" - it converts text to images!\n\n🔥 Chrome/Edge "Save as PDF" is the best option for your CV.');
-          }
-        }, 1000);
       });
     }
   }

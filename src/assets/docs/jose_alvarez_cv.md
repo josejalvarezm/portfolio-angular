@@ -21,14 +21,43 @@ Proven adaptability through multiple technology evolution cycles, from VB6 to mo
 
 ---
 
+### AI-Augmented Development Case Study
+
+**Interactive Portfolio Project** | *May 26 - June 27, 2025*  
+**Live Production:** [{YOUR_DOMAIN}](https://{YOUR_DOMAIN}) (launched to production in just 8 days - June 3, 2025)
+
+Demonstrated next-generation development capabilities by building a full-featured Angular 19 application using AI collaboration:
+
+**Measurable Results:**
+- **3.5x Productivity:** Delivered 10,108 lines of production code in 32 days across 23 active days
+- **$35K Cost Savings:** 350 development hours saved through AI collaboration
+- **94% Quality Score:** Maintained enterprise standards with 100% accessibility compliance
+- **$1/month Infrastructure:** Using Azure Static Web Apps free tier + Cloudflare domain
+- **92% Faster to Market:** From concept to production in 8 days vs traditional 3-month timeline
+
+**Technical Implementation:**
+- Built with Angular 19, TypeScript, and Clarity Design System
+- Deployed via Azure Static Web Apps with custom Cloudflare domain
+- 336 commits across 89 files with consistent daily progress
+- Component-based architecture with 9 reusable components
+
+**Business Impact:**
+- Proven ability to deliver enterprise-quality solutions 3.5x faster than traditional approaches
+- Demonstrated cost-effective architecture decisions with minimal infrastructure costs
+- Validated approach for future AI-augmented development initiatives
+
+This project validates the future of software development: experienced developers leveraging AI to deliver exceptional results at unprecedented speed.
+
+---
+
 ### Key Achievements
 
+- **AI-Augmented Development Pioneer:** Achieved 3.5x productivity multiplier building production systems with AI collaboration (May-June 2025)
 - **Enterprise Delivery:** Delivered 30+ applications for Spanish Government ministries
 - **Technology Evolution Leadership:** Successfully navigated 4 major platform migrations (Silverlight → WebForms/MVC → AngularJS → Angular)
 - **Performance Optimization:** Modernized 3 major CRM applications, reducing page load times by 40%
 - **Database Excellence:** Optimized 50+ stored procedures, achieving up to 300% performance improvements
 - **Architecture Modernization:** Migrated monolithic .NET Framework systems to modular .NET Core architecture
-- **AI-Augmented Development Expert:** Achieved 3.5x productivity multiplier building production systems with AI collaboration (May-June 2025)
 
 ---
 
@@ -60,35 +89,6 @@ Actively experimenting with next-generation technologies through proof-of-concep
 - **Event-Driven Architecture:** RabbitMQ with Akka.NET for distributed systems
 - **Modern State Management:** NgRx implementation for complex Angular applications
 - **Performance Optimization:** Redis caching strategies and Dapper micro-ORM
----
-
-### AI-Augmented Development Case Study
-
-**Interactive Portfolio Project** | *May 26 - June 27, 2025*  
-**Live Production:** [{YOUR_DOMAIN}](https://{YOUR_DOMAIN}) (launched to production in just 8 days - June 3, 2025)
-
-Demonstrated next-generation development capabilities by building a full-featured Angular 19 application using AI collaboration:
-
-**Measurable Results:**
-- **3.5x Productivity:** Delivered 10,108 lines of production code in 32 days across 23 active days
-- **$35K Cost Savings:** 350 development hours saved through AI collaboration
-- **94% Quality Score:** Maintained enterprise standards with 100% accessibility compliance
-- **Low Infrastructure Cost:** $1/month using Azure Static Web Apps free tier + Cloudflare domain
-- **92% Faster to Market:** From concept to production in 8 days vs traditional timeline
-
-**Technical Implementation:**
-- Built with Angular 19, TypeScript, and Clarity Design System
-- Deployed via Azure Static Web Apps with custom Cloudflare domain
-- 336 commits across 89 files with consistent daily progress
-- Component-based architecture with 9 reusable components
-
-**Business Impact:**
-- Proven ability to deliver enterprise-quality solutions 3.5x faster than traditional approaches
-- Demonstrated cost-effective architecture decisions with minimal infrastructure costs
-- Validated approach for future AI-augmented development initiatives
-
-This project validates the future of software development: experienced developers leveraging AI to deliver exceptional results at unprecedented speed.
-
 ---
 
 ### Professional Experience
