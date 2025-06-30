@@ -36,7 +36,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 1rem; /* Add some horizontal padding */
+  padding: 0 0rem; /* Add some horizontal padding */
 }
 
 .header-actions {
@@ -61,10 +61,11 @@
 }
 
 /* Hamburger menu styles */
-.hamburger-trigger {
+.hamburger-trigger,
+.header-hamburger-trigger {
   background: none;
   border: none;
-  padding: 0.5rem 0 0.5rem 0; /* No right padding - let gap handle spacing */
+  padding: 0.5rem 0 0.5rem 0.5rem; /* Reduced left padding for closer positioning */
   margin-right: 0; /* Removed margin-right as requested */
   cursor: pointer;
   color: var(--clr-header-font-color, var(--clr-color-neutral-0));
@@ -74,11 +75,13 @@
   display: none; /* Hide by default on desktop */
 }
 
-.hamburger-trigger:hover {
+.hamburger-trigger:hover,
+.header-hamburger-trigger:hover {
   color: var(--clr-color-action-600);
 }
 
-.hamburger-trigger cds-icon {
+.hamburger-trigger cds-icon,
+.header-hamburger-trigger cds-icon {
   width: 1.2rem;
   height: 1.2rem;
 }
@@ -107,7 +110,7 @@
   margin-left: 0; /* Ensure consistent positioning with hamburger icon */
   position: relative; /* Enable positioning */
   left: 0; /* Align with left edge */
-  padding: 0.5rem 0 0.5rem 0; /* No right padding - let gap handle spacing */
+  padding: 0.5rem 0 0.5rem 0.5rem; /* Match hamburger button padding exactly */
 }
 
 .branding img.clickable {
@@ -162,12 +165,13 @@
   .branding img {
     margin-left: 0 !important;
     left: 0 !important;
-    padding: 0.75rem 0 0.75rem 0 !important; /* No right padding - let gap handle spacing */
+    padding: 0.75rem 0 0.75rem 0.5rem !important; /* Match hamburger button padding exactly */
   }
 
-  .hamburger-trigger {
+  .hamburger-trigger,
+  .header-hamburger-trigger {
     margin-right: 0; /* Removed margin-right as requested */
-    padding: 0.75rem 0 0.75rem 0; /* No right padding - let gap handle spacing */
+    padding: 0.75rem 0 0.75rem 0.5rem; /* Match image padding exactly */
   }
 
   .title {
@@ -267,7 +271,8 @@
   }
 
   /* Ensure hamburger button is always visible and clickable on mobile */
-  .hamburger-trigger {
+  .hamburger-trigger,
+  .header-hamburger-trigger {
     display: block !important; /* Show on mobile */
     z-index: 1001 !important;
     position: relative !important;
