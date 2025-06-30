@@ -365,6 +365,12 @@
   ],
   "keyAchievements": [
     {
+      "title": "Enterprise Architecture Modernization",
+      "description": "Migrated monolithic .NET Framework systems to modular .NET Core microservices architecture serving 10,000+ concurrent users",
+      "technologies": ["Microservices", ".NET Core", "CI/CD", "Azure DevOps"],
+      "icon": "nodes"
+    },
+    {
       "title": "Legacy System Modernization",
       "description": "Successfully migrated 3 major CRM applications from AngularJS to Angular, achieving 40% reduction in page load times",
       "technologies": ["Angular", "TypeScript", "ASP.NET Core"],
@@ -375,12 +381,6 @@
       "description": "Optimized 50+ stored procedures, achieving up to 300% performance improvements through execution plan analysis",
       "technologies": ["SQL Server", "T-SQL", "Performance Tuning"],
       "icon": "data-cluster"
-    },
-    {
-      "title": "Enterprise Architecture Modernization",
-      "description": "Migrated monolithic .NET Framework systems to modular .NET Core microservices architecture serving 10,000+ concurrent users",
-      "technologies": ["Microservices", ".NET Core", "CI/CD", "Azure DevOps"],
-      "icon": "nodes"
     },
     {
       "title": "Low-Cost Infrastructure Architecture",
