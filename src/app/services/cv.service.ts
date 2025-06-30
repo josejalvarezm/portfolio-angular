@@ -620,77 +620,102 @@ Immediately
     </div><script>
         function downloadTextVersion() {
             const textContent = \`===============================================================================
-                            JOSE JOAQUÍN ÁLVAREZ MUÑOZ
-                         Senior Full-Stack Software Developer
+                            ${cv.personalInfo.name.toUpperCase()}
+                         ${cv.personalInfo.title}
 ===============================================================================
 
 CONTACT INFORMATION
 -------------------
-Email:      {YOUR_EMAIL}
-Portfolio:  {YOUR_DOMAIN} (AI-built interactive CV - see metrics below)
-Location:   Merstham, UK
-LinkedIn:   https://www.linkedin.com/in/jose-joaquin-alvarez-munoz-5330b72a
-Work Auth:  UK Indefinite Leave to Remain
-Preference: Full Remote
+Email:      ${cv.personalInfo.email}
+Portfolio:  ${cv.personalInfo.portfolio}
+Location:   ${cv.personalInfo.location}
+LinkedIn:   ${cv.personalInfo.linkedin}
+Work Auth:  ${cv.personalInfo.workAuth}
+Preference: ${cv.personalInfo.preference}
 
 PROFESSIONAL SUMMARY
 --------------------
-Senior Full-Stack Developer with 24+ years of experience delivering mission-critical
-systems for political organizations and enterprise clients. Expert in C#/.NET ecosystem,
-Angular, and SQL Server with demonstrated success in modernizing legacy systems,
-implementing microservices architecture, and architecting scalable solutions.
-RECENTLY PROVEN EXPERTISE IN AI-AUGMENTED DEVELOPMENT with 3.5x productivity gains
-while maintaining enterprise-quality standards.
-
-Proven adaptability through multiple technology evolution cycles, from VB6 to modern web
-technologies, with a track record of successful system migrations and performance improvements
-in high-stakes environments.
+${cv.summary}
 
 KEY ACHIEVEMENTS
 ----------------
-• Technology Evolution Leadership: Successfully navigated 4 major platform migrations (Silverlight → WebForms/MVC → AngularJS → Angular)
-• Performance Optimization: Modernized 3 major CRM applications, reducing page load times by 40%
-• Architecture Modernization: Migrated monolithic .NET Framework systems to modular .NET Core microservices architecture
-• Database Excellence: Optimized 50+ stored procedures, achieving up to 300% performance improvements
-• Enterprise Delivery: Delivered 30+ applications for Spanish Government ministries
-• AI-Augmented Development Success: Achieved 3.5x productivity multiplier building production systems with AI collaboration (May-June 2025)
+${cv.keyAchievements.map(achievement => `• ${achievement}`).join('\\n')}
 
 AI-AUGMENTED DEVELOPMENT CASE STUDY
 -----------------------------------
-Interactive Portfolio Project | May 26 - June 27, 2025
-Live Production: {YOUR_DOMAIN} (launched to production in just 8 days - June 3, 2025)
+${cv.aiCaseStudy?.title || 'AI-Augmented Development Case Study'}
+${cv.aiCaseStudy?.period || ''} | Live Production: ${cv.aiCaseStudy?.liveUrl || ''}
 
-Demonstrated next-generation development capabilities by building a full-featured Angular 19 application using AI collaboration:
+${cv.aiCaseStudy?.description || ''}
 
 Measurable Results:
-• 3.5x Productivity: Delivered 10,108 lines of production code in 32 days across 23 active days
-• $35K Cost Savings: 350 development hours saved through AI collaboration
-• 94% Quality Score: Maintained enterprise standards with 100% accessibility compliance
-• Zero Infrastructure Cost: Architected using Azure Static Web Apps free tier + Cloudflare
-• 75% Faster to Market: From concept to production in 32 days
+${cv.aiCaseStudy?.results.map(result => `• ${result}`).join('\\n') || ''}
 
 Technical Implementation:
-• Built with Angular 19, TypeScript, and Clarity Design System
-• Deployed via Azure Static Web Apps with custom Cloudflare domain
-• 336 commits across 89 files with consistent daily progress
-• Component-based architecture with 9 reusable components
+${cv.aiCaseStudy?.technicalImplementation.map(tech => `• ${tech}`).join('\\n') || ''}
 
 Business Impact:
-• Proven ability to deliver enterprise-quality solutions 75% faster than traditional teams
-• Demonstrated cost-effective architecture decisions saving 100% on infrastructure
-• Validated approach for future AI-augmented development initiatives
+${cv.aiCaseStudy?.businessImpact.map(impact => `• ${impact}`).join('\\n') || ''}
 
-This project validates the future of software development: experienced developers leveraging AI to deliver exceptional results at unprecedented speed.
+${cv.aiCaseStudy?.conclusion || ''}
 
 PROFESSIONAL DIFFERENTIATORS
 -----------------------------
-• Technology Evolution Specialist: Proven adaptability through 4 major platform transitions over 24 years
-• Government & Enterprise Security: Deep experience with secure, compliant systems for sensitive environments
-• Microservices Architecture Expert: Extensive experience with microservices and scalable design patterns, with active research in modern message queuing systems
-• Performance Optimization Expert: Database tuning and system scalability specialist
-• Remote Collaboration Veteran: 5+ years successful remote work with distributed teams
+${cv.professionalDifferentiators.map(diff => `• ${diff}`).join('\\n')}
 
-Generated from {YOUR_DOMAIN} - ${currentDate}
+CORE TECHNICAL SKILLS
+----------------------
+Primary Stack:
+${cv.coreSkills.primary.map(skill => `• ${skill.name} (${skill.experience})`).join('\\n')}
+
+Frontend Development:
+${cv.coreSkills.frontend.map(skill => `• ${skill}`).join(', ')}
+
+Backend Development:
+${cv.coreSkills.backend.map(skill => `• ${skill}`).join(', ')}
+
+Database & Data:
+${cv.coreSkills.database.map(skill => `• ${skill}`).join(', ')}
+
+Cloud & DevOps:
+${cv.coreSkills.cloudDevOps.map(skill => `• ${skill}`).join(', ')}
+
+Currently Learning:
+${cv.coreSkills.currentlyLearning.map(skill => `• ${skill}`).join(', ')}
+
+PROFESSIONAL EXPERIENCE
+========================
+
+${cv.experience.map(exp => `
+${exp.company.toUpperCase()} - ${exp.location}                     ${exp.period}
+${exp.role}
+${exp.reporting ? exp.reporting + '\\n' : ''}
+${exp.description}
+
+${exp.highlights.map(highlight => `• ${highlight}`).join('\\n')}
+
+Technologies: ${exp.technologies}
+`).join('\\n')}
+
+EDUCATION
+=========
+${cv.education.institution} - ${cv.education.location}
+${cv.education.degree}
+Focus Areas: ${cv.education.focusAreas.join(', ')}
+
+${cv.education.description}
+
+TECHNICAL ACHIEVEMENTS
+======================
+${cv.technicalAchievements.map(achievement => `• ${achievement.title}: ${achievement.description}`).join('\\n')}
+
+AVAILABILITY
+============
+Immediately
+
+===============================================================================
+                           Generated from CV Website Project
+                                  ${currentDate}
 ===============================================================================\`;
             const blob = new Blob([textContent], { type: 'text/plain' });
             const url = window.URL.createObjectURL(blob);
