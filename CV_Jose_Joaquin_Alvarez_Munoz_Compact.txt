@@ -31,7 +31,7 @@ KEY ACHIEVEMENTS
 • Technology Evolution Leadership: Successfully navigated 4 major platform migrations (Silverlight → WebForms/MVC → AngularJS → Angular)
 • Performance Optimization: Modernized 3 major CRM applications, reducing page load times by 40%
 • Database Excellence: Optimized 50+ stored procedures, achieving up to 300% performance improvements
-• Architecture Modernization: Migrated monolithic .NET Framework systems to modular .NET Core architecture
+• Architecture Modernization: Migrated monolithic .NET Framework systems to modular .NET Core microservices architecture
 • AI-Augmented Development Expert: Achieved 3.5x productivity multiplier building production systems with AI collaboration (May-June 2025)
 
 AI-AUGMENTED DEVELOPMENT CASE STUDY
@@ -67,9 +67,9 @@ PROFESSIONAL DIFFERENTIATORS
 -----------------------------
 • Technology Evolution Specialist: Proven adaptability through 4 major platform transitions over 24 years
 • Government & Enterprise Security: Deep experience with secure, compliant systems for sensitive environments
+• Microservices Architecture Expert: Extensive experience with microservices and scalable design patterns, with active research in modern message queuing systems
 • Performance Optimization Expert: Database tuning and system scalability specialist
 • Remote Collaboration Veteran: 5+ years successful remote work with distributed teams
-• Microservices Architecture Expert: Extensive experience with microservices and scalable design patterns, with active research in modern message queuing systems
 
 CORE TECHNICAL SKILLS
 ----------------------

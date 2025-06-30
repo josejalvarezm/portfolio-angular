@@ -2,7 +2,8 @@ import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ClarityModule } from '@clr/angular';
 import { HttpClient } from '@angular/common/http';
-import { CvService } from '../../services/cv.service';
+import { Observable } from 'rxjs';
+import { CvService, CVData } from '../../services/cv.service';
 import { marked } from 'marked';
 import {
   ClarityIcons,
@@ -81,7 +82,7 @@ export class CompactCvComponent implements OnInit {
     this.cvService.openPrintableCV();
   }
 
-  getCVData() {
+  getCVData(): Observable<CVData> {
     return this.cvService.getCVData();
   }
 

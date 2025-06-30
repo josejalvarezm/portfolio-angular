@@ -57,7 +57,7 @@ This project validates the future of software development: experienced developer
 - **Technology Evolution Leadership:** Successfully navigated 4 major platform migrations (Silverlight → WebForms/MVC → AngularJS → Angular)
 - **Performance Optimization:** Modernized 3 major CRM applications, reducing page load times by 40%
 - **Database Excellence:** Optimized 50+ stored procedures, achieving up to 300% performance improvements
-- **Architecture Modernization:** Migrated monolithic .NET Framework systems to modular .NET Core architecture
+- **Architecture Modernization:** Migrated monolithic .NET Framework systems to modular .NET Core microservices architecture
 
 ---
 

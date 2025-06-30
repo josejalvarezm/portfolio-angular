@@ -378,7 +378,7 @@
     },
     {
       "title": "Enterprise Architecture Modernization",
-      "description": "Migrated monolithic .NET Framework systems to modular .NET Core architecture serving 10,000+ concurrent users",
+      "description": "Migrated monolithic .NET Framework systems to modular .NET Core microservices architecture serving 10,000+ concurrent users",
       "technologies": ["Microservices", ".NET Core", "CI/CD", "Azure DevOps"],
       "icon": "nodes"
     },

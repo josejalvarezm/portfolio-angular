@@ -1,4 +1,7 @@
 import { Injectable } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { Observable } from 'rxjs';
+import { map } from 'rxjs/operators';
 
 export interface CVData {
   personalInfo: {
@@ -62,166 +65,24 @@ export interface CVData {
   providedIn: 'root'
 })
 export class CvService {
+  private cvDataUrl = 'assets/data/cv-data.json';
 
-  getCVData(): CVData {
-    return {
-      personalInfo: {
-        name: 'Jose Joaquín Álvarez Muñoz',
-        title: 'Senior Full-Stack Software Developer',
-        email: '{YOUR_EMAIL}',
-        portfolio: '{YOUR_DOMAIN} (AI-built interactive CV - see metrics below)',
-        phone: '+44 07498 316052',
-        location: 'Merstham, UK',
-        linkedin: 'https://www.linkedin.com/in/jose-joaquin-alvarez-munoz-5330b72a',
-        workAuth: 'UK Indefinite Leave to Remain',
-        preference: 'Full Remote',
-        address: 'Merstham, Surrey, UK',
-        availability: 'Immediately'
-      },
-      summary: 'Senior Full-Stack Developer with 24+ years of experience delivering mission-critical systems for political organizations and enterprise clients. Expert in C#/.NET ecosystem, Angular, and SQL Server with demonstrated success in modernizing legacy systems, implementing microservices architecture, and architecting scalable solutions. Recently proven expertise in AI-augmented development with 3.5x productivity gains while maintaining enterprise-quality standards. Proven adaptability through multiple technology evolution cycles, from VB6 to modern web technologies, with a track record of successful system migrations and performance improvements in high-stakes environments.',      keyAchievements: [
-        'Enterprise Delivery: Delivered 30+ applications for Spanish Government ministries',
-        'Technology Evolution Leadership: Successfully navigated 4 major platform migrations (Silverlight → WebForms/MVC → AngularJS → Angular)',
-        'Performance Optimization: Modernized 3 major CRM applications, reducing page load times by 40%',
-        'Database Excellence: Optimized 50+ stored procedures, achieving up to 300% performance improvements',
-        'Architecture Modernization: Migrated monolithic .NET Framework systems to modular .NET Core architecture',
-        'AI-Augmented Development Expert: Achieved 3.5x productivity multiplier building production systems with AI collaboration (May-June 2025)'
-      ],
-      aiCaseStudy: {
-        title: 'AI-Augmented Development Case Study',
-        period: 'May 26 - June 27, 2025',
-        liveUrl: '{YOUR_DOMAIN} (launched to production in just 8 days - June 3, 2025)',
-        description: 'Demonstrated next-generation development capabilities by building a full-featured Angular 19 application using AI collaboration',
-        results: [
-          '3.5x Productivity: Delivered 10,108 lines of production code in 32 days across 23 active days',
-          '$35K Cost Savings: 350 development hours saved through AI collaboration',
-          '94% Quality Score: Maintained enterprise standards with 100% accessibility compliance',
-          'Zero Infrastructure Cost: Architected using Azure Static Web Apps free tier + Cloudflare',
-          '75% Faster to Market: From concept to production in 32 days'
-        ],
-        technicalImplementation: [
-          'Built with Angular 19, TypeScript, and Clarity Design System',
-          'Deployed via Azure Static Web Apps with custom Cloudflare domain',
-          '336 commits across 89 files with consistent daily progress',
-          'Component-based architecture with 9 reusable components'
-        ],
-        businessImpact: [
-          'Proven ability to deliver enterprise-quality solutions 75% faster than traditional teams',
-          'Demonstrated cost-effective architecture decisions saving 100% on infrastructure',
-          'Validated approach for future AI-augmented development initiatives'
-        ],
-        conclusion: 'This project validates the future of software development: experienced developers leveraging AI to deliver exceptional results at unprecedented speed.'
-      },
-      professionalDifferentiators: [
-        'Technology Evolution Specialist: Proven adaptability through 4 major platform transitions over 24 years',
-        'Government & Enterprise Security: Deep experience with secure, compliant systems for sensitive environments',
-        'Performance Optimization Expert: Database tuning and system scalability specialist',
-        'Remote Collaboration Veteran: 5+ years successful remote work with distributed teams',
-        'Microservices Architecture Expert: Extensive experience with microservices and scalable design patterns, with active research in modern message queuing systems'
-      ],
-      coreSkills: {
-        primary: [
-          { name: 'C#', experience: '20+ years', level: 'Expert' },
-          { name: 'ASP.NET Core', experience: '5+ years', level: 'Expert' },
-          { name: 'SQL Server & T-SQL', experience: '15+ years', level: 'Expert' },
-          { name: 'Angular', experience: '3+ years', level: 'Advanced' },
-          { name: 'TypeScript', experience: '6+ years', level: 'Advanced' },
-          { name: 'Azure DevOps', experience: '5+ years', level: 'Advanced' }
-        ],
-        frontend: [
-          'Angular (3+ years)', 'AngularJS (10 years)', 'TypeScript', 'JavaScript (20+ years)',
-          'Bootstrap (8+ years)', 'Clarity Design'
-        ],
-        backend: [
-          'ASP.NET Core', '.NET 6+', 'RESTful APIs (10+ years)', 'Microservices Architecture (5+ years, CCHQ)',
-          'Windows Services (8+ years)', 'WCF (5 years)', '.NET Framework (10+ years)'
-        ],
-        database: [
-          'SQL Server (15+ years)', 'T-SQL Performance Tuning', 'DAAB/Enterprise Library (11+ years)',
-          'Entity Framework (3 years)', 'Oracle (5+ years)'
-        ],
-        cloudDevOps: [
-          'Azure DevOps (5+ years)', 'Azure Static Web Apps', 'Azure CDN (3+ years)', 'Git (8+ years)',
-          'CI/CD Pipelines', 'AppDynamics (9+ years)', 'Cloudflare DNS/CDN', 'Zero-Infrastructure Architecture'
-        ],
-        currentlyLearning: [
-          'Container Orchestration: Docker containerization for .NET applications',
-          'Event-Driven Architecture: RabbitMQ with Akka.NET for distributed systems',
-          'Modern State Management: NgRx implementation for complex Angular applications',
-          'Performance Optimization: Redis caching strategies and Dapper micro-ORM'
-        ]
-      },
-      experience: [
-        {
-          company: 'Conservative Party (CCHQ)',
-          location: 'London, UK',
-          period: 'July 2013 - Present (11+ years)',
-          role: 'Senior Full-Stack Developer',
-          reporting: 'Reporting to Head of Applications',
-          description: 'Senior developer on mission-critical CRM platform serving political campaigns and voter engagement, handling high-volume concurrent users during peak campaign periods.',
-          highlights: [
-            'Contributed to technical evolution through 4 major technology transitions over 11+ years, adapting from legacy Silverlight/WebForms to modern web frameworks + .NET Core architecture',
-            'Spearheaded migration of 3 major CRM applications from AngularJS to Angular, establishing component-based architecture and reusable libraries',
-            'Transitioned monolithic .NET Framework applications to modular .NET Core services, enabling independent deployments and improved maintainability',
-            'Designed optimized schemas and performance-tuned 50+ stored procedures using execution plan analysis, achieving significant performance improvements in critical query paths',
-            'Resolved critical resource contention through parallel processing implementation in Windows services, significantly improving system throughput',
-            'Built secure RESTful APIs and custom webhooks, automating manual approval processes while maintaining strict confidentiality protocols',
-            'Maintained and integrated payment systems (Braintree, GoCardless), captcha services, and Azure Cognitive Services',
-            'Developed 3 campaign monitoring applications with 2-year migration cycle to .NET Core',
-            'Collaborated with management to evaluate C# developer candidates',
-            'Guided junior developers on ASP.NET Core, frontend frameworks, and SQL Server optimization'
-          ],
-          technologies: 'C#, ASP.NET Core, ASP.NET MVC, ASP.NET WebForms, Microservices Architecture, Angular, AngularJS (2015-2025), TypeScript, JavaScript, SQL Server, DAAB/Microsoft Enterprise Library, WCF (2014-2019), Azure DevOps, WPF, Windows Services, Silverlight, AppDynamics, REST APIs, Azure Cognitive Services'
-        },
-        {
-          company: 'Wairbut S.A',
-          location: 'Madrid, Spain',
-          period: 'Sept 2000 - February 2013 (12+ years)',
-          role: 'Programmer Analyst',
-          description: 'IT consulting company serving Spanish government ministries, including Tragsatec, Indra, SETSI (Secretariat of Telecommunications and Digital Infrastructure), National Statistics Institute (INE), and the Public Health Department of the Community of Madrid, as well as enterprise clients.',
-          highlights: [
-            'Animal Health Inspection System (2011) - Team lead for cattle traceability system (Government of Aragon) using WPF 3.5, C#, NHibernate with MVVM, IoC patterns',
-            'Einfosagex Platform (2008-2013) - Architect for dual-system solution (Government of Extremadura) combining tablet-based WPF tools with web management portal',
-            'Enterprise Portfolio - Led development of multiple .NET projects across Spanish Government ministries following Métrica 3 methodology and EC compliance'
-          ],
-          technologies: 'C#, VB.NET, WPF, ASP.NET, SQL Server, Oracle, Entity Framework, NHibernate, WebServices'
-        }
-      ],
-      education: {
-        institution: 'University of Oviedo',
-        degree: 'Engineering Studies - Merchant Fleet Chief Engineer',
-        location: 'Oviedo, Spain',
-        focusAreas: ['Software Methodology', 'Mathematical Analysis', 'Algebra', 'Electronics'],
-        description: 'Engineering education providing strong foundation in software methodology, mathematical analysis, algebra, and electronics. This academic background established the analytical thinking and problem-solving skills essential throughout my 24+ year software development career.'
-      },
-      technicalAchievements: [
-        {          title: 'Legacy System Modernization',
-          description: 'Successfully migrated 3 major CRM applications from AngularJS (2015-2025) to Angular, improving performance by 300%'
-        },
-        {
-          title: 'Database Performance Optimization',
-          description: 'Achieved 300% performance improvements through advanced T-SQL optimization and index restructuring'
-        },
-        {
-          title: 'Modern CI/CD Implementation',
-          description: 'Implemented comprehensive CI/CD pipelines with Azure DevOps, reducing deployment time by 80%'
-        },
-        {
-          title: 'Enterprise Architecture Design',
-          description: 'Designed and implemented scalable microservices architecture at CCHQ serving 10,000+ concurrent users'
-        }
-      ]
-    };
+  constructor(private http: HttpClient) {}
+
+  getCVData(): Observable<CVData> {
+    return this.http.get<CVData>(this.cvDataUrl);
   }
 
-  generateTextCV(): string {
-    const cv = this.getCVData();
-    const currentDate = new Date().toLocaleDateString('en-GB', {
-      year: 'numeric',
-      month: 'long',
-      day: 'numeric'
-    });
+  generateTextCV(): Observable<string> {
+    return this.getCVData().pipe(
+      map(cv => {
+        const currentDate = new Date().toLocaleDateString('en-GB', {
+          year: 'numeric',
+          month: 'long',
+          day: 'numeric'
+        });
 
-    return `===============================================================================
+        return `===============================================================================
                             ${cv.personalInfo.name.toUpperCase()}
                          ${cv.personalInfo.title}
 ===============================================================================
@@ -319,28 +180,34 @@ Immediately
                            Generated from CV Website Project
                                   ${currentDate}
 ===============================================================================`;
+      })
+    );
   }
 
   downloadTextCV(): void {
-    const cvText = this.generateTextCV();
-    const blob = new Blob([cvText], { type: 'text/plain' });
-    const url = window.URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = 'CV_Jose_Joaquin_Alvarez_Munoz_Compact.txt';
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-    window.URL.revokeObjectURL(url);
+    this.generateTextCV().subscribe(cvText => {
+      const blob = new Blob([cvText], { type: 'text/plain' });
+      const url = window.URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'CV_Jose_Joaquin_Alvarez_Munoz_Compact.txt';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      window.URL.revokeObjectURL(url);
+    });
   }
 
-  generateHtmlCV(): string {
-    const cv = this.getCVData();
-    const currentDate = new Date().toLocaleDateString('en-GB', {
-      year: 'numeric',
-      month: 'long',
-      day: 'numeric'
-    });    return `<!DOCTYPE html>
+  generateHtmlCV(): Observable<string> {
+    return this.getCVData().pipe(
+      map(cv => {
+        const currentDate = new Date().toLocaleDateString('en-GB', {
+          year: 'numeric',
+          month: 'long',
+          day: 'numeric'
+        });
+        
+        return `<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -781,12 +648,12 @@ in high-stakes environments.
 
 KEY ACHIEVEMENTS
 ----------------
-• Enterprise Delivery: Delivered 30+ applications for Spanish Government ministries
 • Technology Evolution Leadership: Successfully navigated 4 major platform migrations (Silverlight → WebForms/MVC → AngularJS → Angular)
 • Performance Optimization: Modernized 3 major CRM applications, reducing page load times by 40%
+• Architecture Modernization: Migrated monolithic .NET Framework systems to modular .NET Core microservices architecture
 • Database Excellence: Optimized 50+ stored procedures, achieving up to 300% performance improvements
-• Architecture Modernization: Migrated monolithic .NET Framework systems to modular .NET Core architecture
-• AI-Augmented Development Expert: Achieved 3.5x productivity multiplier building production systems with AI collaboration (May-June 2025)
+• Enterprise Delivery: Delivered 30+ applications for Spanish Government ministries
+• AI-Augmented Development Success: Achieved 3.5x productivity multiplier building production systems with AI collaboration (May-June 2025)
 
 AI-AUGMENTED DEVELOPMENT CASE STUDY
 -----------------------------------
@@ -819,9 +686,9 @@ PROFESSIONAL DIFFERENTIATORS
 -----------------------------
 • Technology Evolution Specialist: Proven adaptability through 4 major platform transitions over 24 years
 • Government & Enterprise Security: Deep experience with secure, compliant systems for sensitive environments
+• Microservices Architecture Expert: Extensive experience with microservices and scalable design patterns, with active research in modern message queuing systems
 • Performance Optimization Expert: Database tuning and system scalability specialist
 • Remote Collaboration Veteran: 5+ years successful remote work with distributed teams
-• Microservices Architecture Expert: Extensive experience with microservices and scalable design patterns, with active research in modern message queuing systems
 
 Generated from {YOUR_DOMAIN} - ${currentDate}
 ===============================================================================\`;
@@ -838,29 +705,32 @@ Generated from {YOUR_DOMAIN} - ${currentDate}
     </script>
 </body>
 </html>`;
+      })
+    );
   }
 
   downloadHtmlCV(): void {
-    const htmlContent = this.generateHtmlCV();
-    const blob = new Blob([htmlContent], { type: 'text/html' });
-    const url = window.URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = 'CV_Jose_Joaquin_Alvarez_Munoz.html';
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-    window.URL.revokeObjectURL(url);
+    this.generateHtmlCV().subscribe(htmlContent => {
+      const blob = new Blob([htmlContent], { type: 'text/html' });
+      const url = window.URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'CV_Jose_Joaquin_Alvarez_Munoz.html';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      window.URL.revokeObjectURL(url);
+    });
   }
   openPrintableCV(): void {
-    const htmlContent = this.generateHtmlCV();
-    const printWindow = window.open('', '_blank', 'width=800,height=600,scrollbars=yes,toolbar=yes,menubar=yes');
+    this.generateHtmlCV().subscribe(htmlContent => {
+      const printWindow = window.open('', '_blank', 'width=800,height=600,scrollbars=yes,toolbar=yes,menubar=yes');
 
-    if (printWindow) {
-      printWindow.document.open();
-      printWindow.document.write(htmlContent);
-      printWindow.document.title = 'Jose Joaquin Alvarez Muñoz - CV (PDF Optimized)';
-      printWindow.document.close();
+      if (printWindow) {
+        printWindow.document.open();
+        printWindow.document.write(htmlContent);
+        printWindow.document.title = 'Jose Joaquin Alvarez Muñoz - CV (PDF Optimized)';
+        printWindow.document.close();
 
       // Wait for content to fully load before focusing
       printWindow.addEventListener('load', () => {
@@ -901,75 +771,77 @@ Generated from {YOUR_DOMAIN} - ${currentDate}
         // Focus the window for user interaction
         printWindow.focus();
 
-      });
-    }
+        });
+      }
+    });
   }
 
   generatePDFOptimizedCV(): void {
-    const htmlContent = this.generateHtmlCV()
-      // Enhance existing font smoothing for better PDF text rendering
-      .replace(
-        '-webkit-font-smoothing: antialiased;',
-        `-webkit-font-smoothing: subpixel-antialiased !important;
-         text-rendering: optimizeLegibility !important;
-         -webkit-font-feature-settings: "kern", "liga" !important;
-         font-feature-settings: "kern", "liga" !important;`
-      )
-      .replace(
-        '-moz-osx-font-smoothing: grayscale;',
-        `-moz-osx-font-smoothing: auto !important;
-         font-synthesis: weight style !important;
-         font-display: block !important;`
-      )
-      // Add critical PDF text preservation CSS
-      .replace(
-        '/* Global text selection for all elements */',
-        `/* Enhanced PDF text preservation */
-        * {
-            /* Prevent text-to-image conversion in PDF */
-            -webkit-transform: translateZ(0) !important;
-            transform: translateZ(0) !important;
-            will-change: auto !important;
-            /* Force proper text layer rendering */
-            text-rendering: optimizeLegibility !important;
-            -webkit-font-feature-settings: "kern" 1 !important;
-            font-feature-settings: "kern" 1 !important;
-        }
+    this.generateHtmlCV().subscribe(baseHtmlContent => {
+      const htmlContent = baseHtmlContent
+        // Enhance existing font smoothing for better PDF text rendering
+        .replace(
+          '-webkit-font-smoothing: antialiased;',
+          `-webkit-font-smoothing: subpixel-antialiased !important;
+           text-rendering: optimizeLegibility !important;
+           -webkit-font-feature-settings: "kern", "liga" !important;
+           font-feature-settings: "kern", "liga" !important;`
+        )
+        .replace(
+          '-moz-osx-font-smoothing: grayscale;',
+          `-moz-osx-font-smoothing: auto !important;
+           font-synthesis: weight style !important;
+           font-display: block !important;`
+        )
+        // Add critical PDF text preservation CSS
+        .replace(
+          '/* Global text selection for all elements */',
+          `/* Enhanced PDF text preservation */
+          * {
+              /* Prevent text-to-image conversion in PDF */
+              -webkit-transform: translateZ(0) !important;
+              transform: translateZ(0) !important;
+              will-change: auto !important;
+              /* Force proper text layer rendering */
+              text-rendering: optimizeLegibility !important;
+              -webkit-font-feature-settings: "kern" 1 !important;
+              font-feature-settings: "kern" 1 !important;
+          }
 
-        /* Ensure body uses optimal PDF settings */
-        body {
-            -webkit-print-color-adjust: exact !important;
-            print-color-adjust: exact !important;
-            color-adjust: exact !important;
-        }
+          /* Ensure body uses optimal PDF settings */
+          body {
+              -webkit-print-color-adjust: exact !important;
+              print-color-adjust: exact !important;
+              color-adjust: exact !important;
+          }
 
-        /* Global text selection for all elements */`
-      )
-      // Make contact links clickable in PDF
-      .replace(
-        '<span class="contact-label">Email:</span> <span>${cv.personalInfo.email}</span>',
-        '<span class="contact-label">Email:</span> <a href="mailto:${cv.personalInfo.email}" class="contact-link">${cv.personalInfo.email}</a>'
-      )
-      .replace(
-        '<span class="contact-label">Portfolio:</span> <span>${cv.personalInfo.portfolio || \'{YOUR_DOMAIN}\'}</span>',
-        '<span class="contact-label">Portfolio:</span> <a href="https://{YOUR_DOMAIN}" target="_blank" rel="noopener noreferrer" class="contact-link">{YOUR_DOMAIN}</a> (interactive CV website)'
-      )
-      .replace(
-        '<span class="contact-label">LinkedIn:</span> <span>${cv.personalInfo.linkedin.replace(\'https://www.linkedin.com/in/\', \'\')}</span>',
-        '<span class="contact-label">LinkedIn:</span> <a href="${cv.personalInfo.linkedin}" target="_blank" rel="noopener noreferrer" class="contact-link">${cv.personalInfo.linkedin.replace(\'https://www.linkedin.com/in/\', \'\')}</a>'
-      );
+          /* Global text selection for all elements */`
+        )
+        // Make contact links clickable in PDF
+        .replace(
+          '<span class="contact-label">Email:</span> <span>${cv.personalInfo.email}</span>',
+          '<span class="contact-label">Email:</span> <a href="mailto:${cv.personalInfo.email}" class="contact-link">${cv.personalInfo.email}</a>'
+        )
+        .replace(
+          '<span class="contact-label">Portfolio:</span> <span>${cv.personalInfo.portfolio || \'{YOUR_DOMAIN}\'}</span>',
+          '<span class="contact-label">Portfolio:</span> <a href="https://{YOUR_DOMAIN}" target="_blank" rel="noopener noreferrer" class="contact-link">{YOUR_DOMAIN}</a> (interactive CV website)'
+        )
+        .replace(
+          '<span class="contact-label">LinkedIn:</span> <span>${cv.personalInfo.linkedin.replace(\'https://www.linkedin.com/in/\', \'\')}</span>',
+          '<span class="contact-label">LinkedIn:</span> <a href="${cv.personalInfo.linkedin}" target="_blank" rel="noopener noreferrer" class="contact-link">${cv.personalInfo.linkedin.replace(\'https://www.linkedin.com/in/\', \'\')}</a>'
+        );
 
-    // Download PDF-optimized HTML
-    const blob = new Blob([htmlContent], { type: 'text/html' });
-    const url = window.URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = 'CV_Jose_Joaquin_Alvarez_Munoz_PDF_Optimized.html';
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-    window.URL.revokeObjectURL(url);
-
+      // Download PDF-optimized HTML
+      const blob = new Blob([htmlContent], { type: 'text/html' });
+      const url = window.URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'CV_Jose_Joaquin_Alvarez_Munoz_PDF_Optimized.html';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      window.URL.revokeObjectURL(url);
+    });
   }
 
   // Method to download full CV PDFs
