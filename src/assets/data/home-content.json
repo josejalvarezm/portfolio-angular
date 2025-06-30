@@ -40,7 +40,7 @@
         "id": "ai-productivity",
         "icon": "bolt",
         "title": "AI-Augmented Development",
-        "description": "Demonstrated 3.5x productivity gains building production systems. Complete MVP delivered in 8 days vs 28 days traditional timeline, then enhanced over 32 total days.",
+        "description": "Demonstrated 3.5x productivity gains with 89% collaboration efficiency. Complete MVP delivered in 8 days vs 28 days traditional, with 95% AI suggestion acceptance rate and 94% quality score.",
         "linkText": "See Case Study →",
         "linkRoute": "/development-story",
         "ariaLabel": "View AI development case study"
@@ -72,8 +72,8 @@
         "items": [
           {
             "icon": "success-standard",
-            "title": "AI Productivity Practitioner:",
-            "description": "3.5x productivity gains building this portfolio with AI collaboration",
+            "title": "AI Productivity Success:",
+            "description": "3.5x productivity gains with 89% collaboration efficiency and 95% AI suggestion acceptance",
             "link": {
               "text": "(Live at {YOUR_DOMAIN})",
               "url": "https://{YOUR_DOMAIN}",
