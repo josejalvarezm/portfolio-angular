@@ -65,6 +65,13 @@
       { "name": "TypeScript", "experience": "6+ years", "level": "Advanced" },
       { "name": "Azure DevOps", "experience": "5+ years", "level": "Advanced" }
     ],
+    "modernPractices": [
+      "AI-Augmented Development",
+      "Low-Cost Infrastructure Design",
+      "Component Architecture",
+      "Azure Static Web Apps",
+      "Cloudflare DNS/CDN"
+    ],
     "frontend": [
       "Angular (3+ years)", "AngularJS (10 years)", "TypeScript", "JavaScript (20+ years)",
       "Bootstrap (8+ years)", "Clarity Design"
@@ -73,7 +80,7 @@
       "ASP.NET Core", ".NET 6+", "RESTful APIs (10+ years)", "Microservices Architecture (5+ years, CCHQ)",
       "Windows Services (8+ years)", "WCF (5 years)", ".NET Framework (10+ years)"
     ],
-    "database": [
+    "databasePerformance": [
       "SQL Server (15+ years)", "T-SQL Performance Tuning", "DAAB/Enterprise Library (11+ years)",
       "Entity Framework (3 years)", "Oracle (5+ years)"
     ],
@@ -81,12 +88,15 @@
       "Azure DevOps (5+ years)", "Azure Static Web Apps", "Azure CDN (3+ years)", "Git (8+ years)",
       "CI/CD Pipelines", "AppDynamics (9+ years)", "Cloudflare DNS/CDN", "Low-Cost Infrastructure Architecture"
     ],
-    "currentlyLearning": [
-      "Container Orchestration: Docker containerization for .NET applications",
-      "Event-Driven Architecture: RabbitMQ with Akka.NET for distributed systems",
-      "Modern State Management: NgRx implementation for complex Angular applications",
-      "Performance Optimization: Redis caching strategies and Dapper micro-ORM"
-    ]
+    "continuousInnovation": {
+      "description": "Actively experimenting with next-generation technologies through proof-of-concept projects:",
+      "technologies": [
+        "Container Orchestration: Docker containerization for .NET applications",
+        "Event-Driven Architecture: RabbitMQ with Akka.NET for distributed systems",
+        "Modern State Management: NgRx implementation for complex Angular applications",
+        "Performance Optimization: Redis caching strategies and Dapper micro-ORM"
+      ]
+    }
   },
   "experience": [
     {

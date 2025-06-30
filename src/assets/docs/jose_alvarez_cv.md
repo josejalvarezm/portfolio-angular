@@ -32,7 +32,7 @@ Proven adaptability through multiple technology evolution cycles, from VB6 to mo
 
 ---
 
-### Core Technical Expertise
+### Core Technical Skills
 
 #### Primary Technology Stack
 - **C#** (20+ years) | **ASP.NET Core** (5+ years)

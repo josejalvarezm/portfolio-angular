@@ -32,11 +32,15 @@ export interface CVData {
   professionalDifferentiators: string[];
   coreSkills: {
     primary: Array<{ name: string; experience: string; level: string }>;
+    modernPractices: string[];
     frontend: string[];
     backend: string[];
-    database: string[];
+    databasePerformance: string[];
     cloudDevOps: string[];
-    currentlyLearning: string[];
+    continuousInnovation: {
+      description: string;
+      technologies: string[];
+    };
   };
   experience: Array<{
     company: string;
@@ -109,20 +113,24 @@ CORE TECHNICAL SKILLS
 Primary Stack:
 ${cv.coreSkills.primary.map(skill => `• ${skill.name} (${skill.experience})`).join('\n')}
 
+Modern Development Practices:
+${cv.coreSkills.modernPractices.map(skill => `• ${skill}`).join(', ')}
+
 Frontend Development:
 ${cv.coreSkills.frontend.map(skill => `• ${skill}`).join(', ')}
 
 Backend Development:
 ${cv.coreSkills.backend.map(skill => `• ${skill}`).join(', ')}
 
-Database & Data:
-${cv.coreSkills.database.map(skill => `• ${skill}`).join(', ')}
+Database & Performance:
+${cv.coreSkills.databasePerformance.map(skill => `• ${skill}`).join(', ')}
 
 Cloud & DevOps:
 ${cv.coreSkills.cloudDevOps.map(skill => `• ${skill}`).join(', ')}
 
 Continuous Innovation:
-${cv.coreSkills.currentlyLearning.map(skill => `• ${skill}`).join(', ')}
+${cv.coreSkills.continuousInnovation.description}
+${cv.coreSkills.continuousInnovation.technologies.map(skill => `• ${skill}`).join('\n')}
 
 PROFESSIONAL EXPERIENCE
 ========================
@@ -567,7 +575,14 @@ Immediately
         <div class="section-title">CORE TECHNICAL SKILLS</div>
           <div class="skill-category-title">Primary Stack:</div>        <ul>
             ${cv.coreSkills.primary.map(skill => `<li><strong>${skill.name}</strong> (${skill.experience})</li>`).join('')}
-        </ul><div class="skills-grid">
+        </ul>
+
+        <div class="skill-category-title">Modern Development Practices:</div>
+        <ul>
+            ${cv.coreSkills.modernPractices.map(skill => `<li>${skill}</li>`).join('')}
+        </ul>
+
+<div class="skills-grid">
             <div class="skill-category">
                 <div class="skill-category-title">Frontend:</div>
                 <ul>
@@ -583,9 +598,9 @@ Immediately
             </div>
 
             <div class="skill-category">
-                <div class="skill-category-title">Database:</div>
+                <div class="skill-category-title">Database & Performance:</div>
                 <ul>
-                    ${cv.coreSkills.database.map(skill => `<li>${skill}</li>`).join('')}
+                    ${cv.coreSkills.databasePerformance.map(skill => `<li>${skill}</li>`).join('')}
                 </ul>
             </div>
 
@@ -598,8 +613,9 @@ Immediately
 
             <div class="skill-category">
                 <div class="skill-category-title">Continuous Innovation:</div>
+                <p>${cv.coreSkills.continuousInnovation.description}</p>
                 <ul>
-                    ${cv.coreSkills.currentlyLearning.map(skill => `<li>${skill}</li>`).join('')}
+                    ${cv.coreSkills.continuousInnovation.technologies.map(skill => `<li>${skill}</li>`).join('')}
                 </ul>
             </div>
         </div>    </div>
@@ -713,20 +729,24 @@ CORE TECHNICAL SKILLS
 Primary Stack:
 ${cv.coreSkills.primary.map(skill => `• ${skill.name} (${skill.experience})`).join('\\n')}
 
+Modern Development Practices:
+${cv.coreSkills.modernPractices.map(skill => `• ${skill}`).join(', ')}
+
 Frontend Development:
 ${cv.coreSkills.frontend.map(skill => `• ${skill}`).join(', ')}
 
 Backend Development:
 ${cv.coreSkills.backend.map(skill => `• ${skill}`).join(', ')}
 
-Database & Data:
-${cv.coreSkills.database.map(skill => `• ${skill}`).join(', ')}
+Database & Performance:
+${cv.coreSkills.databasePerformance.map(skill => `• ${skill}`).join(', ')}
 
 Cloud & DevOps:
 ${cv.coreSkills.cloudDevOps.map(skill => `• ${skill}`).join(', ')}
 
 Continuous Innovation:
-${cv.coreSkills.currentlyLearning.map(skill => `• ${skill}`).join(', ')}
+${cv.coreSkills.continuousInnovation.description}
+${cv.coreSkills.continuousInnovation.technologies.map(skill => `• ${skill}`).join('\\n')}
 
 PROFESSIONAL EXPERIENCE
 ========================
