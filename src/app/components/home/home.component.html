@@ -227,24 +227,7 @@
                 </div>                
                 <div class="card-footer">
                   <div class="download-options">
-                    <clr-dropdown [clrCloseMenuOnItemClick]="true">
-                      <button class="btn btn-primary btn-outline-primary " clrDropdownTrigger aria-label="More CV options">
-                        Download CV (PDF)
-                        <cds-icon shape="angle" direction="down"></cds-icon>
-                      </button>
-                      <clr-dropdown-menu *clrIfOpen>
-                        <div aria-label="Download extended CV" clrDropdownItem (click)="downloadCV('executive')">
-                          <cds-icon shape="file-group" class="dropdown-icon"></cds-icon>
-                          Executive CV (Compact)
-                        </div>
-                        <div class="dropdown-divider" role="separator" aria-hidden="true"></div>
-                        <div aria-label="Download extended CV" clrDropdownItem (click)="downloadCV('extended')">
-                          <cds-icon shape="file-group" class="dropdown-icon"></cds-icon>
-                          Extended CV (Detailed)
-                        </div>
-                      </clr-dropdown-menu>
-                    </clr-dropdown>
-                    <a class="btn btn-outline" 
+                    <a class="btn btn-primary btn-outline-primary" 
                        [routerLink]="content?.cvSection?.callToAction?.buttons?.secondary?.route || '/contact'" 
                        [attr.aria-label]="content?.cvSection?.callToAction?.buttons?.secondary?.ariaLabel">
                       {{ content?.cvSection?.callToAction?.buttons?.secondary?.text || 'Contact Me' }}

@@ -30,7 +30,10 @@ import {
   successStandardIcon,
   barChartIcon,
   warningStandardIcon,
-  dashboardIcon 
+  dashboardIcon,
+  // Add new icons for CV dropdown
+  fileGroupIcon,
+  angleIcon
 } from '@cds/core/icon';
 import {ThemeToggleComponent} from './shared/theme-toggle/theme-toggle.component';
 
@@ -61,7 +64,10 @@ ClarityIcons.addIcons(
   successStandardIcon,
   barChartIcon,
   warningStandardIcon,
-  dashboardIcon
+  dashboardIcon,
+  // Add new icons for CV dropdown
+  fileGroupIcon,
+  angleIcon
 );
 
 @Component({
@@ -164,5 +170,31 @@ export class AppComponent implements OnInit, AfterViewInit {  title = 'Jose Joaq
 
   printCV() {
     window.print();
+  }
+
+  // Method to handle CV selection change
+  onCVSelectionChange(event: any): void {
+    const selectedValue = event.target.value;
+    if (selectedValue) {
+      this.downloadCV(selectedValue as 'executive' | 'extended');
+      // Reset the select to show "Download CV" again
+      event.target.value = '';
+    }
+  }
+
+  // Method to download CV (executive or extended)
+  private downloadCV(type: 'executive' | 'extended' = 'executive'): void {
+    const fileName = type === 'executive' 
+      ? 'José Joaquín Álvarez Muñoz - Executive CV.pdf'
+      : 'José Joaquín Álvarez Muñoz - Extended CV.pdf';
+    
+    const filePath = type === 'executive' 
+      ? 'assets/docs/ExecutiveCV/José Joaquín Álvarez Muñoz - Executive CV.pdf'
+      : 'assets/docs/ExtendedCV/José Joaquín Álvarez Muñoz - Extended CV.pdf';
+    
+    const link = document.createElement('a');
+    link.href = filePath;
+    link.download = fileName;
+    link.click();
   }
 }
