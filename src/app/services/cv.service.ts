@@ -104,28 +104,6 @@ KEY ACHIEVEMENTS
 ----------------
 ${cv.keyAchievements.map(achievement => `• ${achievement}`).join('\n')}
 
-AI-AUGMENTED DEVELOPMENT CASE STUDY
------------------------------------
-${cv.aiCaseStudy?.title || 'AI-Augmented Development Case Study'}
-${cv.aiCaseStudy?.period || ''} | Live Production: ${cv.aiCaseStudy?.liveUrl || ''}
-
-${cv.aiCaseStudy?.description || ''}
-
-Measurable Results:
-${cv.aiCaseStudy?.results.map(result => `• ${result}`).join('\n') || ''}
-
-Technical Implementation:
-${cv.aiCaseStudy?.technicalImplementation.map(tech => `• ${tech}`).join('\n') || ''}
-
-Business Impact:
-${cv.aiCaseStudy?.businessImpact.map(impact => `• ${impact}`).join('\n') || ''}
-
-${cv.aiCaseStudy?.conclusion || ''}
-
-PROFESSIONAL DIFFERENTIATORS
------------------------------
-${cv.professionalDifferentiators.map(diff => `• ${diff}`).join('\n')}
-
 CORE TECHNICAL SKILLS
 ----------------------
 Primary Stack:
@@ -171,6 +149,28 @@ ${cv.education.description}
 TECHNICAL ACHIEVEMENTS
 ======================
 ${cv.technicalAchievements.map(achievement => `• ${achievement.title}: ${achievement.description}`).join('\n')}
+
+PROFESSIONAL DIFFERENTIATORS
+-----------------------------
+${cv.professionalDifferentiators.map(diff => `• ${diff}`).join('\n')}
+
+AI-AUGMENTED DEVELOPMENT CASE STUDY
+-----------------------------------
+${cv.aiCaseStudy?.title || 'AI-Augmented Development Case Study'}
+${cv.aiCaseStudy?.period || ''} | Live Production: ${cv.aiCaseStudy?.liveUrl || ''}
+
+${cv.aiCaseStudy?.description || ''}
+
+Measurable Results:
+${cv.aiCaseStudy?.results.map(result => `• ${result}`).join('\n') || ''}
+
+Technical Implementation:
+${cv.aiCaseStudy?.technicalImplementation.map(tech => `• ${tech}`).join('\n') || ''}
+
+Business Impact:
+${cv.aiCaseStudy?.businessImpact.map(impact => `• ${impact}`).join('\n') || ''}
+
+${cv.aiCaseStudy?.conclusion || ''}
 
 AVAILABILITY
 ============
@@ -562,6 +562,7 @@ Immediately
             ${cv.keyAchievements.map(achievement => `<li>${achievement}</li>`).join('')}
         </ul>
     </section>
+    
     <div class="section">
         <div class="section-title">CORE TECHNICAL SKILLS</div>
           <div class="skill-category-title">Primary Stack:</div>        <ul>
@@ -641,6 +642,13 @@ Immediately
         `).join('')}
     </div>
 
+    <section class="section" aria-labelledby="differentiators-heading">
+        <h3 class="section-title" id="differentiators-heading">PROFESSIONAL DIFFERENTIATORS</h3>
+        <ul>
+            ${cv.professionalDifferentiators.map(diff => `<li>${diff}</li>`).join('')}
+        </ul>
+    </section>
+
     ${cv.aiCaseStudy ? `
     <section class="section" aria-labelledby="ai-case-study-heading">
         <h3 class="section-title" id="ai-case-study-heading">AI-AUGMENTED DEVELOPMENT CASE STUDY</h3>
@@ -671,13 +679,6 @@ Immediately
     </section>
     ` : ''}
 
-    <section class="section" aria-labelledby="differentiators-heading">
-        <h3 class="section-title" id="differentiators-heading">PROFESSIONAL DIFFERENTIATORS</h3>
-        <ul>
-            ${cv.professionalDifferentiators.map(diff => `<li>${diff}</li>`).join('')}
-        </ul>
-    </section>    
-
     <div class="section">
         <div class="section-title">AVAILABILITY</div>
         <p>Immediately</p>
@@ -706,28 +707,6 @@ ${cv.summary}
 KEY ACHIEVEMENTS
 ----------------
 ${cv.keyAchievements.map(achievement => `• ${achievement}`).join('\\n')}
-
-AI-AUGMENTED DEVELOPMENT CASE STUDY
------------------------------------
-${cv.aiCaseStudy?.title || 'AI-Augmented Development Case Study'}
-${cv.aiCaseStudy?.period || ''} | Live Production: ${cv.aiCaseStudy?.liveUrl || ''}
-
-${cv.aiCaseStudy?.description || ''}
-
-Measurable Results:
-${cv.aiCaseStudy?.results.map(result => `• ${result}`).join('\\n') || ''}
-
-Technical Implementation:
-${cv.aiCaseStudy?.technicalImplementation.map(tech => `• ${tech}`).join('\\n') || ''}
-
-Business Impact:
-${cv.aiCaseStudy?.businessImpact.map(impact => `• ${impact}`).join('\\n') || ''}
-
-${cv.aiCaseStudy?.conclusion || ''}
-
-PROFESSIONAL DIFFERENTIATORS
------------------------------
-${cv.professionalDifferentiators.map(diff => `• ${diff}`).join('\\n')}
 
 CORE TECHNICAL SKILLS
 ----------------------
@@ -774,6 +753,28 @@ ${cv.education.description}
 TECHNICAL ACHIEVEMENTS
 ======================
 ${cv.technicalAchievements.map(achievement => `• ${achievement.title}: ${achievement.description}`).join('\\n')}
+
+PROFESSIONAL DIFFERENTIATORS
+-----------------------------
+${cv.professionalDifferentiators.map(diff => `• ${diff}`).join('\\n')}
+
+AI-AUGMENTED DEVELOPMENT CASE STUDY
+-----------------------------------
+${cv.aiCaseStudy?.title || 'AI-Augmented Development Case Study'}
+${cv.aiCaseStudy?.period || ''} | Live Production: ${cv.aiCaseStudy?.liveUrl || ''}
+
+${cv.aiCaseStudy?.description || ''}
+
+Measurable Results:
+${cv.aiCaseStudy?.results.map(result => `• ${result}`).join('\\n') || ''}
+
+Technical Implementation:
+${cv.aiCaseStudy?.technicalImplementation.map(tech => `• ${tech}`).join('\\n') || ''}
+
+Business Impact:
+${cv.aiCaseStudy?.businessImpact.map(impact => `• ${impact}`).join('\\n') || ''}
+
+${cv.aiCaseStudy?.conclusion || ''}
 
 AVAILABILITY
 ============
