@@ -60,7 +60,7 @@ This project validates the future of software development: experienced developer
 - **Performance Optimization:** Modernized 3 major CRM applications, reducing page load times by 40%
 - **Database Excellence:** Optimized 50+ stored procedures, achieving up to 300% performance improvements
 - **Enterprise Delivery:** Delivered 30+ applications for Spanish Government ministries
-- **AI-Augmented Development Pioneer:** Achieved 3.5x productivity multiplier building production systems with AI collaboration (May-June 2025)
+- **AI-Augmented Development Practicioner:** Achieved 3.5x productivity multiplier building production systems with AI collaboration (May-June 2025)
 
 ---
 
