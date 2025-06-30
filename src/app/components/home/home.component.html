@@ -1,8 +1,8 @@
 ﻿<section class="home-page-section">
   <div class="home-page-banner" role="banner">
-    <div class="banner-content-wrapper">      <div cds-layout="p-t:xl" class="home-page-banner-headings">
+    <div class="banner-content-wrapper">      <div cds-layout="p-t:md" class="home-page-banner-headings">
         <h1 cds-text="display">{{ content?.banner?.heading || 'Welcome' }}</h1>
-        <p cds-layout="m-t:xl" cds-text="section">{{ content?.banner?.description || 'Loading...' }}</p><div cds-layout="m-t:xl">
+        <p cds-layout="m-t:sm" cds-text="section">{{ content?.banner?.description || 'Loading...' }}</p><div cds-layout="m-t:md">
           <button class="btn btn-primary"
                   [routerLink]="content?.banner?.buttons?.primary?.route || '/experience'"
                   tabindex="0"
