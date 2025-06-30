@@ -44,7 +44,7 @@ export interface EnhancedTechnologyCategory {
 }
 
 /**
- * Interface for currently learning items
+ * Interface for Continuous Innovation items
  */
 export interface LearningItem {
   name: string;
@@ -180,7 +180,7 @@ export class TechnologiesService {
   }
 
   /**
-   * Get currently learning technologies
+   * Get Continuous Innovation technologies
    */
   getCurrentlyLearning(): Observable<LearningItem[]> {
     return this.content$.pipe(

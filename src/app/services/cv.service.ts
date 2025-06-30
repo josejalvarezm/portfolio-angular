@@ -143,7 +143,7 @@ ${cv.coreSkills.database.map(skill => `• ${skill}`).join(', ')}
 Cloud & DevOps:
 ${cv.coreSkills.cloudDevOps.map(skill => `• ${skill}`).join(', ')}
 
-Currently Learning:
+Continuous Innovation:
 ${cv.coreSkills.currentlyLearning.map(skill => `• ${skill}`).join(', ')}
 
 PROFESSIONAL EXPERIENCE
@@ -230,6 +230,59 @@ Immediately
             .no-print { display: none; }
             .page-break { page-break-before: always; }
 
+            /* Reduce gaps between sections */
+            .section {
+                margin-bottom: 12px !important;
+                page-break-inside: avoid;
+            }
+
+            /* Optimize contact info for print */
+            .contact-info {
+                display: flex !important;
+                flex-wrap: wrap !important;
+                gap: 10px !important;
+                margin-bottom: 10px !important;
+            }
+
+            .contact-item {
+                flex: 1 !important;
+                min-width: 200px !important;
+            }
+
+            /* Fix skills grid for print */
+            .skills-grid {
+                display: flex !important;
+                flex-wrap: wrap !important;
+                gap: 10px !important;
+                page-break-inside: avoid;
+            }
+
+            .skill-category {
+                flex: 1 !important;
+                min-width: 150px !important;
+                margin-bottom: 5px !important;
+            }
+
+            /* Tighter spacing for print */
+            ul {
+                margin: 5px 0 !important;
+            }
+
+            li {
+                margin-bottom: 2px !important;
+            }
+
+            .experience-item, .achievement-item {
+                margin-bottom: 10px !important;
+                page-break-inside: avoid;
+            }
+
+            /* Prevent section titles from being orphaned */
+            .section-title, h3 {
+                page-break-after: avoid;
+                margin-bottom: 8px !important;
+            }
+
             /* Ensure text is selectable in PDF */
             * {
                 -webkit-user-select: text !important;
@@ -289,7 +342,7 @@ Immediately
         }
 
         .section {
-            margin-bottom: 20px;
+            margin-bottom: 15px;
             page-break-inside: avoid;
         }
 
@@ -305,13 +358,20 @@ Immediately
         }
 
         .contact-info {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 10px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
             margin-bottom: 15px;
         }
 
         .contact-item {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .contact-item {
+            flex: 1;
+            min-width: 250px;
             font-size: 10pt;
         }
 
@@ -342,7 +402,7 @@ Immediately
         }
 
         .experience-item, .achievement-item {
-            margin-bottom: 15px;
+            margin-bottom: 12px;
             border-left: 3px solid #007cbb;
             padding-left: 15px;
         }        .experience-header {
@@ -377,27 +437,32 @@ Immediately
         li {
             margin-bottom: 3px;
         }
-          .skills-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr 1fr;
-            gap: 10px;
+        .skills-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: space-between;
         }
 
         .skill-category {
+            flex: 1;
+            min-width: 200px;
             margin-bottom: 8px;
         }
           .skill-category-title {
             font-weight: bold;
             color: #007cbb;
             margin-bottom: 3px;
-        }.primary-skills {
-            display: grid;
-            grid-template-columns: 1fr 1fr 1fr 1fr 1fr 1fr;
+        }        .primary-skills {
+            display: flex;
+            flex-wrap: wrap;
             gap: 8px;
             margin-bottom: 15px;
         }
 
         .primary-skill {
+            flex: 1;
+            min-width: 120px;
             border: 1px solid #ddd;
             padding: 6px;
             text-align: center;
@@ -490,50 +555,14 @@ Immediately
         <h3 class="section-title" id="summary-heading">PROFESSIONAL SUMMARY</h3>
         <p>${cv.summary}</p>
     </section>
-
+    
     <section class="section" aria-labelledby="achievements-heading">
         <h3 class="section-title" id="achievements-heading">KEY ACHIEVEMENTS</h3>
         <ul>
             ${cv.keyAchievements.map(achievement => `<li>${achievement}</li>`).join('')}
         </ul>
     </section>
-
-    ${cv.aiCaseStudy ? `
-    <section class="section" aria-labelledby="ai-case-study-heading">
-        <h3 class="section-title" id="ai-case-study-heading">AI-AUGMENTED DEVELOPMENT CASE STUDY</h3>
-        <div class="experience-item">
-            <div class="experience-header">
-                <span>${cv.aiCaseStudy.title} <span class="experience-period">${cv.aiCaseStudy.period}</span></span>
-            </div>
-            <div class="experience-role">Live Production: <a href="https://${cv.aiCaseStudy.liveUrl.split(' ')[0]}" target="_blank" rel="noopener noreferrer" class="contact-link">${cv.aiCaseStudy.liveUrl}</a></div>
-            <div class="experience-description">${cv.aiCaseStudy.description}</div>
-
-            <div class="skill-category-title">Measurable Results:</div>
-            <ul>
-                ${cv.aiCaseStudy.results.map(result => `<li>${result}</li>`).join('')}
-            </ul>
-
-            <div class="skill-category-title">Technical Implementation:</div>
-            <ul>
-                ${cv.aiCaseStudy.technicalImplementation.map(tech => `<li>${tech}</li>`).join('')}
-            </ul>
-
-            <div class="skill-category-title">Business Impact:</div>
-            <ul>
-                ${cv.aiCaseStudy.businessImpact.map(impact => `<li>${impact}</li>`).join('')}
-            </ul>
-
-            <p><strong>${cv.aiCaseStudy.conclusion}</strong></p>
-        </div>
-    </section>
-    ` : ''}
-
-    <section class="section" aria-labelledby="differentiators-heading">
-        <h3 class="section-title" id="differentiators-heading">PROFESSIONAL DIFFERENTIATORS</h3>
-        <ul>
-            ${cv.professionalDifferentiators.map(diff => `<li>${diff}</li>`).join('')}
-        </ul>
-    </section>    <div class="section">
+    <div class="section">
         <div class="section-title">CORE TECHNICAL SKILLS</div>
           <div class="skill-category-title">Primary Stack:</div>        <ul>
             ${cv.coreSkills.primary.map(skill => `<li><strong>${skill.name}</strong> (${skill.experience})</li>`).join('')}
@@ -567,7 +596,7 @@ Immediately
             </div>
 
             <div class="skill-category">
-                <div class="skill-category-title">Currently Learning:</div>
+                <div class="skill-category-title">Continuous Innovation:</div>
                 <ul>
                     ${cv.coreSkills.currentlyLearning.map(skill => `<li>${skill}</li>`).join('')}
                 </ul>
@@ -611,6 +640,43 @@ Immediately
             </div>
         `).join('')}
     </div>
+
+    ${cv.aiCaseStudy ? `
+    <section class="section" aria-labelledby="ai-case-study-heading">
+        <h3 class="section-title" id="ai-case-study-heading">AI-AUGMENTED DEVELOPMENT CASE STUDY</h3>
+        <div class="experience-item">
+            <div class="experience-header">
+                <span>${cv.aiCaseStudy.title} <span class="experience-period">${cv.aiCaseStudy.period}</span></span>
+            </div>
+            <div class="experience-role">Live Production: <a href="https://${cv.aiCaseStudy.liveUrl.split(' ')[0]}" target="_blank" rel="noopener noreferrer" class="contact-link">${cv.aiCaseStudy.liveUrl}</a></div>
+            <div class="experience-description">${cv.aiCaseStudy.description}</div>
+
+            <div class="skill-category-title">Measurable Results:</div>
+            <ul>
+                ${cv.aiCaseStudy.results.map(result => `<li>${result}</li>`).join('')}
+            </ul>
+
+            <div class="skill-category-title">Technical Implementation:</div>
+            <ul>
+                ${cv.aiCaseStudy.technicalImplementation.map(tech => `<li>${tech}</li>`).join('')}
+            </ul>
+
+            <div class="skill-category-title">Business Impact:</div>
+            <ul>
+                ${cv.aiCaseStudy.businessImpact.map(impact => `<li>${impact}</li>`).join('')}
+            </ul>
+
+            <p><strong>${cv.aiCaseStudy.conclusion}</strong></p>
+        </div>
+    </section>
+    ` : ''}
+
+    <section class="section" aria-labelledby="differentiators-heading">
+        <h3 class="section-title" id="differentiators-heading">PROFESSIONAL DIFFERENTIATORS</h3>
+        <ul>
+            ${cv.professionalDifferentiators.map(diff => `<li>${diff}</li>`).join('')}
+        </ul>
+    </section>    
 
     <div class="section">
         <div class="section-title">AVAILABILITY</div>
@@ -680,7 +746,7 @@ ${cv.coreSkills.database.map(skill => `• ${skill}`).join(', ')}
 Cloud & DevOps:
 ${cv.coreSkills.cloudDevOps.map(skill => `• ${skill}`).join(', ')}
 
-Currently Learning:
+Continuous Innovation:
 ${cv.coreSkills.currentlyLearning.map(skill => `• ${skill}`).join(', ')}
 
 PROFESSIONAL EXPERIENCE

@@ -21,38 +21,6 @@ Proven adaptability through multiple technology evolution cycles, from VB6 to mo
 
 ---
 
-### AI-Augmented Development Case Study
-
-**Interactive Portfolio Project** | *May 26 - June 27, 2025*  
-**Live Production:** [{YOUR_DOMAIN}](https://{YOUR_DOMAIN}) (launched to production in just 8 days - June 3, 2025)
-
-Demonstrated next-generation development capabilities by building a full-featured Angular 19 application using AI collaboration:
-
-**Measurable Results:**
-- **3.5x Productivity:** Delivered 10,108 lines of production code in 32 days across 23 active days (14.6 commits/day average)
-- **$35K Cost Savings:** 350 development hours saved through AI collaboration at $100/hr rate
-- **94% Quality Score:** Maintained enterprise standards with 95% AI suggestion acceptance rate and 8% rework rate
-- **Low Infrastructure Cost:** $1/month using Azure Static Web Apps free tier + Cloudflare domain ($12/year)
-- **71% Faster to Market:** From concept to production in 8 days vs 28 days traditional timeline
-- **89% Collaboration Efficiency:** 91% communication clarity with 1.4 iterations per feature completion
-
-**Technical Implementation:**
-- Built with Angular 19, TypeScript, and Clarity Design System
-- Deployed via Azure Static Web Apps with custom Cloudflare domain
-- 336 commits across 89 files with 14.6 commits per day consistency
-- Component-based architecture with 9 reusable components
-- Code breakdown: 3,222 TypeScript lines, 1,760 HTML lines, 5,126 CSS lines
-
-**Business Impact:**
-- Proven ability to deliver enterprise-quality solutions 3.5x faster than traditional approaches
-- Demonstrated cost-effective architecture decisions with minimal infrastructure costs ($1/month operational)
-- Validated approach for future AI-augmented development initiatives with 89% collaboration efficiency
-- Achieved 95% AI suggestion acceptance rate demonstrating effective human-AI partnership
-
-This project validates the future of software development: experienced developers leveraging AI to deliver exceptional results at unprecedented speed while maintaining enterprise-grade quality standards.
-
----
-
 ### Key Achievements
 
 - **Architecture Modernization:** Migrated monolithic .NET Framework systems to modular .NET Core microservices architecture
@@ -92,6 +60,7 @@ Actively experimenting with next-generation technologies through proof-of-concep
 - **Event-Driven Architecture:** RabbitMQ with Akka.NET for distributed systems
 - **Modern State Management:** NgRx implementation for complex Angular applications
 - **Performance Optimization:** Redis caching strategies and Dapper micro-ORM
+
 ---
 
 ### Professional Experience
@@ -162,6 +131,39 @@ Designed and implemented scalable microservices architecture at CCHQ successfull
 - **Performance Optimization Expert:** Specialized in database tuning and system scalability optimization
 - **Remote Collaboration Veteran:** 5+ years of successful remote work with distributed international teams
 - **Microservices Architecture Expert:** Extensive experience with microservices and scalable design patterns, with active research in modern message queuing systems
+
+---
+
+### AI-Augmented Development Case Study
+
+**Interactive Portfolio Project** | *May 26 - June 27, 2025*  
+**Live Production:** [{YOUR_DOMAIN}](https://{YOUR_DOMAIN}) (launched to production in just 8 days - June 3, 2025)
+
+Demonstrated next-generation development capabilities by building a full-featured Angular 19 application using AI collaboration:
+
+**Measurable Results:**
+- **3.5x Productivity:** Delivered 10,108 lines of production code in 32 days across 23 active days (14.6 commits/day average)
+- **$35K Cost Savings:** 350 development hours saved through AI collaboration at $100/hr rate
+- **94% Quality Score:** Maintained enterprise standards with 95% AI suggestion acceptance rate and 8% rework rate
+- **Low Infrastructure Cost:** $1/month using Azure Static Web Apps free tier + Cloudflare domain ($12/year)
+- **71% Faster to Market:** From concept to production in 8 days vs 28 days traditional timeline
+- **89% Collaboration Efficiency:** 91% communication clarity with 1.4 iterations per feature completion
+
+**Technical Implementation:**
+- Built with Angular 19, TypeScript, and Clarity Design System
+- Deployed via Azure Static Web Apps with custom Cloudflare domain
+- 336 commits across 89 files with 14.6 commits per day consistency
+- Component-based architecture with 9 reusable components
+- Code breakdown: 3,222 TypeScript lines, 1,760 HTML lines, 5,126 CSS lines
+
+**Business Impact:**
+- Proven ability to deliver enterprise-quality solutions 3.5x faster than traditional approaches
+- Demonstrated cost-effective architecture decisions with minimal infrastructure costs ($1/month operational)
+- Validated approach for future AI-augmented development initiatives with 89% collaboration efficiency
+- Achieved 95% AI suggestion acceptance rate demonstrating effective human-AI partnership
+
+This project validates the future of software development: experienced developers leveraging AI to deliver exceptional results at unprecedented speed while maintaining enterprise-grade quality standards.
+
 
 ---
 
