@@ -885,15 +885,15 @@ $light-theme-bg: rgba(255, 255, 255, 0.2);
   gap: 1rem;
   align-items: center;
   flex-wrap: wrap;
-  
+
   clr-dropdown {
     display: flex;
   }
-  
+
   .btn-icon {
     margin-right: 0.25rem;
   }
-  
+
   .dropdown-icon {
     margin-right: 0.5rem;
   }
@@ -912,15 +912,15 @@ clr-dropdown-menu {
     flex-direction: column;
     align-items: stretch;
     gap: 0.5rem;
-    
+
     clr-dropdown {
       width: 100%;
-      
+
       .btn {
         width: 100%;
       }
     }
-    
+
     .btn-outline {
       margin-top: 0.5rem;
     }
@@ -978,18 +978,18 @@ clr-dropdown-menu {
       .timeline-showcase clr-timeline * {
         @include white-text;
       }
-      
+
       // Increase timeline font sizes
       clr-timeline-step-header {
         font-size: 1.1rem !important;
         font-weight: 600 !important;
       }
-      
+
       clr-timeline-step-title {
         font-size: 1.2rem !important;
         font-weight: 700 !important;
       }
-      
+
       clr-timeline-step-description {
         font-size: 1rem !important;
         line-height: 1.5 !important;
@@ -1009,18 +1009,18 @@ clr-dropdown-menu {
       .timeline-showcase clr-timeline * {
         @include white-text;
       }
-      
+
       // Increase timeline font sizes
       clr-timeline-step-header {
         font-size: 1.1rem !important;
         font-weight: 600 !important;
       }
-      
+
       clr-timeline-step-title {
         font-size: 1.2rem !important;
         font-weight: 700 !important;
       }
-      
+
       clr-timeline-step-description {
         font-size: 1rem !important;
         line-height: 1.5 !important;
