@@ -46,7 +46,7 @@ Senior developer on mission-critical CRM platform serving political campaigns an
 - Maintained and integrated payment systems (Braintree, GoCardless), captcha services, and Azure Cognitive Services, establishing standardised approaches for third-party service integration
 - Developed three campaign monitoring applications with systematic two-year migration cycles to .NET Core, ensuring continuous modernisation without operational disruption
 
-**Technical Leadership:**
+**Team Contribution:**
 - Collaborated with management on C# developer candidate evaluation and technical recruitment strategies
 - Mentored junior developers on ASP.NET Core best practices, frontend framework implementation, and SQL Server optimisation techniques
 - Contributed to establishing microservices design patterns and deployment strategies across the organisation
