@@ -58,3 +58,4 @@ yarn-error.log
 .dynamodb/
 src/assets/docs/bT.md
 src/assets/docs/review.txt
+src/assets/docs/interview_preparation_qa.md

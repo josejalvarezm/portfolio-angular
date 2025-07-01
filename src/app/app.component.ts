@@ -185,12 +185,12 @@ export class AppComponent implements OnInit, AfterViewInit {  title = 'Jose Joaq
   // Method to download CV (executive or extended)
   private downloadCV(type: 'executive' | 'extended' = 'executive'): void {
     const fileName = type === 'executive' 
-      ? 'José Joaquín Álvarez Muñoz - Executive CV.pdf'
-      : 'José Joaquín Álvarez Muñoz - Extended CV.pdf';
+      ? 'Jose Joaquin Alvarez Munoz - Executive CV.pdf'
+      : 'Jose Joaquin Alvarez Munoz - Extended CV.pdf';
     
     const filePath = type === 'executive' 
-      ? 'assets/docs/ExecutiveCV/José Joaquín Álvarez Muñoz - Executive CV.pdf'
-      : 'assets/docs/ExtendedCV/José Joaquín Álvarez Muñoz - Extended CV.pdf';
+      ? 'assets/docs/ExecutiveCV/Jose Joaquin Alvarez Munoz - Executive CV.pdf'
+      : 'assets/docs/ExtendedCV/Jose Joaquin Alvarez Munoz - Extended CV.pdf';
     
     const link = document.createElement('a');
     link.href = filePath;

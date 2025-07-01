@@ -24,7 +24,7 @@ Proven adaptability through multiple technology evolution cycles, from VB6 to mo
 ### Key Achievements
 
 - **Architecture Modernization:** Migrated monolithic .NET Framework systems to modular .NET Core microservices architecture
-- **Technology Evolution Leadership:** Successfully navigated 4 major platform migrations (Silverlight → WebForms/MVC → AngularJS → Angular)
+- **Technology Evolution Contribution:** Successfully navigated 4 major platform migrations (Silverlight → WebForms/MVC → AngularJS → Angular)
 - **Performance Optimization:** Modernized 3 major CRM applications, reducing page load times by 40%
 - **Database Excellence:** Optimized 50+ stored procedures, achieving up to 300% performance improvements
 - **Enterprise Delivery:** Delivered 30+ applications for Spanish Government ministries
@@ -72,7 +72,7 @@ Actively experimenting with next-generation technologies through proof-of-concep
 Senior developer on mission-critical CRM platform supporting political campaigns and voter engagement, managing high-volume concurrent users during peak campaign periods.
 
 **Key Contributions:**
-- **Technology Leadership:** Guided technical evolution through 4 major platform transitions, modernizing from legacy Silverlight/WebForms to contemporary web frameworks with .NET Core architecture
+- **Technology Contribution:** Guided technical evolution through 4 major platform transitions, modernizing from legacy Silverlight/WebForms to contemporary web frameworks with .NET Core architecture
 - **Migration Excellence:** Spearheaded migration of 3 major CRM applications from AngularJS to Angular, establishing component-based architecture and reusable component libraries
 - **Microservices Implementation:** Designed and implemented scalable microservices architecture successfully serving 10,000+ concurrent users during peak operational periods
 - **Architecture Modernization:** Transformed monolithic .NET Framework applications into modular .NET Core services, enabling independent deployments and enhanced maintainability
@@ -80,7 +80,7 @@ Senior developer on mission-critical CRM platform supporting political campaigns
 - **Scalability Solutions:** Resolved critical resource contention through parallel processing implementation in Windows services, substantially improving system throughput
 - **API Development:** Built secure RESTful APIs and custom webhooks, automating manual approval processes while maintaining strict confidentiality protocols
 - **Integration Management:** Maintained and integrated payment systems (Braintree, GoCardless), captcha services, and Azure Cognitive Services
-- **Team Leadership:** Collaborated with management on C# developer evaluations and mentored junior developers on ASP.NET Core, frontend frameworks, and SQL Server optimization
+- **Team Contribution:** Collaborated with management on C# developer evaluations and mentored junior developers on ASP.NET Core, frontend frameworks, and SQL Server optimization
 
 **Technologies:** C#, ASP.NET Core, ASP.NET MVC, Microservices Architecture, Angular, AngularJS, TypeScript, JavaScript, SQL Server, DAAB/Microsoft Enterprise Library, WCF, Azure DevOps, Windows Services, REST APIs, Azure Cognitive Services
 

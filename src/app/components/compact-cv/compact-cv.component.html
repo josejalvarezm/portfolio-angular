@@ -6,7 +6,7 @@
         Professional CV Downloads
       </h2>
       <p class="section-subtitle">Ready-to-share PDF versions optimized for recruiters and hiring managers</p>
-      
+
       <div class="clr-row">
         <div class="clr-col-md-6">
           <div class="card executive-download-card">
@@ -21,17 +21,17 @@
                 </div>
               </div>
               <p class="card-text">
-                Perfect for initial screening and recruiter review. Includes key achievements, 
+                Perfect for initial screening and recruiter review. Includes key achievements,
                 core competencies, and professional highlights.
               </p>
               <div class="card-features">
-                <span class="label label-info">2 Pages</span>
+                <span class="label label-info">3 Pages</span>
                 <span class="label label-success">ATS Optimized</span>
                 <span class="label">Quick Review</span>
               </div>
             </div>
             <div class="card-footer">
-              <button class="btn btn-primary btn-sm" 
+              <button class="btn btn-primary btn-sm"
                       (click)="downloadFullCV('executive')">
                 <cds-icon shape="download"></cds-icon>
                 Download Executive CV
@@ -39,7 +39,7 @@
             </div>
           </div>
         </div>
-        
+
         <div class="clr-col-md-6">
           <div class="card extended-download-card">
             <div class="card-block">
@@ -53,7 +53,7 @@
                 </div>
               </div>
               <p class="card-text">
-                Complete professional portfolio with detailed project descriptions, 
+                Complete professional portfolio with detailed project descriptions,
                 full work history, and comprehensive technical skills.
               </p>
               <div class="card-features">
@@ -63,7 +63,7 @@
               </div>
             </div>
             <div class="card-footer">
-              <button class="btn btn-primary btn-sm extended-btn" 
+              <button class="btn btn-primary btn-sm extended-btn"
                       (click)="downloadFullCV('extended')">
                 <cds-icon shape="download"></cds-icon>
                 Download Extended CV
@@ -114,8 +114,8 @@
         </div>
 
         <!-- CV Content -->
-        <div *ngIf="!isLoading && !error && htmlContent" 
-             class="cv-content" 
+        <div *ngIf="!isLoading && !error && htmlContent"
+             class="cv-content"
              [innerHTML]="htmlContent"
              aria-label="CV Content">
         </div>
@@ -125,31 +125,31 @@
           <p>No CV content available at the moment.</p>
         </div>
       </div>
-      
+
       <!-- Export Options Footer -->
       <div class="card-footer">
         <div class="export-options">
           <h3 class="export-title">Export this preview as:</h3>
           <div class="btn-group btn-icon" role="group" aria-label="Export options">
-            <button class="btn btn-sm btn-outline" 
+            <button class="btn btn-sm btn-outline"
                     (click)="downloadTextCV()"
                     title="Plain text - ATS friendly">
               <cds-icon shape="file"></cds-icon>
               TXT
             </button>
-            <button class="btn btn-sm btn-outline" 
+            <button class="btn btn-sm btn-outline"
                     (click)="downloadHtmlCV()"
                     title="HTML with formatting">
               <cds-icon shape="world"></cds-icon>
               HTML
             </button>
-            <button class="btn btn-sm btn-outline" 
+            <button class="btn btn-sm btn-outline"
                     (click)="downloadCompactPDF()"
                     title="Download Executive CV PDF (from assets)">
               <cds-icon shape="file-zip"></cds-icon>
               PDF
             </button>
-            <button class="btn btn-sm btn-outline" 
+            <button class="btn btn-sm btn-outline"
                     (click)="openPrintableCV()"
                     title="Open print preview">
               <cds-icon shape="printer"></cds-icon>
