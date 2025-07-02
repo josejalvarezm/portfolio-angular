@@ -5,7 +5,6 @@ export interface ProfileData {
   title: string;
   email: string;
   portfolio?: string;
-  phone: string;
   linkedin: string;
   location: string;
   workAuth: string;
@@ -49,7 +48,6 @@ export class ProfileService {
         name: '',
         title: '',
         email: '',
-        phone: '',
         linkedin: '',
         location: '',
         workAuth: '',

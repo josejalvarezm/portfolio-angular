@@ -1,7 +1,7 @@
 ## Jose Joaquín Álvarez Muñoz  
 **Senior Full-Stack Developer**
 
-**Email:** jose@{YOUR_DOMAIN} | **Portfolio:** {YOUR_DOMAIN}  
+**Email:** {YOUR_EMAIL} | **Portfolio:** {YOUR_DOMAIN}  
 **Location:** Merstham, UK | **Work Authorisation:** UK ILR | **Availability:** Immediate  
 **LinkedIn:** linkedin.com/in/jose-joaquin-alvarez-munoz-5330b72a
 

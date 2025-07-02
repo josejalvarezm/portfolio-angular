@@ -98,12 +98,12 @@ export class CompactCvComponent implements OnInit {
 
   downloadFullCV(type: 'executive' | 'extended'): void {
     const fileName = type === 'executive'
-      ? 'Jose Joaquin Alvarez Munoz - Executive CV.VJ.pdf'
-      : 'Jose Joaquin Alvarez Munoz - Extended CV.VJ.pdf';
+      ? 'Jose Joaquin Alvarez Munoz - Executive CV.pdf'
+      : 'Jose Joaquin Alvarez Munoz - Extended CV.pdf';
 
     const filePath = type === 'executive'
-      ? 'assets/docs/ExecutiveCV/Jose Joaquin Alvarez Munoz - Executive CV.VJ.pdf'
-      : 'assets/docs/ExtendedCV/Jose Joaquin Alvarez Munoz - Extended CV.VJ.pdf';
+      ? 'assets/docs/ExecutiveCV/Jose Joaquin Alvarez Munoz - Executive CV.pdf'
+      : 'assets/docs/ExtendedCV/Jose Joaquin Alvarez Munoz - Extended CV.pdf';
 
     const link = document.createElement('a');
     link.href = filePath;

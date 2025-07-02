@@ -37,14 +37,16 @@ export class ContactComponent implements OnInit, OnDestroy {
 
   // Method to open email client using service-generated mailto link
   openEmailClient(): void {
-    this.contactService.generateMailtoLink().subscribe({
-      next: (mailtoLink) => {
-        if (mailtoLink) {
-          window.open(mailtoLink, '_self');
-        }
-      },
-      error: (error) => {
-        console.error('Error generating mailto link:', error);
+    this.contactService.getEmailDefaults().subscribe(defaults => {
+      if (defaults) {
+        const email = this.contactInfo?.email || '';
+        const subject = encodeURIComponent(defaults.subject);
+        // Fix: Process escaped newlines before encoding
+        const processedBody = defaults.body.replace(/\\n/g, '\n');
+        const body = encodeURIComponent(processedBody);
+
+        const mailtoLink = `mailto:${email}?subject=${subject}&body=${body}`;
+        window.open(mailtoLink, '_self');
       }
     });
   }
