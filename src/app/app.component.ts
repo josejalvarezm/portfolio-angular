@@ -103,7 +103,7 @@ export class AppComponent implements OnInit, AfterViewInit {  title = 'Jose Joaq
       // Alternative method for better browser support
       document.documentElement.scrollTop = 0;
       document.body.scrollTop = 0;
-      
+
       // Small delay to ensure component is fully rendered
       setTimeout(() => {
         this.isContentLoaded = true;
@@ -184,14 +184,14 @@ export class AppComponent implements OnInit, AfterViewInit {  title = 'Jose Joaq
 
   // Method to download CV (executive or extended)
   private downloadCV(type: 'executive' | 'extended' = 'executive'): void {
-    const fileName = type === 'executive' 
-      ? 'Jose Joaquin Alvarez Munoz - Executive CV.pdf'
-      : 'Jose Joaquin Alvarez Munoz - Extended CV.pdf';
-    
-    const filePath = type === 'executive' 
-      ? 'assets/docs/ExecutiveCV/Jose Joaquin Alvarez Munoz - Executive CV.pdf'
-      : 'assets/docs/ExtendedCV/Jose Joaquin Alvarez Munoz - Extended CV.pdf';
-    
+    const fileName = type === 'executive'
+      ? 'Jose Joaquin Alvarez Munoz - Executive CV.VJ.pdf'
+      : 'Jose Joaquin Alvarez Munoz - Extended CV.VJ.pdf';
+
+    const filePath = type === 'executive'
+      ? 'assets/docs/ExecutiveCV/Jose Joaquin Alvarez Munoz - Executive CV.VJ.pdf'
+      : 'assets/docs/ExtendedCV/Jose Joaquin Alvarez Munoz - Extended CV.VJ.pdf';
+
     const link = document.createElement('a');
     link.href = filePath;
     link.download = fileName;

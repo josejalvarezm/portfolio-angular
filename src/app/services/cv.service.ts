@@ -214,7 +214,7 @@ Immediately
           month: 'long',
           day: 'numeric'
         });
-        
+
         return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -563,14 +563,14 @@ Immediately
         <h3 class="section-title" id="summary-heading">PROFESSIONAL SUMMARY</h3>
         <p>${cv.summary}</p>
     </section>
-    
+
     <section class="section" aria-labelledby="achievements-heading">
         <h3 class="section-title" id="achievements-heading">KEY ACHIEVEMENTS</h3>
         <ul>
             ${cv.keyAchievements.map(achievement => `<li>${achievement}</li>`).join('')}
         </ul>
     </section>
-    
+
     <div class="section">
         <div class="section-title">CORE TECHNICAL SKILLS</div>
           <div class="skill-category-title">Primary Stack:</div>        <ul>
@@ -958,14 +958,14 @@ Immediately
 
   // Method to download full CV PDFs
   downloadFullCV(type: 'executive' | 'extended'): void {
-    const fileName = type === 'executive' 
-      ? 'Jose Joaquin Alvarez Munoz - Executive CV.pdf'
-      : 'Jose Joaquin Alvarez Munoz - Extended CV.pdf';
-    
-    const filePath = type === 'executive' 
-      ? 'assets/docs/ExecutiveCV/Jose Joaquin Alvarez Munoz - Executive CV.pdf'
-      : 'assets/docs/ExtendedCV/Jose Joaquin Alvarez Munoz - Extended CV.pdf';
-    
+    const fileName = type === 'executive'
+      ? 'Jose Joaquin Alvarez Munoz - Executive CV.VJ.pdf'
+      : 'Jose Joaquin Alvarez Munoz - Extended CV.VJ.pdf';
+
+    const filePath = type === 'executive'
+      ? 'assets/docs/ExecutiveCV/Jose Joaquin Alvarez Munoz - Executive CV.VJ.pdf'
+      : 'assets/docs/ExtendedCV/Jose Joaquin Alvarez Munoz - Extended CV.VJ.pdf';
+
     const link = document.createElement('a');
     link.href = filePath;
     link.download = fileName;

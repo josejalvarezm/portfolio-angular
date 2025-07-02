@@ -109,13 +109,13 @@ export class HomeComponent implements OnInit, OnDestroy {
   // Timeline enums for template use
   ClrTimelineLayout = ClrTimelineLayout;
   ClrTimelineStepState = ClrTimelineStepState;
-  
+
   private destroy$ = new Subject<void>();
   content: HomeContent | null = null;
   projectMetrics: any = null;
 
   constructor(
-    private homeContentService: HomeContentService, 
+    private homeContentService: HomeContentService,
     private cvService: CvService,
     private router: Router
   ) {}
@@ -156,14 +156,14 @@ export class HomeComponent implements OnInit, OnDestroy {
 
   // Method to download CV (executive or extended)
   downloadCV(type: 'executive' | 'extended' = 'executive'): void {
-    const fileName = type === 'executive' 
-      ? 'Jose Joaquin Alvarez Munoz - Executive CV.pdf'
-      : 'Jose Joaquin Alvarez Munoz - Extended CV.pdf';
-    
-    const filePath = type === 'executive' 
-      ? 'assets/docs/ExecutiveCV/Jose Joaquin Alvarez Munoz - Executive CV.pdf'
-      : 'assets/docs/ExtendedCV/Jose Joaquin Alvarez Munoz - Extended CV.pdf';
-    
+    const fileName = type === 'executive'
+      ? 'Jose Joaquin Alvarez Munoz - Executive CV.VJ.pdf'
+      : 'Jose Joaquin Alvarez Munoz - Extended CV.VJ.pdf';
+
+    const filePath = type === 'executive'
+      ? 'assets/docs/ExecutiveCV/Jose Joaquin Alvarez Munoz - Executive CV.VJ.pdf'
+      : 'assets/docs/ExtendedCV/Jose Joaquin Alvarez Munoz - Extended CV.VJ.pdf';
+
     const link = document.createElement('a');
     link.href = filePath;
     link.download = fileName;
