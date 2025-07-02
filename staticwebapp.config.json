@@ -31,6 +31,12 @@
       }
     },
     {
+      "route": "/assets/docs/*.pdf",
+      "headers": {
+        "cache-control": "public, max-age=3600"
+      }
+    },
+    {
       "route": "/assets/*",
       "headers": {
         "cache-control": "public, max-age=86400"
