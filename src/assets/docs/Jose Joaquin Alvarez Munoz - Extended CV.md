@@ -39,6 +39,12 @@ Senior Full-Stack Developer with 24 years' experience specialising in large-scal
 - Implemented CI/CD pipelines reducing deployment time by 80%
 - Maintained strict security protocols for sensitive political data
 
+### Modern Infrastructure & Cloud Architecture
+- Designed cost-effective cloud architecture using Azure Static Web Apps
+- Implemented Cloudflare DNS/CDN for global content delivery and domain management
+- Established low-cost infrastructure patterns suitable for high-performance applications
+- Demonstrated modern deployment strategies with cloud-native technologies
+
 ---
 
 ## Professional Experience
@@ -57,7 +63,7 @@ Senior developer on mission-critical CRM platform serving political campaigns an
 - Monitored system performance during peak election periods
 - Established performance baselines for future improvements
 
-**2016-2019: AngularJS Implementation**
+**2016-2019: AngularJS Implementation**¬
 - Implemented AngularJS across multiple SPAs and web applications
 - Developed component-based architecture for code reusability
 - Maintained JavaScript-based frontend architecture

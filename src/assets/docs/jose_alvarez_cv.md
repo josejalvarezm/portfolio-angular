@@ -39,9 +39,6 @@ Proven adaptability through multiple technology evolution cycles, from VB6 to mo
 - **SQL Server & T-SQL** (15+ years) | **Angular** (3+ years)
 - **TypeScript** (6+ years) | **Azure DevOps** (5+ years)
 
-#### Modern Development Practices
-**AI-Augmented Development** • **Low-Cost Infrastructure Design** • **Component Architecture** • **Azure Static Web Apps** • **Cloudflare DNS/CDN**
-
 #### Frontend Development
 **Angular** (3+ years) • **AngularJS** (10 years) • **TypeScript** • **JavaScript** (20+ years) • **Bootstrap** (8+ years) • **Clarity Design**
 
@@ -53,6 +50,9 @@ Proven adaptability through multiple technology evolution cycles, from VB6 to mo
 
 #### Cloud & DevOps
 **Azure DevOps** (5+ years) • **Azure Static Web Apps** • **Azure CDN** (3+ years) • **Git** (8+ years) • **CI/CD Pipelines** • **AppDynamics** (9+ years) • **Cloudflare DNS/CDN** • **Low-Cost Infrastructure Architecture**
+
+#### Modern Development Practices
+**AI-Augmented Development** • **Low-Cost Infrastructure Design** • **Component Architecture** • **Azure Static Web Apps** • **Cloudflare DNS/CDN**
 
 #### Continuous Innovation
 Actively experimenting with next-generation technologies through proof-of-concept projects:
