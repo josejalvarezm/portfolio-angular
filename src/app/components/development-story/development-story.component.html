@@ -32,6 +32,14 @@
           <div class="metric-description">{{ metric.description }}</div>
         </div>
       </div>
+      
+      <!-- Loading indicator for metrics -->
+      <div class="loading-placeholder" *ngIf="!keyMetrics || keyMetrics.length === 0">
+        <div class="loading-spinner">
+          <cds-icon shape="spinner" size="32" class="spin"></cds-icon>
+        </div>
+        <p>Loading metrics...</p>
+      </div>
     </div>
   </section>
 
@@ -175,7 +183,7 @@
     <div class="section-header">
       <h2 id="timeline-title">{{ pageContent?.sections?.developmentTimeline?.title || 'Development Timeline' }}</h2>
     </div>    <!-- Timeline Chart Visualization -->
-    <div class="timeline-chart-container clr-card" aria-labelledby="chart-title">
+    <div class="timeline-chart-container clr-card" aria-labelledby="chart-title" *ngIf="developmentPhases && developmentPhases.length > 0">
       <h3 id="chart-title">{{ pageContent?.sections?.developmentTimeline?.chartTitle || 'Development Timeline & Activity' }}</h3>
       <div class="chart-wrapper">
         <canvas
@@ -202,6 +210,17 @@
           <span class="mobile-short">{{ pageContent?.sections?.developmentTimeline?.chartInsights?.learningEvolution?.shortDescription || 'Pattern recognition +27%' }}</span>
           <span class="mobile-full">{{ pageContent?.sections?.developmentTimeline?.chartInsights?.learningEvolution?.fullDescription || 'AI pattern recognition improved 27% from week 1 to week 5, enabling 2.3x speed advantage' }}</span>
         </div>
+      </div>
+    </div>
+
+    <!-- Loading indicator for timeline chart -->
+    <div class="timeline-chart-loading clr-card" *ngIf="!developmentPhases || developmentPhases.length === 0">
+      <h3>{{ pageContent?.sections?.developmentTimeline?.chartTitle || 'Development Timeline & Activity' }}</h3>
+      <div class="loading-placeholder">
+        <div class="loading-spinner">
+          <cds-icon shape="spinner" size="32" class="spin"></cds-icon>
+        </div>
+        <p>Loading timeline data...</p>
       </div>
     </div>
 

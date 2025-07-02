@@ -1937,3 +1937,40 @@ section {
     font-size: 0.9rem;
   }
 }
+
+/* Loading indicators */
+.loading-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  text-align: center;
+  min-height: 200px;
+}
+
+.loading-spinner {
+  margin-bottom: 1rem;
+}
+
+.loading-spinner .spin {
+  animation: spin 1s linear infinite;
+  color: var(--clr-color-primary-600);
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.timeline-chart-loading {
+  min-height: 500px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.timeline-chart-loading h3 {
+  margin-bottom: 2rem;
+  text-align: center;
+}

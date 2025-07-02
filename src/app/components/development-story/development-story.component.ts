@@ -191,10 +191,25 @@ export class DevelopmentStoryComponent implements OnInit, AfterViewInit, OnDestr
     // Register Chart.js components
     Chart.register(...registerables);
 
+    // Track loading state
+    let loadedServices = 0;
+    const totalServices = 9;
+    
+    const checkAllDataLoaded = () => {
+      loadedServices++;
+      if (loadedServices === totalServices) {
+        // All data is loaded, now initialize chart if view is ready
+        setTimeout(() => {
+          this.initializeTimelineChart();
+        }, 100);
+      }
+    };
+
     // Load page content from service
     this.subscriptions.add(
       this.developmentStoryService.getPageContent().subscribe(content => {
         this.pageContent = content;
+        checkAllDataLoaded();
       })
     );
 
@@ -202,42 +217,49 @@ export class DevelopmentStoryComponent implements OnInit, AfterViewInit, OnDestr
     this.subscriptions.add(
       this.developmentStoryService.getKeyMetrics().subscribe(metrics => {
         this.keyMetrics = metrics;
+        checkAllDataLoaded();
       })
     );
 
     this.subscriptions.add(
       this.developmentStoryService.getDevelopmentPhases().subscribe(phases => {
         this.developmentPhases = phases;
+        checkAllDataLoaded();
       })
     );
 
     this.subscriptions.add(
       this.developmentStoryService.getTechDebtMetrics().subscribe(metrics => {
         this.techDebtMetrics = metrics;
+        checkAllDataLoaded();
       })
     );
 
     this.subscriptions.add(
       this.developmentStoryService.getCollaborationInsights().subscribe(insights => {
         this.collaborationInsights = insights;
+        checkAllDataLoaded();
       })
     );
 
     this.subscriptions.add(
       this.developmentStoryService.getTimeAllocation().subscribe(allocation => {
         this.timeAllocation = allocation;
+        checkAllDataLoaded();
       })
     );
 
     this.subscriptions.add(
       this.developmentStoryService.getAIEvolutionMetrics().subscribe(metrics => {
         this.aiEvolutionMetrics = metrics;
+        checkAllDataLoaded();
       })
     );
 
     this.subscriptions.add(
       this.developmentStoryService.getTimelineChartData().subscribe(chartData => {
         this.timelineChartData = chartData;
+        checkAllDataLoaded();
       })
     );
 
@@ -250,18 +272,21 @@ export class DevelopmentStoryComponent implements OnInit, AfterViewInit, OnDestr
         this.realMetrics = metrics;
         // Update key metrics with real data if needed
         this.updateKeyMetricsWithRealData();
+        checkAllDataLoaded();
       })
     );
 
     this.subscriptions.add(
       this.realProjectMetricsService.calculateRealTimelinePhases().subscribe(phases => {
         this.realTimelinePhases = phases;
+        // This doesn't count toward the main data loading
       })
     );
 
     this.subscriptions.add(
       this.realProjectMetricsService.getProductivityInsights().subscribe(insights => {
         this.productivityInsights = insights;
+        // This doesn't count toward the main data loading
       })
     );
 
@@ -337,12 +362,7 @@ export class DevelopmentStoryComponent implements OnInit, AfterViewInit, OnDestr
   get costSavings() {
     return this.realMetrics?.realROI.costSavings;
   }  ngAfterViewInit(): void {
-    // Small delay to ensure DOM is fully rendered with proper dimensions
-    setTimeout(() => {
-      this.initializeTimelineChart();
-    }, 100);
-
-    // Initialize any charts or animations after view is ready
+    // Initialize any animations after view is ready (chart will be initialized after data loads)
     this.initializeChartAnimations();
 
     // Enhanced theme change listener with multiple observers
@@ -379,205 +399,214 @@ export class DevelopmentStoryComponent implements OnInit, AfterViewInit, OnDestr
       }
     });
   }  private initializeTimelineChart(): void {
-    const ctx = document.getElementById('timeline-chart') as HTMLCanvasElement;
-    if (ctx) {
-      // Mark container as initializing
-      const container = document.querySelector('.timeline-chart-container');
-      if (container) {
-        container.classList.add('initializing');
-        container.classList.remove('ready');
-      }
-        // Ensure canvas has proper dimensions before chart creation
-      const wrapper = ctx.parentElement;
-      if (wrapper) {
-        ctx.width = wrapper.clientWidth - 64; // Account for padding
-        ctx.height = 400; // Fixed height
-
-        // Set canvas background to transparent
-        ctx.style.backgroundColor = 'transparent';
-      }
-
-      // Enhanced theme detection with multiple fallbacks
-      const bodyTheme = document.body.getAttribute('cds-theme');
-      const documentTheme = document.documentElement.getAttribute('cds-theme');
-      const bodyClasses = document.body.className;
-      const isDarkTheme = bodyTheme === 'dark' ||
-                         documentTheme === 'dark' ||
-                         document.body.classList.contains('dark-theme') ||
-                         document.documentElement.classList.contains('dark-theme') ||
-                         window.matchMedia('(prefers-color-scheme: dark)').matches;
-
-
-      // Define colors based on theme with maximum contrast for dark theme
-      const textColor = isDarkTheme ? '#ffffff' : '#181818';
-      const axisTextColor = isDarkTheme ? '#f0f0f0' : '#373737';
-      const gridColor = isDarkTheme ? 'rgba(255, 255, 255, 0.2)' : 'rgba(0, 0, 0, 0.1)';
-      const tooltipBgColor = isDarkTheme ? 'rgba(40, 40, 40, 0.98)' : 'rgba(255, 255, 255, 0.98)';
-      const tooltipTextColor = isDarkTheme ? '#ffffff' : '#1a1a1a';      const tooltipBorderColor = isDarkTheme ? 'rgba(255, 255, 255, 0.4)' : 'rgba(0, 0, 0, 0.2)';
-
-      // Custom plugin to ensure transparent background
-      const transparentBackgroundPlugin = {
-        id: 'transparentBackground',
-        beforeDraw: (chart: any) => {
-          const ctx = chart.canvas.getContext('2d');
-          ctx.clearRect(0, 0, chart.width, chart.height);
-          // Don't fill with any background color - keep it transparent
-        }
-      };
-        this.chart = new Chart(ctx, {
-        type: 'bar',
-        plugins: [transparentBackgroundPlugin],
-        data: {
-          labels: this.developmentPhases.map(phase => phase.phase),
-          datasets: [            {
-              label: 'AI Contribution %',
-              data: this.developmentPhases.map(phase => phase.aiContribution),
-              backgroundColor: 'rgba(255, 107, 107, 0.8)', // Bright coral for AI
-              borderColor: 'rgba(255, 107, 107, 1)',
-              borderWidth: 2
-            },
-            {
-              label: 'Human Contribution %',
-              data: this.developmentPhases.map(phase => phase.humanContribution),
-              backgroundColor: 'rgba(74, 144, 226, 0.8)', // Bright blue for Human
-              borderColor: 'rgba(74, 144, 226, 1)',
-              borderWidth: 2
-            },{
-              label: 'Features Delivered',
-              data: this.developmentPhases.map((phase, index) => {
-                // Map features based on phase complexity
-                const featureMap = [8, 6, 12, 15, 9]; // Foundation, Design, Advanced, Content, Production
-                return featureMap[index];
-              }),              type: 'line',
-              backgroundColor: 'rgba(72, 207, 173, 0.3)', // Bright teal/mint
-              borderColor: 'rgba(72, 207, 173, 1)',
-              borderWidth: 4,
-              fill: false,
-              yAxisID: 'y1',              pointBackgroundColor: 'rgba(72, 207, 173, 1)',
-              pointBorderColor: isDarkTheme ? '#fff' : '#333',
-              pointBorderWidth: 3,
-              pointRadius: 8,
-              tension: 0.4
-            }
-          ]        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          // Make canvas background transparent to inherit from wrapper
-          backgroundColor: 'transparent',
-          animation: {
-            duration: 1000,
-            easing: 'easeOutQuart',
-            onComplete: () => {
-              // Mark chart as ready after animation completes
-              const container = document.querySelector('.timeline-chart-container');
-              if (container) {
-                container.classList.remove('initializing');
-                container.classList.add('ready');
-              }
-            }
-          },
-          onResize: (chart: any, size: any) => {
-          },plugins: {            title: {
-              display: true,
-              text: 'Development Timeline: Human-AI Collaboration & Activity',
-              font: {
-                size: 16,
-                weight: 'bold'
-              },
-              color: textColor
-            },
-            legend: {
-              display: true,
-              position: 'top',
-              labels: {
-                color: textColor,
-                font: {
-                  size: 14
-                }
-              }
-            },
-            tooltip: {
-              mode: 'index',
-              intersect: false,
-              backgroundColor: tooltipBgColor,
-              titleColor: tooltipTextColor,
-              bodyColor: tooltipTextColor,
-              borderColor: tooltipBorderColor,
-              borderWidth: 1,
-              callbacks: {
-                afterBody: (context: any) => {
-                  const dataIndex = context[0].dataIndex;
-                  const phase = this.developmentPhases[dataIndex];
-                  return [
-                    `Duration: ${phase.duration}`,
-                    `Period: ${phase.period}`,
-                    `Commits: ${phase.commits}`,
-                    `Focus: ${phase.focusAreas.slice(0, 2).join(', ')}`
-                  ];
-                }
-              }
-            }
-          },          scales: {            x: {
-              title: {
-                display: true,
-                text: 'Development Phases',
-                color: axisTextColor
-              },
-              ticks: {
-                color: axisTextColor
-              },
-              grid: {
-                color: gridColor
-              }
-            },
-            y: {
-              type: 'linear',
-              display: true,
-              position: 'left',
-              min: 0,
-              max: 100,
-              title: {
-                display: true,
-                text: 'Contribution Percentage (%)',
-                color: axisTextColor
-              },
-              ticks: {
-                color: axisTextColor,
-                callback: function(value) {
-                  return value + '%';
-                }
-              },
-              grid: {
-                color: gridColor
-              }
-            },
-            y1: {
-              type: 'linear',
-              display: true,
-              position: 'right',
-              beginAtZero: true,
-              title: {
-                display: true,
-                text: 'Features Delivered',
-                color: axisTextColor
-              },
-              ticks: {
-                color: axisTextColor
-              },
-              grid: {
-                drawOnChartArea: false,
-                color: gridColor
-              }
-            }
-          },
-          interaction: {
-            mode: 'index',
-            intersect: false
-          }
-        }
-      });
+    // Guard: Don't initialize if essential data is not loaded yet
+    if (!this.developmentPhases || this.developmentPhases.length === 0) {
+      console.log('Chart initialization skipped: development phases not loaded yet');
+      return;
     }
+
+    const ctx = document.getElementById('timeline-chart') as HTMLCanvasElement;
+    if (!ctx) {
+      console.log('Chart initialization skipped: canvas element not found');
+      return;
+    }
+
+    // Mark container as initializing
+    const container = document.querySelector('.timeline-chart-container');
+    if (container) {
+      container.classList.add('initializing');
+      container.classList.remove('ready');
+    }
+      // Ensure canvas has proper dimensions before chart creation
+    const wrapper = ctx.parentElement;
+    if (wrapper) {
+      ctx.width = wrapper.clientWidth - 64; // Account for padding
+      ctx.height = 400; // Fixed height
+
+      // Set canvas background to transparent
+      ctx.style.backgroundColor = 'transparent';
+    }
+
+    // Enhanced theme detection with multiple fallbacks
+    const bodyTheme = document.body.getAttribute('cds-theme');
+    const documentTheme = document.documentElement.getAttribute('cds-theme');
+    const bodyClasses = document.body.className;
+    const isDarkTheme = bodyTheme === 'dark' ||
+                       documentTheme === 'dark' ||
+                       document.body.classList.contains('dark-theme') ||
+                       document.documentElement.classList.contains('dark-theme') ||
+                       window.matchMedia('(prefers-color-scheme: dark)').matches;
+
+
+    // Define colors based on theme with maximum contrast for dark theme
+    const textColor = isDarkTheme ? '#ffffff' : '#181818';
+    const axisTextColor = isDarkTheme ? '#f0f0f0' : '#373737';
+    const gridColor = isDarkTheme ? 'rgba(255, 255, 255, 0.2)' : 'rgba(0, 0, 0, 0.1)';
+    const tooltipBgColor = isDarkTheme ? 'rgba(40, 40, 40, 0.98)' : 'rgba(255, 255, 255, 0.98)';
+    const tooltipTextColor = isDarkTheme ? '#ffffff' : '#1a1a1a';      const tooltipBorderColor = isDarkTheme ? 'rgba(255, 255, 255, 0.4)' : 'rgba(0, 0, 0, 0.2)';
+
+    // Custom plugin to ensure transparent background
+    const transparentBackgroundPlugin = {
+      id: 'transparentBackground',
+      beforeDraw: (chart: any) => {
+        const ctx = chart.canvas.getContext('2d');
+        ctx.clearRect(0, 0, chart.width, chart.height);
+        // Don't fill with any background color - keep it transparent
+      }
+    };
+      this.chart = new Chart(ctx, {
+      type: 'bar',
+      plugins: [transparentBackgroundPlugin],
+      data: {
+        labels: this.developmentPhases.map(phase => phase.phase),
+        datasets: [            {
+            label: 'AI Contribution %',
+            data: this.developmentPhases.map(phase => phase.aiContribution),
+            backgroundColor: 'rgba(255, 107, 107, 0.8)', // Bright coral for AI
+            borderColor: 'rgba(255, 107, 107, 1)',
+            borderWidth: 2
+          },
+          {
+            label: 'Human Contribution %',
+            data: this.developmentPhases.map(phase => phase.humanContribution),
+            backgroundColor: 'rgba(74, 144, 226, 0.8)', // Bright blue for Human
+            borderColor: 'rgba(74, 144, 226, 1)',
+            borderWidth: 2
+          },{
+            label: 'Features Delivered',
+            data: this.developmentPhases.map((phase, index) => {
+              // Map features based on phase complexity
+              const featureMap = [8, 6, 12, 15, 9]; // Foundation, Design, Advanced, Content, Production
+              return featureMap[index];
+            }),              type: 'line',
+            backgroundColor: 'rgba(72, 207, 173, 0.3)', // Bright teal/mint
+            borderColor: 'rgba(72, 207, 173, 1)',
+            borderWidth: 4,
+            fill: false,
+            yAxisID: 'y1',              pointBackgroundColor: 'rgba(72, 207, 173, 1)',
+            pointBorderColor: isDarkTheme ? '#fff' : '#333',
+            pointBorderWidth: 3,
+            pointRadius: 8,
+            tension: 0.4
+          }
+        ]        },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        // Make canvas background transparent to inherit from wrapper
+        backgroundColor: 'transparent',
+        animation: {
+          duration: 1000,
+          easing: 'easeOutQuart',
+          onComplete: () => {
+            // Mark chart as ready after animation completes
+            const container = document.querySelector('.timeline-chart-container');
+            if (container) {
+              container.classList.remove('initializing');
+              container.classList.add('ready');
+            }
+          }
+        },
+        onResize: (chart: any, size: any) => {
+        },plugins: {            title: {
+            display: true,
+            text: 'Development Timeline: Human-AI Collaboration & Activity',
+            font: {
+              size: 16,
+              weight: 'bold'
+            },
+            color: textColor
+          },
+          legend: {
+            display: true,
+            position: 'top',
+            labels: {
+              color: textColor,
+              font: {
+                size: 14
+              }
+            }
+          },
+          tooltip: {
+            mode: 'index',
+            intersect: false,
+            backgroundColor: tooltipBgColor,
+            titleColor: tooltipTextColor,
+            bodyColor: tooltipTextColor,
+            borderColor: tooltipBorderColor,
+            borderWidth: 1,
+            callbacks: {
+              afterBody: (context: any) => {
+                const dataIndex = context[0].dataIndex;
+                const phase = this.developmentPhases[dataIndex];
+                return [
+                  `Duration: ${phase.duration}`,
+                  `Period: ${phase.period}`,
+                  `Commits: ${phase.commits}`,
+                  `Focus: ${phase.focusAreas.slice(0, 2).join(', ')}`
+                ];
+              }
+            }
+          }
+        },          scales: {            x: {
+            title: {
+              display: true,
+              text: 'Development Phases',
+              color: axisTextColor
+            },
+            ticks: {
+              color: axisTextColor
+            },
+            grid: {
+              color: gridColor
+            }
+          },
+          y: {
+            type: 'linear',
+            display: true,
+            position: 'left',
+            min: 0,
+            max: 100,
+            title: {
+              display: true,
+              text: 'Contribution Percentage (%)',
+              color: axisTextColor
+            },
+            ticks: {
+              color: axisTextColor,
+              callback: function(value) {
+                return value + '%';
+              }
+            },
+            grid: {
+              color: gridColor
+            }
+          },
+          y1: {
+            type: 'linear',
+            display: true,
+            position: 'right',
+            beginAtZero: true,
+            title: {
+              display: true,
+              text: 'Features Delivered',
+              color: axisTextColor
+            },
+            ticks: {
+              color: axisTextColor
+            },
+            grid: {
+              drawOnChartArea: false,
+              color: gridColor
+            }
+          }
+        },
+        interaction: {
+          mode: 'index',
+          intersect: false
+        }
+      }
+    });
   }
 
   private initializeChartAnimations(): void {
