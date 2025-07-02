@@ -17,7 +17,7 @@
   line-height: 1.6;
   max-width: none;
   padding: 20px;
-  
+
   border: 1px solid var(--clr-color-neutral-200, #e0e0e0);
   border-radius: 8px;
   margin-top: 10px;
@@ -254,11 +254,6 @@
   gap: 0.5rem;
 }
 
-.executive-btn {
-  background-color: var(--clr-global-info-color, #007cbb);
-  border-color: var(--clr-global-info-color, #007cbb);
-}
-
 .executive-btn:hover {
   background-color: #005c8a;
   border-color: #005c8a;
@@ -325,55 +320,55 @@
     flex-direction: column;
     align-items: stretch !important;
   }
-  
+
   .export-options .btn-group {
     width: 100%;
   }
-  
+
   .export-options .btn {
     flex: 1;
   }
-  
+
   .cv-content-card .card-header {
     flex-direction: column;
     gap: 0.5rem;
     align-items: flex-start;
   }
-  
+
   .professional-download-section {
     padding: 1.5rem;
     margin-bottom: 2rem;
   }
-  
+
   .section-title {
     font-size: 1.5rem;
     flex-direction: column;
     gap: 0.5rem;
   }
-  
+
   .card-media-block {
     flex-direction: column;
     text-align: center;
     align-items: center;
   }
-  
+
   .icon-placeholder.card-media-image {
     margin-right: 0;
     margin-bottom: 1rem;
   }
-  
+
   .card-media-description {
     text-align: center;
   }
-  
+
   .card-features {
     justify-content: center;
   }
-  
+
   .section-divider {
     margin: 2rem 0;
   }
-  
+
   .divider-content {
     padding: 0.5rem 1rem;
     font-size: 0.8rem;
