@@ -1,4 +1,4 @@
-## Jose Joaquín Álvarez Muñoz
+## Jose Joaquín Álvarez Muñoz 
 **Senior Full-Stack Developer & Microservices Implementation Specialist**
 
 **Email:** {YOUR_EMAIL} | **Portfolio:** {YOUR_DOMAIN}  
@@ -83,7 +83,7 @@ IT consulting company serving Spanish government ministries including Tragsatec,
 
 ## Education
 
-**University of Oviedo, Spain** - Engineering Studies (Merchant Fleet Chief Engineer)
+**University of Oviedo, Spain** - Marine Engineering
 
 ---
 
