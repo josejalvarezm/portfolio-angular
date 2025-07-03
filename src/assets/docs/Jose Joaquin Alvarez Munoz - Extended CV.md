@@ -9,8 +9,8 @@
 
 ## Executive Summary
 
-Senior Full-Stack Developer uniquely positioned to deliver high-stakes digital transformation through 24 years of progressive technical leadership. Specialist in modernising mission-critical systems under extreme operational pressure, having successfully architected and implemented microservices transformations at Conservative Party HQ that maintained 100% uptime during peak electoral campaigns serving 10,000+ concurrent users.
-Distinguished by rare combination of deep technical expertise and business-critical delivery experience, transforming monolithic legacy systems into scalable, cloud-native architectures whilst ensuring zero-downtime deployments. Proven ability to lead complex migrations across four major technology transitions, reducing deployment cycles by 80% and improving system performance by 300%.
+Senior Full-Stack Developer uniquely positioned to deliver high-stakes digital transformation through 24 years of progressive technical expertise. Specialist in modernising mission-critical systems under extreme operational pressure, having successfully designed and implemented microservices transformations at Conservative Party HQ that maintained 100% uptime during peak electoral campaigns serving 10,000+ concurrent users.
+Distinguished by rare combination of deep technical expertise and business-critical delivery experience, transforming monolithic legacy systems into scalable, cloud-native architectures whilst ensuring zero-downtime deployments. Proven ability to drive complex migrations across four major technology transitions, reducing deployment cycles by 80% and improving system performance by 300%.
 
 ---
 
@@ -58,28 +58,28 @@ Senior developer on mission-critical CRM platform serving political campaigns an
 
 #### Technical Evolution & Leadership
 
-**2022-Present: Modern Architecture & Innovation Leadership**
-- Architecting cloud-native patterns with Azure services integration
-- Leading microservices evolution and performance optimization initiatives
-- Led migration of 3 major CRM applications from AngularJS to Angular with TypeScript
+**2022-Present: Modern Architecture & Innovation Contributor**
+- Designing and implementing cloud-native patterns with Azure services integration
+- Driving microservices evolution and performance optimisation initiatives
+- Delivered technical migration of 3 major CRM applications from AngularJS to Angular with TypeScript
 - Contributing to architectural decisions for next-generation systems
 
-**2019-2022: Microservices Transformation Leadership**
-- Led technical implementation of monolithic .NET Framework to .NET Core microservices migration
-- Architected and implemented service boundaries for system decomposition
-- Designed RESTful APIs for inter-service communication and independent deployments
+**2019-2022: Microservices Transformation Specialist**
+- Drove technical implementation of monolithic .NET Framework to .NET Core microservices migration
+- Designed and implemented service boundaries for system decomposition
+- Architected RESTful APIs for inter-service communication and independent deployments
 - Delivered 40% improvement in system modularity enabling independent service deployments
 
-**2016-2019: AngularJS Implementation & Frontend Leadership**
-- Led implementation of AngularJS across multiple SPAs and web applications
-- Architected component-based architecture for code reusability and maintainability
-- Drove JavaScript-based frontend architecture standardization
+**2016-2019: AngularJS Implementation & Frontend Specialist**
+- Drove implementation of AngularJS across multiple SPAs and web applications
+- Designed component-based architecture for code reusability and maintainability
+- Established JavaScript-based frontend architecture standardisation
 - Collaborated with test team through development → test → acceptance → production cycle
 
 **2013-2016: Full-Stack Development & Technology Implementation**
 - Developed applications using Silverlight, WebForms, and MVC technologies
 - Implemented JavaScript-based frontend architecture across multiple applications
-- Established performance baselines and monitoring protocols for future optimization
+- Established performance baselines and monitoring protocols for future optimisation
 - Built technical foundation enabling future technology evolution
 
 **Technologies:** C#, ASP.NET Core, ASP.NET MVC, ASP.NET WebForms, Microservices Architecture, Angular, AngularJS, TypeScript, JavaScript, SQL Server, DAAB/Microsoft Enterprise Library, WCF, Azure DevOps, Windows Services, Silverlight, AppDynamics, REST APIs
