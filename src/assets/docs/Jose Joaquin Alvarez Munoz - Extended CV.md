@@ -112,20 +112,18 @@ IT consulting company serving Spanish government ministries including Tragsatec,
 - **ASP.NET Core (5+ years):** Advanced microservices architecture and RESTful API development
 - **SQL Server & T-SQL (15+ years):** Expert performance tuning with 300% optimization achievements
 - **Angular (3+ years):** Advanced modern frontend development with TypeScript integration
-- **TypeScript (6+ years):** Advanced type-safe development and component architecture
 - **AI-Augmented Development (2024-Present):** Expert-level productivity with 3.5x efficiency gains
 
 ### Architecture & Design
 - **Microservices Architecture (5+ years):** Advanced implementation at enterprise scale (10,000+ concurrent users)
 - **Service-Oriented Architecture (8+ years):** Advanced distributed system design
 - **RESTful APIs (10+ years):** Expert API design and implementation
-- **Component-Based Architecture (3+ years):** Advanced modular frontend development
-- **Independent Deployment (5+ years):** Advanced CI/CD and deployment strategies
+- **CI/CD & Independent Deployment (5+ years):** Advanced automated deployment strategies
 
 ### Frontend Development
 - **Angular (3+ years):** Advanced SPA development with modern patterns
 - **TypeScript (6+ years):** Advanced type-safe frontend architecture
-- **JavaScript (24+ years):** Expert-level language proficiency across all eras
+- **JavaScript (24+ years):** Expert-level language proficiency across all erass
 - **AngularJS (10 years):** Expert legacy system maintenance and migration
 - **Bootstrap (8+ years):** Advanced responsive design implementation
 - **Clarity Design System (2024-Present):** Advanced enterprise UI component usage
@@ -149,21 +147,17 @@ IT consulting company serving Spanish government ministries including Tragsatec,
 - **Azure Static Web Apps (2024-Present):** Advanced serverless deployment strategies
 - **Cloudflare DNS/CDN (2024-Present):** Advanced global content delivery
 - **Git (8+ years):** Advanced version control and branching strategies
-- **CI/CD Pipelines (5+ years):** Advanced automated deployment implementation
 - **AppDynamics (9+ years):** Advanced application performance monitoring
 
 ### Modern Development Practices
-- **AI-Augmented Development (2024-Present):** Expert productivity optimization with AI collaboration
-- **Low-Cost Infrastructure Design (2024-Present):** Advanced cost-effective architecture patterns
-- **Component-Based Architecture:** Advanced modular development methodologies
+- **Microservices Design Patterns:** Enterprise-scale implementation and service decomposition
+- **Database Performance Optimization:** Execution plan analysis with up to 300% improvements
+- **Secure API Development:** Sensitive political and government data protection protocols
+- **Component-Based Architecture:** Modular development with reusable libraries
 - **Zero-Downtime Deployment:** Advanced production deployment strategies
-
-### Development Practices & Methodologies
-- Microservices design patterns and enterprise-scale implementation
-- Database performance optimization with execution plan analysis
-- Secure API development for sensitive political and government data
-- Component-based frontend architecture with reusable libraries
-- Continuous integration and deployment with 80% cycle time reduction
+- **Continuous Integration/Deployment:** 80% cycle time reduction achievements
+- **Low-Cost Infrastructure Design (2024-Present):** Advanced cost-effective architecture patterns
+- **AI-Augmented Development (2024-Present):** Expert productivity optimization with AI collaboration
 
 ### Current Research & Innovation
 - **Container Orchestration:** Docker/Kubernetes for .NET applications
