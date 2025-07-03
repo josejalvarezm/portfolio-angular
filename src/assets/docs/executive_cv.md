@@ -80,7 +80,7 @@ IT consulting specialist serving Spanish government ministries including SETSI (
 ## Education
 
 **University of Oviedo, Spain**  
-Engineering Studies - Merchant Fleet Chief Engineer  
+Marine Engineering  
 Focus Areas: Software Methodology, Mathematical Analysis, Algebra, Electronics
 
 Strong foundation in software methodology, mathematical analysis, and electronics providing analytical thinking and problem-solving skills essential throughout 24+ year development career.

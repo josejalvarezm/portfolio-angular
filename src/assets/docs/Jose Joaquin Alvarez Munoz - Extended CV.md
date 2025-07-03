@@ -130,5 +130,5 @@ Built production Angular 19 application ({YOUR_DOMAIN}) in 8 days, demonstrating
 ## Education
 
 **University of Oviedo, Spain**  
-Engineering Studies - Merchant Fleet Chief Engineer  
+Marine Engineering  
 Focus Areas: Software Methodology, Mathematical Analysis, Algebra, Electronics

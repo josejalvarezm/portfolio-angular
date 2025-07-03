@@ -161,7 +161,7 @@ Technologies: C#, VB.NET, WPF, ASP.NET, SQL Server, Oracle, Entity Framework, NH
 EDUCATION
 =========
 University of Oviedo - Oviedo, Spain
-Engineering Studies - Merchant Fleet Chief Engineer
+Marine Engineering
 Focus Areas: Software Methodology, Mathematical Analysis, Algebra, Electronics
 
 Engineering education providing comprehensive foundation in software methodology, mathematical
