@@ -1,92 +1,76 @@
-## Jose Joaquín Álvarez Muñoz 
-**Senior Full-Stack Developer & Microservices Implementation Specialist**
+## Jose Joaquín Álvarez Muñoz  
+**Senior Full-Stack Developer**
 
-**Email:** {YOUR_EMAIL} | **Portfolio:** {YOUR_DOMAIN}  
-**Location:** Merstham, UK | **Work Authorisation:** UK ILR  
-**LinkedIn:** linkedin.com/in/jose-joaquin-alvarez-munoz-5330b72a
+**Email:** {YOUR_EMAIL} | **Portfolio:** {YOUR_DOMAIN} | **LinkedIn:** linkedin.com/in/jose-joaquin-alvarez-munoz-5330b72a  
+**Location:** Merstham, UK | **Work Authorisation:** UK ILR | **Availability:** Immediate
 
 ---
 
 ## Summary
 
-Senior Full-Stack Developer with 24 years' experience in system modernisation and microservices architecture. Key contributor to platform migration at Conservative Party HQ, transitioning mission-critical systems from monolithic .NET Framework to microservices serving 10,000+ concurrent users.
-
----
-
-## Key Achievements
-
-- **Microservices Migration:** Designed service boundaries for .NET Core microservices transformation
-- **Performance Optimization:** Tuned 50+ stored procedures achieving up to 300% improvements
-- **Frontend Modernization:** Migrated 3 CRM applications from AngularJS to Angular
-- **DevOps Implementation:** Reduced deployment time by 80% through CI/CD pipelines
-- **High-Volume Systems:** Maintained 99.9% uptime during peak political campaigns
+Senior Full-Stack Developer with 24 years delivering mission-critical systems. Implemented microservices transformation at Conservative Party HQ maintaining 100% uptime during elections (10,000+ concurrent users). Proven expertise modernising legacy systems with 300% performance improvements and 80% deployment time reductions.
 
 ---
 
 ## Professional Experience
 
 ### Conservative Party (CCHQ), London
-**Senior Full-Stack Developer** | July 2013 – Present  
-*Reporting to Head of Applications*
+**Senior Full-Stack Developer** | July 2013 – June 30th 2025  
+*Reported to Head of Applications*
 
-Mission-critical CRM platform serving political campaigns and voter engagement with 10,000+ concurrent users during peak periods.
+Trusted with significant technical ownership on mission-critical CRM platform serving UK political campaigns and voter engagement systems.
 
-**System Architecture & Modernisation**
-- Key contributor to monolithic to microservices migration (.NET Framework to .NET Core)
-- Designed and implemented service boundaries for system decomposition
-- Implemented RESTful APIs and service isolation enabling independent deployments
-- Achieved 40% improvement in system maintainability through modular architecture
+**Key Technical Contributions:**
+- Implemented .NET Framework to .NET Core microservices migration achieving 40% maintainability improvement
+- Led technical delivery of 3 major CRM applications migration from AngularJS to Angular with TypeScript
+- Designed and implemented dozens of AngularJS SPAs for campaign management, voter outreach, and canvassing operations
+- Designed complete database architecture including tables, stored procedures, indexes analysis, and migrations to versioned tables for audit compliance
+- Optimised 50+ stored procedures using execution plan analysis, achieving up to 300% performance improvements
+- Resolved critical resource contention issues through parallel processing implementation in Windows Services
+- Established coding standards and component libraries adopted team-wide
+- Implemented CI/CD pipelines with Azure DevOps reducing deployment time by 80%
+- Maintained 100% uptime during multiple general elections serving 10,000+ concurrent users
+- Proposed event-driven architecture adoption using Akka.NET and RabbitMQ for message processing
 
-**Performance & Database Optimisation**
-- Performance-tuned 50+ stored procedures using execution plan analysis
-- Implemented parallel processing in Windows Services resolving resource contention
-- Maintained 99.9% uptime during critical campaign periods
+**Technical Evolution:**
+- **2022-2025:** Cloud-native patterns, Angular migrations, modern TypeScript architecture
+- **2019-2022:** Microservices transformation, .NET Core migration, RESTful API development
+- **2016-2019:** AngularJS SPA architecture, component-based frontend design
+- **2013-2016:** Silverlight, WebForms, MVC development, performance baseline establishment
 
-**Frontend Development & Integration**
-- Migrated 3 major CRM applications from AngularJS to Angular with TypeScript
-- Technology evolution: Silverlight → WebForms → MVC → AngularJS → Angular
-- Integrated secure payment systems (Braintree, GoCardless) with PCI compliance
-- Implemented captcha services and Azure Cognitive Services integration
-
-**Technologies:** C#, .NET Core, ASP.NET MVC, Angular, AngularJS, TypeScript, SQL Server, Azure DevOps, Microservices, REST APIs, Azure Cognitive Services
+**Technologies:** C#, ASP.NET Core, Microservices, Angular, TypeScript, SQL Server, Azure DevOps, REST APIs
 
 ### Wairbut S.A, Madrid
 **Programmer Analyst** | September 2000 – February 2013
 
-IT consulting company serving Spanish government ministries including Tragsatec, Indra, SETSI, National Statistics Institute (INE), and Public Health Department of Madrid.
+IT consulting for Spanish government ministries.
 
-**Key Projects & Leadership**
-- **Animal Health Inspection System (2011):** Team lead for cattle traceability system (Government of Aragon) using WPF, C#, NHibernate with MVVM patterns
-- **Einfosagex Platform (2008-2013):** Architect for dual-system solution (Government of Extremadura) combining tablet-based WPF tools with web management portal
-- **Enterprise Portfolio:** Developed multiple .NET projects across Spanish Government ministries following Métrica 3 methodology
+**Key Projects:**
+- **Team Lead:** Animal Health Inspection System (Government of Aragon) - WPF/MVVM cattle traceability
+- **Technical Architect:** Einfosagex Platform (Government of Extremadura) - Dual tablet/web solution
+- Delivered 15+ government compliance projects following Métrica 3 methodology
 
-**Technical Contributions**
-- Led full-stack development teams on government compliance systems
-- Designed desktop and web applications handling sensitive agricultural and health data
-- Implemented secure data access layers using Entity Framework and NHibernate
-- Collaborated with government stakeholders ensuring regulatory compliance
-- Mentored junior developers on enterprise patterns and best practices
-
-**Technologies:** C#, VB.NET, WPF, ASP.NET, SQL Server, Oracle, Entity Framework, NHibernate, Web Services
+**Technologies:** C#, WPF, ASP.NET, SQL Server, Oracle, Entity Framework, NHibernate
 
 ---
 
 ## Technical Skills
 
-**Languages:** C# (20+ years), TypeScript, JavaScript, T-SQL  
-**Frameworks:** .NET Core, ASP.NET MVC, Angular, AngularJS  
-**Architecture:** Microservices, RESTful APIs, SOA  
-**Databases:** SQL Server, Performance Tuning, Oracle  
-**DevOps:** Azure DevOps, Git, CI/CD, Docker  
+**Core Expertise:** C# (24 years) | ASP.NET Core | SQL Server & T-SQL | Angular | TypeScript | Microservices
+**Frontend:** Angular | AngularJS | JavaScript | Bootstrap | Component Architecture
+**Backend:** .NET Framework/Core | RESTful APIs | Windows Services | Performance Optimisation
+**DevOps:** Azure DevOps | CI/CD | Git | AppDynamics | Zero-Downtime Deployment
+
+---
+
+## Personal Projects
+
+**Portfolio ({YOUR_DOMAIN}):** Angular 19 application built in 8 days using Azure Static Web Apps, Cloudflare CDN, and AI-augmented development
+
+**Current Interests:** Docker/Kubernetes | Event-Driven Architecture | NgRx | Redis | Dapper
 
 ---
 
 ## Education
 
-**University of Oviedo, Spain** - Marine Engineering
-
----
-
-## Current Research & Innovation
-
-Docker orchestration, Kubernetes, RabbitMQ/Akka.NET, NgRx, Redis caching
+**Marine Engineering** - University of Oviedo, Spain

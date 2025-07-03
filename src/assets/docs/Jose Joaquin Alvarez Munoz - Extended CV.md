@@ -9,78 +9,84 @@
 
 ## Executive Summary
 
-Senior Full-Stack Developer uniquely positioned to deliver high-stakes digital transformation through 24 years of progressive technical expertise. Specialist in modernising mission-critical systems under extreme operational pressure, having successfully designed and implemented microservices transformations at Conservative Party HQ that maintained 100% uptime during peak electoral campaigns serving 10,000+ concurrent users.
-Distinguished by rare combination of deep technical expertise and business-critical delivery experience, transforming monolithic legacy systems into scalable, cloud-native architectures whilst ensuring zero-downtime deployments. Proven ability to drive complex migrations across four major technology transitions, reducing deployment cycles by 80% and improving system performance by 300%.
+Senior Full-Stack Developer with 24 years of progressive technical expertise delivering high-stakes digital transformation. Specialist in modernising mission-critical systems under extreme operational pressure, having successfully implemented microservices transformations at Conservative Party HQ that maintained 100% uptime during peak electoral campaigns serving 10,000+ concurrent users.
+
+Distinguished by rare combination of deep technical expertise and trusted delivery responsibility, transforming monolithic legacy systems into scalable, cloud-native architectures whilst ensuring zero-downtime deployments. Proven track record of technical decision-making and ownership across four major technology transitions, achieving 300% performance improvements and 80% deployment cycle reductions.
 
 ---
 
 ## Core Technical Achievements
 
 ### Microservices Architecture Implementation
-- Designed and implemented transition from monolithic .NET Framework to modular .NET Core microservices
-- Established service boundaries enabling independent deployments and improved maintainability
+- Implemented transition from monolithic .NET Framework to modular .NET Core microservices
+- Developed service boundaries enabling independent deployments and improved maintainability
 - Achieved 40% improvement in system maintainability through modular architecture
 - Maintained service availability during critical campaign periods with 10,000+ concurrent users
 
-### Platform Migration Expertise  
-- Drove technical implementation of 3 major CRM applications from AngularJS to Angular
-- Established component-based architecture with reusable libraries
-- Reduced code duplication and improved development efficiency
-- Successfully navigated: Silverlight → WebForms → MVC → AngularJS → Angular transitions
+### Platform Migration Ownership  
+- Led technical implementation of 3 major CRM applications from AngularJS to Angular
+- Developed component-based architecture with reusable libraries reducing code duplication by 60%
+- Successfully delivered: Silverlight → WebForms → MVC → AngularJS → Angular transitions
+- Trusted with critical migration decisions ensuring zero business disruption
 
 ### Database Performance Optimisation
-- Performance-tuned 50+ stored procedures using execution plan analysis
+- Independently optimised 50+ stored procedures using execution plan analysis
+- Database design, migration to versioned tables, indexes analysis, SP's programing
 - Achieved up to 300% performance improvements in critical query paths
-- Implemented parallel processing in Windows Services resolving resource contention
-- Conducted pre-election performance monitoring and optimisation
+- Resolved resource contention through parallel processing implementation in Windows Services
+- Owned pre-election performance monitoring and optimisation responsibilities
 
-### Modern Development Practices
-- Demonstrated AI-augmented development capabilities with personal project ({YOUR_DOMAIN})
-- Achieved 8-day MVP deployment showcasing rapid prototyping skills
-- Implemented CI/CD pipelines reducing deployment time by 80%
+### Development Excellence
+- Implemented CI/CD pipelines with Azure DevOps reducing deployment time by 80%
 - Maintained strict security protocols for sensitive political data
-
-### Modern Infrastructure & Cloud Architecture
-- Designed cost-effective cloud architecture using Azure Static Web Apps
-- Implemented Cloudflare DNS/CDN for global content delivery and domain management
-- Established low-cost infrastructure patterns suitable for high-performance applications
-- Demonstrated modern deployment strategies with cloud-native technologies
+- Trusted with production deployment decisions during critical periods
+- Established team coding standards and best practices
 
 ---
 
 ## Professional Experience
 
 ### Conservative Party (CCHQ), London
-**Senior Full-Stack Developer** | July 2013 – Present  
-*Reporting to Head of Applications*
+**Senior Full-Stack Developer** | July 2013 – June 30th 2025  
+*Reported to Head of Applications*
 
-Senior developer on mission-critical CRM platform serving political campaigns and voter engagement. Key contributor to microservices transformation initiatives handling high-volume concurrent users during peak campaign periods.
+Senior developer on mission-critical CRM platform serving political campaigns and voter engagement. Trusted with significant technical ownership and decision-making responsibilities throughout multiple platform evolutions.
 
-#### Technical Evolution & Leadership
+#### Technical Ownership & Contributions
 
-**2022-Present: Modern Architecture & Innovation Contributor**
-- Designing and implementing cloud-native patterns with Azure services integration
-- Driving microservices evolution and performance optimisation initiatives
-- Delivered technical migration of 3 major CRM applications from AngularJS to Angular with TypeScript
-- Contributing to architectural decisions for next-generation systems
+**2022-2025: Modern Architecture Implementation**
+- Implemented cloud-native patterns with Azure services integration
+- Led technical delivery of microservices evolution and performance optimisation
+- Delivered migration of 3 major CRM applications from AngularJS to Angular with TypeScript
+- Proposed adoption of event-driven architecture using Akka.NET and RabbitMQ
+- Trusted with architectural implementation decisions within team framework
 
-**2019-2022: Microservices Transformation Specialist**
-- Drove technical implementation of monolithic .NET Framework to .NET Core microservices migration
-- Designed and implemented service boundaries for system decomposition
-- Architected RESTful APIs for inter-service communication and independent deployments
-- Delivered 40% improvement in system modularity enabling independent service deployments
+**2019-2022: Microservices Transformation Delivery**
+- Owned technical implementation of monolithic .NET Framework to .NET Core microservices migration
+- Developed service boundaries and RESTful APIs for inter-service communication
+- Made critical technical decisions on service decomposition strategies
+- Delivered 40% improvement in system modularity through independent service deployments
+- Collaborated with Head of Applications on architectural direction
 
-**2016-2019: AngularJS Implementation & Frontend Specialist**
-- Drove implementation of AngularJS across multiple SPAs and web applications
-- Designed component-based architecture for code reusability and maintainability
-- Established JavaScript-based frontend architecture standardisation
-- Collaborated with test team through development → test → acceptance → production cycle
+**2016-2019: Frontend Architecture Ownership**
+- Led AngularJS adoption across multiple SPAs and web applications
+- Independently designed component-based architecture for code reusability
+- Established JavaScript implementation standards adopted team-wide
+- Owned technical decisions for frontend testing strategies
+- Collaborated with test team through full development lifecycle
 
-**2013-2016: Full-Stack Development & Technology Implementation**
+**2013-2016: Full-Stack Development Foundation**
 - Developed applications using Silverlight, WebForms, and MVC technologies
-- Implemented JavaScript-based frontend architecture across multiple applications
-- Established performance baselines and monitoring protocols for future optimisation
-- Built technical foundation enabling future technology evolution
+- Implemented JavaScript-based frontend features across multiple applications
+- Established performance monitoring baselines
+- Built reputation for reliable technical delivery and decision-making
+
+**Key Responsibilities & Achievements:**
+- Trusted with production deployment decisions during general elections
+- Independently resolved critical performance issues under pressure
+- Proposed and evaluated new technologies for platform evolution
+- Mentored junior developers on technical best practices
+- Maintained 100% uptime across multiple electoral campaigns
 
 **Technologies:** C#, ASP.NET Core, ASP.NET MVC, ASP.NET WebForms, Microservices Architecture, Angular, AngularJS, TypeScript, JavaScript, SQL Server, DAAB/Microsoft Enterprise Library, WCF, Azure DevOps, Windows Services, Silverlight, AppDynamics, REST APIs
 
@@ -91,15 +97,15 @@ IT consulting company serving Spanish government ministries including Tragsatec,
 
 **Key Projects & Leadership**
 - **Animal Health Inspection System (2011):** Team lead for cattle traceability system (Government of Aragon) using WPF, C#, NHibernate with MVVM patterns
-- **Einfosagex Platform (2008-2013):** Architect for dual-system solution (Government of Extremadura) combining tablet-based WPF tools with web management portal
-- **Enterprise Portfolio:** Developed multiple .NET projects across Spanish Government ministries following Métrica 3 methodology
+- **Einfosagex Platform (2008-2013):** Technical architect for dual-system solution (Government of Extremadura) combining tablet-based WPF tools with web management portal
+- **Enterprise Portfolio:** Delivered multiple .NET projects across Spanish Government ministries following Métrica 3 methodology
 
 **Technical Contributions**
-- Led full-stack development teams on government compliance systems
+- Led development teams on government compliance systems
 - Designed desktop and web applications handling sensitive agricultural and health data
 - Implemented secure data access layers using Entity Framework and NHibernate
-- Collaborated with government stakeholders ensuring regulatory compliance
-- Mentored junior developers on enterprise patterns and best practices
+- Managed stakeholder relationships ensuring regulatory compliance
+- Mentored junior developers on enterprise patterns
 
 **Technologies:** C#, VB.NET, WPF, ASP.NET, SQL Server, Oracle, Entity Framework, NHibernate, Web Services
 
@@ -107,71 +113,59 @@ IT consulting company serving Spanish government ministries including Tragsatec,
 
 ## Technical Expertise
 
-### Core Technical Expertise
-- **C# (24+ years):** Expert-level proficiency with comprehensive .NET ecosystem experience
-- **ASP.NET Core (5+ years):** Advanced microservices architecture and RESTful API development
-- **SQL Server & T-SQL (15+ years):** Expert performance tuning with 300% optimization achievements
-- **Angular (3+ years):** Advanced modern frontend development with TypeScript integration
-- **AI-Augmented Development (2024-Present):** Expert-level productivity with 3.5x efficiency gains
+### Core Development Skills
+- **C# (24+ years):** Expert-level proficiency across all .NET versions
+- **ASP.NET Core (5+ years):** Advanced microservices implementation
+- **SQL Server & T-SQL (15+ years):** Expert performance tuning and optimisation
+- **Angular (3+ years):** Modern frontend development with TypeScript
+- **TypeScript (6+ years):** Type-safe development and component architecture
 
-### Architecture & Design
-- **Microservices Architecture (5+ years):** Advanced implementation at enterprise scale (10,000+ concurrent users)
-- **Service-Oriented Architecture (8+ years):** Advanced distributed system design
-- **RESTful APIs (10+ years):** Expert API design and implementation
-- **CI/CD & Independent Deployment (5+ years):** Advanced automated deployment strategies
+### Architecture & Implementation
+- **Microservices Architecture:** Enterprise-scale implementation and service decomposition
+- **RESTful APIs:** Design and implementation with versioning strategies
+- **Service-Oriented Architecture:** Distributed system development
+- **Component-Based Architecture:** Modular frontend development
+- **Performance Engineering:** Systematic optimisation achieving 3x improvements
 
 ### Frontend Development
-- **Angular (3+ years):** Advanced SPA development with modern patterns
-- **TypeScript (6+ years):** Advanced type-safe frontend architecture
-- **JavaScript (24+ years):** Expert-level language proficiency across all erass
-- **AngularJS (10 years):** Expert legacy system maintenance and migration
-- **Bootstrap (8+ years):** Advanced responsive design implementation
-- **Clarity Design System (2024-Present):** Advanced enterprise UI component usage
+- **Angular:** SPA development with modern patterns and state management
+- **AngularJS:** Legacy system maintenance and migration expertise
+- **JavaScript:** Comprehensive proficiency across all eras
+- **Bootstrap:** Responsive design implementation
+- **UI Component Libraries:** Including Clarity Design System
 
-### Backend Development
-- **C# (24+ years):** Expert full-stack development across all .NET versions
-- **ASP.NET Core (5+ years):** Expert modern web API development
-- **.NET 6+ (3+ years):** Advanced latest framework features
-- **Windows Services (8+ years):** Advanced background processing systems
-- **WCF (5 years):** Advanced service communication (legacy systems)
+### Backend & Database
+- **.NET Ecosystem:** From Framework 1.0 to .NET 8, including Core migration
+- **Windows Services:** Background processing and parallel execution
+- **Database Optimisation:** Execution plan analysis and query tuning
+- **Data Access:** DAAB, Enterprise Library, Entity Framework
+- **Legacy Systems:** WCF service communication and maintenance
 
-### Database & Performance
-- **SQL Server (15+ years):** Expert database design and administration
-- **T-SQL Performance Tuning (15+ years):** Expert optimization with execution plan analysis
-- **DAAB/Enterprise Library (11+ years):** Expert data access layer implementation
-- **Entity Framework (3 years):** Intermediate ORM implementation
-- **Oracle (5+ years):** Advanced database development for government systems
-
-### Cloud & DevOps
-- **Azure DevOps (5+ years):** Advanced CI/CD pipeline implementation
-- **Azure Static Web Apps (2024-Present):** Advanced serverless deployment strategies
-- **Cloudflare DNS/CDN (2024-Present):** Advanced global content delivery
-- **Git (8+ years):** Advanced version control and branching strategies
-- **AppDynamics (9+ years):** Advanced application performance monitoring
-
-### Modern Development Practices
-- **Microservices Design Patterns:** Enterprise-scale implementation and service decomposition
-- **Database Performance Optimization:** Execution plan analysis with up to 300% improvements
-- **Secure API Development:** Sensitive political and government data protection protocols
-- **Component-Based Architecture:** Modular development with reusable libraries
-- **Zero-Downtime Deployment:** Advanced production deployment strategies
-- **Continuous Integration/Deployment:** 80% cycle time reduction achievements
-- **Low-Cost Infrastructure Design (2024-Present):** Advanced cost-effective architecture patterns
-- **AI-Augmented Development (2024-Present):** Expert productivity optimization with AI collaboration
-
-### Current Research & Innovation
-- **Container Orchestration:** Docker/Kubernetes for .NET applications
-- **Event-Driven Architecture:** RabbitMQ with Akka.NET message systems
-- **Modern State Management:** NgRx for Angular applications
-- **Performance Optimization:** Redis caching and Dapper micro-ORM
-- **AI-Augmented Workflows:** Next-generation development practices
-- **Low-Cost Infrastructure:** Serverless and CDN optimization patterns
+### DevOps & Practices
+- **CI/CD Implementation:** Azure DevOps pipelines and automation
+- **Zero-Downtime Deployment:** Production deployment strategies
+- **Performance Monitoring:** AppDynamics and custom monitoring
+- **Version Control:** Git workflows and branching strategies
+- **Security Protocols:** Sensitive data protection implementation
 
 ---
 
-## Personal Development
+## Personal Projects & Innovation
 
-Built production Angular 19 application ({YOUR_DOMAIN}) in 8 days, demonstrating adaptability to emerging technologies and AI-augmented development practices.
+### Portfolio Website ({YOUR_DOMAIN}) - 2024
+- Built production Angular 19 application in 8 days
+- Implemented modern cloud architecture using Azure Static Web Apps
+- Utilised Cloudflare DNS/CDN for global content delivery
+- Demonstrated AI-augmented development achieving 3.5x productivity gains
+- Showcases rapid technology adoption and learning capabilities
+
+### Personal Technical Interests
+- **Container Orchestration:** Exploring Docker/Kubernetes for .NET applications
+- **Event-Driven Architecture:** Studying RabbitMQ with Akka.NET message systems
+- **Modern State Management:** Learning NgRx for complex Angular applications
+- **Performance Optimisation:** Investigating Redis caching and Dapper micro-ORM
+- **AI-Augmented Development:** Experimenting with next-generation workflows
+- **Low-Cost Infrastructure:** Researching serverless and CDN optimisation patterns
 
 ---
 
@@ -179,4 +173,4 @@ Built production Angular 19 application ({YOUR_DOMAIN}) in 8 days, demonstrating
 
 **University of Oviedo, Spain**  
 Marine Engineering  
-Engineering education providing strong foundation in software methodology, mathematical analysis, algebra, and electronics. This academic background established the analytical thinking and problem-solving skills essential throughout my 24+ year software development career.
+Engineering education providing strong foundation in systems analysis, mathematical modelling, and problem-solving methodologies. This analytical background has been instrumental in approaching complex software architecture challenges throughout my career.
