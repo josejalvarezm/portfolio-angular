@@ -1,8 +1,10 @@
 ## Jose Joaquín Álvarez Muñoz  
 **Senior Full-Stack Developer**
 
-**Email:** [{YOUR_EMAIL}](mailto:{YOUR_EMAIL}) | **Portfolio:** [{YOUR_DOMAIN}](https://{YOUR_DOMAIN}) | **LinkedIn:** [linkedin.com/in/jose-joaquin-alvarez-munoz-5330b72a](https://linkedin.com/in/jose-joaquin-alvarez-munoz-5330b72a)  
-**Location:** Merstham, UK | **Work Authorisation:** UK ILR | **Availability:** Immediate
+**Email:** [{YOUR_EMAIL}](mailto:{YOUR_EMAIL})  
+**Portfolio:** [{YOUR_DOMAIN}](https://{YOUR_DOMAIN})  
+**Location:** Merstham, UK | **Work Authorisation:** UK ILR | **Availability:** Immediate  
+**LinkedIn:** [linkedin.com/in/jose-joaquin-alvarez-munoz-5330b72a](https://linkedin.com/in/jose-joaquin-alvarez-munoz-5330b72a)
 
 ---
 
