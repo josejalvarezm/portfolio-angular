@@ -24,7 +24,7 @@ Trusted with significant technical ownership on mission-critical CRM platform se
 - Implemented .NET Framework to .NET Core microservices migration achieving 40% maintainability improvement
 - Led technical delivery of 3 major CRM applications migration from AngularJS to Angular with TypeScript
 - Designed and implemented dozens of AngularJS SPAs for campaign management, voter outreach, and canvassing operations
-- Designed complete database architecture including tables, stored procedures, indexes analysis, and migrations to versioned tables for audit compliance
+- Developed comprehensive table implementations, stored procedures, indexing strategies, constraint management, and migration to versioned tables
 - Optimised 50+ stored procedures using execution plan analysis, achieving up to 300% performance improvements
 - Resolved critical resource contention issues through parallel processing implementation in Windows Services
 - Established coding standards and component libraries adopted team-wide

@@ -27,14 +27,16 @@
         class="banner-small"
         lightSrc="/assets/images/home/light-theme/banner-small.svg"
         darkSrc="/assets/images/home/dark-theme/banner-small.svg"
-        imageAlt="Professional developer illustration - mobile version">
+        imageAlt="Professional developer illustration - mobile version"
+        loading="lazy">
       </app-themed-image>
     </div>
     <app-themed-image
       class="banner-large"
       lightSrc="/assets/images/home/light-theme/home-page-banner.svg"
       darkSrc="/assets/images/home/dark-theme/home-page-banner.svg"
-      imageAlt="Professional developer workspace illustration - desktop version">
+      imageAlt="Professional developer workspace illustration - desktop version"
+      loading="lazy">
     </app-themed-image>
   </div>
   <main id="main-content" class="main-content">
@@ -307,9 +309,7 @@
           <div class="timeline-showcase" style="display: flex; justify-content: center;">
             <h3 class="timeline-title">
               <cds-icon shape="timeline" class="section-icon"></cds-icon>
-
             </h3>
-
             <clr-timeline [clrLayout]="ClrTimelineLayout.HORIZONTAL">
               <clr-timeline-step
                 *ngFor="let step of projectMetrics.timeline; trackBy: trackByTimelineStep"

@@ -32,7 +32,7 @@ Distinguished by rare combination of deep technical expertise and trusted delive
 
 ### Database Performance Optimisation
 - Independently optimised 50+ stored procedures using execution plan analysis
-- Database design, migration to versioned tables, indexes analysis, SP's programing
+- Developed comprehensive table implementations, stored procedures, indexing strategies, constraint management, and migration to versioned tables
 - Achieved up to 300% performance improvements in critical query paths
 - Resolved resource contention through parallel processing implementation in Windows Services
 - Owned pre-election performance monitoring and optimisation responsibilities
