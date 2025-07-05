@@ -70,26 +70,36 @@ export class ContactService {
   }
 
   private loadContent(): void {
+    console.log(`Loading contact content from API: ${this.apiUrl}/contact`);
+    console.log(`Fallback enabled: ${this.enableFallback}`);
+    
     // Try to load from Azure Function API first
     this.loadFromApi().subscribe({
       next: (content) => {
         if (content) {
-          console.log('Contact content loaded from API');
+          console.log('✅ Contact content loaded from API successfully');
           this.contentSubject.next(content);
         } else if (this.enableFallback) {
-          console.warn('API returned no data, falling back to static JSON');
+          console.warn('⚠️ API returned no data, falling back to static JSON');
           this.loadFromStaticFile();
         } else {
-          console.error('API returned no data and fallback is disabled');
+          console.error('❌ API returned no data and fallback is disabled');
         }
       },
       error: (error) => {
-        console.error('Error loading contact content from API:', error);
+        console.error('❌ Error loading contact content from API:', error);
+        console.error('Error details:', {
+          status: error.status,
+          statusText: error.statusText,
+          message: error.message,
+          url: error.url
+        });
+        
         if (this.enableFallback) {
-          console.log('Falling back to static JSON file');
+          console.log('🔄 Falling back to static JSON file');
           this.loadFromStaticFile();
         } else {
-          console.error('API failed and fallback is disabled');
+          console.error('❌ API failed and fallback is disabled');
         }
       }
     });
@@ -99,7 +109,7 @@ export class ContactService {
    * Load contact data from Azure Function API
    */
   private loadFromApi(): Observable<ContactContent | null> {
-    return this.http.get<ApiResponse<ContactContent>>(`${this.apiUrl}/getContact`).pipe(
+    return this.http.get<ApiResponse<ContactContent>>(`${this.apiUrl}/contact`).pipe(
       retry(2), // Retry up to 2 times on failure
       map(response => {
         if (response.success && response.data) {
@@ -118,14 +128,22 @@ export class ContactService {
    * Fallback: Load contact data from static JSON file
    */
   private loadFromStaticFile(): void {
+    console.log('📂 Loading contact data from static JSON file: /assets/data/contact-content.json');
+    
     this.http.get<ContactContent>('/assets/data/contact-content.json')
       .subscribe({
         next: (content) => {
-          console.log('Contact content loaded from static file');
+          console.log('✅ Contact content loaded successfully from static file');
           this.contentSubject.next(content);
         },
         error: (error) => {
-          console.error('Error loading contact content from static file:', error);
+          console.error('❌ Error loading contact content from static file:', error);
+          console.error('Static file error details:', {
+            status: error.status,
+            statusText: error.statusText,
+            message: error.message,
+            url: error.url
+          });
           // You could provide default fallback content here if needed
         }
       });
@@ -212,8 +230,16 @@ export class ContactService {
    * Manually refresh contact data (useful for retry scenarios)
    */
   refreshData(): void {
-    console.log('Manually refreshing contact data...');
+    console.log('🔄 Manually refreshing contact data...');
     this.loadContent();
+  }
+
+  /**
+   * Force fallback to static file (useful for testing)
+   */
+  forceFallback(): void {
+    console.log('🔧 Forcing fallback to static JSON file');
+    this.loadFromStaticFile();
   }
 
   /**
