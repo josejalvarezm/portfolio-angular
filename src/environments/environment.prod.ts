@@ -4,6 +4,6 @@ export const environment = {
   litDevMode: false,
   // API Configuration
   apiUrl: 'https://mycv-function-app.azurewebsites.net/api', // Production Azure Functions URL
-  // Disable fallback in production (should always use API)
-  enableApiFallback: false
+  // Enable fallback in production for resilience (fallback to static JSON if API fails)
+  enableApiFallback: true
 };
