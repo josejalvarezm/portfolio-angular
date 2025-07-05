@@ -3,7 +3,7 @@ export const environment = {
   // Disable Lit development mode for production builds
   litDevMode: false,
   // API Configuration
-  apiUrl: 'https://your-azure-function-app.azurewebsites.net/api', // Production Azure Functions URL
+  apiUrl: 'https://mycv-function-app.azurewebsites.net/api', // Production Azure Functions URL
   // Disable fallback in production (should always use API)
   enableApiFallback: false
 };
