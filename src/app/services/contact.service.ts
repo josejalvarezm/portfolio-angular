@@ -1,14 +1,15 @@
 import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
-import { Observable, BehaviorSubject } from 'rxjs';
-import { map, tap } from 'rxjs/operators';
+import { HttpClient, HttpErrorResponse } from '@angular/common/http';
+import { Observable, BehaviorSubject, of } from 'rxjs';
+import { map, tap, catchError, retry } from 'rxjs/operators';
+import { environment } from '../../environments/environment';
 
 /**
  * Interface for contact information
  */
 export interface ContactInfo {
   name: string;
-  phone: string;
+  phone?: string; // Made optional since it's not in our API response
   email: string;
   linkedin: string;
   availability: string;
@@ -33,6 +34,16 @@ export interface ContactContent {
 }
 
 /**
+ * Azure Function API Response interface
+ */
+interface ApiResponse<T> {
+  success: boolean;
+  data?: T;
+  error?: string;
+  timestamp: string;
+}
+
+/**
  * Contact Service
  *
  * Provides all contact-related data for the application including:
@@ -40,6 +51,9 @@ export interface ContactContent {
  * - Professional contact details
  * - Email configuration
  * - Social media links
+ * 
+ * Uses Azure Function API in production and local development,
+ * with fallback to static JSON in development if API is unavailable.
  */
 @Injectable({
   providedIn: 'root'
@@ -48,17 +62,71 @@ export class ContactService {
   private contentSubject = new BehaviorSubject<ContactContent | null>(null);
   public content$ = this.contentSubject.asObservable();
 
+  private readonly apiUrl = environment.apiUrl;
+  private readonly enableFallback = environment.enableApiFallback;
+
   constructor(private http: HttpClient) {
     this.loadContent();
   }
 
   private loadContent(): void {
+    // Try to load from Azure Function API first
+    this.loadFromApi().subscribe({
+      next: (content) => {
+        if (content) {
+          console.log('Contact content loaded from API');
+          this.contentSubject.next(content);
+        } else if (this.enableFallback) {
+          console.warn('API returned no data, falling back to static JSON');
+          this.loadFromStaticFile();
+        } else {
+          console.error('API returned no data and fallback is disabled');
+        }
+      },
+      error: (error) => {
+        console.error('Error loading contact content from API:', error);
+        if (this.enableFallback) {
+          console.log('Falling back to static JSON file');
+          this.loadFromStaticFile();
+        } else {
+          console.error('API failed and fallback is disabled');
+        }
+      }
+    });
+  }
+
+  /**
+   * Load contact data from Azure Function API
+   */
+  private loadFromApi(): Observable<ContactContent | null> {
+    return this.http.get<ApiResponse<ContactContent>>(`${this.apiUrl}/getContact`).pipe(
+      retry(2), // Retry up to 2 times on failure
+      map(response => {
+        if (response.success && response.data) {
+          return response.data;
+        }
+        return null;
+      }),
+      catchError((error: HttpErrorResponse) => {
+        console.error('API request failed:', error);
+        return of(null);
+      })
+    );
+  }
+
+  /**
+   * Fallback: Load contact data from static JSON file
+   */
+  private loadFromStaticFile(): void {
     this.http.get<ContactContent>('/assets/data/contact-content.json')
       .subscribe({
-        next: (content) => this.contentSubject.next(content),
+        next: (content) => {
+          console.log('Contact content loaded from static file');
+          this.contentSubject.next(content);
+        },
         error: (error) => {
-          console.error('Error loading contact content:', error);
-          // You could load fallback content here if needed
+          console.error('Error loading contact content from static file:', error);
+          // You could provide default fallback content here if needed
         }
       });
   }
@@ -102,7 +170,7 @@ export class ContactService {
    */
   getPhone(): Observable<string> {
     return this.content$.pipe(
-      map(content => content?.contactInfo?.phone || '')
+      map(content => content?.contactInfo?.phone || '') // Handle optional phone
     );
   }
 
@@ -128,6 +196,34 @@ export class ContactService {
         const body = content.emailDefaults.body;
 
         return `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      })
+    );
+  }
+
+  /**
+   * Check if data is loaded from API or static file
+   */
+  isDataFromApi(): boolean {
+    // This could be enhanced to track the actual source
+    return !this.enableFallback || environment.production;
+  }
+
+  /**
+   * Manually refresh contact data (useful for retry scenarios)
+   */
+  refreshData(): void {
+    console.log('Manually refreshing contact data...');
+    this.loadContent();
+  }
+
+  /**
+   * Get data source information for debugging
+   */
+  getDataSource(): Observable<'api' | 'static' | 'unknown'> {
+    return this.content$.pipe(
+      map(content => {
+        if (!content) return 'unknown';
+        return environment.production || !this.enableFallback ? 'api' : 'static';
       })
     );
   }
