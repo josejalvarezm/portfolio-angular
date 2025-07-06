@@ -2,13 +2,13 @@ import { Component, OnInit, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ClarityModule, ClrModalModule } from '@clr/angular';
 import { Subscription } from 'rxjs';
-import { 
-  AboutProjectService, 
-  ProjectStats, 
-  TechStackItem, 
-  ArchitectureDecision, 
-  ProjectFeature, 
-  AICollaborationStory 
+import {
+  AboutProjectService,
+  ProjectStats,
+  TechStackItem,
+  ArchitectureDecision,
+  ProjectFeature,
+  AICollaborationStory
 } from '../../services/about-project.service';
 import {
   ClarityIcons,
@@ -110,7 +110,7 @@ export class AboutProjectComponent implements OnInit, OnDestroy {
           this.projectStats = stats;
         },
         error: (error) => {
-          console.error('Error loading project stats:', error);
+          // Error handling
         }
       })
     );
@@ -122,7 +122,7 @@ export class AboutProjectComponent implements OnInit, OnDestroy {
           this.techStack = techStack;
         },
         error: (error) => {
-          console.error('Error loading tech stack:', error);
+          // Error handling
         }
       })
     );
@@ -134,7 +134,7 @@ export class AboutProjectComponent implements OnInit, OnDestroy {
           this.architectureDecisions = decisions;
         },
         error: (error) => {
-          console.error('Error loading architecture decisions:', error);
+          // Error handling
         }
       })
     );
@@ -146,7 +146,7 @@ export class AboutProjectComponent implements OnInit, OnDestroy {
           this.features = features;
         },
         error: (error) => {
-          console.error('Error loading features:', error);
+          // Error handling
         }
       })
     );
@@ -158,7 +158,7 @@ export class AboutProjectComponent implements OnInit, OnDestroy {
           this.aiCollaborationStory = story;
         },
         error: (error) => {
-          console.error('Error loading AI collaboration story:', error);
+          // Error handling
         }
       })
     );
@@ -173,7 +173,7 @@ export class AboutProjectComponent implements OnInit, OnDestroy {
           }
         },
         error: (error) => {
-          console.error('Error loading URLs:', error);
+          // Error handling
         }
       })
     );

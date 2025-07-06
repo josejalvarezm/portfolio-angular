@@ -130,7 +130,7 @@ export class HomeComponent implements OnInit, OnDestroy {
           this.content = content;
         },
         error: (error) => {
-          console.error('Error loading home content:', error);
+          // Error handling
         }
       });
 
@@ -141,7 +141,7 @@ export class HomeComponent implements OnInit, OnDestroy {
           this.projectMetrics = metrics;
         },
         error: (error) => {
-          console.error('Error loading project metrics:', error);
+          // Error handling
         }
       });
   }

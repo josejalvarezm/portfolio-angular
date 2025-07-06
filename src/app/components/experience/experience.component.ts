@@ -47,7 +47,7 @@ export class ExperienceComponent implements OnInit, OnDestroy {
           this.experiences = experiences;
         },
         error: (error) => {
-          console.error('Error loading experiences:', error);
+          // Error handling
         }
       })
     );

@@ -48,7 +48,7 @@ import {
   refreshIcon,
   shareIcon,
   launchpadIcon
-  
+
 } from '@cds/core/icon';
 
 @Component({
@@ -194,7 +194,7 @@ export class DevelopmentStoryComponent implements OnInit, AfterViewInit, OnDestr
     // Track loading state
     let loadedServices = 0;
     const totalServices = 9;
-    
+
     const checkAllDataLoaded = () => {
       loadedServices++;
       if (loadedServices === totalServices) {
@@ -401,13 +401,11 @@ export class DevelopmentStoryComponent implements OnInit, AfterViewInit, OnDestr
   }  private initializeTimelineChart(): void {
     // Guard: Don't initialize if essential data is not loaded yet
     if (!this.developmentPhases || this.developmentPhases.length === 0) {
-      console.log('Chart initialization skipped: development phases not loaded yet');
       return;
     }
 
     const ctx = document.getElementById('timeline-chart') as HTMLCanvasElement;
     if (!ctx) {
-      console.log('Chart initialization skipped: canvas element not found');
       return;
     }
 

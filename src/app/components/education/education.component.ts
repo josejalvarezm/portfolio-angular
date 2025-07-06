@@ -24,7 +24,7 @@ export class EducationComponent implements OnInit, OnDestroy {
           this.education = education;
         },
         error: (error) => {
-          console.error('Error loading education:', error);
+          // Error handling
         }
       })
     );

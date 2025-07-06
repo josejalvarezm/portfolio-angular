@@ -25,7 +25,7 @@ export class ContactComponent implements OnInit, OnDestroy {
           this.contactInfo = contactInfo;
         },
         error: (error) => {
-          console.error('Error loading contact info:', error);
+          // Error handling
         }
       })
     );

@@ -64,7 +64,6 @@ export class CompactCvComponent implements OnInit {
       this.htmlContent = await marked(this.markdownContent);
     } catch (err) {
       this.error = 'Failed to load CV content. Please try again later.';
-      console.error('❌ Error loading markdown:', err);
     } finally {
       this.isLoading = false;
     }
@@ -73,10 +72,9 @@ export class CompactCvComponent implements OnInit {
   downloadTextCV(): void {
     // Export the actual markdown content as plain text
     if (!this.markdownContent) {
-      console.error('No markdown content available for export');
       return;
     }
-    
+
     const blob = new Blob([this.markdownContent], { type: 'text/plain;charset=utf-8' });
     this.downloadFile(blob, 'Jose_Joaquin_Alvarez_Munoz_Extended_CV.txt');
   }
@@ -84,7 +82,6 @@ export class CompactCvComponent implements OnInit {
   downloadHtmlCV(): void {
     // Export the rendered HTML content with proper styling
     if (!this.htmlContent) {
-      console.error('No HTML content available for export');
       return;
     }
 
@@ -96,12 +93,11 @@ export class CompactCvComponent implements OnInit {
   openPrintableCV(): void {
     // Open the markdown-based content in a print-optimized window
     if (!this.htmlContent) {
-      console.error('No content available for printing');
       return;
     }
 
     const printWindow = window.open('', '_blank', 'width=800,height=600,scrollbars=yes,toolbar=yes,menubar=yes');
-    
+
     if (printWindow) {
       const printableHtml = this.generatePrintableHtml();
       printWindow.document.open();
@@ -180,46 +176,46 @@ export class CompactCvComponent implements OnInit {
             color: #333;
             font-size: 12pt;
         }
-        
+
         h1, h2, h3, h4, h5, h6 {
             color: #007cbb;
             margin-top: 24px;
             margin-bottom: 12px;
         }
-        
+
         h1 {
             border-bottom: 2px solid #007cbb;
             padding-bottom: 10px;
             font-size: 24pt;
         }
-        
+
         h2 {
             font-size: 18pt;
             border-bottom: 1px solid #007cbb;
             padding-bottom: 5px;
         }
-        
+
         h3 {
             font-size: 14pt;
         }
-        
+
         ul, ol {
             margin: 10px 0;
             padding-left: 20px;
         }
-        
+
         li {
             margin-bottom: 5px;
         }
-        
+
         p {
             margin: 10px 0;
         }
-        
+
         strong {
             color: #007cbb;
         }
-        
+
         .footer {
             margin-top: 40px;
             padding-top: 20px;
@@ -232,7 +228,7 @@ export class CompactCvComponent implements OnInit {
 </head>
 <body>
     ${this.htmlContent}
-    
+
     <div class="footer">
         Generated from {YOUR_DOMAIN} - ${currentDate}
     </div>
@@ -259,27 +255,27 @@ export class CompactCvComponent implements OnInit {
             size: A4;
             margin: 0.75in;
         }
-        
+
         @media print {
             body {
                 margin: 0;
                 -webkit-print-color-adjust: exact;
                 color-adjust: exact;
             }
-            
+
             .no-print {
                 display: none !important;
             }
-            
+
             h1, h2, h3 {
                 page-break-after: avoid;
             }
-            
+
             ul, ol, p {
                 page-break-inside: avoid;
             }
         }
-        
+
         body {
             font-family: 'Arial', 'Helvetica', sans-serif;
             line-height: 1.5;
@@ -288,47 +284,47 @@ export class CompactCvComponent implements OnInit {
             color: #000;
             font-size: 11pt;
         }
-        
+
         h1, h2, h3, h4, h5, h6 {
             color: #000;
             margin-top: 20px;
             margin-bottom: 10px;
         }
-        
+
         h1 {
             border-bottom: 2px solid #000;
             padding-bottom: 8px;
             font-size: 18pt;
             text-align: center;
         }
-        
+
         h2 {
             font-size: 14pt;
             border-bottom: 1px solid #000;
             padding-bottom: 4px;
         }
-        
+
         h3 {
             font-size: 12pt;
         }
-        
+
         ul, ol {
             margin: 8px 0;
             padding-left: 18px;
         }
-        
+
         li {
             margin-bottom: 3px;
         }
-        
+
         p {
             margin: 8px 0;
         }
-        
+
         strong {
             font-weight: bold;
         }
-        
+
         .print-controls {
             text-align: center;
             margin: 20px 0;
@@ -337,7 +333,7 @@ export class CompactCvComponent implements OnInit {
             border: 1px solid #ddd;
             border-radius: 5px;
         }
-        
+
         .print-btn {
             background: #007cbb;
             color: white;
@@ -348,11 +344,11 @@ export class CompactCvComponent implements OnInit {
             margin: 0 10px;
             font-size: 12pt;
         }
-        
+
         .print-btn:hover {
             background: #005c8a;
         }
-        
+
         .footer {
             margin-top: 30px;
             padding-top: 15px;
@@ -368,9 +364,9 @@ export class CompactCvComponent implements OnInit {
         <button class="print-btn" onclick="window.print()">🖨️ Print CV</button>
         <button class="print-btn" onclick="window.close()">✕ Close Window</button>
     </div>
-    
+
     ${this.htmlContent}
-    
+
     <div class="footer">
         Generated from {YOUR_DOMAIN} - ${currentDate}
     </div>
