@@ -12,7 +12,7 @@
 
 Senior Full-Stack Developer with 24 years of progressive technical expertise delivering high-stakes digital transformation. Specialist in modernising mission-critical systems under extreme operational pressure, having successfully implemented microservices transformations at Conservative Party HQ that maintained 100% uptime during peak electoral campaigns serving 10,000+ concurrent users.
 
-Distinguished by rare combination of deep technical expertise and trusted delivery responsibility, transforming monolithic legacy systems into scalable, cloud-native architectures whilst ensuring zero-downtime deployments. Proven track record of technical decision-making and ownership across four major technology transitions, achieving 300% performance improvements and 80% deployment cycle reductions.
+Distinguished by rare combination of deep technical expertise and trusted delivery responsibility, transforming monolithic legacy systems into scalable, cloud-native architectures whilst ensuring zero-downtime deployments. Recently expanded expertise into serverless architectures, implementing production Node.js Azure Functions with Cosmos DB NoSQL solutions. Proven track record of technical decision-making and ownership across four major technology transitions, achieving 300% performance improvements and 80% deployment cycle reductions.
 
 ---
 
@@ -42,6 +42,20 @@ Distinguished by rare combination of deep technical expertise and trusted delive
 - Maintained strict security protocols for sensitive political data
 - Trusted with production deployment decisions during critical periods
 - Established team coding standards and best practices
+
+### Serverless & NoSQL Architecture Implementation (2025)
+- Architected and deployed production serverless API using Azure Functions with Node.js
+- Integrated Azure Cosmos DB with MongoDB API for scalable NoSQL data retrieval and querying
+- Implemented secure contact management system with zero-cost cloud infrastructure
+- Configured dual CI/CD pipelines for coordinated frontend and serverless deployments
+- Demonstrated rapid technology adoption delivering production solution in 2 days
+
+### Technical Leadership & Mentorship
+- Recognised as a subject matter expert in internal libraries and stored procedures within the department
+- Mentored 10 developers over a 12-year period, from onboarding junior colleagues to guiding senior engineers
+- Several mentees went on to attain senior technical roles or assume team leadership positions
+- Produced informal training materials and documented best practices to ensure team-wide technical consistency
+- Facilitated regular knowledge-sharing sessions on investigative techniques and collaborative workflows
 
 ---
 
@@ -89,7 +103,7 @@ Senior developer on mission-critical CRM platform serving political campaigns an
 - Mentored junior developers on technical best practices
 - Maintained 100% uptime across multiple electoral campaigns
 
-**Technologies:** C#, ASP.NET Core, ASP.NET MVC, ASP.NET WebForms, Microservices Architecture, Angular, AngularJS, TypeScript, JavaScript, SQL Server, DAAB/Microsoft Enterprise Library, WCF, Azure DevOps, Windows Services, Silverlight, AppDynamics, REST APIs
+**Technologies:** C#, ASP.NET Core, ASP.NET MVC, ASP.NET WebForms, Microservices Architecture, Angular, AngularJS, TypeScript, JavaScript, SQL Server, DAAB/Microsoft Enterprise Library, WCF, Azure DevOps, Windows Services, Silverlight, AppDynamics, REST APIs, Playwright
 
 ### Wairbut S.A, Madrid
 **Programmer Analyst** | September 2000 – February 2013
@@ -120,6 +134,8 @@ IT consulting company serving Spanish government ministries including Tragsatec,
 - **SQL Server & T-SQL (15+ years):** Expert performance tuning and optimisation
 - **Angular (3+ years):** Modern frontend development with TypeScript
 - **TypeScript (6+ years):** Type-safe development and component architecture
+- **Node.js:** Serverless function development with Azure Functions
+- **NoSQL Databases:** Azure Cosmos DB with MongoDB API integration
 
 ### Architecture & Implementation
 - **Microservices Architecture:** Enterprise-scale implementation and service decomposition
@@ -127,6 +143,8 @@ IT consulting company serving Spanish government ministries including Tragsatec,
 - **Service-Oriented Architecture:** Distributed system development
 - **Component-Based Architecture:** Modular frontend development
 - **Performance Engineering:** Systematic optimisation achieving 3x improvements
+- **Serverless Architecture**: Production implementation with Azure Functions
+- **API Gateway Pattern:** Secure frontend-to-backend communication
 
 ### Frontend Development
 - **Angular:** SPA development with modern patterns and state management
@@ -140,6 +158,8 @@ IT consulting company serving Spanish government ministries including Tragsatec,
 - **Windows Services:** Background processing and parallel execution
 - **Database Optimisation:** Execution plan analysis and query tuning
 - **Data Access:** DAAB, Enterprise Library, Entity Framework
+- **Azure Cosmos DB**: NoSQL implementation with MongoDB API
+- **Serverless Functions**: Node.js-based Azure Functions
 - **Legacy Systems:** WCF service communication and maintenance
 
 ### DevOps & Practices
@@ -153,12 +173,14 @@ IT consulting company serving Spanish government ministries including Tragsatec,
 
 ## Personal Projects & Innovation
 
-### Portfolio Website ({YOUR_DOMAIN}) - 2024
-- Built production Angular 19 application in 8 days
-- Implemented modern cloud architecture using Azure Static Web Apps
-- Utilised Cloudflare DNS/CDN for global content delivery
-- Demonstrated AI-augmented development achieving 3.5x productivity gains
-- Showcases rapid technology adoption and learning capabilities
+### Portfolio Website ({YOUR_DOMAIN}) - 2025
+- Built production Angular 19 application with full cloud architecture in 10 days
+- Implemented serverless backend using Azure Functions (Node.js) with MongoDB API integration
+- Architected secure contact form system with Azure Cosmos DB for data persistence
+- Configured complete CI/CD pipelines for both Angular SPA, Azure Functions and CosmosDB
+- Utilised Azure Static Web Apps for frontend hosting with Cloudflare CDN
+- Achieved zero-cost infrastructure using Azure free tier services
+- Demonstrated full-stack cloud architecture skills and rapid technology adoption
 
 ### Personal Technical Interests
 - **Container Orchestration:** Exploring Docker/Kubernetes for .NET applications
