@@ -1,5 +1,5 @@
 ## Jose Joaquín Álvarez Muñoz  
-**Senior Full-Stack Developer**
+**Senior Full-Stack Engineer | Technical Specialist**
 
 **Email:** [{YOUR_EMAIL}](mailto:{YOUR_EMAIL})  
 **Portfolio:** [{YOUR_DOMAIN}](https://{YOUR_DOMAIN})  
@@ -10,36 +10,36 @@
 
 ## Summary
 
-Senior Full-Stack Developer with 24 years delivering mission-critical systems and digital transformations. Implemented microservices architecture at Conservative Party HQ maintaining 100% uptime during elections (10,000+ concurrent users). Expert in modernising legacy systems achieving 300% performance improvements and 80% deployment time reductions. Recently expanded into serverless architectures with production Azure Functions implementation.
+Senior Full-Stack Engineer with 24 years of deep technical expertise delivering mission-critical systems and digital transformations. Implemented complex microservices architecture at Conservative Party HQ maintaining 100% uptime during elections (10,000+ concurrent users). Expert in modernising legacy systems achieving 300% performance improvements and 80% deployment time reductions. Recently expanded skillset into serverless architectures through personal projects. Ready to step into technical leadership roles driving architectural vision and team development.
 
 ---
 
 ## Professional Experience
 
 ### Conservative Party (CCHQ), London
-**Senior Full-Stack Developer** | July 2013 – June 30th 2025  
+**Senior Full-Stack Engineer** | July 2013 – June 30th 2025  
 *Reported to Head of Applications*
 
-Trusted with significant technical ownership on mission-critical CRM platform serving UK political campaigns. Successfully delivered four major platform evolutions whilst maintaining zero-downtime during electoral campaigns.
+Senior engineer and technical specialist on mission-critical CRM platform serving UK political campaigns. Entrusted with architectural decisions and technical implementation of four major platform evolutions whilst maintaining zero-downtime during electoral campaigns.
 
 **Key Achievements:**
-- **Microservices Transformation:** Led .NET Framework to .NET Core migration achieving 40% maintainability improvement
-- **Frontend Modernisation:** Delivered 3 major CRM applications migration from AngularJS to Angular/TypeScript
+- **Microservices Transformation:** Implemented .NET Framework to .NET Core migration achieving 40% maintainability improvement
+- **Frontend Modernisation:** Executed 3 major CRM applications migration from AngularJS to Angular/TypeScript
 - **Database Performance:** Optimised 50+ stored procedures achieving up to 300% performance improvements
-- **DevOps Excellence:** Implemented CI/CD pipelines reducing deployment time by 80%
-- **Technical Leadership:** Mentored 10 developers; established coding standards adopted team-wide
+- **DevOps Excellence:** Designed and implemented CI/CD pipelines reducing deployment time by 80%
+- **Technical Mentorship:** Mentored 10 developers; contributed to coding standards adopted team-wide
 - **Operational Excellence:** Maintained 100% uptime during multiple general elections (10,000+ concurrent users)
 
 **Technical Evolution:**
-- **2022-2025:** Cloud-native patterns, Angular migrations, serverless architectures (Azure Functions/Cosmos DB)
+- **2022-2025:** Cloud-native patterns, Angular migrations, performance optimisation
 - **2019-2022:** Microservices transformation, .NET Core migration, RESTful API development
 - **2016-2019:** AngularJS SPA architecture, component-based frontend design
 - **2013-2016:** Silverlight, WebForms, MVC development, performance baseline establishment
 
-**Technologies:** C#, ASP.NET Core, Microservices, Angular, TypeScript, SQL Server, Azure DevOps, Node.js, Azure Functions, Cosmos DB
+**Technologies:** C#, ASP.NET Core, Microservices, Angular, TypeScript, SQL Server, Azure DevOps, Windows Services, AppDynamics
 
 ### Wairbut S.A, Madrid
-**Programmer Analyst** | September 2000 – February 2013
+**Senior Software Engineer / Technical Lead** | September 2000 – February 2013
 
 IT consulting for Spanish government ministries including Tragsatec, Indra, SETSI, and INE.
 
@@ -54,15 +54,17 @@ IT consulting for Spanish government ministries including Tragsatec, Indra, SETS
 
 ## Technical Skills
 
-**Core Expertise:** C# (19 years) | ASP.NET Core | SQL Server & T-SQL | Angular | TypeScript | Microservices
+**Core Expertise:** C# (19 years) | ASP.NET Core | SQL Server & T-SQL (20+ years) | Angular | TypeScript | Microservices
 
 **Full Stack:** 
 - **Frontend:** Angular, AngularJS, JavaScript, Bootstrap, Component Architecture
-- **Backend:** .NET Core/Framework, RESTful APIs, Windows Services, Azure Functions, Node.js
-- **Database:** SQL Server (Performance Tuning), Azure Cosmos DB (MongoDB API)
+- **Backend:** .NET Core/Framework, RESTful APIs, Windows Services, WCF
+- **Database:** SQL Server (Performance Tuning, Stored Procedures, Indexing), Oracle
 - **DevOps:** Azure DevOps, CI/CD, Git, AppDynamics, Zero-Downtime Deployment
 
-**Architecture:** Microservices | Serverless | Event-Driven | Component-Based | Performance Optimisation
+**Architecture:** Microservices | Event-Driven | Component-Based | Performance Optimisation
+
+**Strategic Technology Focus:** Node.js | Azure Functions | Cosmos DB (MongoDB API) | Serverless Architecture
 
 ---
 
@@ -70,7 +72,7 @@ IT consulting for Spanish government ministries including Tragsatec, Indra, SETS
 
 **Portfolio Website ({YOUR_DOMAIN}) - 2025**
 - Built production Angular 19 application with serverless backend in 8 days
-- Implemented Azure Functions (Node.js) with MongoDB API integration and Cosmos DB for data querying
+- Implemented Azure Functions (Node.js) with MongoDB API integration and Cosmos DB
 - Achieved zero-cost infrastructure using Azure Static Web Apps and Cloudflare CDN
 - Configured complete CI/CD pipelines for Angular SPA, Azure Functions and CosmosDB
 

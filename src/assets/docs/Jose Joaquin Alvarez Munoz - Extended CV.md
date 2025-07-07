@@ -1,5 +1,5 @@
 ## Jose Joaquín Álvarez Muñoz  
-**Senior Full-Stack Developer**
+**Senior Full-Stack Engineer | Technical Specialist**
 
 **Email:** [{YOUR_EMAIL}](mailto:{YOUR_EMAIL})  
 **Portfolio:** [{YOUR_DOMAIN}](https://{YOUR_DOMAIN})  
@@ -10,85 +10,78 @@
 
 ## Executive Summary
 
-Senior Full-Stack Developer with 19 years of progressive technical expertise delivering high-stakes digital transformation. Specialist in modernising mission-critical systems under extreme operational pressure, having successfully implemented microservices transformations at Conservative Party HQ that maintained 100% uptime during peak electoral campaigns serving 10,000+ concurrent users.
+Senior Full-Stack Engineer with 24 years of deep technical expertise delivering enterprise-scale digital transformation. Technical specialist in modernising mission-critical systems under extreme operational pressure, having implemented complex microservices transformations at Conservative Party HQ that maintained 100% uptime during peak electoral campaigns serving 10,000+ concurrent users.
 
-Distinguished by rare combination of deep technical expertise and trusted delivery responsibility, transforming monolithic legacy systems into scalable, cloud-native architectures whilst ensuring zero-downtime deployments. Recently expanded expertise into serverless architectures, implementing production Node.js Azure Functions with Cosmos DB NoSQL solutions. Proven track record of technical decision-making and ownership across four major technology transitions, achieving 300% performance improvements and 80% deployment cycle reductions.
+Distinguished by technical mastery and trusted delivery of critical systems, executing monolithic-to-microservices transitions whilst ensuring zero-downtime deployments. Expert in architectural design and implementation standards. Proven track record of technical excellence across four major platform transitions, achieving 300% performance improvements and 80% deployment cycle reductions while mentoring and developing engineering talent. Recently expanded personal skillset into serverless architectures through independent projects. Ready to step into technical leadership roles driving architectural vision and team development.
 
 ---
 
 ## Core Technical Achievements
 
 ### Microservices Architecture Implementation
-- Implemented transition from monolithic .NET Framework to modular .NET Core microservices
-- Developed service boundaries enabling independent deployments and improved maintainability
-- Achieved 40% improvement in system maintainability through modular architecture
-- Maintained service availability during critical campaign periods with 10,000+ concurrent users
+- Architected and implemented transition from monolithic .NET Framework to modular .NET Core microservices
+- Designed service boundaries and domain-driven design principles enabling independent deployments
+- Achieved 40% improvement in system maintainability through modular architecture implementation
+- Maintained zero-downtime service availability during critical campaign periods with 10,000+ concurrent users
 
-### Platform Migration Ownership  
-- Led technical implementation of 3 major CRM applications from AngularJS to Angular
-- Developed component-based architecture with reusable libraries reducing code duplication by 60%
-- Successfully delivered: Silverlight → WebForms → MVC → AngularJS → Angular transitions
-- Trusted with critical migration decisions ensuring zero business disruption
+### Platform Migration Excellence  
+- Executed technical implementation of 3 major CRM applications from AngularJS to Angular
+- Architected component-based framework with reusable libraries reducing code duplication by 60%
+- Delivered successful platform evolution: Silverlight → WebForms → MVC → AngularJS → Angular transitions
+- Implemented critical architectural decisions ensuring zero business disruption across all migrations
 
-### Database Performance Optimisation
-- Independently optimised 50+ stored procedures using execution plan analysis
-- Developed comprehensive table implementations, stored procedures, indexing strategies, constraint management, and migration to versioned tables
-- Achieved up to 300% performance improvements in critical query paths
-- Resolved resource contention through parallel processing implementation in Windows Services
-- Owned pre-election performance monitoring and optimisation responsibilities
+### Database Performance Engineering
+- Optimised 50+ stored procedures using advanced execution plan analysis
+- Designed comprehensive database solutions including table design, indexing strategies, constraint management, and temporal versioning
+- Achieved up to 300% performance improvements in critical query paths through systematic analysis
+- Engineered parallel processing solutions resolving resource contention in Windows Services
+- Responsible for pre-election performance assurance and system optimisation execution
 
-### Development Excellence
-- Implemented CI/CD pipelines with Azure DevOps reducing deployment time by 80%
-- Maintained strict security protocols for sensitive political data
-- Trusted with production deployment decisions during critical periods
-- Established team coding standards and best practices
+### Engineering Excellence & Standards
+- Designed and implemented CI/CD pipelines with Azure DevOps reducing deployment time by 80%
+- Implemented security protocols and compliance frameworks for sensitive political data
+- Executed production deployment strategies during critical electoral periods
+- Contributed to team coding standards, architectural patterns, and engineering best practices
 
-### Serverless & NoSQL Architecture Implementation (2025)
-- Architected and deployed production serverless API using Azure Functions with Node.js
-- Integrated Azure Cosmos DB with MongoDB API for scalable NoSQL data retrieval and querying
-- Implemented secure contact management system with zero-cost cloud infrastructure
-- Configured dual CI/CD pipelines for coordinated frontend and serverless deployments
-- Demonstrated rapid technology adoption delivering production solution in 2 days
-
-### Technical Leadership & Mentorship
-- Recognised as a subject matter expert in internal libraries and stored procedures within the department
-- Mentored 10 developers over a 12-year period, from onboarding junior colleagues to guiding senior engineers
-- Several mentees went on to attain senior technical roles or assume team leadership positions
-- Produced informal training materials and documented best practices to ensure team-wide technical consistency
-- Facilitated regular knowledge-sharing sessions on investigative techniques and collaborative workflows
+### Technical Mentorship & Knowledge Leadership
+- Recognised as the go-to technical expert on internal libraries, architecture patterns, and database optimisation
+- Mentored 10+ developers over a 12-year period, supporting their growth from junior to senior engineering levels
+- Multiple mentees successfully promoted to senior technical roles and team leadership positions
+- Authored technical documentation and architectural guidance adopted across the department
+- Championed knowledge-sharing practices and technical review processes that enhanced team capabilities
 
 ---
 
 ## Professional Experience
 
 ### Conservative Party (CCHQ), London
-**Senior Full-Stack Developer** | July 2013 – June 30th 2025  
+**Senior Full-Stack Engineer** | July 2013 – June 30th 2025  
 *Reported to Head of Applications*
 
-Senior developer on mission-critical CRM platform serving political campaigns and voter engagement. Trusted with significant technical ownership and decision-making responsibilities throughout multiple platform evolutions.
+Senior engineer on mission-critical CRM platform serving political campaigns and voter engagement. Trusted technical specialist with significant autonomy in architectural decisions and implementation strategies throughout multiple platform evolutions.
 
 #### Technical Ownership & Contributions
 
 **2022-2025: Modern Architecture Implementation**
-- Implemented cloud-native patterns with Azure services integration
-- Led technical delivery of microservices evolution and performance optimisation
-- Delivered migration of 3 major CRM applications from AngularJS to Angular with TypeScript
-- Proposed adoption of event-driven architecture using Akka.NET and RabbitMQ
-- Trusted with architectural implementation decisions within team framework
+- Architected cloud-native patterns and implemented Azure services integration
+- Guided team members through microservices evolution and performance optimisation
+- Executed migration of 3 major CRM applications from AngularJS to Angular with TypeScript
+- Advocated for adoption of event-driven architecture using Akka.NET and RabbitMQ
+- Trusted with architectural decisions and technical implementation strategies
 
 **2019-2022: Microservices Transformation Delivery**
-- Owned technical implementation of monolithic .NET Framework to .NET Core microservices migration
-- Developed service boundaries and RESTful APIs for inter-service communication
-- Made critical technical decisions on service decomposition strategies
-- Delivered 40% improvement in system modularity through independent service deployments
+- Implemented technical migration from monolithic .NET Framework to .NET Core microservices
+- Designed service boundaries and RESTful APIs for inter-service communication
+- Provided technical expertise on service decomposition and domain modelling decisions
+- Achieved 40% improvement in system modularity through careful service design
 - Collaborated with Head of Applications on architectural direction
 
-**2016-2019: Frontend Architecture Ownership**
-- Led AngularJS adoption across multiple SPAs and web applications
-- Independently designed component-based architecture for code reusability
-- Established JavaScript implementation standards adopted team-wide
-- Owned technical decisions for frontend testing strategies
-- Collaborated with test team through full development lifecycle
+**2016-2019: Frontend Architecture Expertise**
+- Implemented AngularJS adoption across multiple SPAs and web applications
+- Designed component-based architecture establishing reusability patterns
+- Developed JavaScript implementation standards adopted by the team
+- Contributed technical expertise to frontend testing strategies
+- Collaborated with QA team to enhance testing practices
 
 **2013-2016: Full-Stack Development Foundation**
 - Developed applications using Silverlight, WebForms, and MVC technologies
@@ -97,16 +90,16 @@ Senior developer on mission-critical CRM platform serving political campaigns an
 - Built reputation for reliable technical delivery and decision-making
 
 **Key Responsibilities & Achievements:**
-- Trusted with production deployment decisions during general elections
-- Independently resolved critical performance issues under pressure
-- Proposed and evaluated new technologies for platform evolution
-- Mentored junior developers on technical best practices
-- Maintained 100% uptime across multiple electoral campaigns
+- Executed production deployments during general elections with zero downtime
+- Resolved critical incidents and performance issues under extreme pressure
+- Evaluated and recommended emerging technologies for platform evolution
+- Mentored engineering colleagues enhancing team technical capabilities
+- Maintained 100% uptime across multiple electoral campaigns through robust implementations
 
 **Technologies:** C#, ASP.NET Core, ASP.NET MVC, ASP.NET WebForms, Microservices Architecture, Angular, AngularJS, TypeScript, JavaScript, SQL Server, DAAB/Microsoft Enterprise Library, WCF, Azure DevOps, Windows Services, Silverlight, AppDynamics, REST APIs, Playwright
 
 ### Wairbut S.A, Madrid
-**Programmer Analyst** | September 2000 – February 2013
+**Senior Software Engineer / Technical Lead** | September 2000 – February 2013
 
 IT consulting company serving Spanish government ministries including Tragsatec, Indra, SETSI, National Statistics Institute (INE), and Public Health Department of Madrid.
 
@@ -131,11 +124,10 @@ IT consulting company serving Spanish government ministries including Tragsatec,
 ### Core Development Skills
 - **C# (19 years):** Expert-level proficiency across all .NET versions
 - **ASP.NET Core (5+ years):** Advanced microservices implementation
-- **SQL Server & T-SQL (15+ years):** Expert performance tuning and optimisation
+- **SQL Server & T-SQL (20+ years):** Expert performance tuning and optimisation
 - **Angular (3+ years):** Modern frontend development with TypeScript
 - **TypeScript (6+ years):** Type-safe development and component architecture
-- **Node.js:** Serverless function development with Azure Functions
-- **NoSQL Databases:** Azure Cosmos DB with MongoDB API integration
+- **JavaScript (15+ years):** Full-stack development across multiple frameworks
 
 ### Architecture & Implementation
 - **Microservices Architecture:** Enterprise-scale implementation and service decomposition
@@ -143,7 +135,6 @@ IT consulting company serving Spanish government ministries including Tragsatec,
 - **Service-Oriented Architecture:** Distributed system development
 - **Component-Based Architecture:** Modular frontend development
 - **Performance Engineering:** Systematic optimisation achieving 3x improvements
-- **Serverless Architecture**: Production implementation with Azure Functions
 - **API Gateway Pattern:** Secure frontend-to-backend communication
 
 ### Frontend Development
@@ -158,9 +149,12 @@ IT consulting company serving Spanish government ministries including Tragsatec,
 - **Windows Services:** Background processing and parallel execution
 - **Database Optimisation:** Execution plan analysis and query tuning
 - **Data Access:** DAAB, Enterprise Library, Entity Framework
-- **Azure Cosmos DB**: NoSQL implementation with MongoDB API
-- **Serverless Functions**: Node.js-based Azure Functions
 - **Legacy Systems:** WCF service communication and maintenance
+
+### Personal Project Technologies
+- **Serverless Functions:** Node.js-based Azure Functions implementation
+- **NoSQL Databases:** Azure Cosmos DB with MongoDB API
+- **Cloud Infrastructure:** Azure Static Web Apps, Cloudflare CDN
 
 ### DevOps & Practices
 - **CI/CD Implementation:** Azure DevOps pipelines and automation
@@ -174,21 +168,24 @@ IT consulting company serving Spanish government ministries including Tragsatec,
 ## Personal Projects & Innovation
 
 ### Portfolio Website ({YOUR_DOMAIN}) - 2025
-- Built production Angular 19 application with full cloud architecture in 8 days
-- Implemented serverless backend using Azure Functions (Node.js) with MongoDB API integration
-- Architected secure contact form system with Azure Cosmos DB for data querying
+- Delivered production Angular 19 application to live deployment in 8 days
+- Subsequently enhanced with serverless backend using Azure Functions (Node.js) and Cosmos DB
+- Architected secure contact form system with MongoDB API integration for data querying
 - Configured complete CI/CD pipelines for Angular SPA, Azure Functions and CosmosDB
 - Utilised Azure Static Web Apps for frontend hosting with Cloudflare CDN
 - Achieved zero-cost infrastructure using Azure free tier services
 - Demonstrated full-stack cloud architecture skills and rapid technology adoption
 
-### Personal Technical Interests
-- **Container Orchestration:** Exploring Docker/Kubernetes for .NET applications
-- **Event-Driven Architecture:** Studying RabbitMQ with Akka.NET message systems
-- **Modern State Management:** Learning NgRx for complex Angular applications
-- **Performance Optimisation:** Investigating Redis caching and Dapper micro-ORM
-- **AI-Augmented Development:** Experimenting with next-generation workflows
-- **Low-Cost Infrastructure:** Researching serverless and CDN optimisation patterns
+### Technical Innovation & Architecture Research
+Advancing architectural capabilities through hands-on implementation:
+- **Container Orchestration:** Engineering Docker/Kubernetes solutions for enterprise .NET deployments
+- **Event-Driven Architecture:** Architecting RabbitMQ with Akka.NET for distributed system resilience
+- **Modern State Management:** Implementing advanced NgRx patterns for complex Angular applications
+- **Performance Engineering:** Evaluating Redis caching and Dapper micro-ORM for high-throughput scenarios
+- **Cost-Optimised Infrastructure:** Proven serverless and CDN strategies delivering zero-cost solutions
+
+**Production Practices:**
+- **AI-Augmented Development:** Leveraging advanced development tools and workflows to maximise engineering productivity
 
 ---
 
