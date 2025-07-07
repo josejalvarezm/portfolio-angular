@@ -174,10 +174,10 @@ IT consulting company serving Spanish government ministries including Tragsatec,
 ## Personal Projects & Innovation
 
 ### Portfolio Website ({YOUR_DOMAIN}) - 2025
-- Built production Angular 19 application with full cloud architecture in 10 days
+- Built production Angular 19 application with full cloud architecture in 8 days
 - Implemented serverless backend using Azure Functions (Node.js) with MongoDB API integration
-- Architected secure contact form system with Azure Cosmos DB for data persistence
-- Configured complete CI/CD pipelines for both Angular SPA, Azure Functions and CosmosDB
+- Architected secure contact form system with Azure Cosmos DB for data querying
+- Configured complete CI/CD pipelines for Angular SPA, Azure Functions and CosmosDB
 - Utilised Azure Static Web Apps for frontend hosting with Cloudflare CDN
 - Achieved zero-cost infrastructure using Azure free tier services
 - Demonstrated full-stack cloud architecture skills and rapid technology adoption

@@ -69,9 +69,10 @@ IT consulting for Spanish government ministries including Tragsatec, Indra, SETS
 ## Notable Projects
 
 **Portfolio Website ({YOUR_DOMAIN}) - 2025**
-- Built production Angular 19 application with serverless backend in 10 days
-- Implemented Azure Functions (Node.js) with Cosmos DB for contact management
+- Built production Angular 19 application with serverless backend in 8 days
+- Implemented Azure Functions (Node.js) with MongoDB API integration and Cosmos DB for data querying
 - Achieved zero-cost infrastructure using Azure Static Web Apps and Cloudflare CDN
+- Configured complete CI/CD pipelines for Angular SPA, Azure Functions and CosmosDB
 
 ---
 
