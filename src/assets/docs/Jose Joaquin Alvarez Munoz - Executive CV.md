@@ -54,7 +54,7 @@ IT consulting for Spanish government ministries including Tragsatec, Indra, SETS
 
 ## Technical Skills
 
-**Core Expertise:** C# (24 years) | ASP.NET Core | SQL Server & T-SQL | Angular | TypeScript | Microservices
+**Core Expertise:** C# (19 years) | ASP.NET Core | SQL Server & T-SQL | Angular | TypeScript | Microservices
 
 **Full Stack:** 
 - **Frontend:** Angular, AngularJS, JavaScript, Bootstrap, Component Architecture

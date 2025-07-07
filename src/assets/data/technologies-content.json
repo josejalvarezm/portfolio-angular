@@ -2,8 +2,8 @@
   "heroSkills": [
     {
       "name": "C#",
-      "experience": "24+ years",
-      "experienceYears": 24,
+      "experience": "19 years",
+      "experienceYears": 19,
       "proficiencyPercent": 95,
       "level": "Expert",
       "icon": "code"
@@ -111,8 +111,8 @@
         },
         {
           "name": "JavaScript",
-          "experience": "24+ years",
-          "experienceYears": 24,
+          "experience": "19 years",
+          "experienceYears": 19,
           "proficiencyPercent": 95,
           "level": "Expert"
         },
@@ -152,8 +152,8 @@
       "technologies": [
         {
           "name": "C#",
-          "experience": "24+ years",
-          "experienceYears": 24,
+          "experience": "19 years",
+          "experienceYears": 19,
           "proficiencyPercent": 95,
           "level": "Expert"
         },

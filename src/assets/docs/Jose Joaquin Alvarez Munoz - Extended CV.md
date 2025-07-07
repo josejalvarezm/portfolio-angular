@@ -10,7 +10,7 @@
 
 ## Executive Summary
 
-Senior Full-Stack Developer with 24 years of progressive technical expertise delivering high-stakes digital transformation. Specialist in modernising mission-critical systems under extreme operational pressure, having successfully implemented microservices transformations at Conservative Party HQ that maintained 100% uptime during peak electoral campaigns serving 10,000+ concurrent users.
+Senior Full-Stack Developer with 19 years of progressive technical expertise delivering high-stakes digital transformation. Specialist in modernising mission-critical systems under extreme operational pressure, having successfully implemented microservices transformations at Conservative Party HQ that maintained 100% uptime during peak electoral campaigns serving 10,000+ concurrent users.
 
 Distinguished by rare combination of deep technical expertise and trusted delivery responsibility, transforming monolithic legacy systems into scalable, cloud-native architectures whilst ensuring zero-downtime deployments. Recently expanded expertise into serverless architectures, implementing production Node.js Azure Functions with Cosmos DB NoSQL solutions. Proven track record of technical decision-making and ownership across four major technology transitions, achieving 300% performance improvements and 80% deployment cycle reductions.
 
@@ -129,7 +129,7 @@ IT consulting company serving Spanish government ministries including Tragsatec,
 ## Technical Expertise
 
 ### Core Development Skills
-- **C# (24+ years):** Expert-level proficiency across all .NET versions
+- **C# (19 years):** Expert-level proficiency across all .NET versions
 - **ASP.NET Core (5+ years):** Advanced microservices implementation
 - **SQL Server & T-SQL (15+ years):** Expert performance tuning and optimisation
 - **Angular (3+ years):** Modern frontend development with TypeScript
