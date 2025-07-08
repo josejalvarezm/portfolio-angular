@@ -96,7 +96,7 @@ Senior engineer on mission-critical CRM platform serving political campaigns and
 - Mentored engineering colleagues enhancing team technical capabilities
 - Maintained 100% uptime across multiple electoral campaigns through robust implementations
 
-**Technologies:** C#, ASP.NET Core, ASP.NET MVC, ASP.NET WebForms, Microservices Architecture, Angular, AngularJS, TypeScript, JavaScript, SQL Server, DAAB/Microsoft Enterprise Library, WCF, Azure DevOps, Windows Services, Silverlight, AppDynamics, REST APIs, Playwright
+**Technologies:** C#, ASP.NET Core, ASP.NET MVC, ASP.NET WebForms, Microservices Architecture, Angular, AngularJS, TypeScript, JavaScript, SQL Server, DAAB/Microsoft Enterprise Library, WCF, Azure DevOps, Windows Services, Silverlight, AppDynamics, REST APIs, Playwright, EF4
 
 ### Wairbut S.A, Madrid
 **Senior Software Engineer / Technical Lead** | September 2000 – February 2013

@@ -70,16 +70,7 @@
       "highlights": {
         "title": "Professional Differentiators",
         "items": [
-          {
-            "icon": "success-standard",
-            "title": "AI Productivity Success:",
-            "description": "3.5x productivity gains with 89% collaboration efficiency and 95% AI suggestion acceptance",
-            "link": {
-              "text": "(Live at {YOUR_DOMAIN})",
-              "url": "https://{YOUR_DOMAIN}",
-              "ariaLabel": "View live portfolio site"
-            }
-          },
+
           {
             "icon": "cloud-network",
             "title": "Microservices Architecture Specialist:",
@@ -94,6 +85,16 @@
             "icon": "pie-chart",
             "title": "Performance Optimization Specialist:",
             "description": "300% improvements through advanced T-SQL optimization"
+          },
+          {
+            "icon": "success-standard",
+            "title": "AI Productivity Success:",
+            "description": "3.5x productivity gains with 89% collaboration efficiency and 95% AI suggestion acceptance",
+            "link": {
+              "text": "(Live at {YOUR_DOMAIN})",
+              "url": "https://{YOUR_DOMAIN}",
+              "ariaLabel": "View live portfolio site"
+            }
           }
         ]
       }
@@ -113,11 +114,11 @@
       "researchStack": {
         "title": "Innovation & Research",
         "items": [
-          "<strong>AI-Augmented Development</strong> - 3.5x productivity proven",
-          "<strong>Zero-Cost Architecture</strong> - Azure Static Web Apps + Cloudflare",
-          "<strong>Container Orchestration</strong> - Docker for .NET applications",
-          "<strong>Event-Driven Systems</strong> - RabbitMQ with Akka.NET",
-          "<strong>Modern State Management</strong> - NgRx for Angular apps"
+          "<strong>Serverless Portfolio Architecture:</strong> Deployed a fully functional web application using Azure Static Web Apps, Azure Functions (Node.js), and Cosmos DB with cost-effective scaling.",
+          "<strong>Modern Frontend Development (Angular):</strong> Developed a responsive and interactive user interface with Angular, incorporating best practices for state management and component architecture.",
+          "<strong>Cloud-Native Development (Azure Functions, Node.js):</strong> Implemented serverless backend functions using Azure Functions and Node.js to handle API requests and data processing efficiently.",
+          "<strong>NoSQL Database Integration (Cosmos DB):</strong> Integrated Cosmos DB as the database solution, leveraging its scalability and flexibility for data storage and retrieval.",
+          "<strong>AI-Augmented Development</strong> - 3.5x productivity proven"
         ]
       },
       "note": {

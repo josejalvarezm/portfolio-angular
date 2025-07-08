@@ -34,7 +34,7 @@ Senior engineer and technical specialist on mission-critical CRM platform servin
 - **2022-2025:** Cloud-native patterns, Angular migrations, performance optimisation
 - **2019-2022:** Microservices transformation, .NET Core migration, RESTful API development
 - **2016-2019:** AngularJS SPA architecture, component-based frontend design
-- **2013-2016:** Silverlight, WebForms, MVC development, performance baseline establishment
+- **2013-2016:** Silverlight, EF4, WebForms, MVC development, performance baseline establishment
 
 **Technologies:** C#, ASP.NET Core, Microservices, Angular, TypeScript, SQL Server, Azure DevOps, Windows Services, AppDynamics
 
@@ -71,8 +71,8 @@ IT consulting for Spanish government ministries including Tragsatec, Indra, SETS
 ## Notable Projects
 
 **Portfolio Website ({YOUR_DOMAIN}) - 2025**
-- Built production Angular 19 application with serverless backend in 8 days
-- Implemented Azure Functions (Node.js) with MongoDB API integration and Cosmos DB
+- Delivered production Angular 19 application to live deployment in 8 days
+- Subsequently enhanced with serverless backend using Azure Functions (Node.js), MongoDB API integration and Cosmos DB
 - Achieved zero-cost infrastructure using Azure Static Web Apps and Cloudflare CDN
 - Configured complete CI/CD pipelines for Angular SPA, Azure Functions and CosmosDB
 
@@ -81,4 +81,4 @@ IT consulting for Spanish government ministries including Tragsatec, Indra, SETS
 ## Education
 
 **Marine Engineering** - University of Oviedo, Spain  
-Engineering foundation providing strong analytical and problem-solving skills applied to software architecture.
+Strong analytical and problem-solving skills applied to software development.
