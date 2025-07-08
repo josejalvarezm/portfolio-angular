@@ -1,7 +1,7 @@
 {
   "banner": {
     "heading": "José Joaquín Álvarez Muñoz",
-    "description": "Senior Full-Stack Developer & Microservices Architecture Specialist with 24+ years delivering mission-critical systems. Expert in modernizing legacy systems with demonstrated 3.5x productivity gains through AI-augmented development.",
+    "description": "Senior Full-Stack Developer & Microservices Architecture Specialist with 24+ years delivering mission-critical systems. Expert in modernizing legacy systems serving 10,000+ concurrent users with 100% uptime during critical operations.",
     "buttons": {
       "primary": {
         "text": "View My Experience",
@@ -37,13 +37,13 @@
         "ariaLabel": "Explore technical expertise"
       },
       {
-        "id": "ai-productivity",
-        "icon": "bolt",
-        "title": "AI-Augmented Development",
-        "description": "Demonstrated 3.5x productivity gains with 89% collaboration efficiency. Complete MVP delivered in 8 days vs 28 days traditional, with 95% AI suggestion acceptance rate and 94% quality score.",
-        "linkText": "See Case Study →",
-        "linkRoute": "/development-story",
-        "ariaLabel": "View AI development case study"
+        "id": "mission-critical-delivery",
+        "icon": "shield-check",
+        "title": "Zero-Downtime Mission-Critical Delivery",
+        "description": "11+ years maintaining 100% uptime during UK general elections with 10,000+ concurrent users. Trusted with production deployments during the most critical operational periods.",
+        "linkText": "View Track Record →",
+        "linkRoute": "/experience",
+        "ariaLabel": "View mission-critical delivery experience"
       }
     ]
   },
