@@ -71,10 +71,11 @@ IT consulting for Spanish government ministries including Tragsatec, Indra, SETS
 ## Notable Projects
 
 **Portfolio Website ({YOUR_DOMAIN}) - 2025**
-- Delivered production Angular 19 application to live deployment in 8 days
-- Subsequently enhanced with serverless backend using Azure Functions (Node.js), MongoDB API integration and Cosmos DB
-- Achieved zero-cost infrastructure using Azure Static Web Apps and Cloudflare CDN
-- Configured complete CI/CD pipelines for Angular SPA, Azure Functions and CosmosDB
+Interactive online CV demonstrating modern architectural patterns:
+- Production Angular 19 application with serverless backend architecture
+- Azure Functions (Node.js) with Cosmos DB for scalable API implementation
+- Zero-cost infrastructure through Azure Static Web Apps and Cloudflare CDN
+- Automated CI/CD pipelines ensuring continuous deployment excellence
 
 ---
 
