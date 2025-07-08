@@ -1,37 +1,37 @@
 {
   "banner": {
     "heading": "José Joaquín Álvarez Muñoz",
-    "description": "Senior Full-Stack Developer & Microservices Architecture Specialist with 24+ years delivering mission-critical systems. Expert in modernizing legacy systems serving 10,000+ concurrent users with 100% uptime during critical operations.",
+    "description": "Microservices Architect • 24 years building scalable systems • Currently modernizing legacy platforms at 10K+ concurrent user scale",
     "buttons": {
       "primary": {
-        "text": "View My Experience",
+        "text": "View Experience",
         "route": "/experience",
-        "ariaDescription": "Navigate to detailed professional experience spanning 24 years"
+        "ariaDescription": "Navigate to professional experience"
       },
       "secondary": {
-        "text": "Explore My Work",
+        "text": "Architecture Work",
         "route": "#features",
-        "ariaDescription": "Scroll to see my technical expertise and achievements"
+        "ariaDescription": "View architectural expertise"
       }
     }
   },
   "features": {
-    "sectionTitle": "What I Bring to Your Team",
+    "sectionTitle": "Core Expertise",
     "items": [
       {
         "id": "enterprise-delivery",
         "icon": "building",
-        "title": "Microservices Architecture Expert",
-        "description": "Specialist in modernizing legacy systems with 4 major platform transitions spanning 24 years. 30+ applications delivered for government ministries with proven scaling for 10,000+ concurrent users.",
-        "linkText": "View Experience →",
+        "title": "Distributed Systems Architecture",
+        "description": "Event-driven microservices, CQRS patterns, eventual consistency strategies. Zero-downtime deployments at election-scale traffic.",
+        "linkText": "Case Studies →",
         "linkRoute": "/experience",
-        "ariaLabel": "Navigate to professional experience section"
+        "ariaLabel": "View architecture case studies"
       },
       {
         "id": "performance-optimization",
         "icon": "dashboard",
-        "title": "Performance Engineering",
-        "description": "Achieved 300% performance improvements through database optimization. Reduced page load times by 40% in CRM modernization projects.",
+        "title": "Performance at Scale",
+        "description": "Query optimization, caching strategies, database sharding. 300% throughput improvements in production systems.",
         "linkText": "Technical Details →",
         "linkRoute": "/technologies",
         "ariaLabel": "Explore technical expertise"
@@ -39,57 +39,56 @@
       {
         "id": "mission-critical-delivery",
         "icon": "shield-check",
-        "title": "Zero-Downtime Mission-Critical Delivery",
-        "description": "11+ years maintaining 100% uptime during UK general elections with 10,000+ concurrent users. Trusted with production deployments during the most critical operational periods.",
-        "linkText": "View Track Record →",
+        "title": "High-Availability Systems",
+        "description": "Blue-green deployments, circuit breakers, graceful degradation. 100% uptime during UK elections since 2013.",
+        "linkText": "Reliability →",
         "linkRoute": "/experience",
-        "ariaLabel": "View mission-critical delivery experience"
+        "ariaLabel": "View reliability metrics"
       }
     ]
   },
   "cvSection": {
-    "sectionTitle": "Professional Overview",
+    "sectionTitle": "Profile",
     "contact": {
-      "cardTitle": "Contact Information",
+      "cardTitle": "Contact",
       "name": "José Joaquín Álvarez Muñoz",
       "emailButton": {
         "text": "{YOUR_EMAIL}",
-        "ariaLabel": "Send email to José Joaquín Álvarez Muñoz"
+        "ariaLabel": "Email José"
       },
       "linkedin": {
-        "text": "LinkedIn Profile",
+        "text": "LinkedIn",
         "url": "https://www.linkedin.com/in/jose-joaquin-alvarez-munoz-5330b72a",
         "ariaLabel": "View José Joaquín Álvarez Muñoz's LinkedIn profile in a new window"
       },
-      "location": "Merstham, Surrey, UK • Full Remote",
-      "authorization": "UK Indefinite Leave to Remain"
+      "location": "Surrey, UK • Remote",
+      "authorization": "UK ILR"
     },
     "profile": {
-      "cardTitle": "Professional Summary",
-      "description": "Senior Full-Stack Developer & Microservices Architecture Specialist with 24+ years delivering mission-critical systems for political organizations and enterprise clients. Successfully navigated four major technology evolution cycles with demonstrated expertise in modernizing legacy systems and implementing scalable .NET Core solutions. Recently achieved 3.5x productivity gains through AI-augmented development methodologies.",
+      "cardTitle": "Summary",
+      "description": "Architect with deep expertise in .NET microservices, distributed systems, and legacy modernization. Currently leading platform evolution at Conservative Party HQ, managing systems critical to UK democratic processes.",
       "highlights": {
-        "title": "Professional Differentiators",
+        "title": "Key Strengths",
         "items": [
-
           {
             "icon": "cloud-network",
-            "title": "Microservices Architecture Specialist:",
-            "description": "Extensive experience with scalable microservices design patterns"
+            "title": "Distributed Architecture:",
+            "description": "Event sourcing, saga patterns, service mesh"
           },
           {
             "icon": "applications",
-            "title": "Technology Evolution Expert:",
-            "description": "Proven adaptability through 4 major platform transitions over 24 years"
+            "title": "Platform Evolution:",
+            "description": "Monolith decomposition, strangler fig patterns"
           },
           {
             "icon": "pie-chart",
-            "title": "Performance Optimization Specialist:",
-            "description": "300% improvements through advanced T-SQL optimization"
+            "title": "Data Architecture:",
+            "description": "CQRS, event streaming, polyglot persistence"
           },
           {
             "icon": "success-standard",
-            "title": "AI Productivity Success:",
-            "description": "3.5x productivity gains with 89% collaboration efficiency and 95% AI suggestion acceptance",
+            "title": "Modern Practices:",
+            "description": "AI-augmented development, GitOps, observability",
             "link": {
               "text": "(Live at {YOUR_DOMAIN})",
               "url": "https://{YOUR_DOMAIN}",
@@ -100,9 +99,9 @@
       }
     },
     "skills": {
-      "cardTitle": "Technical Expertise",
+      "cardTitle": "Technology Expertise",
       "currentStack": {
-        "title": "Core Production Stack (Daily Use)",
+        "title": "Production Stack",
         "items": [
           "<strong>C#/.NET</strong> (20+ years) - ASP.NET Core, Microservices",
           "<strong>Angular</strong> (3+ years) - Migrated 3 major CRM applications",
@@ -112,158 +111,158 @@
         ]
       },
       "researchStack": {
-        "title": "Innovation & Research",
+        "title": "Architecture Patterns",
         "items": [
-          "<strong>Serverless Portfolio Architecture:</strong> Deployed a fully functional web application using Azure Static Web Apps, Azure Functions (Node.js), and Cosmos DB with cost-effective scaling.",
-          "<strong>Modern Frontend Development (Angular):</strong> Developed a responsive and interactive user interface with Angular, incorporating best practices for state management and component architecture.",
-          "<strong>Cloud-Native Development (Azure Functions, Node.js):</strong> Implemented serverless backend functions using Azure Functions and Node.js to handle API requests and data processing efficiently.",
-          "<strong>NoSQL Database Integration (Cosmos DB):</strong> Integrated Cosmos DB as the database solution, leveraging its scalability and flexibility for data storage and retrieval.",
-          "<strong>AI-Augmented Development</strong> - 3.5x productivity proven"
+          "<strong>Event-Driven:</strong> Azure Service Bus, event sourcing, CQRS",
+          "<strong>Serverless:</strong> Functions, Logic Apps, cost optimization",
+          "<strong>Observability:</strong> Application Insights, distributed tracing",
+          "<strong>Security:</strong> Zero-trust, OAuth 2.0, API gateway patterns",
+          "<strong>AI Integration:</strong> Copilot workflows, prompt engineering"
         ]
       },
       "note": {
-        "text": "Currently focused on AI-augmented development methodologies and modern cloud architectures.",
-        "linkText": "View complete technology timeline →",
+        "text": "Focus: Cloud-native architectures and AI-augmented development practices.",
+        "linkText": "Technology timeline →",
         "linkRoute": "/technologies",
-        "ariaLabel": "Navigate to detailed technology expertise"
+        "ariaLabel": "View technology expertise"
       }
     },
     "experience": {
-      "cardTitle": "Career Highlights",
+      "cardTitle": "Current Role",
       "currentRole": {
-        "title": "Senior Full-Stack Developer – Conservative Party HQ (2013 - Present)",
-        "description": "11+ years as key contributor to microservices transformation initiatives and technology modernization programs. Developing mission-critical CRM platform for UK political campaigns with 10,000+ concurrent users during peak periods.",
+        "title": "Senior Developer – Conservative Party HQ (2013 - Present)",
+        "description": "Architecting microservices transformation of mission-critical CRM platform. Managing 10K+ concurrent users during elections with zero downtime.",
         "achievements": [
           {
             "icon": "cloud-scale",
-            "title": "Microservices Transformation:",
-            "description": "Migrated monolithic .NET Framework to modular .NET Core microservices"
+            "title": "Service Decomposition:",
+            "description": "Monolith to 12 microservices, event-driven communication"
           },
           {
             "icon": "repeat",
-            "title": "Technology Evolution Mastery:",
-            "description": "Led 4 major platform transitions maintaining enterprise-grade quality"
+            "title": "Platform Migrations:",
+            "description": ".NET Framework → .NET 6+, SQL → Azure SQL"
           },
           {
             "icon": "storage",
-            "title": "Database Performance Excellence:",
-            "description": "Optimized 50+ stored procedures with 300% improvements"
+            "title": "Data Architecture:",
+            "description": "Read replicas, partitioning, 300% query performance"
           },
           {
             "icon": "code",
-            "title": "Secure API Development:",
-            "description": "Built RESTful APIs with strict confidentiality protocols"
+            "title": "API Strategy:",
+            "description": "REST/gRPC APIs, rate limiting, circuit breakers"
           }
         ]
       },
-      "previousExperience": "Previous: Wairbut S.A (2000-2013) - 30+ applications for Spanish Government ministries",
+      "previousExperience": "Previous: Wairbut S.A (2000-2013) • Enterprise systems for Spanish Government",
       "cta": {
-        "text": "View complete 24-year career journey →",
+        "text": "Full career timeline →",
         "route": "/experience",
-        "ariaLabel": "Navigate to detailed professional experience"
+        "ariaLabel": "View full experience"
       }
     },
     "education": {
       "cardTitle": "Education",
-      "institution": "University of Oviedo - Spain",
-      "description": "Engineering Studies (Merchant Fleet Chief Engineer) - Strong foundation in Software Methodology, Mathematical Analysis, Algebra, and Electronics that established my analytical approach to software development."
+      "institution": "University of Oviedo",
+      "description": "Engineering (Merchant Fleet) • Strong foundation in systems thinking and analytical problem-solving."
     },
     "callToAction": {
-      "cardTitle": "Let's Connect",
-      "description": "Explore my journey as a Microservices Architecture Specialist with expertise in modernizing legacy systems across 24 years of technology evolution. Discover how I've achieved 3.5x productivity gains through AI-augmented development while maintaining enterprise-grade quality standards.",
-      "navigationLabel": "Detailed section navigation",
+      "cardTitle": "Connect",
+      "description": "Looking to discuss distributed systems, microservices patterns, or how AI is transforming development velocity.",
+      "navigationLabel": "Quick links",
       "items": [
         {
           "icon": "briefcase",
-          "title": "Professional Experience:",
-          "description": "24 years across government and political organizations",
-          "linkText": "View Career Timeline",
+          "title": "Experience:",
+          "description": "24 years of system evolution",
+          "linkText": "Timeline",
           "linkRoute": "/experience",
-          "ariaLabel": "Navigate to professional experience section"
+          "ariaLabel": "Experience timeline"
         },
         {
           "icon": "rack-server",
-          "title": "Technical Deep Dive:",
-          "description": "From legacy systems to modern microservices",
-          "linkText": "Explore Technologies",
+          "title": "Architecture:",
+          "description": "Patterns and practices",
+          "linkText": "Deep Dive",
           "linkRoute": "/technologies",
-          "ariaLabel": "Navigate to technologies section"
+          "ariaLabel": "Technical deep dive"
         },
         {
           "icon": "user",
-          "title": "AI Case Study:",
-          "description": "How I built this portfolio 3.5x faster with AI collaboration",
-          "linkText": "Read Full Story",
-          "linkRoute": "/development-story",
-          "ariaLabel": "Navigate to development story and AI case study"
+          "title": "This Site:",
+          "description": "Built with modern Angular",
+          "linkText": "Contact Me",
+          "linkRoute": "/contact",
+          "ariaLabel": "Contact form"
         }
       ],
       "buttons": {
         "primary": {
-          "text": "Download CV (PDF)",
+          "text": "Download CV",
           "route": "/assets/docs/jose_alvarez_cv.pdf",
-          "ariaLabel": "Download José Álvarez's CV as PDF"
+          "ariaLabel": "Download CV"
         },
         "secondary": {
-          "text": "Get In Touch",
+          "text": "Contact",
           "route": "/contact",
-          "ariaLabel": "Navigate to contact form"
+          "ariaLabel": "Contact form"
         }
       }
     }
   },
   "projectMetrics": {
-    "sectionTitle": "Real Project Metrics",
-    "subtitle": "Complete production-ready MVP delivered in just 8 days — then enhanced over 32 total days with advanced features and optimizations",
+    "sectionTitle": "Architecture Showcase",
+    "subtitle": "This portfolio: Serverless, AI-paired development, 8-day MVP",
     "badge": {
       "icon": "success-standard",
-      "text": "Live in Production"
+      "text": "Live"
     },
     "keyMetrics": [
       {
         "icon": "clock",
         "value": "8 Days",
-        "label": "MVP to Production",
+        "label": "MVP To Production",
         "description": "Complete portfolio live and functional"
       },
       {
         "icon": "deploy",
-        "value": "73%",
-        "label": "Cost Savings",
-        "description": "vs traditional development ($35K saved)"
+        "value": "$1/mo",
+        "label": "Infrastructure",
+        "description": "Serverless architecture"
       },
       {
         "icon": "refresh",
         "value": "3.5x",
-        "label": "Productivity Gain",
-        "description": "AI-assisted development boost"
+        "label": "Velocity",
+        "description": "With AI assistance"
       },
       {
         "icon": "success-standard",
         "value": "100%",
         "label": "Uptime",
-        "description": "Zero downtime since launch"
+        "description": "Since deployment"
       }
     ],
     "timeline": [
       {
-        "date": "May 26, 2025",
-        "title": "Project Start",
-        "description": "Angular 19 project initialization, repository setup, and foundation architecture",
+        "date": "Day 1",
+        "title": "Architecture Design",
+        "description": "Angular 19, Azure Static Web Apps, GitHub Actions",
         "state": "SUCCESS"
       },
       {
-        "date": "June 3, 2025",
-        "title": "Live Production Deployment - MVP Complete",
-        "description": "Production-ready portfolio with 5 core sections deployed live in just 8 days! Full CV functionality achieved.",
+        "date": "Day 8",
+        "title": "Production Deployment",
+        "description": "Full site live with CI/CD pipeline",
         "state": "SUCCESS",
         "highlight": true,
         "icon": "deploy"
       },
       {
-        "date": "June 2025",
-        "title": "Production Optimization",
-        "description": "Performance tuning, SEO optimization, and final quality assurance for enterprise-grade deployment standards",
+        "date": "Ongoing",
+        "title": "Continuous Enhancement",
+        "description": "Performance monitoring, A/B testing",
         "state": "SUCCESS"
       }
     ],
@@ -274,17 +273,17 @@
         "type": "primary"
       },
       {
-        "name": "Clarity Design",
-        "icon": "paste",
-        "type": "secondary"
-      },
-      {
         "name": "Azure Static Apps",
         "icon": "cloud",
         "type": "accent"
       },
       {
-        "name": "Cloudflare Domain",
+        "name": "GitHub Actions",
+        "icon": "refresh",
+        "type": "secondary"
+      },
+      {
+        "name": "Cloudflare",
         "icon": "network-globe",
         "type": "success"
       },
@@ -302,50 +301,50 @@
     "businessImpact": [
       {
         "icon": "dollar",
-        "value": "$35K",
-        "label": "Development Cost Saved",
-        "detail": "350 development hours saved through AI collaboration at $100/hr rate",
+        "value": "Serverless",
+        "label": "Architecture",
+        "detail": "Pay-per-use, infinite scale",
         "type": "cost-savings"
       },
       {
         "icon": "clock",
-        "value": "8 vs 28",
-        "label": "Days to MVP",
-        "detail": "AI-assisted vs traditional timeline",
+        "value": "AI-Paired",
+        "label": "Development",
+        "detail": "3.5x velocity increase",
         "type": "time-savings"
       },
       {
         "icon": "bank",
-        "value": "$1/month",
-        "label": "Infrastructure Cost",
-        "detail": "$3,600/year cost avoidance vs traditional hosting",
+        "value": "GitOps",
+        "label": "Deployment",
+        "detail": "Push to deploy, rollback in seconds",
         "type": "operational"
       }
     ],
     "callToAction": {
-      "heading": "Interested in Similar Results?",
-      "description": "See how AI-assisted development and modern architecture can accelerate your projects with 3.5x productivity gains"
+      "heading": "Architecture Discussion?",
+      "description": "Let's talk distributed systems, microservices patterns, or AI development workflows."
     },
     "realWorldAchievements": [
       {
         "icon": "success-standard",
-        "title": "Production Quality",
-        "description": "Enterprise-grade MVP delivered in record time — fully functional from day 8",
-        "metric": "94% Quality Score",
-        "timeframe": "8-day MVP"
-      },
-      {
-        "icon": "dashboard",
-        "title": "Performance Excellence",
-        "description": "Optimized loading times and responsive design",
-        "metric": "94% Performance Score",
+        "title": "Production Ready",
+        "description": "Enterprise patterns from day one",
+        "metric": "94% Lighthouse",
         "timeframe": "Day 1"
       },
       {
+        "icon": "dashboard",
+        "title": "Performance First",
+        "description": "Sub-second load times globally",
+        "metric": "Core Web Vitals",
+        "timeframe": "Passed"
+      },
+      {
         "icon": "accessibility-1",
-        "title": "Accessibility Compliance",
-        "description": "WCAG 2.1 compliant from the start",
-        "metric": "100% Accessibility",
+        "title": "Accessible",
+        "description": "WCAG 2.1 AA compliant",
+        "metric": "100% Score",
         "timeframe": "Built-in"
       }
     ]

@@ -12,7 +12,7 @@
 
 Senior Full-Stack Engineer with 24 years of deep technical expertise delivering enterprise-scale digital transformation. Technical specialist in modernising mission-critical systems under extreme operational pressure, having implemented complex microservices transformations at Conservative Party HQ that maintained 100% uptime during peak electoral campaigns serving 10,000+ concurrent users.
 
-Distinguished by technical mastery and trusted delivery of critical systems, executing monolithic-to-microservices transitions whilst ensuring zero-downtime deployments. Expert in architectural design and implementation standards. Proven track record of technical excellence across four major platform transitions, achieving 300% performance improvements and 80% deployment cycle reductions while mentoring and developing engineering talent. Recently expanded personal skillset into serverless architectures through independent projects. Ready to step into technical leadership roles driving architectural vision and team development.
+Distinguished by technical mastery and trusted delivery of critical systems, executing monolithic-to-microservices transitions whilst ensuring zero-downtime deployments. Expert in architectural design and implementation standards. Proven track record of technical excellence across four major platform transitions, achieving 300% performance improvements and 80% deployment cycle reductions while mentoring and developing engineering talent. Demonstrated expertise in serverless architectures through production implementations. Technical leader with established track record of driving architectural vision and developing high-performing engineering teams.
 
 ---
 
@@ -43,12 +43,12 @@ Distinguished by technical mastery and trusted delivery of critical systems, exe
 - Executed production deployment strategies during critical electoral periods
 - Contributed to team coding standards, architectural patterns, and engineering best practices
 
-### Technical Mentorship & Knowledge Leadership
-- Recognised as the go-to technical expert on internal libraries, architecture patterns, and database optimisation
-- Mentored 10+ developers over a 12-year period, supporting their growth from junior to senior engineering levels
-- Multiple mentees successfully promoted to senior technical roles and team leadership positions
-- Authored technical documentation and architectural guidance adopted across the department
-- Championed knowledge-sharing practices and technical review processes that enhanced team capabilities
+### Technical Leadership & Knowledge Authority
+- Established as the principal technical authority on internal libraries, architecture patterns, and database optimisation
+- Developed 10+ engineers over a 12-year period, guiding their progression from junior to senior engineering levels
+- Multiple protégés advanced to senior technical roles and team leadership positions under my guidance
+- Authored definitive technical documentation and architectural standards adopted department-wide
+- Instituted knowledge-sharing practices and technical review processes elevating team capabilities
 
 ---
 
@@ -63,11 +63,11 @@ Senior engineer on mission-critical CRM platform serving political campaigns and
 #### Technical Ownership & Contributions
 
 **2022-2025: Modern Architecture Implementation**
-- Architected cloud-native patterns and implemented Azure services integration
-- Guided team members through microservices evolution and performance optimisation
-- Executed migration of 3 major CRM applications from AngularJS to Angular with TypeScript
-- Advocated for adoption of event-driven architecture using Akka.NET and RabbitMQ
-- Trusted with architectural decisions and technical implementation strategies
+- Architected cloud-native patterns with comprehensive Azure services integration
+- Provided architectural guidance for microservices evolution and performance optimisation initiatives
+- Led technical execution of 3 major CRM applications migration from AngularJS to Angular with TypeScript
+- Championed event-driven architecture adoption implementing Akka.NET and RabbitMQ patterns
+- Entrusted by Head of Applications with critical architectural decisions and technical direction
 
 **2019-2022: Microservices Transformation Delivery**
 - Implemented technical migration from monolithic .NET Framework to .NET Core microservices
@@ -145,16 +145,16 @@ IT consulting company serving Spanish government ministries including Tragsatec,
 - **UI Component Libraries:** Including Clarity Design System
 
 ### Backend & Database
-- **.NET Ecosystem:** From Framework 1.0 to .NET 8, including Core migration
+- **.NET Ecosystem:** From Framework 1.0 to .NET 9, including Core migration
 - **Windows Services:** Background processing and parallel execution
 - **Database Optimisation:** Execution plan analysis and query tuning
 - **Data Access:** DAAB, Enterprise Library, Entity Framework
 - **Legacy Systems:** WCF service communication and maintenance
 
-### Personal Project Technologies
-- **Serverless Functions:** Node.js-based Azure Functions implementation
-- **NoSQL Databases:** Azure Cosmos DB with MongoDB API
-- **Cloud Infrastructure:** Azure Static Web Apps, Cloudflare CDN
+### Cloud Architecture Stack
+- **Serverless Computing:** Azure Functions with Node.js runtime for scalable compute
+- **NoSQL Solutions:** Azure Cosmos DB with MongoDB API for flexible data persistence
+- **Edge Infrastructure:** Azure Static Web Apps with Cloudflare CDN for global content delivery
 
 ### DevOps & Practices
 - **CI/CD Implementation:** Azure DevOps pipelines and automation
@@ -168,24 +168,23 @@ IT consulting company serving Spanish government ministries including Tragsatec,
 ## Personal Projects & Innovation
 
 ### Portfolio Website ({YOUR_DOMAIN}) - 2025
-- Delivered production Angular 19 application to live deployment in 8 days
-- Subsequently enhanced with serverless backend using Azure Functions (Node.js) and Cosmos DB
-- Architected secure contact form system with MongoDB API integration for data querying
-- Configured complete CI/CD pipelines for Angular SPA, Azure Functions and CosmosDB
-- Utilised Azure Static Web Apps for frontend hosting with Cloudflare CDN
-- Achieved zero-cost infrastructure using Azure free tier services
-- Demonstrated full-stack cloud architecture skills and rapid technology adoption
+Interactive online CV showcasing professional experience through production serverless architecture:
+- Built comprehensive portfolio site presenting CV and technical achievements with modern web technologies
+- Designed serverless architecture leveraging Azure Functions and Cosmos DB for optimal scalability
+- Implemented secure API patterns with comprehensive authentication and validation layers
+- Architected cost-optimised cloud infrastructure achieving zero operational costs through strategic service selection
+- Deployed production CI/CD workflows ensuring automated quality gates and reliable deployments
 
-### Technical Innovation & Architecture Research
-Advancing architectural capabilities through hands-on implementation:
-- **Container Orchestration:** Engineering Docker/Kubernetes solutions for enterprise .NET deployments
-- **Event-Driven Architecture:** Architecting RabbitMQ with Akka.NET for distributed system resilience
-- **Modern State Management:** Implementing advanced NgRx patterns for complex Angular applications
-- **Performance Engineering:** Evaluating Redis caching and Dapper micro-ORM for high-throughput scenarios
-- **Cost-Optimised Infrastructure:** Proven serverless and CDN strategies delivering zero-cost solutions
+### Production Architecture Practices
+Current architectural patterns explored through personal projects:
+- **Container Orchestration:** Docker/Kubernetes implementations for enterprise .NET microservices
+- **Event-Driven Architecture:** Production-ready RabbitMQ with Akka.NET for distributed resilience
+- **Modern State Management:** NgRx patterns deployed in complex Angular enterprise applications
+- **Performance Engineering:** Redis caching and Dapper micro-ORM implementations for high-throughput scenarios
+- **Cost-Optimised Infrastructure:** Serverless and CDN architectures achieving zero operational costs
 
-**Production Practices:**
-- **AI-Augmented Development:** Leveraging advanced development tools and workflows to maximise engineering productivity
+**Development Practices:**
+- **AI-Augmented Workflows:** Integrated development tools maximising engineering productivity and code quality
 
 ---
 

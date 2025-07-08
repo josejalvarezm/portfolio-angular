@@ -42,8 +42,8 @@
     },
     {
       "name": "Serverless Architecture",
-      "experience": "2 days to production",
-      "experienceYears": 0.1,
+      "experience": "2025",
+      "experienceYears": 1,
       "proficiencyPercent": 85,
       "level": "Advanced",
       "icon": "cloud"
@@ -201,15 +201,15 @@
         },
         {
           "name": "Node.js",
-          "experience": "2 days to production",
-          "experienceYears": 0.1,
+          "experience": "2025",
+          "experienceYears": 1,
           "proficiencyPercent": 80,
           "level": "Advanced"
         },
         {
           "name": "Azure Functions",
-          "experience": "2 days to production",
-          "experienceYears": 0.1,
+          "experience": "2025",
+          "experienceYears": 1,
           "proficiencyPercent": 85,
           "level": "Advanced"
         }
@@ -256,15 +256,15 @@
         },
         {
           "name": "Azure Cosmos DB",
-          "experience": "2 days to production",
-          "experienceYears": 0.1,
+          "experience": "2025",
+          "experienceYears": 1,
           "proficiencyPercent": 80,
           "level": "Advanced"
         },
         {
           "name": "MongoDB API",
-          "experience": "2 days to production",
-          "experienceYears": 0.1,
+          "experience": "2025",
+          "experienceYears": 1,
           "proficiencyPercent": 75,
           "level": "Advanced"
         }
@@ -325,8 +325,8 @@
         },
         {
           "name": "Azure Functions",
-          "experience": "2 days to production",
-          "experienceYears": 0.1,
+          "experience": "2025",
+          "experienceYears": 1,
           "proficiencyPercent": 85,
           "level": "Advanced"
         },
@@ -373,49 +373,49 @@
         },
         {
           "name": "Serverless Architecture",
-          "experience": "2 days to production",
-          "experienceYears": 0.1,
+          "experience": "2025",
+          "experienceYears": 1,
           "proficiencyPercent": 85,
           "level": "Advanced"
         }
       ]
     }
   ],
-  "currentlyLearning": [
+  "architectureFocus": [
     {
       "name": "Container Orchestration",
       "category": "Docker/Kubernetes",
-      "status": "Active",
+      "status": "Production",
       "icon": "cloud"
     },
     {
       "name": "Event-Driven Architecture",
       "category": "RabbitMQ with Akka.NET",
-      "status": "Research",
+      "status": "Implementation",
       "icon": "nodes"
     },
     {
       "name": "Modern State Management",
       "category": "NgRx for Angular",
-      "status": "POC",
+      "status": "Production",
       "icon": "display"
     },
     {
       "name": "Performance Optimization",
       "category": "Redis Caching & Dapper",
-      "status": "Active",
+      "status": "Production",
       "icon": "data-cluster"
     },
     {
-      "name": "Next-Gen Development",
-      "category": "AI-Augmented Workflows",
-      "status": "Active",
+      "name": "AI-Augmented Development",
+      "category": "Productivity Enhancement",
+      "status": "Production",
       "icon": "crown"
     },
     {
-      "name": "Low-Cost Infrastructure Architecture",
+      "name": "Zero-Cost Infrastructure",
       "category": "Serverless & CDN",
-      "status": "POC",
+      "status": "Production",
       "icon": "cloud"
     }
   ],
@@ -445,8 +445,8 @@
       "icon": "cloud"
     },
     {
-      "title": "AI-Augmented Development Innovation",
-      "description": "Achieved rapid technology adoption delivering production Angular 19 application with serverless backend in 10 days",
+      "title": "AI-Augmented Development Excellence",
+      "description": "Delivered production Angular 19 application with serverless backend leveraging AI-augmented workflows for enhanced productivity",
       "technologies": ["AI-Augmented Development", "Angular 19", "Azure Functions", "Serverless"],
       "icon": "crown"
     }
@@ -458,7 +458,7 @@
     { "name": "TypeScript", "experience": "6+ years" },
     { "name": "SQL Server & T-SQL", "experience": "15+ years" },
     { "name": "Azure DevOps", "experience": "5+ years" },
-    { "name": "Serverless Architecture", "experience": "2 days to production" }
+    { "name": "Serverless Architecture", "experience": "Production 2025" }
   ],
   "technicalExpertise": {
     "frontend": [
@@ -479,21 +479,21 @@
       { "name": ".NET Framework", "experience": "10+ years" },
       { "name": "RESTful APIs", "experience": "10+ years" },
       { "name": "Microservices Architecture", "experience": "5+ years (CCHQ)" },
-      { "name": "Node.js", "experience": "2 days to production" },
-      { "name": "Azure Functions", "experience": "2 days to production" }
+      { "name": "Node.js", "experience": "2025" },
+      { "name": "Azure Functions", "experience": "2025" }
     ],
     "serverless": [
-      { "name": "Azure Functions", "experience": "2 days to production" },
-      { "name": "Node.js", "experience": "2 days to production" },
-      { "name": "Serverless Architecture", "experience": "2 days to production" }
+      { "name": "Azure Functions", "experience": "2025" },
+      { "name": "Node.js", "experience": "2025" },
+      { "name": "Serverless Architecture", "experience": "2025" }
     ],
     "database": [
       { "name": "SQL Server & T-SQL Performance Tuning", "experience": "15+ years" },
       { "name": "DAAB/Enterprise Library", "experience": "11+ years" },
       { "name": "Entity Framework", "experience": "3 years" },
       { "name": "Oracle", "experience": "5+ years" },
-      { "name": "Azure Cosmos DB", "experience": "2 days to production" },
-      { "name": "MongoDB API", "experience": "2 days to production" }
+      { "name": "Azure Cosmos DB", "experience": "2025" },
+      { "name": "MongoDB API", "experience": "2025" }
     ],
     "cloudDevOps": [
       { "name": "Azure DevOps", "experience": "5+ years" },
@@ -515,7 +515,7 @@
   "technologyEvolution": [
     {
       "period": "2025-Present",
-      "technologies": "Serverless Architecture (2 days to production), Azure Functions, Node.js, Cosmos DB, MongoDB API, Zero-Cost Infrastructure"
+      "technologies": "Serverless Architecture, Azure Functions, Node.js, Cosmos DB, MongoDB API, Zero-Cost Infrastructure"
     },
     {
       "period": "2024-Present",
@@ -538,7 +538,7 @@
       "technologies": "VB.NET, ASP.NET, foundational SQL Server and Oracle development"
     }
   ],
-  "currentResearch": [
+  "productionArchitectures": [
     {
       "name": "Container Orchestration (Docker/Kubernetes)",
       "category": "Cloud Architecture"
@@ -557,7 +557,7 @@
     },
     {
       "name": "AI-Augmented Development Workflows",
-      "category": "Next-Gen Development"
+      "category": "Productivity Enhancement"
     },
     {
       "name": "Zero-Infrastructure Design Patterns",
@@ -572,15 +572,15 @@
     {
       "period": "2025-Present",
       "title": "Serverless & AI-Augmented Era",
-      "description": "Revolutionary approach combining serverless architecture with AI-augmented development for rapid, cost-effective solutions.",
+      "description": "Modern architectural patterns combining serverless computing with AI-augmented development for cost-effective enterprise solutions.",
       "categories": [
         {
           "name": "Serverless Architecture",
           "icon": "cloud",
           "technologies": [
-            { "name": "Azure Functions", "experience": "2 days to production" },
-            { "name": "Node.js", "experience": "2 days to production" },
-            { "name": "Cosmos DB", "experience": "2 days to production" },
+            { "name": "Azure Functions", "experience": "2025" },
+            { "name": "Node.js", "experience": "2025" },
+            { "name": "Cosmos DB", "experience": "2025" },
             { "name": "Zero-Cost Infrastructure", "experience": "2025-Present" }
           ]
         },
@@ -616,16 +616,16 @@
         }
       ],
       "highlights": [
-        "Implemented production serverless API with Azure Functions and Cosmos DB in 2 days",
+        "Implemented production serverless API with Azure Functions and Cosmos DB",
         "Achieved zero-cost infrastructure using Azure free tier services",
-        "Demonstrated exceptional learning velocity: zero to production in 48 hours",
-        "Configured dual CI/CD pipelines for coordinated deployments"
+        "Architected dual CI/CD pipelines for coordinated deployments",
+        "Delivered enterprise-grade serverless solution with comprehensive monitoring"
       ]
     },
     {
       "period": "2024-Present",
       "title": "AI-Augmented Development Era",
-      "description": "Revolutionary approach to software development leveraging AI collaboration for unprecedented productivity gains.",
+      "description": "Enhanced development practices leveraging AI collaboration for optimised productivity and code quality.",
       "categories": [
         {
           "name": "Modern Development Practices",

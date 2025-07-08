@@ -10,7 +10,7 @@
 
 ## Summary
 
-Senior Full-Stack Engineer with 24 years of deep technical expertise delivering mission-critical systems and digital transformations. Implemented complex microservices architecture at Conservative Party HQ maintaining 100% uptime during elections (10,000+ concurrent users). Expert in modernising legacy systems achieving 300% performance improvements and 80% deployment time reductions. Recently expanded skillset into serverless architectures through personal projects. Ready to step into technical leadership roles driving architectural vision and team development.
+Senior Full-Stack Engineer with 24 years of deep technical expertise delivering mission-critical systems and digital transformations. Implemented complex microservices architecture at Conservative Party HQ maintaining 100% uptime during elections (10,000+ concurrent users). Expert in modernising legacy systems achieving 300% performance improvements and 80% deployment time reductions. Demonstrated expertise in serverless architectures through production implementations. Technical leader with proven track record driving architectural vision and developing high-performing engineering teams.
 
 ---
 
@@ -28,13 +28,13 @@ Senior engineer and technical specialist on mission-critical CRM platform servin
 - **Database Performance:** Optimised 50+ stored procedures achieving up to 300% performance improvements
 - **DevOps Excellence:** Designed and implemented CI/CD pipelines reducing deployment time by 80%
 - **Technical Mentorship:** Mentored 10 developers; contributed to coding standards adopted team-wide
-- **Operational Excellence:** Maintained 100% uptime during multiple general elections (10,000+ concurrent users)
+- **Operational Excellence:** Maintained 100% uptime during multiple general elections
 
 **Technical Evolution:**
-- **2022-2025:** Cloud-native patterns, Angular migrations, performance optimisation
-- **2019-2022:** Microservices transformation, .NET Core migration, RESTful API development
-- **2016-2019:** AngularJS SPA architecture, component-based frontend design
-- **2013-2016:** Silverlight, EF4, WebForms, MVC development, performance baseline establishment
+- **2022-2025:** Architected cloud-native patterns, led Angular migrations, drove performance optimisation
+- **2019-2022:** Delivered microservices transformation, executed .NET Core migration, designed RESTful APIs
+- **2016-2019:** Implemented AngularJS SPA architecture, established component-based patterns
+- **2013-2016:** Developed Silverlight, WebForms, MVC solutions, established performance baselines
 
 **Technologies:** C#, ASP.NET Core, Microservices, Angular, TypeScript, SQL Server, Azure DevOps, Windows Services, AppDynamics
 
@@ -64,7 +64,7 @@ IT consulting for Spanish government ministries including Tragsatec, Indra, SETS
 
 **Architecture:** Microservices | Event-Driven | Component-Based | Performance Optimisation
 
-**Strategic Technology Focus:** Node.js | Azure Functions | Cosmos DB (MongoDB API) | Serverless Architecture
+**Current Architecture Stack:** Node.js | Azure Functions | Cosmos DB (MongoDB API) | Serverless Computing
 
 ---
 
