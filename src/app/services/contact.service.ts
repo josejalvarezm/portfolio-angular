@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Observable, BehaviorSubject, of } from 'rxjs';
-import { map, tap, catchError, retry } from 'rxjs/operators';
+import { map, tap, catchError, retry, timeout } from 'rxjs/operators';
 import { environment } from '../../environments/environment';
 
 /**
@@ -71,9 +71,8 @@ export class ContactService {
 
   private loadContent(): void {
 
-    this.loadFromStaticFile();
     // Try to load from Azure Function API first
-/*    this.loadFromApi().subscribe({
+    this.loadFromApi().subscribe({
       next: (content) => {
         if (content) {
           this.contentSubject.next(content);
@@ -86,7 +85,7 @@ export class ContactService {
           this.loadFromStaticFile();
         }
       }
-    });*/
+    });
   }
 
   /**
@@ -94,7 +93,8 @@ export class ContactService {
    */
   private loadFromApi(): Observable<ContactContent | null> {
     return this.http.get<ApiResponse<ContactContent>>(`${this.apiUrl}/contact`).pipe(
-      retry(2), // Retry up to 2 times on failure
+      timeout(1600),
+      retry(1), // Retry up to 2 times on failure
       map(response => {
         if (response.success && response.data) {
           return response.data;
