@@ -19,31 +19,31 @@
     "sectionTitle": "Core Expertise",
     "items": [
       {
-        "id": "enterprise-delivery",
-        "icon": "building",
-        "title": "Distributed Systems Architecture",
-        "description": "Event-driven microservices, CQRS patterns, eventual consistency strategies. Zero-downtime deployments at election-scale traffic.",
-        "linkText": "Case Studies →",
-        "linkRoute": "/experience",
-        "ariaLabel": "View architecture case studies"
-      },
-      {
-        "id": "performance-optimization",
-        "icon": "dashboard",
-        "title": "Performance at Scale",
-        "description": "Query optimization, caching strategies, database sharding. 300% throughput improvements in production systems.",
-        "linkText": "Technical Details →",
-        "linkRoute": "/technologies",
-        "ariaLabel": "Explore technical expertise"
-      },
-      {
-        "id": "mission-critical-delivery",
+        "id": "mission-critical-systems",
         "icon": "shield-check",
-        "title": "High-Availability Systems",
-        "description": "Blue-green deployments, circuit breakers, graceful degradation. 100% uptime during UK elections since 2013.",
-        "linkText": "Reliability →",
+        "title": "Mission-Critical Systems",
+        "description": "Delivered and maintained high-availability systems for UK political campaigns, ensuring 100% uptime during elections with 10,000+ concurrent users.",
+        "linkText": "Learn More",
         "linkRoute": "/experience",
-        "ariaLabel": "View reliability metrics"
+        "ariaLabel": "View mission-critical systems experience"
+      },
+      {
+        "id": "digital-transformation",
+        "icon": "repeat", 
+        "title": "Digital Transformation",
+        "description": "Led modernization of legacy systems, achieving 300% performance improvements and 80% reduction in deployment time through CI/CD and DevOps best practices.",
+        "linkText": "Learn More",
+        "linkRoute": "/technologies", 
+        "ariaLabel": "View digital transformation expertise"
+      },
+      {
+        "id": "technical-leadership",
+        "icon": "compass",
+        "title": "Technical Leadership & Mentoring",
+        "description": "Mentored and developed 10+ engineers, establishing coding standards and best practices adopted team-wide.",
+        "linkText": "Learn More",
+        "linkRoute": "/experience", 
+        "ariaLabel": "View technical leadership and mentoring experience"
       }
     ]
   },

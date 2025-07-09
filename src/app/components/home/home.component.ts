@@ -48,7 +48,8 @@ import {
   angleIcon,
   fileIcon,
   cloudNetworkIcon,
-  shieldCheckIcon
+  shieldCheckIcon,
+  compassIcon
 } from '@cds/core/icon';
 import { ThemedImageComponent } from '../../shared/themed-image/themed-image.component';
 import { HomeContentService, HomeContent } from '../../services/home-content.service';
@@ -98,7 +99,9 @@ ClarityIcons.addIcons(
   angleIcon,
   fileIcon,
   cloudNetworkIcon,
-  shieldCheckIcon
+  shieldCheckIcon,
+  compassIcon
+
 );
 
 @Component({
