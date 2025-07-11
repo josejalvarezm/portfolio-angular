@@ -37,17 +37,17 @@ export interface RealProjectMetrics {
       period: string;
       commits: number;
     };
-    commitsByDay: Array<{
+    commitsByDay: {
       date: string;
       commits: number;
-    }>;
+    }[];
   };
-  realKeyMetrics: Array<{
+  realKeyMetrics: {
     icon: string;
     value: string;
     label: string;
     description: string;
-  }>;
+  }[];
   realROI: {
     estimatedSoloHours: number;
     actualCollaborativeHours: number;

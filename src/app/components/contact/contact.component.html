@@ -6,7 +6,10 @@
       </div>
       <div class="card-block">
         <h4 class="card-title" id="contact-title">Contact Details</h4>
-        <div class="card-text">
+
+        <span *ngIf="isLoading$ | async" class="spinner spinner-sm">Loading...</span>
+        <!-- Contact Information -->
+        <div class="card-text" *ngIf="!(isLoading$ | async) && !(loadingError$ | async)">
           <dl class="contact-grid" role="list" *ngIf="contactInfo">
             <div class="contact-item" role="listitem">
               <cds-icon shape="user" class="contact-icon" aria-hidden="true"></cds-icon>

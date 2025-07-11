@@ -31,7 +31,7 @@ export interface CVData {
   };
   professionalDifferentiators: string[];
   coreSkills: {
-    primary: Array<{ name: string; experience: string; level: string }>;
+    primary: { name: string; experience: string; level: string }[];
     modernPractices: string[];
     frontend: string[];
     backend: string[];
@@ -42,7 +42,7 @@ export interface CVData {
       technologies: string[];
     };
   };
-  experience: Array<{
+  experience: {
     company: string;
     location: string;
     period: string;
@@ -51,7 +51,7 @@ export interface CVData {
     description: string;
     highlights: string[];
     technologies: string;
-  }>;
+  }[];
   education: {
     institution: string;
     degree: string;
@@ -59,10 +59,10 @@ export interface CVData {
     focusAreas: string[];
     description: string;
   };
-  technicalAchievements: Array<{
+  technicalAchievements: {
     title: string;
     description: string;
-  }>;
+  }[];
 }
 
 @Injectable({

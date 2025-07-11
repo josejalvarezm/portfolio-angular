@@ -212,7 +212,7 @@ export class AboutProjectService {
       map(content => {
         if (!content?.techStack) return [];
 
-        const categoryMap: { [key: string]: string[] } = {
+        const categoryMap: Record<string, string[]> = {
           'frontend': ['Angular', 'TypeScript', 'SCSS'],
           'design': ['VMware Clarity'],
           'deployment': ['Azure Static Web Apps', 'Azure DevOps']

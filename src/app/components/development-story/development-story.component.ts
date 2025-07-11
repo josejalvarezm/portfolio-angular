@@ -339,7 +339,7 @@ export class DevelopmentStoryComponent implements OnInit, AfterViewInit, OnDestr
   }
 
   private getIconColor(iconName: string): string {
-    const colorMap: { [key: string]: string } = {
+    const colorMap: Record<string, string> = {
       'dollar': 'var(--clr-color-success-600)',
       'trending-up': 'var(--clr-color-primary-600)',
       'clock': 'var(--clr-color-warning-600)',

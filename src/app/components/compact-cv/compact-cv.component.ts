@@ -43,10 +43,10 @@ ClarityIcons.addIcons(
   styleUrl: './compact-cv.component.css'
 })
 export class CompactCvComponent implements OnInit {
-  markdownContent: string = '';
-  htmlContent: string = '';
-  isLoading: boolean = false;
-  error: string = '';
+  markdownContent = '';
+  htmlContent = '';
+  isLoading = false;
+  error = '';
 
   constructor(private cvService: CvService, private http: HttpClient) {}
 
