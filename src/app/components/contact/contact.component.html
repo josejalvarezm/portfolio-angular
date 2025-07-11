@@ -7,7 +7,10 @@
       <div class="card-block">
         <h4 class="card-title" id="contact-title">Contact Details</h4>
 
-        <span *ngIf="isLoading()" class="spinner spinner-sm">Loading...</span>
+        <div *ngIf="isLoading()" class="loading-container">
+          <span class="spinner spinner-sm" aria-label="Loading contact information"></span>
+          <p>Loading...</p>
+        </div>
 
         <!-- Error Message -->
         <div class="alert alert-danger" *ngIf="!isLoading() && loadingError()">
