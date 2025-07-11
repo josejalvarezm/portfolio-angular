@@ -7,9 +7,27 @@
       <div class="card-block">
         <h4 class="card-title" id="contact-title">Contact Details</h4>
 
-        <span *ngIf="isLoading$ | async" class="spinner spinner-sm">Loading...</span>
+        <span *ngIf="isLoading()" class="spinner spinner-sm">Loading...</span>
+
+        <!-- Error Message -->
+        <div class="alert alert-danger" *ngIf="!isLoading() && loadingError()">
+          <div class="alert-items">
+            <div class="alert-item static">
+              <div class="alert-icon-wrapper">
+                <cds-icon class="alert-icon" shape="exclamation-triangle"></cds-icon>
+              </div>
+              <span class="alert-text">
+                Failed to load contact information. Please try again.
+              </span>
+              <div class="alert-actions">
+                <button class="btn alert-action" (click)="retryLoadContactInfo()">Retry</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
         <!-- Contact Information -->
-        <div class="card-text" *ngIf="!(isLoading$ | async) && !(loadingError$ | async)">
+        <div class="card-text" *ngIf="!isLoading() && !loadingError()">
           <dl class="contact-grid" role="list" *ngIf="contactInfo">
             <div class="contact-item" role="listitem">
               <cds-icon shape="user" class="contact-icon" aria-hidden="true"></cds-icon>

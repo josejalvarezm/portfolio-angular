@@ -2,7 +2,7 @@
 import { CommonModule } from '@angular/common';
 import { ClarityModule } from '@clr/angular';
 import { RouterModule } from '@angular/router';
-import { Subscription, finalize, BehaviorSubject } from 'rxjs';
+import { Subscription, finalize } from 'rxjs';
 import { ContactService, ContactInfo } from '../../services/contact.service';
 
 @Component({
@@ -14,8 +14,8 @@ import { ContactService, ContactInfo } from '../../services/contact.service';
 })
 export class ContactComponent implements OnInit, OnDestroy {
   contactInfo: ContactInfo | null = null;
-  isLoading$ = new BehaviorSubject<boolean>(false); // Use BehaviorSubject observable
-  loadingError$ = new BehaviorSubject<boolean>(false); // Use BehaviorSubject observable
+  isLoading = signal<boolean>(false); // Use Angular signal
+  loadingError = signal<boolean>(false); // Use Angular signal
   private subscription = new Subscription();
 
   constructor(private contactService: ContactService) {}
@@ -25,23 +25,23 @@ export class ContactComponent implements OnInit, OnDestroy {
   }
 
   private loadContactInfo(): void {
-    this.isLoading$.next(true);
-    this.loadingError$.next(false); // Reset error state on a new attempt
+    this.isLoading.set(true);
+    this.loadingError.set(false); // Reset error state on a new attempt
 
     this.subscription.add(
       this.contactService.getContactInfo().pipe(
         // 1. This ALWAYS runs, turning off the spinner.
-        finalize(() => this.isLoading$.next(false)) 
+        finalize(() => this.isLoading.set(false))
       ).subscribe({
         next: (contactInfo) => {
           this.contactInfo = contactInfo;
           if(contactInfo){
-            this.isLoading$.next(false);
+            this.isLoading.set(false);
           }
         },
         error: (error) => {
           // 2. This ONLY runs on failure, turning on the error flag.
-          this.loadingError$.next(true); 
+          this.loadingError.set(true);
           console.error('Error loading contact info:', error);
         }
       })
