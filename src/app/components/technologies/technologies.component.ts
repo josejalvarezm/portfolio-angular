@@ -26,7 +26,8 @@ import {
   codeIcon,
   certificateIcon,
   targetIcon,
-  crownIcon
+  crownIcon,
+  historyIcon
 } from '@cds/core/icon';
 import { 
   TechnologiesService,
@@ -90,7 +91,8 @@ export class TechnologiesComponent implements OnInit {
       codeIcon,
       certificateIcon,
       targetIcon,
-      crownIcon
+      crownIcon,
+      historyIcon
     );
   }
 

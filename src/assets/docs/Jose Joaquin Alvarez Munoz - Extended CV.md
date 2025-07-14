@@ -115,7 +115,7 @@ IT consulting company serving Spanish government ministries including Tragsatec,
 - Managed stakeholder relationships ensuring regulatory compliance
 - Mentored junior developers on enterprise patterns
 
-**Technologies:** C#, VB.NET, WPF, ASP.NET, SQL Server, Oracle, Entity Framework, NHibernate, Web Services
+**Technologies:** C#, VB.NET, WPF, ASP.NET, SQL Server, Oracle, Entity Framework, NHibernate, Web Services, Silverlight
 
 ---
 

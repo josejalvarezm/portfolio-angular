@@ -48,7 +48,7 @@ IT consulting for Spanish government ministries including Tragsatec, Indra, SETS
 - **Technical Architect:** Einfosagex Platform (Government of Extremadura) - Dual tablet/web solution
 - Delivered 15+ government compliance projects following Métrica 3 methodology
 
-**Technologies:** C#, WPF, ASP.NET, SQL Server, Oracle, Entity Framework, NHibernate
+**Technologies:** C#, VB.NET, WPF, ASP.NET, SQL Server, Oracle, Entity Framework, NHibernate, Silverlight
 
 ---
 

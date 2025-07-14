@@ -379,7 +379,42 @@
           "level": "Advanced"
         }
       ]
+    },
+    {
+  "name": "Legacy Development",
+  "icon": "history",
+  "technologies": [
+    {
+      "name": "VB.NET",
+      "experience": "8+ years",
+      "experienceYears": 8,
+      "proficiencyPercent": 90,
+      "level": "Expert"
+    },
+    {
+      "name": "WPF",
+      "experience": "8+ years",
+      "experienceYears": 8,
+      "proficiencyPercent": 85,
+      "level": "Advanced"
+    },
+    {
+      "name": "Silverlight",
+      "experience": "5+ years",
+      "experienceYears": 5,
+      "proficiencyPercent": 80,
+      "level": "Advanced"
+    },
+    {
+      "name": "ASP.NET MVC/WebForms",
+      "experience": "8+ years",
+      "experienceYears": 8,
+      "proficiencyPercent": 85,
+      "level": "Advanced"
     }
+  ]
+}
+
   ],
   "architectureFocus": [
     {
