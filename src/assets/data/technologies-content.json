@@ -344,12 +344,13 @@
       "icon": "crown",
       "technologies": [
         {
-          "name": "AI-Augmented Development",
-          "experience": "2024-Present",
+          "name": "Serverless Architecture",
+          "experience": "2025",
           "experienceYears": 1,
-          "proficiencyPercent": 90,
-          "level": "Expert"
-        },
+          "proficiencyPercent": 85,
+          "level": "Advanced"
+        }
+        ,
         {
           "name": "Low-Cost Infrastructure Design",
           "experience": "2024-Present",
@@ -372,11 +373,11 @@
           "level": "Advanced"
         },
         {
-          "name": "Serverless Architecture",
-          "experience": "2025",
+          "name": "AI-Augmented Development",
+          "experience": "2024-Present",
           "experienceYears": 1,
-          "proficiencyPercent": 85,
-          "level": "Advanced"
+          "proficiencyPercent": 90,
+          "level": "Expert"
         }
       ]
     },

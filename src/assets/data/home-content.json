@@ -1,7 +1,7 @@
 {
   "banner": {
     "heading": "José Joaquín Álvarez Muñoz",
-    "description": "Microservices Architect • 24 years building scalable systems • Currently modernizing legacy platforms at 10K+ concurrent user scale",
+    "description": "Senior Full-Stack Engineer | Technical Specialist • 19 years building scalable systems • Architected monolith-to-microservices migration for 10K+ concurrent users" ,
     "buttons": {
       "primary": {
         "text": "View Experience",
@@ -31,7 +31,7 @@
         "id": "digital-transformation",
         "icon": "repeat", 
         "title": "Digital Transformation",
-        "description": "Led modernization of legacy systems, achieving 300% performance improvements and 80% reduction in deployment time through CI/CD and DevOps best practices.",
+        "description": "Spearheaded modernization of legacy systems, achieved significant performance improvements and streamlined deployment processes through CI/CD best practices.",
         "linkText": "Learn More",
         "linkRoute": "/technologies", 
         "ariaLabel": "View digital transformation expertise"
@@ -66,29 +66,29 @@
     },
     "profile": {
       "cardTitle": "Summary",
-      "description": "Architect with deep expertise in .NET microservices, distributed systems, and legacy modernization. Currently leading platform evolution at Conservative Party HQ, managing systems critical to UK democratic processes.",
+      "description": "Senior Full-Stack Developer with 19 years of technical expertise in .NET systems, database optimization, and platform modernization. Technical specialist on mission-critical systems at Conservative Party HQ.",
       "highlights": {
         "title": "Key Strengths",
         "items": [
           {
             "icon": "cloud-network",
-            "title": "Distributed Architecture:",
-            "description": "Event sourcing, saga patterns, service mesh"
+            "title": "Microservices Architecture:",
+            "description": "Architected .NET Framework to Core microservices transformation"
           },
           {
             "icon": "applications",
-            "title": "Platform Evolution:",
-            "description": "Monolith decomposition, strangler fig patterns"
+            "title": "Platform Leadership:",
+            "description": "Spearheaded 3 major AngularJS to Angular migrations"
           },
           {
             "icon": "pie-chart",
-            "title": "Data Architecture:",
-            "description": "CQRS, event streaming, polyglot persistence"
+            "title": "Performance Engineering:",
+            "description": "Optimized 50+ stored procedures, up to 300% improvements"
           },
           {
             "icon": "success-standard",
-            "title": "Modern Practices:",
-            "description": "AI-augmented development, GitOps, observability",
+            "title": "Modern Development:",
+            "description": "Component-based architecture, serverless patterns",
             "link": {
               "text": "(Live at {YOUR_DOMAIN})",
               "url": "https://{YOUR_DOMAIN}",
@@ -103,25 +103,25 @@
       "currentStack": {
         "title": "Production Stack",
         "items": [
-          "<strong>C#/.NET</strong> (20+ years) - ASP.NET Core, Microservices",
+          "<strong>C#/.NET</strong> (19 years) - ASP.NET Core, Microservices",
           "<strong>Angular</strong> (3+ years) - Migrated 3 major CRM applications",
-          "<strong>SQL Server</strong> (15+ years) - Performance tuning expert",
+          "<strong>SQL Server</strong> (15+ years) - Performance tuning specialist",
           "<strong>TypeScript</strong> (6+ years) - Modern web applications",
-          "<strong>Azure DevOps</strong> (5+ years) - CI/CD implementation"
+          "<strong>Azure DevOps</strong> (5+ years) - CI/CD pipelines"
         ]
       },
       "researchStack": {
         "title": "Architecture Patterns",
         "items": [
-          "<strong>Event-Driven:</strong> Azure Service Bus, event sourcing, CQRS",
-          "<strong>Serverless:</strong> Functions, Logic Apps, cost optimization",
-          "<strong>Observability:</strong> Application Insights, distributed tracing",
-          "<strong>Security:</strong> Zero-trust, OAuth 2.0, API gateway patterns",
-          "<strong>AI Integration:</strong> Copilot workflows, prompt engineering"
+          "<strong>Technical Leadership:</strong> Delivered 3 major frontend migrations",
+          "<strong>Serverless:</strong> Architecting Azure Functions, Node.js (2025)",
+          "<strong>Performance:</strong> Database optimization specialist, AppDynamics",
+          "<strong>DevOps:</strong> Azure DevOps pipelines, CI/CD implementation",
+          "<strong>Modern Practices:</strong> Component architecture, responsive design patterns"
         ]
       },
       "note": {
-        "text": "Focus: Cloud-native architectures and AI-augmented development practices.",
+        "text": "Focus: Architecting modernization initiatives and mastering cloud-native architectures.",
         "linkText": "Technology timeline →",
         "linkRoute": "/technologies",
         "ariaLabel": "View technology expertise"
@@ -131,27 +131,27 @@
       "cardTitle": "Current Role",
       "currentRole": {
         "title": "Senior Developer – Conservative Party HQ (2013 - Present)",
-        "description": "Architecting microservices transformation of mission-critical CRM platform. Managing 10K+ concurrent users during elections with zero downtime.",
+        "description": "Technical specialist on mission-critical CRM platform serving 10K+ concurrent users during elections. Driving frontend modernization and performance optimization initiatives.",
         "achievements": [
           {
             "icon": "cloud-scale",
-            "title": "Service Decomposition:",
-            "description": "Monolith to 12 microservices, event-driven communication"
+            "title": "Microservices Evolution:",
+            "description": "Key contributor to monolith-to-microservices transformation"
           },
           {
             "icon": "repeat",
-            "title": "Platform Migrations:",
-            "description": ".NET Framework → .NET 6+, SQL → Azure SQL"
+            "title": "Frontend Leadership:",
+            "description": "Spearheaded 3 AngularJS to Angular application migrations"
           },
           {
             "icon": "storage",
-            "title": "Data Architecture:",
-            "description": "Read replicas, partitioning, 300% query performance"
+            "title": "Performance Excellence:",
+            "description": "Optimized 50+ stored procedures, significant improvements"
           },
           {
             "icon": "code",
-            "title": "API Strategy:",
-            "description": "REST/gRPC APIs, rate limiting, circuit breakers"
+            "title": "API Development:",
+            "description": "Built secure REST APIs, webhooks, system integrations"
           }
         ]
       },
@@ -175,7 +175,7 @@
         {
           "icon": "briefcase",
           "title": "Experience:",
-          "description": "24 years of system evolution",
+          "description": "19 years of system evolution",
           "linkText": "Timeline",
           "linkRoute": "/experience",
           "ariaLabel": "Experience timeline"
