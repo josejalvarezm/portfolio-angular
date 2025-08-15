@@ -71,8 +71,9 @@ export class ContactService {
 
   private loadContent(): void {
 
+    this.loadFromStaticFile();
     // Try to load from Azure Function API first
-    this.loadFromApi().subscribe({
+/*     this.loadFromApi().subscribe({
       next: (content) => {
         if (content) {
           this.contentSubject.next(content);
@@ -85,7 +86,7 @@ export class ContactService {
           this.loadFromStaticFile();
         }
       }
-    });
+    }); */
   }
 
   /**

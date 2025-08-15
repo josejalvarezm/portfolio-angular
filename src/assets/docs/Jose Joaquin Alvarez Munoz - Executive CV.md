@@ -1,85 +1,93 @@
-## Jose Joaquín Álvarez Muñoz  
+## Jose Joaquín Alvarez Munoz  
 **Senior Full-Stack Engineer | Technical Specialist**
 
-**Email:** [{YOUR_EMAIL}](mailto:{YOUR_EMAIL})  
+**Email:** <{YOUR_EMAIL}>  
+**Phone:** +447498316052  
+**Location:** Merstham, Surrey, UK  
+**Availability:** Immediate  
+**LinkedIn:** [linkedin.com/in/jose-joaquin-alvarez-munoz-5330b72a](https://linkedin.com/in/jose-joaquin-alvarez-munoz-5330b72a)  
 **Portfolio:** [{YOUR_DOMAIN}](https://{YOUR_DOMAIN})  
-**Location:** Merstham, UK | **Work Authorisation:** UK ILR | **Availability:** Immediate  
-**LinkedIn:** [linkedin.com/in/jose-joaquin-alvarez-munoz-5330b72a](https://linkedin.com/in/jose-joaquin-alvarez-munoz-5330b72a)
 
 ---
 
-## Summary
+## Executive Summary
 
-Senior Full-Stack Engineer with 24 years of deep technical expertise delivering mission-critical systems and digital transformations. Implemented complex microservices architecture at Conservative Party HQ maintaining 100% uptime during elections (10,000+ concurrent users). Expert in modernising legacy systems achieving 300% performance improvements and 80% deployment time reductions. Demonstrated expertise in serverless architectures through production implementations. Technical leader with proven track record driving architectural vision and developing high-performing engineering teams.
+Senior Backend Software Engineer with **24 years** developing enterprise systems in C#/.NET. Architected and delivered high-availability backend services handling **10,000+ concurrent users during peak periods**. Optimized SQL Server stored procedures achieving **300% performance improvements** and reduced deployment times by **80%** through CI/CD automation. Experienced in microservices architecture, having decomposed monolithic CRM systems into independently deployable services with separate CI/CD pipelines. Mentored **10+ engineers** through code reviews, performance optimization techniques, and architectural decisions. Currently seeking backend engineering roles to apply my expertise in building scalable, reliable systems.
+
+---
+
+## Technical Expertise
+
+**Backend Development:**
+
+- **C# & .NET:** 19+ years experience, .NET Core/5+, ASP.NET Core, WCF, Windows Services
+- **API Development:** RESTful APIs, Microservices, High-throughput data processing systems
+- **Databases:** SQL Server & T-SQL (20+ years), Stored procedure optimization, Entity Framework
+- **Message Queues:** MSMQ implementation and migration to custom SQL Server-based queue solutions with retry logic
+
+**Cloud & Architecture:**
+
+- **Azure Services:** Blob Storage, CDN, Cognitive Services (content moderation)
+- **Microservices:** Decomposed monolithic systems into microservices with independent CI/CD pipelines
+- **System Design:** N-tier architecture, Service-oriented architecture, Domain-driven design
+- **Performance:** SQL query optimization (300% improvements), Database indexing, Performance profiling
+
+**DevOps & Practices:**
+
+- **CI/CD:** Azure DevOps pipelines, Automated deployments reducing deployment time by 80%
+- **Version Control:** Git, Source control management, Branch strategies
+- **Code Quality:** Code reviews, Debugging, Performance monitoring with AppDynamics
+- **Development Process:** Adaptive development practices, Priority-driven planning, Cross-functional team collaboration
 
 ---
 
 ## Professional Experience
 
-### Conservative Party (CCHQ), London
-**Senior Full-Stack Engineer** | July 2013 – June 30th 2025  
-*Reported to Head of Applications*
+### Conservative Campaign Headquarters (CCHQ) - Technology Division, London
 
-Senior engineer and technical specialist on mission-critical CRM platform serving UK political campaigns. Entrusted with architectural decisions and technical implementation of four major platform evolutions whilst maintaining zero-downtime during electoral campaigns.
+**Senior Backend Engineer | July 2013 – June 2025** *(12 years)*
+*Reporting to the Head of Applications*
 
-**Key Achievements:**
-- **Microservices Transformation:** Implemented .NET Framework to .NET Core migration achieving 40% maintainability improvement
-- **Frontend Modernisation:** Executed 3 major CRM applications migration from AngularJS to Angular/TypeScript
-- **Database Performance:** Optimised 50+ stored procedures achieving up to 300% performance improvements
-- **DevOps Excellence:** Designed and implemented CI/CD pipelines reducing deployment time by 80%
-- **Technical Mentorship:** Mentored 10 developers; contributed to coding standards adopted team-wide
-- **Operational Excellence:** Maintained 100% uptime during multiple general elections
+**Backend Development & Distributed Systems:**
 
-**Technical Evolution:**
-- **2022-2025:** Architected cloud-native patterns, led Angular migrations, drove performance optimisation
-- **2019-2022:** Delivered microservices transformation, executed .NET Core migration, designed RESTful APIs
-- **2016-2019:** Implemented AngularJS SPA architecture, established component-based patterns
-- **2013-2016:** Developed Silverlight, WebForms, MVC solutions, established performance baselines
+- **Decomposed monolithic CRM system** into .NET Core microservices with independent Business Logic, Data Access, and Service layers, each with separate CI/CD pipelines
+- **Built high-throughput data processing services** handling diverse data queues and workflows during peak campaign periods
+- **Implemented message queue patterns** using MSMQ, later migrating to custom SQL Server-based queue solution with retry logic and state management for improved reliability
+- **Integrated Azure services** including Blob Storage for image management and Cognitive Services for offensive content flagging in survey responses
+- **Developed robust CI/CD pipelines** with automated validation, reducing deployment time by 80%
 
-**Technologies:** C#, ASP.NET Core, Microservices, Angular, TypeScript, SQL Server, Azure DevOps, Windows Services, AppDynamics
+**System Reliability & Performance:**
+
+- **Optimized SQL Server stored procedures** achieving 300% performance improvements through query optimization and indexing strategies
+- **Maintained 100% uptime** for critical backend services serving 10,000+ concurrent users during peak campaign periods
+- **Performed code reviews, debugging, and supported testing efforts** to ensure system reliability
+- **Built secure data processing systems** with comprehensive error handling, retry mechanisms, and AppDynamics monitoring
+
+**Technical Leadership & Mentoring:**
+
+- **Designed distributed system architectures** including Windows Services and multi-layer component distribution
+- **Led technical migrations** from ASP.NET MVC to AngularJS and subsequently to Angular
+- **Mentored 10+ engineers** through peer reviews, debugging sessions, and SQL performance optimization training
+- **Resolved production issues** through systematic tracing, auditing, and root cause analysis
+- **Managed development workflow** using Azure DevOps for sprint planning and task coordination
+
+**Technologies:** C#, .NET Core, ASP.NET Core, SQL Server, MSMQ, Azure (Blob Storage, CDN, Cognitive Services), Microservices Architecture, REST APIs, WPF, Windows Services, Azure DevOps, Entity Framework, AppDynamics, Git
 
 ### Wairbut S.A, Madrid
-**Senior Software Engineer / Technical Lead** | September 2000 – February 2013
 
-IT consulting for Spanish government ministries including Tragsatec, Indra, SETSI, and INE.
+**Senior Software Engineer / Technical Lead | September 2000 – February 2013** *(13 years)*
+
+**Team Leadership & Project Management:**
+
+- **Led development teams** on enterprise systems for Spanish government ministries and private sector
+- **Applied semi-Agile practices** on selected projects while following Métrica 3 framework requirements
+- **Technical architect** for complex dual-system solutions requiring cross-team coordination
+- **Delivered automotive analytics solutions** for dealership network optimisation (Urban Science)
 
 **Key Projects:**
-- **Team Lead:** Animal Health Inspection System (Government of Aragon) - WPF/MVVM cattle traceability
-- **Technical Architect:** Einfosagex Platform (Government of Extremadura) - Dual tablet/web solution
-- Delivered 15+ government compliance projects following Métrica 3 methodology
 
-**Technologies:** C#, VB.NET, WPF, ASP.NET, SQL Server, Oracle, Entity Framework, NHibernate, Silverlight
+- **Animal Health Inspection System:** Team lead for cattle traceability platform (Government of Aragon)
+- **Einfosagex Platform:** Technical architect for dual-system solution (Government of Extremadura)
+- **API development and integration** projects across multiple government and private sector clients
 
----
-
-## Technical Skills
-
-**Core Expertise:** C# (19 years) | ASP.NET Core | SQL Server & T-SQL (20+ years) | Angular | TypeScript | Microservices
-
-**Full Stack:** 
-- **Frontend:** Angular, AngularJS, JavaScript, Bootstrap, Component Architecture
-- **Backend:** .NET Core/Framework, RESTful APIs, Windows Services, WCF
-- **Database:** SQL Server (Performance Tuning, Stored Procedures, Indexing), Oracle
-- **DevOps:** Azure DevOps, CI/CD, Git, AppDynamics, Zero-Downtime Deployment
-
-**Architecture:** Microservices | Event-Driven | Component-Based | Performance Optimisation
-
-**Current Architecture Stack:** Node.js | Azure Functions | Cosmos DB (MongoDB API) | Serverless Computing
-
----
-
-## Notable Projects
-
-**Portfolio Website ({YOUR_DOMAIN}) - 2025**
-Interactive online CV demonstrating modern architectural patterns:
-- Production Angular 19 application with serverless backend architecture
-- Azure Functions (Node.js) with Cosmos DB for scalable API implementation
-- Zero-cost infrastructure through Azure Static Web Apps and Cloudflare CDN
-- Automated CI/CD pipelines ensuring continuous deployment excellence
-
----
-
-## Education
-
-**Marine Engineering** - University of Oviedo, Spain  
-Strong analytical and problem-solving skills applied to software development.
+**Technologies:** C#, VB.NET, WPF, ASP.NET, SQL Server, Oracle, Entity Framework, NHibernate, Selenium
