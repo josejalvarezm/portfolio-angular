@@ -7,14 +7,14 @@
   "location": "Merstham, Surrey, UK",
   "workAuth": "UK Indefinite Leave to Remain",
   "preference": "Full Remote",
-  "summary": "Senior Full-Stack Developer with 24+ years of experience delivering mission-critical systems for political organizations and enterprise clients. Expert in C#/.NET ecosystem, Angular, and SQL Server with demonstrated success in modernizing legacy systems, implementing microservices architecture, and architecting scalable solutions. Leverages modern development practices including AI-augmented workflows to maintain optimal productivity while ensuring enterprise-quality standards. Proven adaptability through multiple technology evolution cycles, from VB6 to modern web technologies, with a track record of successful system migrations and performance improvements in high-stakes environments.",
+  "summary": "Senior Full-Stack Developer with 25 years of experience delivering mission-critical systems for political organizations and enterprise clients. Expert in C#/.NET ecosystem (19 years), Angular, and SQL Server (20+ years) with demonstrated success in modernizing legacy systems, decomposing monolithic systems into independent full-stack services with dedicated CI/CD pipelines, and architecting scalable solutions. Proven adaptability through multiple technology evolution cycles, from VB6 to modern web technologies, with a track record of successful system migrations and performance improvements in high-stakes environments.",
   "keyAchievements": [
-    "Architecture Modernization: Migrated monolithic .NET Framework systems to modular .NET Core microservices architecture",
+    "Architecture Modernization: Decomposed monolithic CRM into multiple independent full-stack services, each with dedicated frontend, backend, and CI/CD pipelines",
     "Technology Evolution Contribution: Successfully navigated 4 major platform migrations (Silverlight → WebForms/MVC → AngularJS → Angular)",
     "Performance Optimization: Modernized 3 major CRM applications, reducing page load times by 40%",
-    "Database Excellence: Optimized 50+ stored procedures, achieving up to 300% performance improvements",
+    "Database Excellence: Optimized 50+ stored procedures, achieving 300% performance improvements",
     "Enterprise Delivery: Delivered 30+ applications for Spanish Government ministries",
-    "Modern Development Practices: Leverages AI-augmented workflows achieving enhanced productivity while maintaining enterprise standards"
+    "High-Performance Services: Built Windows Services processing thousands of records per second with MSMQ and custom SQL Server-based queue solutions"
   ],
   "portfolioProject": {
     "title": "Modern Serverless Architecture Implementation",
@@ -22,7 +22,7 @@
     "period": "2025",
     "description": "Production serverless application showcasing modern architectural patterns and development practices",
     "architecturalHighlights": [
-      "Serverless Architecture: Azure Functions with Node.js for scalable, cost-effective backend",
+      "Serverless Architecture: Azure Functions (Node.js/TypeScript) for scalable, cost-effective backend",
       "Modern Frontend: Angular 19 with standalone components and Clarity Design System",
       "Zero-Cost Infrastructure: Optimized cloud services achieving $1/month operational cost",
       "Enterprise CI/CD: Automated deployment pipelines with comprehensive quality gates"
@@ -41,13 +41,13 @@
     ]
   },
   "professionalDifferentiators": [
-    "24+ years of enterprise software development across multiple technology stacks with demonstrated adaptability",
-    "Specialist in large-scale system modernization and legacy application migration with 300% performance improvements",
-    "Expert in C#/.NET ecosystem with deep knowledge of performance optimization",
-    "Political sector experience with understanding of high-stakes, mission-critical requirements",
-    "Proven track record of successful technology evolution and platform migrations",
-    "Strong architectural mindset with focus on scalable, maintainable solutions",
-    "Modern development practices including AI-augmented workflows for enhanced productivity",
+    "25 years of enterprise software development across multiple technology stacks with demonstrated adaptability",
+    "Specialist in decomposing monolithic systems into independent full-stack services with dedicated CI/CD pipelines",
+    "Expert in C#/.NET ecosystem (19 years) with deep knowledge of performance optimization and Windows Services",
+    "Political sector experience with understanding of high-stakes, mission-critical requirements (10,000+ concurrent users)",
+    "Proven track record with SQL Server (20+ years) achieving 300% performance improvements",
+    "Strong architectural mindset with expertise in message queues (MSMQ, custom SQL Server-based solutions)",
+    "Modern development practices including Playwright testing and AppDynamics monitoring",
     "Bilingual professional (English/Spanish) with international development experience"
   ]
 }

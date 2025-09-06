@@ -13,46 +13,43 @@
 
 ## Executive Summary
 
-Senior Full-Stack Software Engineer with **24 years** developing enterprise systems in C#/.NET. Architected and delivered high-availability backend services handling **10,000+ concurrent users during peak periods**. Optimized SQL Server stored procedures achieving **300% performance improvements** and reduced deployment times by **80%** through CI/CD automation. Experienced in microservices architecture, having decomposed monolithic CRM systems into independently deployable services with separate CI/CD pipelines. Mentored **10+ engineers** through code reviews, performance optimization techniques, and architectural decisions.
+Senior Full-Stack Software Engineer with **25 years** developing enterprise systems in C#/.NET. Architected and delivered high-availability backend services handling **10,000+ concurrent users during peak campaign periods**. Optimized SQL Server stored procedures achieving **300% performance improvements** and reduced deployment times by **80%** through CI/CD automation. Decomposed monolithic CRM into multiple independent full-stack services, each with dedicated frontend, backend, and CI/CD pipelines. Mentored **10+ engineers** through code reviews, performance optimization techniques, and architectural decisions.
 
 ---
 
 ## Technical Expertise
 
-**Backend Development:**
+**Production Experience - Enterprise:**
 
-- **C# & .NET:** 19+ years experience, .NET Core/5+, ASP.NET Core, WCF, Windows Services
-- **API Development:** RESTful APIs, Microservices, High-throughput data processing systems
-- **Databases:** SQL Server & T-SQL (20+ years), Stored procedure optimization, Entity Framework
-- **Message Queues:** MSMQ implementation and migration to custom SQL Server-based queue solutions with retry logic
-
-**Cloud & Architecture:**
-
+- **C# & .NET:** 19+ years experience, .NET Core/5+, ASP.NET Core, Windows Services
+- **API Development:** RESTful APIs, Windows Services processing thousands of records per second
+- **Databases:** SQL Server & T-SQL (20+ years), Stored procedure optimization, Entity Framework 4 (~5 years total usage)
+- **Message Queues:** MSMQ (.NET Framework), custom SQL Server-based queue solutions for .NET Core migration
 - **Azure Services:** Blob Storage, CDN, Cognitive Services (content moderation)
-- **Microservices:** Decomposed monolithic systems into microservices with independent CI/CD pipelines
-- **System Design:** N-tier architecture, Service-oriented architecture, Microservices patterns
-- **Performance:** SQL query optimization (300% improvements), Database indexing, Performance profiling
-
-**DevOps & Practices:**
-
 - **CI/CD:** Azure DevOps pipelines, Automated deployments reducing deployment time by 80%
-- **Version Control:** Git, Source control management, Branch strategies
-- **Code Quality:** Code reviews, Debugging, Performance monitoring with AppDynamics
-- **Development Process:** Agile development with rapid priority shifts driven by campaign requirements
+- **Performance:** SQL query optimization (300% improvements), Database indexing, AppDynamics monitoring
 
-**Message Queues & Distributed Systems:**  
+**Service Architecture & Design:**
 
-- Production experience: MSMQ, SQL Server-based queues with retry logic and state management
-- Architectural experience: RabbitMQ message broker, Redis caching, Akka.NET actor model
-- Message patterns: pub/sub, queuing, retry logic, dead letter queues, distributed
+- **Service Decomposition:** Transformed monolithic CRM into independent full-stack services with individual CI/CD pipelines
+- **System Design:** N-tier architecture, Service-oriented architecture, distributed service patterns
+- **API Design:** RESTful principles, service boundaries, interface segregation
 
-**Architectural Implementations:**  
+**Working Implementations & Technical Investigations:**
 
-- Architected distributed system using RabbitMQ for messaging, Redis for cache, Akka.NET actors for processing, Angular frontend, and SQL Server for persistence
-- Implemented message caching strategy using Redis to buffer messages for Akka.NET actor processing
-- Built serverless architecture with Azure Functions and Cosmos DB including CI/CD pipelines
-- Containerized microservices with Docker and Kubernetes orchestration
-- Migrated message queue implementations from MSMQ to custom SQL Server-based solution with retry logic
+- **Serverless & NoSQL:** Azure Functions (Node.js/TypeScript) and Cosmos DB - production deployment for portfolio site
+- **Message-Driven Architecture:** RabbitMQ with pub/sub patterns - working implementation (development environment)
+- **Actor Model:** Akka.NET for concurrent processing - working implementation (development environment)
+- **Containerization:** Docker and Kubernetes orchestration - working implementation with pod replicas and self-healing (development environment)
+- **Caching Strategies:** Redis for distributed caching - working implementation (development environment)
+
+**Development Practices:**
+
+- **Version Control:** Git, Source control management, Branch strategies, TFS
+- **Code Quality:** Code reviews, Debugging, Performance profiling
+- **Development Process:** Agile development with rapid priority shifts
+- **Mentoring:** Code reviews, pair programming, knowledge sharing
+- **Testing:** Playwright, End-to-end testing, Unit testing
 
 ---
 
@@ -65,28 +62,36 @@ Senior Full-Stack Software Engineer with **24 years** developing enterprise syst
 
 **Backend Development & Distributed Systems:**
 
-- **Decomposed monolithic CRM system** into .NET Core microservices with independent Business Logic, Data Access, and Service layers, each with separate CI/CD pipelines
-- **Built high-throughput data processing services** handling diverse data queues and workflows during peak campaign periods
-- **Implemented message queue patterns** using MSMQ, later migrating to custom SQL Server-based queue solution with retry logic and state management for improved reliability
+- **Decomposed monolithic CRM** into multiple independent full-stack services, each with dedicated frontend, backend layers (Controllers, Business Logic, Data Access), and separate CI/CD pipelines, maintaining shared database for data consistency
+- **Built Windows Services** processing thousands of records per second for data queues and workflows during peak campaign periods
+- **Implemented message queue patterns** using MSMQ, later migrating to custom SQL Server-based queue solution when moving to .NET Core (MSMQ incompatibility)
 - **Integrated Azure services** including Blob Storage for image management and Cognitive Services for offensive content flagging in survey responses
-- **Developed robust CI/CD pipelines** with automated validation, reducing deployment time by 80%
+- **Developed CI/CD pipelines** with automated validation, reducing deployment time by 80%
 
 **System Reliability & Performance:**
 
 - **Optimized SQL Server stored procedures** achieving 300% performance improvements through query optimization and indexing strategies
-- **Maintained 100% uptime** for critical backend services serving 10,000+ concurrent users during peak campaign periods
+- **Maintained high availability** for critical backend services serving 10,000+ concurrent users during peak campaign periods
 - **Performed code reviews, debugging, and supported testing efforts** to ensure system reliability
-- **Built secure data processing systems** with comprehensive error handling, retry mechanisms, and AppDynamics monitoring
+- **Built data processing systems** with multi-layer error handling (operation auditing, database logging, Windows Event Log fallback), retry mechanisms, and AppDynamics monitoring
+- **Used Entity Framework 4** initially for data access layer (discontinued after ~2 years - EF4 migration scripts caused transaction log issues on multi-million row tables)
 
-**Technical Leadership & Mentoring:**
+**Technical Leadership & Collaboration:**
 
 - **Designed distributed system architectures** including Windows Services and multi-layer component distribution
 - **Led technical migrations** from ASP.NET MVC to AngularJS and subsequently to Angular
 - **Mentored 10+ engineers** through peer reviews, debugging sessions, and SQL performance optimization training
-- **Resolved production issues** through systematic tracing, auditing, and root cause analysis
+- **Resolved production issues** through log analysis, auditing, and root cause analysis
 - **Managed development workflow** using Azure DevOps for sprint planning and task coordination
+- **Collaborated with business stakeholders** to understand requirements and deliver solutions
 
-**Technologies:** C#, .NET Core, ASP.NET Core, SQL Server, MSMQ, Azure (Blob Storage, CDN, Cognitive Services), Microservices Architecture, REST APIs, WPF, Windows Services, Azure DevOps, Entity Framework, AppDynamics, Git
+**Technical Research & Advocacy (Personal Time):**
+
+- **Built working implementations** with RabbitMQ and Akka.NET for concurrent message processing to advocate for adoption (development environment)
+- **Implemented containerization** with Docker and Kubernetes, testing pod replicas and self-healing capabilities for team proposals
+- **Implemented caching solutions** with Redis to demonstrate performance optimization strategies to team (development environment)
+
+**Technologies:** C#, .NET Core, ASP.NET Core, SQL Server, Entity Framework 4, MSMQ, Playwright, Azure (Blob Storage, CDN, Cognitive Services), Service-Oriented Architecture, REST APIs, WPF, Windows Services, Azure DevOps, TFS, AppDynamics, Git
 
 ### Wairbut S.A, Madrid
 
@@ -98,6 +103,8 @@ Senior Full-Stack Software Engineer with **24 years** developing enterprise syst
 - **Applied semi-Agile practices** on selected projects while following Métrica 3 framework requirements
 - **Technical architect** for complex dual-system solutions requiring cross-team coordination
 - **Delivered automotive analytics solutions** for dealership network optimisation (Urban Science)
+- **Implemented Entity Framework 4** for data access layer (~3 years usage)
+- **Developed unit tests and automated UI tests** using Selenium WebDriver for browser automation
 
 **Key Projects:**
 
@@ -105,4 +112,4 @@ Senior Full-Stack Software Engineer with **24 years** developing enterprise syst
 - **Einfosagex Platform:** Technical architect for dual-system solution (Government of Extremadura)
 - **API development and integration** projects across multiple government and private sector clients
 
-**Technologies:** C#, VB.NET, WPF, ASP.NET, SQL Server, Oracle, Entity Framework, NHibernate, Selenium
+**Technologies:** C#, VB.NET, WPF, ASP.NET, SQL Server, Oracle, Entity Framework 4, NHibernate, Selenium WebDriver, Unit Testing

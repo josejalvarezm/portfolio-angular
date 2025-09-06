@@ -1,7 +1,7 @@
 {
   "banner": {
     "heading": "José Joaquín Álvarez Muñoz",
-    "description": "Senior Full-Stack Engineer | Technical Specialist • 24 years building scalable systems • Architected monolith-to-microservices migration for 10K+ concurrent users" ,
+    "description": "Senior Full-Stack Engineer | Technical Specialist • 25 years building scalable systems • Decomposed monolith into independent full-stack services for 10K+ concurrent users" ,
     "buttons": {
       "primary": {
         "text": "View Experience",
@@ -66,14 +66,14 @@
     },
     "profile": {
       "cardTitle": "Summary",
-      "description": "Senior Full-Stack Developer with 19 years of technical expertise in .NET systems, database optimization, and platform modernization. Technical specialist on mission-critical systems at Conservative Party HQ.",
+      "description": "Senior Full-Stack Developer with 19 years of .NET expertise, database optimization, and platform modernization. Technical specialist on mission-critical systems at Conservative Party HQ.",
       "highlights": {
         "title": "Key Strengths",
         "items": [
           {
             "icon": "cloud-network",
-            "title": "Microservices Architecture:",
-            "description": "Architected .NET Framework to Core microservices transformation"
+            "title": "Full-Stack Service Architecture:",
+            "description": "Decomposed monolithic CRM into independent full-stack services with dedicated CI/CD pipelines"
           },
           {
             "icon": "applications",
@@ -83,7 +83,7 @@
           {
             "icon": "pie-chart",
             "title": "Performance Engineering:",
-            "description": "Optimized 50+ stored procedures, up to 300% improvements"
+            "description": "Optimized 50+ stored procedures, achieving 300% improvements"
           },
           {
             "icon": "success-standard",
@@ -103,21 +103,21 @@
       "currentStack": {
         "title": "Production Stack",
         "items": [
-          "<strong>C#/.NET</strong> (19 years) - ASP.NET Core, Microservices",
+          "<strong>C#/.NET</strong> (19 years) - ASP.NET Core, Windows Services, Full-Stack Service Architecture",
           "<strong>Angular</strong> (3+ years) - Migrated 3 major CRM applications",
-          "<strong>SQL Server</strong> (15+ years) - Performance tuning specialist",
+          "<strong>SQL Server</strong> (20+ years) - Performance tuning specialist",
           "<strong>TypeScript</strong> (6+ years) - Modern web applications",
-          "<strong>Azure DevOps</strong> (5+ years) - CI/CD pipelines"
+          "<strong>Azure Services</strong> - Blob Storage, CDN, Cognitive Services, DevOps CI/CD pipelines"
         ]
       },
       "researchStack": {
-        "title": "Architecture Patterns",
+        "title": "Architecture Patterns & Expertise",
         "items": [
-          "<strong>Technical Leadership:</strong> Delivered 3 major frontend migrations",
-          "<strong>Serverless:</strong> Architecting Azure Functions, Node.js (2025)",
-          "<strong>Performance:</strong> Database optimization specialist, AppDynamics",
-          "<strong>DevOps:</strong> Azure DevOps pipelines, CI/CD implementation",
-          "<strong>Modern Practices:</strong> Component architecture, responsive design patterns"
+          "<strong>Message Queues:</strong> MSMQ, custom SQL Server-based queue solutions",
+          "<strong>Serverless:</strong> Azure Functions (Node.js/TypeScript) - Production deployment",
+          "<strong>Performance:</strong> Database optimization specialist, AppDynamics monitoring",
+          "<strong>Testing:</strong> Playwright, end-to-end testing, unit testing",
+          "<strong>Research (Dev):</strong> RabbitMQ, Akka.NET, Docker/Kubernetes, Redis caching"
         ]
       },
       "note": {
@@ -130,13 +130,13 @@
     "experience": {
       "cardTitle": "Current Role",
       "currentRole": {
-        "title": "Senior Developer – Conservative Party HQ (2013 - Present)",
+        "title": "Senior Developer – Conservative Party HQ (2013 - June 2025)",
         "description": "Technical specialist on mission-critical CRM platform serving 10K+ concurrent users during elections. Driving frontend modernization and performance optimization initiatives.",
         "achievements": [
           {
             "icon": "cloud-scale",
-            "title": "Microservices Evolution:",
-            "description": "Key contributor to monolith-to-microservices transformation"
+            "title": "Full-Stack Service Decomposition:",
+            "description": "Decomposed monolithic CRM into independent full-stack services with dedicated CI/CD pipelines"
           },
           {
             "icon": "repeat",
@@ -146,12 +146,12 @@
           {
             "icon": "storage",
             "title": "Performance Excellence:",
-            "description": "Optimized 50+ stored procedures, significant improvements"
+            "description": "Optimized 50+ stored procedures, achieving 300% improvements"
           },
           {
             "icon": "code",
-            "title": "API Development:",
-            "description": "Built secure REST APIs, webhooks, system integrations"
+            "title": "API & Services Development:",
+            "description": "Built Windows Services processing thousands of records/second, REST APIs, webhooks"
           }
         ]
       },
@@ -169,13 +169,13 @@
     },
     "callToAction": {
       "cardTitle": "Connect",
-      "description": "Looking to discuss distributed systems, microservices patterns, or how AI is transforming development velocity.",
+      "description": "Looking to discuss distributed systems, full-stack service decomposition, or modern development practices.",
       "navigationLabel": "Quick links",
       "items": [
         {
           "icon": "briefcase",
           "title": "Experience:",
-          "description": "19 years of system evolution",
+          "description": "19 years of .NET system evolution",
           "linkText": "Timeline",
           "linkRoute": "/experience",
           "ariaLabel": "Experience timeline"
@@ -213,7 +213,7 @@
   },
   "projectMetrics": {
     "sectionTitle": "Architecture Showcase",
-    "subtitle": "This portfolio: Serverless, AI-paired development, 8-day MVP",
+    "subtitle": "This portfolio: Azure Functions (Node.js/TypeScript), AI-paired development, 8-day MVP",
     "badge": {
       "icon": "success-standard",
       "text": "Live"
@@ -273,7 +273,7 @@
         "type": "primary"
       },
       {
-        "name": "Azure Static Apps",
+        "name": "Azure Functions",
         "icon": "cloud",
         "type": "accent"
       },
@@ -301,9 +301,9 @@
     "businessImpact": [
       {
         "icon": "dollar",
-        "value": "Serverless",
+        "value": "Azure Functions",
         "label": "Architecture",
-        "detail": "Pay-per-use, infinite scale",
+        "detail": "Node.js/TypeScript, pay-per-use",
         "type": "cost-savings"
       },
       {
@@ -323,7 +323,7 @@
     ],
     "callToAction": {
       "heading": "Architecture Discussion?",
-      "description": "Let's talk distributed systems, microservices patterns, or AI development workflows."
+      "description": "Let's talk distributed systems, full-stack service decomposition, or modern development workflows."
     },
     "realWorldAchievements": [
       {

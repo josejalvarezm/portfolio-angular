@@ -18,8 +18,8 @@
     },
     {
       "name": "SQL Server & T-SQL",
-      "experience": "15+ years",
-      "experienceYears": 15,
+      "experience": "20+ years",
+      "experienceYears": 20,
       "proficiencyPercent": 95,
       "level": "Expert",
       "icon": "data-cluster"
@@ -55,7 +55,7 @@
       "icon": "nodes",
       "technologies": [
         {
-          "name": "Microservices Architecture",
+          "name": "Full-Stack Service Decomposition",
           "experience": "5+ years (CCHQ)",
           "experienceYears": 5,
           "proficiencyPercent": 85,
@@ -86,6 +86,13 @@
           "name": "Independent Deployment",
           "experience": "5+ years",
           "experienceYears": 5,
+          "proficiencyPercent": 85,
+          "level": "Advanced"
+        },
+        {
+          "name": "Message Queue Patterns",
+          "experience": "8+ years (MSMQ, SQL-based)",
+          "experienceYears": 8,
           "proficiencyPercent": 85,
           "level": "Advanced"
         }
@@ -179,7 +186,7 @@
           "level": "Expert"
         },
         {
-          "name": "Microservices Architecture",
+          "name": "Full-Stack Service Architecture",
           "experience": "5+ years (CCHQ)",
           "experienceYears": 5,
           "proficiencyPercent": 85,
@@ -187,6 +194,13 @@
         },
         {
           "name": "Windows Services",
+          "experience": "8+ years (thousands records/sec)",
+          "experienceYears": 8,
+          "proficiencyPercent": 85,
+          "level": "Advanced"
+        },
+        {
+          "name": "MSMQ & SQL-based Queues",
           "experience": "8+ years",
           "experienceYears": 8,
           "proficiencyPercent": 85,
@@ -207,7 +221,7 @@
           "level": "Advanced"
         },
         {
-          "name": "Azure Functions",
+          "name": "Azure Functions (Node.js/TypeScript)",
           "experience": "2025",
           "experienceYears": 1,
           "proficiencyPercent": 85,
@@ -221,15 +235,15 @@
       "technologies": [
         {
           "name": "SQL Server",
-          "experience": "15+ years",
-          "experienceYears": 15,
+          "experience": "20+ years",
+          "experienceYears": 20,
           "proficiencyPercent": 95,
           "level": "Expert"
         },
         {
           "name": "T-SQL Performance Tuning",
-          "experience": "15+ years",
-          "experienceYears": 15,
+          "experience": "20+ years",
+          "experienceYears": 20,
           "proficiencyPercent": 95,
           "level": "Expert"
         },
@@ -241,9 +255,9 @@
           "level": "Expert"
         },
         {
-          "name": "Entity Framework",
-          "experience": "3 years",
-          "experienceYears": 3,
+          "name": "Entity Framework 4",
+          "experience": "5 years total (discontinued after 2)",
+          "experienceYears": 5,
           "proficiencyPercent": 70,
           "level": "Intermediate"
         },
@@ -279,6 +293,20 @@
           "experience": "5+ years",
           "experienceYears": 5,
           "proficiencyPercent": 85,
+          "level": "Advanced"
+        },
+        {
+          "name": "Azure Blob Storage",
+          "experience": "5+ years",
+          "experienceYears": 5,
+          "proficiencyPercent": 85,
+          "level": "Advanced"
+        },
+        {
+          "name": "Azure Cognitive Services",
+          "experience": "3+ years",
+          "experienceYears": 3,
+          "proficiencyPercent": 75,
           "level": "Advanced"
         },
         {
@@ -324,7 +352,7 @@
           "level": "Advanced"
         },
         {
-          "name": "Azure Functions",
+          "name": "Azure Functions (Node.js/TypeScript)",
           "experience": "2025",
           "experienceYears": 1,
           "proficiencyPercent": 85,
@@ -371,13 +399,6 @@
           "experienceYears": 1,
           "proficiencyPercent": 80,
           "level": "Advanced"
-        },
-        {
-          "name": "AI-Augmented Development",
-          "experience": "2024-Present",
-          "experienceYears": 1,
-          "proficiencyPercent": 90,
-          "level": "Expert"
         }
       ]
     },
@@ -419,47 +440,47 @@
   ],
   "architectureFocus": [
     {
+      "name": "Full-Stack Service Architecture",
+      "category": "Independent services with CI/CD",
+      "status": "Production",
+      "icon": "nodes"
+    },
+    {
+      "name": "Message Queue Systems",
+      "category": "MSMQ & SQL-based queues",
+      "status": "Production",
+      "icon": "data-cluster"
+    },
+    {
       "name": "Container Orchestration",
       "category": "Docker/Kubernetes",
-      "status": "Production",
+      "status": "Development/Research",
       "icon": "cloud"
     },
     {
       "name": "Event-Driven Architecture",
       "category": "RabbitMQ with Akka.NET",
-      "status": "Implementation",
+      "status": "Development/Research",
       "icon": "nodes"
-    },
-    {
-      "name": "Modern State Management",
-      "category": "NgRx for Angular",
-      "status": "Production",
-      "icon": "display"
     },
     {
       "name": "Performance Optimization",
       "category": "Redis Caching & Dapper",
-      "status": "Production",
+      "status": "Development/Research",
       "icon": "data-cluster"
     },
     {
-      "name": "AI-Augmented Development",
-      "category": "Productivity Enhancement",
-      "status": "Production",
-      "icon": "crown"
-    },
-    {
-      "name": "Zero-Cost Infrastructure",
-      "category": "Serverless & CDN",
-      "status": "Production",
+      "name": "Serverless Architecture",
+      "category": "Azure Functions (Node.js/TypeScript)",
+      "status": "Production (Portfolio)",
       "icon": "cloud"
     }
   ],
   "keyAchievements": [
     {
       "title": "Enterprise Architecture Modernization",
-      "description": "Migrated monolithic .NET Framework systems to modular .NET Core microservices architecture serving 10,000+ concurrent users with 100% uptime during elections",
-      "technologies": ["Microservices", ".NET Core", "CI/CD", "Azure DevOps"],
+      "description": "Decomposed monolithic CRM into multiple independent full-stack services, each with dedicated frontend, backend, and CI/CD pipelines, serving 10,000+ concurrent users",
+      "technologies": ["Full-Stack Services", ".NET Core", "CI/CD", "Azure DevOps"],
       "icon": "nodes"
     },
     {
@@ -470,76 +491,78 @@
     },
     {
       "title": "Database Performance Optimization",
-      "description": "Optimized 50+ stored procedures, achieving up to 300% performance improvements through execution plan analysis",
+      "description": "Optimized 50+ stored procedures, achieving 300% performance improvements through execution plan analysis",
       "technologies": ["SQL Server", "T-SQL", "Performance Tuning"],
       "icon": "data-cluster"
     },
     {
-      "title": "Serverless Architecture Implementation",
-      "description": "Architected production serverless API using Azure Functions with Node.js and Cosmos DB, achieving zero-cost infrastructure with dual CI/CD pipelines",
-      "technologies": ["Azure Functions", "Node.js", "Cosmos DB", "Serverless"],
-      "icon": "cloud"
+      "title": "High-Performance Windows Services",
+      "description": "Built Windows Services processing thousands of records per second with MSMQ and custom SQL Server-based queue solutions",
+      "technologies": ["Windows Services", "MSMQ", "SQL Server Queues", ".NET Core"],
+      "icon": "nodes"
     },
     {
-      "title": "AI-Augmented Development Excellence",
-      "description": "Delivered production Angular 19 application with serverless backend leveraging AI-augmented workflows for enhanced productivity",
-      "technologies": ["AI-Augmented Development", "Angular 19", "Azure Functions", "Serverless"],
-      "icon": "crown"
+      "title": "Serverless Portfolio Implementation",
+      "description": "Architected production serverless API using Azure Functions (Node.js/TypeScript) and Cosmos DB, achieving zero-cost infrastructure",
+      "technologies": ["Azure Functions", "Node.js/TypeScript", "Cosmos DB", "Serverless"],
+      "icon": "cloud"
     }
   ],
   "coreStack": [
-    { "name": "C#", "experience": "24+ years" },
+    { "name": "C#", "experience": "19 years" },
     { "name": "ASP.NET Core", "experience": "5+ years" },
     { "name": "Angular", "experience": "3+ years" },
     { "name": "TypeScript", "experience": "6+ years" },
-    { "name": "SQL Server & T-SQL", "experience": "15+ years" },
-    { "name": "Azure DevOps", "experience": "5+ years" },
-    { "name": "Serverless Architecture", "experience": "Production 2025" }
+    { "name": "SQL Server & T-SQL", "experience": "20+ years" },
+    { "name": "Windows Services", "experience": "8+ years" },
+    { "name": "Azure DevOps", "experience": "5+ years" }
   ],
   "technicalExpertise": {
     "frontend": [
       { "name": "Angular", "experience": "3+ years" },
       { "name": "TypeScript", "experience": "6+ years" },
-      { "name": "JavaScript", "experience": "24+ years" },
       { "name": "AngularJS", "experience": "10 years" },
       { "name": "Bootstrap", "experience": "8+ years" },
       { "name": "Clarity Design System", "experience": "2025-Present" },
-      { "name": "Playwright", "experience": "2 years" }
+      { "name": "Playwright", "experience": "CCHQ" }
     ],
     "backend": [
-      { "name": "C#", "experience": "24+ years" },
+      { "name": "C#", "experience": "19 years" },
       { "name": "ASP.NET Core", "experience": "5+ years" },
       { "name": ".NET 6+", "experience": "3+ years" },
       { "name": "Windows Services", "experience": "8+ years" },
-      { "name": "WCF", "experience": "5 years" },
+      { "name": "MSMQ", "experience": "8+ years" },
+      { "name": "SQL Server-based Queues", "experience": "5+ years" },
       { "name": ".NET Framework", "experience": "10+ years" },
       { "name": "RESTful APIs", "experience": "10+ years" },
-      { "name": "Microservices Architecture", "experience": "5+ years (CCHQ)" },
-      { "name": "Node.js", "experience": "2025" },
-      { "name": "Azure Functions", "experience": "2025" }
+      { "name": "Full-Stack Service Architecture", "experience": "5+ years (CCHQ)" },
+      { "name": "Node.js", "experience": "2025 (Portfolio)" },
+      { "name": "Azure Functions (Node.js/TypeScript)", "experience": "2025 (Portfolio)" }
     ],
     "serverless": [
-      { "name": "Azure Functions", "experience": "2025" },
-      { "name": "Node.js", "experience": "2025" },
-      { "name": "Serverless Architecture", "experience": "2025" }
+      { "name": "Azure Functions (Node.js/TypeScript)", "experience": "2025 (Portfolio)" },
+      { "name": "Node.js", "experience": "2025 (Portfolio)" },
+      { "name": "Serverless Architecture", "experience": "2025 (Portfolio)" }
     ],
     "database": [
-      { "name": "SQL Server & T-SQL Performance Tuning", "experience": "15+ years" },
+      { "name": "SQL Server & T-SQL Performance Tuning", "experience": "20+ years" },
       { "name": "DAAB/Enterprise Library", "experience": "11+ years" },
-      { "name": "Entity Framework", "experience": "3 years" },
+      { "name": "Entity Framework 4", "experience": "5 years (discontinued after 2)" },
       { "name": "Oracle", "experience": "5+ years" },
-      { "name": "Azure Cosmos DB", "experience": "2025" },
-      { "name": "MongoDB API", "experience": "2025" }
+      { "name": "Azure Cosmos DB", "experience": "2025 (Portfolio)" },
+      { "name": "MongoDB API", "experience": "2025 (Portfolio)" }
     ],
     "cloudDevOps": [
       { "name": "Azure DevOps", "experience": "5+ years" },
-      { "name": "Azure Static Web Apps", "experience": "2024-Present" },
+      { "name": "Azure Blob Storage", "experience": "5+ years" },
+      { "name": "Azure Cognitive Services", "experience": "3+ years" },
       { "name": "Azure CDN", "experience": "3+ years" },
+      { "name": "Azure Static Web Apps", "experience": "2024-Present (Portfolio)" },
       { "name": "Git", "experience": "8+ years" },
       { "name": "CI/CD Pipelines", "experience": "5+ years" },
-      { "name": "AppDynamics", "experience": "9+ years" },
-      { "name": "Cloudflare DNS/CDN", "experience": "2024-Present" },
-      { "name": "Playwright Testing", "experience": "2 years" }
+      { "name": "AppDynamics", "experience": "CCHQ" },
+      { "name": "Cloudflare DNS/CDN", "experience": "2024-Present (Portfolio)" },
+      { "name": "Playwright Testing", "experience": "CCHQ" }
     ],
     "legacy": [
       { "name": "WPF", "experience": "8+ years" },
@@ -555,11 +578,11 @@
     },
     {
       "period": "2024-Present",
-      "technologies": "AI-Augmented Development, Angular 19, Azure Static Web Apps, Zero-Cost Infrastructure, Cloudflare CDN"
+      "technologies": "Angular 19, Azure Static Web Apps, Serverless Architecture (Portfolio), Zero-Cost Infrastructure, Cloudflare CDN"
     },
     {
       "period": "2022-2024",
-      "technologies": "Angular migration, ASP.NET Core, Microservices Architecture, modern CI/CD practices"
+      "technologies": "Angular migration, ASP.NET Core, Full-Stack Service Architecture, modern CI/CD practices"
     },
     {
       "period": "2015-2022",
@@ -591,10 +614,7 @@
       "name": "Performance Optimization (Redis & Dapper)",
       "category": "Database Performance"
     },
-    {
-      "name": "AI-Augmented Development Workflows",
-      "category": "Productivity Enhancement"
-    },
+
     {
       "name": "Zero-Infrastructure Design Patterns",
       "category": "Serverless Architecture"
@@ -607,8 +627,8 @@
   "technologyEras": [
     {
       "period": "2025-Present",
-      "title": "Serverless & AI-Augmented Era",
-      "description": "Modern architectural patterns combining serverless computing with AI-augmented development for cost-effective enterprise solutions.",
+      "title": "Serverless Portfolio Era",
+      "description": "Modern architectural patterns with serverless computing for cost-effective solutions, demonstrated through portfolio implementation.",
       "categories": [
         {
           "name": "Serverless Architecture",
@@ -624,10 +644,9 @@
           "name": "Modern Development Practices",
           "icon": "crown",
           "technologies": [
-            { "name": "AI-Assisted Coding", "experience": "2024-Present" },
             { "name": "Zero-Cost Infrastructure Design", "experience": "2024-Present" },
             { "name": "Component-Based Architecture", "experience": "3+ years" },
-            { "name": "Production-Quality Standards", "experience": "24+ years" }
+            { "name": "Production-Quality Standards", "experience": "25 years" }
           ]
         },
         {
@@ -658,53 +677,11 @@
         "Delivered enterprise-grade serverless solution with comprehensive monitoring"
       ]
     },
-    {
-      "period": "2024-Present",
-      "title": "AI-Augmented Development Era",
-      "description": "Enhanced development practices leveraging AI collaboration for optimised productivity and code quality.",
-      "categories": [
-        {
-          "name": "Modern Development Practices",
-          "icon": "crown",
-          "technologies": [
-            { "name": "AI-Assisted Coding", "experience": "2024-Present" },
-            { "name": "Zero-Cost Infrastructure Design", "experience": "2024-Present" },
-            { "name": "Component-Based Architecture", "experience": "3+ years" },
-            { "name": "Production-Quality Standards", "experience": "24+ years" }
-          ]
-        },
-        {
-          "name": "Modern Frontend",
-          "icon": "display",
-          "technologies": [
-            { "name": "Angular 19", "experience": "2024-Present" },
-            { "name": "TypeScript", "experience": "6+ years" },
-            { "name": "Clarity Design System", "experience": "2024-Present" },
-            { "name": "100% Accessibility Compliance", "experience": "2024-Present" }
-          ]
-        },
-        {
-          "name": "Cloud-Native Architecture",
-          "icon": "cloud",
-          "technologies": [
-            { "name": "Azure Static Web Apps", "experience": "2024-Present" },
-            { "name": "Cloudflare CDN/DNS", "experience": "2024-Present" },
-            { "name": "Low Infrastructure Cost", "experience": "2024-Present" },
-            { "name": "Custom Domain Integration", "experience": "2024-Present" }
-          ]
-        }
-      ],
-      "highlights": [
-        "Achieved 3.5x productivity multiplier through AI collaboration",
-        "Delivered production application in 32 days (vs 28 days traditional)",
-        "Saved $35K in development costs through AI-augmented workflows",
-        "Maintained 94% quality score with enterprise standards"
-      ]
-    },
+
     {
       "period": "2020-2024",
       "title": "Modern Full-Stack Era",
-      "description": "Focus on cloud-native development, microservices architecture, and modern frontend frameworks.",
+      "description": "Focus on cloud-native development, full-stack service architecture, and modern frontend frameworks.",
       "categories": [
         {
           "name": "Frontend",
@@ -712,7 +689,7 @@
           "technologies": [
             { "name": "Angular", "experience": "3+ years" },
             { "name": "TypeScript", "experience": "6+ years" },
-            { "name": "JavaScript", "experience": "24+ years" },
+
             { "name": "Bootstrap", "experience": "8+ years" }
           ]
         },
@@ -720,7 +697,7 @@
           "name": "Backend",
           "icon": "nodes",
           "technologies": [
-            { "name": "C#", "experience": "24+ years" },
+            { "name": "C#", "experience": "19 years" },
             { "name": "ASP.NET Core", "experience": "5+ years" },
             { "name": ".NET 6+", "experience": "3+ years" },
             { "name": "RESTful APIs", "experience": "10+ years" }
@@ -740,8 +717,8 @@
           "name": "Database",
           "icon": "data-cluster",
           "technologies": [
-            { "name": "SQL Server", "experience": "15+ years" },
-            { "name": "T-SQL Performance Tuning", "experience": "15+ years" },
+            { "name": "SQL Server", "experience": "20+ years" },
+            { "name": "T-SQL Performance Tuning", "experience": "20+ years" },
             { "name": "DAAB/Enterprise Library", "experience": "11+ years" }
           ]
         }
@@ -762,7 +739,7 @@
           "icon": "display",
           "technologies": [
             { "name": "AngularJS", "experience": "10 years" },
-            { "name": "JavaScript", "experience": "24+ years" },
+
             { "name": "Bootstrap 3/4", "experience": "7+ years" },
             { "name": "ASP.NET MVC", "experience": "8+ years" },
             { "name": "WebForms", "experience": "5+ years" }
@@ -772,7 +749,7 @@
           "name": "Backend",
           "icon": "nodes",
           "technologies": [
-            { "name": "C#", "experience": "24+ years" },
+            { "name": "C#", "experience": "19 years" },
             { "name": ".NET Framework", "experience": "10+ years" },
             { "name": "Windows Services", "experience": "8+ years" },
             { "name": "WCF", "experience": "5 years" }
@@ -782,16 +759,16 @@
           "name": "Database",
           "icon": "data-cluster",
           "technologies": [
-            { "name": "SQL Server", "experience": "15+ years" },
-            { "name": "Entity Framework", "experience": "3 years" },
+            { "name": "SQL Server", "experience": "20+ years" },
+            { "name": "Entity Framework 4", "experience": "5 years (discontinued after 2)" },
             { "name": "DAAB/Enterprise Library", "experience": "11+ years" },
-            { "name": "T-SQL Optimization", "experience": "10+ years" }
+            { "name": "T-SQL Optimization", "experience": "15+ years" }
           ]
         }
       ],
       "highlights": [
         "Led platform evolution through 4 major technology transitions",
-        "Optimized 50+ stored procedures with up to 300% performance gains",
+        "Optimized 50+ stored procedures achieving 300% performance gains",
         "Developed monitoring solutions with AppDynamics"
       ]
     },
@@ -814,8 +791,7 @@
           "icon": "nodes",
           "technologies": [
             { "name": "VB.NET", "experience": "8+ years" },
-            { "name": "C#", "experience": "24+ years" },
-            { "name": "JavaScript", "experience": "24+ years" },
+            { "name": "C#", "experience": "Started 2000" },
             { "name": "Web Services", "experience": "8+ years" }
           ]
         },
@@ -824,7 +800,7 @@
           "icon": "data-cluster",
           "technologies": [
             { "name": "Oracle", "experience": "5+ years" },
-            { "name": "SQL Server", "experience": "15+ years" }
+            { "name": "SQL Server", "experience": "Started early 2000s" }
           ]
         }
       ],

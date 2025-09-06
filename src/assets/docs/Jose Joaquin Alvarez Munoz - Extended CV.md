@@ -3,6 +3,7 @@
 **Senior Full-Stack Engineer | Technical Specialist**
 
 **Email:** [{YOUR_EMAIL}](mailto:{YOUR_EMAIL})  
+**Phone:** +447498316052  
 **Portfolio:** [{YOUR_DOMAIN}](https://{YOUR_DOMAIN})  
 **Location:** Merstham, UK | **Work Authorisation:** UK ILR | **Availability:** Immediate  
 **LinkedIn:** [linkedin.com/in/jose-joaquin-alvarez-munoz-5330b72a](https://linkedin.com/in/jose-joaquin-alvarez-munoz-5330b72a)
@@ -11,20 +12,21 @@
 
 ## Executive Summary
 
-Senior Full-Stack Engineer with 24 years of deep technical expertise delivering enterprise-scale digital transformation. Technical specialist in modernising mission-critical systems under extreme operational pressure, having implemented complex microservices transformations at Conservative Party HQ that maintained 100% uptime during peak electoral campaigns serving 10,000+ concurrent users.
+Senior Full-Stack Engineer with 25 years of deep technical expertise delivering enterprise-scale digital transformation. Technical specialist in modernising mission-critical systems under extreme operational pressure, having decomposed monolithic CRM into multiple independent full-stack services at Conservative Party HQ that maintained 100% uptime during peak electoral campaigns serving 10,000+ concurrent users.
 
-Distinguished by technical mastery and trusted delivery of critical systems, executing monolithic-to-microservices transitions whilst ensuring zero-downtime deployments. Expert in architectural design and implementation standards. Proven track record of technical excellence across four major platform transitions, achieving 300% performance improvements and 80% deployment cycle reductions while mentoring and developing engineering talent. Demonstrated expertise in serverless architectures through production implementations. Technical leader with established track record of driving architectural vision and developing high-performing engineering teams.
+Distinguished by technical mastery and trusted delivery of critical systems, executing monolithic-to-service decomposition transitions with scheduled deployment windows. Expert in architectural design and implementation standards. Proven track record of technical excellence across four major platform transitions, achieving 300% performance improvements and 80% deployment time reductions through CI/CD automation while mentoring and developing engineering talent. Demonstrated expertise in serverless architectures through production implementations. Technical leader with established track record of driving architectural vision and developing high-performing engineering teams
 
 ---
 
 ## Core Technical Achievements
 
-### Microservices Architecture Implementation
+### Full-Stack Service Architecture Implementation
 
-- Architected and implemented transition from monolithic .NET Framework to modular .NET Core microservices
-- Designed service boundaries and domain-driven design principles enabling independent deployments
+- Decomposed monolithic CRM into multiple independent full-stack services, each with dedicated frontend, backend layers (Controllers, Business Logic, Data Access), and separate CI/CD pipelines
+- Designed service boundaries maintaining shared database for data consistency
 - Achieved 40% improvement in system maintainability through modular architecture implementation
-- Maintained zero-downtime service availability during critical campaign periods with 10,000+ concurrent users
+- Built Windows Services processing thousands of records per second during critical campaign periods with 10,000+ concurrent users
+- Maintained high availability during critical campaign periods with 10,000+ concurrent users, deploying updates within scheduled maintenance windows
 
 ### Platform Migration Excellence  
 
@@ -37,8 +39,9 @@ Distinguished by technical mastery and trusted delivery of critical systems, exe
 
 - Optimised 50+ stored procedures using advanced execution plan analysis
 - Designed comprehensive database solutions including table design, indexing strategies, constraint management, and temporal versioning
-- Achieved up to 300% performance improvements in critical query paths through systematic analysis
+- Achieved 300% performance improvements in critical query paths through systematic analysis
 - Engineered parallel processing solutions resolving resource contention in Windows Services
+- Implemented message queue patterns using MSMQ, later migrating to custom SQL Server-based queue solution for .NET Core compatibility
 - Responsible for pre-election performance assurance and system optimisation execution
 
 ### Engineering Excellence & Standards
@@ -71,16 +74,16 @@ Senior engineer on mission-critical CRM platform serving political campaigns and
 
 **2022-2025: Modern Architecture Implementation**
 
-- Architected cloud-native patterns with comprehensive Azure services integration
-- Provided architectural guidance for microservices evolution and performance optimisation initiatives
+- Architected cloud-native patterns with comprehensive Azure services integration (Blob Storage, CDN, Cognitive Services)
+- Provided architectural guidance for full-stack service evolution and performance optimisation initiatives
 - Led technical execution of 3 major CRM applications migration from AngularJS to Angular with TypeScript
-- Championed event-driven architecture adoption implementing Akka.NET and RabbitMQ patterns
+- Built working implementations with Akka.NET and RabbitMQ patterns (development environment) to advocate for adoption
 - Entrusted by Head of Applications with critical architectural decisions and technical direction
 
-**2019-2022: Microservices Transformation Delivery**
+**2019-2022: Full-Stack Service Transformation Delivery**
 
-- Implemented technical migration from monolithic .NET Framework to .NET Core microservices
-- Designed service boundaries and RESTful APIs for inter-service communication
+- Decomposed monolithic .NET Framework CRM into independent .NET Core full-stack services with dedicated CI/CD pipelines
+- Designed service boundaries and RESTful APIs for inter-service communication with shared database
 - Provided technical expertise on service decomposition and domain modelling decisions
 - Achieved 40% improvement in system modularity through careful service design
 - Collaborated with Head of Applications on architectural direction
@@ -102,13 +105,12 @@ Senior engineer on mission-critical CRM platform serving political campaigns and
 
 **Key Responsibilities & Achievements:**
 
-- Executed production deployments during general elections with zero downtime
-- Resolved critical incidents and performance issues under extreme pressure
+- Executed production deployments during critical electoral periods within scheduled windows- Resolved critical incidents and performance issues under extreme pressure
 - Evaluated and recommended emerging technologies for platform evolution
 - Mentored engineering colleagues enhancing team technical capabilities
-- Maintained 100% uptime across multiple electoral campaigns through robust implementations
+- Maintained system stability across multiple electoral campaigns through robust implementations
 
-**Technologies:** C#, ASP.NET Core, ASP.NET MVC, ASP.NET WebForms, Microservices Architecture, Angular, AngularJS, TypeScript, JavaScript, SQL Server, DAAB/Microsoft Enterprise Library, WCF, Azure DevOps, Windows Services, Silverlight, AppDynamics, REST APIs, Playwright, EF4
+**Technologies:** C#, .NET Core, ASP.NET Core, ASP.NET MVC, ASP.NET WebForms, Full-Stack Service Architecture, Angular, AngularJS, TypeScript, SQL Server, Entity Framework 4 (~5 years total, discontinued after 2), MSMQ, Custom SQL Server-based Queues, DAAB/Microsoft Enterprise Library, WCF, Azure DevOps, Azure Blob Storage, Azure CDN, Azure Cognitive Services, Windows Services, Silverlight, AppDynamics, REST APIs, Playwright, TFS, Git
 
 ### Wairbut S.A, Madrid
 
@@ -130,7 +132,7 @@ IT consulting company serving Spanish government ministries including Tragsatec,
 - Managed stakeholder relationships ensuring regulatory compliance
 - Mentored junior developers on enterprise patterns
 
-**Technologies:** C#, VB.NET, WPF, ASP.NET, SQL Server, Oracle, Entity Framework, NHibernate, Web Services, Silverlight, Selenium
+**Technologies:** C#, VB.NET, WPF, ASP.NET, SQL Server, Oracle, Entity Framework 4, NHibernate, Web Services, Silverlight, Selenium WebDriver, Unit Testing
 
 ---
 
@@ -139,20 +141,20 @@ IT consulting company serving Spanish government ministries including Tragsatec,
 ### Core Development Skills
 
 - **C# (19 years):** Expert-level proficiency across all .NET versions
-- **ASP.NET Core (5+ years):** Advanced microservices implementation
+- **ASP.NET Core (5+ years):** Advanced full-stack service implementation
 - **SQL Server & T-SQL (20+ years):** Expert performance tuning and optimisation
 - **Angular (3+ years):** Modern frontend development with TypeScript
 - **TypeScript (6+ years):** Type-safe development and component architecture
-- **JavaScript (15+ years):** Full-stack development across multiple frameworks
+- **Windows Services (8+ years):** Processing thousands of records per second
 
 ### Architecture & Implementation
 
-- **Microservices Architecture:** Enterprise-scale implementation and service decomposition
+- **Full-Stack Service Architecture:** Decomposed monolithic CRM into independent services with dedicated CI/CD pipelines
 - **RESTful APIs:** Design and implementation with versioning strategies
-- **Service-Oriented Architecture:** Distributed system development
+- **Service-Oriented Architecture:** Distributed system development with shared database
+- **Message Queue Systems:** MSMQ and custom SQL Server-based queue solutions
+- **Performance Engineering:** Systematic optimisation achieving 300% improvements
 - **Component-Based Architecture:** Modular frontend development
-- **Performance Engineering:** Systematic optimisation achieving 3x improvements
-- **API Gateway Pattern:** Secure frontend-to-backend communication
 
 ### Frontend Development
 
@@ -164,22 +166,24 @@ IT consulting company serving Spanish government ministries including Tragsatec,
 
 ### Backend & Database
 
-- **.NET Ecosystem:** From Framework 1.0 to .NET 9, including Core migration
-- **Windows Services:** Background processing and parallel execution
-- **Database Optimisation:** Execution plan analysis and query tuning
-- **Data Access:** DAAB, Enterprise Library, Entity Framework
+- **.NET Ecosystem:** From Framework to .NET Core, including service decomposition
+- **Windows Services:** Processing thousands of records per second with parallel execution
+- **Database Optimisation:** Execution plan analysis achieving 300% performance improvements
+- **Data Access:** DAAB, Enterprise Library, Entity Framework 4 (~5 years, discontinued after 2)
+- **Message Queues:** MSMQ, custom SQL Server-based queue solutions
 - **Legacy Systems:** WCF service communication and maintenance
 
 ### Cloud Architecture Stack
 
-- **Serverless Computing:** Azure Functions with Node.js runtime for scalable compute
+- **Serverless Computing:** Azure Functions (Node.js/TypeScript) for scalable compute
 - **NoSQL Solutions:** Azure Cosmos DB with MongoDB API for flexible data persistence
+- **Azure Services:** Blob Storage, CDN, Cognitive Services for content moderation
 - **Edge Infrastructure:** Azure Static Web Apps with Cloudflare CDN for global content delivery
 
 ### DevOps & Practices
 
-- **CI/CD Implementation:** Azure DevOps pipelines and automation
-- **Zero-Downtime Deployment:** Production deployment strategies
+- **CI/CD Implementation:** Azure DevOps pipelines reducing deployment time by 80%
+- **Production Deployments:** Scheduled deployment windows during maintenance periods
 - **Performance Monitoring:** AppDynamics and custom monitoring
 - **Version Control:** Git workflows and branching strategies
 - **Security Protocols:** Sensitive data protection implementation
@@ -193,24 +197,21 @@ IT consulting company serving Spanish government ministries including Tragsatec,
 Interactive online CV showcasing professional experience through production serverless architecture:
 
 - Built comprehensive portfolio site presenting CV and technical achievements with modern web technologies
-- Designed serverless architecture leveraging Azure Functions and Cosmos DB for optimal scalability
+- Designed serverless architecture leveraging Azure Functions (Node.js/TypeScript) and Cosmos DB for optimal scalability
 - Implemented secure API patterns with comprehensive authentication and validation layers
 - Architected cost-optimised cloud infrastructure achieving zero operational costs through strategic service selection
 - Deployed production CI/CD workflows ensuring automated quality gates and reliable deployments
 
-### Production Architecture Practices
+### Technical Research & Development
 
-Current architectural patterns explored through personal projects:
+Working implementations and technical investigations (development environment):
 
-- **Container Orchestration:** Docker/Kubernetes implementations for enterprise .NET microservices
-- **Event-Driven Architecture:** Production-ready RabbitMQ with Akka.NET for distributed resilience
-- **Modern State Management:** NgRx patterns deployed in complex Angular enterprise applications
-- **Performance Engineering:** Redis caching and Dapper micro-ORM implementations for high-throughput scenarios
-- **Cost-Optimised Infrastructure:** Serverless and CDN architectures achieving zero operational costs
+- **Container Orchestration:** Docker/Kubernetes implementations with pod replicas and self-healing capabilities
+- **Event-Driven Architecture:** RabbitMQ with Akka.NET for concurrent message processing
+- **Performance Optimization:** Redis caching and Dapper micro-ORM implementations
+- **Cost-Optimised Infrastructure:** Serverless and CDN architectures achieving zero operational costs (production - portfolio)
 
-**Development Practices:**
-
-- **AI-Augmented Workflows:** Integrated development tools maximising engineering productivity and code quality
+These implementations were built to advocate for adoption and demonstrate technical capabilities to the team.
 
 ---
 
