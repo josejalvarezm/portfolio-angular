@@ -51,7 +51,7 @@ Senior developer on mission-critical CRM platform serving political campaigns an
 - Mentored junior developers on ASP.NET Core best practices, frontend framework implementation, and SQL Server optimisation techniques
 - Contributed to establishing microservices design patterns and deployment strategies across the organisation
 
-**Technologies:** C#, ASP.NET Core, Microservices Architecture, Angular, AngularJS, TypeScript, SQL Server, Azure DevOps, Windows Services, REST APIs, Azure Cognitive Services, WCF, AppDynamics
+**Technologies:** C#, ASP.NET Core, Microservices Architecture, Angular, AngularJS, TypeScript, SQL Server, Azure DevOps, Windows Services, REST APIs, Azure Cognitive Services, AppDynamics
 
 ### Wairbut S.A, Madrid
 **Programmer Analyst** | September 2000 – February 2013 (12+ years)

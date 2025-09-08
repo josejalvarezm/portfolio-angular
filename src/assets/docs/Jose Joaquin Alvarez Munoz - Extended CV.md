@@ -110,7 +110,7 @@ Senior engineer on mission-critical CRM platform serving political campaigns and
 - Mentored engineering colleagues enhancing team technical capabilities
 - Maintained system stability across multiple electoral campaigns through robust implementations
 
-**Technologies:** C#, .NET Core, ASP.NET Core, ASP.NET MVC, ASP.NET WebForms, Full-Stack Service Architecture, Angular, AngularJS, TypeScript, SQL Server, Entity Framework 4 (~5 years total, discontinued after 2), MSMQ, Custom SQL Server-based Queues, DAAB/Microsoft Enterprise Library, WCF, Azure DevOps, Azure Blob Storage, Azure CDN, Azure Cognitive Services, Windows Services, Silverlight, AppDynamics, REST APIs, Playwright, TFS, Git
+**Technologies:** C#, .NET Core, ASP.NET Core, ASP.NET MVC, ASP.NET WebForms, Full-Stack Service Architecture, Angular, AngularJS, TypeScript, SQL Server, Entity Framework 4 (~5 years total, discontinued after 2), MSMQ, Custom SQL Server-based Queues, DAAB/Microsoft Enterprise Library, Azure DevOps, Azure Blob Storage, Azure CDN, Azure Cognitive Services, Windows Services, Silverlight, AppDynamics, REST APIs, Playwright, TFS, Git
 
 ### Wairbut S.A, Madrid
 
@@ -171,7 +171,6 @@ IT consulting company serving Spanish government ministries including Tragsatec,
 - **Database Optimisation:** Execution plan analysis achieving 300% performance improvements
 - **Data Access:** DAAB, Enterprise Library, Entity Framework 4 (~5 years, discontinued after 2)
 - **Message Queues:** MSMQ, custom SQL Server-based queue solutions
-- **Legacy Systems:** WCF service communication and maintenance
 
 ### Cloud Architecture Stack
 
@@ -206,6 +205,7 @@ Interactive online CV showcasing professional experience through production serv
 
 Working implementations and technical investigations (development environment):
 
+- **Modern SPA Development:** React with TypeScript, component-based architecture, Bootstrap UI, Axios for API integration, custom hooks, service layer pattern - prototype for modern SPA development
 - **Container Orchestration:** Docker/Kubernetes implementations with pod replicas and self-healing capabilities
 - **Event-Driven Architecture:** RabbitMQ with Akka.NET for concurrent message processing
 - **Performance Optimization:** Redis caching and Dapper micro-ORM implementations

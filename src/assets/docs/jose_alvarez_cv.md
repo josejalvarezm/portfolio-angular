@@ -43,7 +43,7 @@ Proven adaptability through multiple technology evolution cycles, from VB6 to mo
 **Angular** (3+ years) • **AngularJS** (10 years) • **TypeScript** • **JavaScript** (20+ years) • **Bootstrap** (8+ years) • **Clarity Design**
 
 #### Backend Development  
-**ASP.NET Core** • **.NET 6+** • **RESTful APIs** (10+ years) • **Microservices Architecture** (5+ years, CCHQ) • **Windows Services** (8+ years) • **WCF** (5 years) • **.NET Framework** (10+ years)
+**ASP.NET Core** • **.NET 6+** • **RESTful APIs** (10+ years) • **Microservices Architecture** (5+ years, CCHQ) • **Windows Services** (8+ years) • **.NET Framework** (10+ years)
 
 #### Database & Performance
 **SQL Server** (15+ years) • **T-SQL Performance Tuning** • **DAAB/Enterprise Library** (11+ years) • **Entity Framework** (3 years) • **Oracle** (5+ years)
@@ -82,7 +82,7 @@ Senior developer on mission-critical CRM platform supporting political campaigns
 - **Integration Management:** Maintained and integrated payment systems (Braintree, GoCardless), captcha services, and Azure Cognitive Services
 - **Team Contribution:** Collaborated with management on C# developer evaluations and mentored junior developers on ASP.NET Core, frontend frameworks, and SQL Server optimization
 
-**Technologies:** C#, ASP.NET Core, ASP.NET MVC, Microservices Architecture, Angular, AngularJS, TypeScript, JavaScript, SQL Server, DAAB/Microsoft Enterprise Library, WCF, Azure DevOps, Windows Services, REST APIs, Azure Cognitive Services
+**Technologies:** C#, ASP.NET Core, ASP.NET MVC, Microservices Architecture, Angular, AngularJS, TypeScript, JavaScript, SQL Server, DAAB/Microsoft Enterprise Library, Azure DevOps, Windows Services, REST APIs, Azure Cognitive Services
 
 #### Wairbut S.A - Madrid, Spain
 **Programmer Analyst** | *September 2000 - February 2013 (12+ years)*

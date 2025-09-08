@@ -150,6 +150,13 @@
           "experienceYears": 2,
           "proficiencyPercent": 40,
           "level": "Intermediate"
+        },
+        {
+          "name": "React with TypeScript",
+          "experience": "Development/Research",
+          "experienceYears": 1,
+          "proficiencyPercent": 75,
+          "level": "Advanced"
         }
       ]
     },
@@ -204,13 +211,6 @@
           "experience": "8+ years",
           "experienceYears": 8,
           "proficiencyPercent": 85,
-          "level": "Advanced"
-        },
-        {
-          "name": "WCF",
-          "experience": "5 years",
-          "experienceYears": 5,
-          "proficiencyPercent": 75,
           "level": "Advanced"
         },
         {
@@ -474,6 +474,12 @@
       "category": "Azure Functions (Node.js/TypeScript)",
       "status": "Production (Portfolio)",
       "icon": "cloud"
+    },
+    {
+      "name": "Modern SPA Development",
+      "category": "React with TypeScript, Axios, Custom Hooks",
+      "status": "Development/Research",
+      "icon": "display"
     }
   ],
   "keyAchievements": [
@@ -523,6 +529,7 @@
       { "name": "TypeScript", "experience": "6+ years" },
       { "name": "AngularJS", "experience": "10 years" },
       { "name": "Bootstrap", "experience": "8+ years" },
+      { "name": "React", "experience": "Development/Research" },
       { "name": "Clarity Design System", "experience": "2025-Present" },
       { "name": "Playwright", "experience": "CCHQ" }
     ],
@@ -655,6 +662,7 @@
           "technologies": [
             { "name": "Angular 19", "experience": "2024-Present" },
             { "name": "TypeScript", "experience": "6+ years" },
+            { "name": "React with TypeScript", "experience": "Development/Research" },
             { "name": "Clarity Design System", "experience": "2024-Present" },
             { "name": "100% Accessibility Compliance", "experience": "2024-Present" }
           ]
@@ -726,7 +734,8 @@
       "highlights": [
         "Successfully migrated 3 major CRM applications from AngularJS to Angular",
         "Implemented modern CI/CD pipelines with Azure DevOps",
-        "Achieved 40% reduction in page load times through modernization"
+        "Achieved 40% reduction in page load times through modernization",
+        "Built React prototype with TypeScript, custom hooks, and service layer pattern (development)"
       ]
     },
     {
@@ -751,8 +760,7 @@
           "technologies": [
             { "name": "C#", "experience": "19 years" },
             { "name": ".NET Framework", "experience": "10+ years" },
-            { "name": "Windows Services", "experience": "8+ years" },
-            { "name": "WCF", "experience": "5 years" }
+            { "name": "Windows Services", "experience": "8+ years" }
           ]
         },
         {

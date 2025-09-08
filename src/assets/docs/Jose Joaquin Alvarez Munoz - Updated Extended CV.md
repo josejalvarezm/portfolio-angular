@@ -113,7 +113,7 @@ Senior engineer on mission-critical CRM platform serving political campaigns and
 - Mentored engineering colleagues enhancing team technical capabilities
 - Maintained 100% uptime across multiple electoral campaigns through robust implementations
 
-**Technologies:** C#, .NET Core, .NET Framework, ASP.NET Core, ASP.NET MVC, ASP.NET WebForms, Microservices Architecture, Angular, AngularJS, TypeScript, JavaScript, SQL Server, Entity Framework (EF4), DAAB/Microsoft Enterprise Library, WCF, Azure DevOps, Windows Services, Silverlight, AppDynamics, REST APIs, Playwright
+**Technologies:** C#, .NET Core, .NET Framework, ASP.NET Core, ASP.NET MVC, ASP.NET WebForms, Microservices Architecture, Angular, AngularJS, TypeScript, JavaScript, SQL Server, Entity Framework (EF4), DAAB/Microsoft Enterprise Library, Azure DevOps, Windows Services, Silverlight, AppDynamics, REST APIs, Playwright
 
 ### Wairbut S.A, Madrid
 
@@ -173,7 +173,6 @@ IT consulting company serving Spanish government ministries including Tragsatec,
 - **Windows Services:** Background processing and parallel execution
 - **Database Optimisation:** Execution plan analysis and query tuning
 - **Data Access:** DAAB, Enterprise Library, Entity Framework (EF4)
-- **Legacy Systems:** WCF service communication and maintenance
 
 ### Cloud Architecture Stack
 
@@ -201,7 +200,6 @@ IT consulting company serving Spanish government ministries including Tragsatec,
 
 - **Silverlight:** Rich Internet Application development
 - **WebForms:** State management and lifecycle expertise
-- **WCF:** Service contracts and bindings
 - **DAAB:** Data Access Application Block patterns
 - **.NET Framework:** Complete evolution expertise
 

@@ -38,6 +38,7 @@ Senior Full-Stack Software Engineer with **25 years** developing enterprise syst
 **Working Implementations & Technical Investigations:**
 
 - **Serverless & NoSQL:** Azure Functions (Node.js/TypeScript) and Cosmos DB - production deployment for portfolio site
+- **Frontend Framework Research:** React with TypeScript, component-based architecture, Bootstrap UI, Axios for API integration, custom hooks, service layer pattern - prototype for modern SPA development (development environment)
 - **Message-Driven Architecture:** RabbitMQ with pub/sub patterns - working implementation (development environment)
 - **Actor Model:** Akka.NET for concurrent processing - working implementation (development environment)
 - **Containerization:** Docker and Kubernetes orchestration - working implementation with pod replicas and self-healing (development environment)

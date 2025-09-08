@@ -81,7 +81,7 @@
           ]
         }
       ],
-      "technologies": "C#, .NET Core, ASP.NET Core, ASP.NET MVC, ASP.NET WebForms, Angular, AngularJS, TypeScript, SQL Server, Entity Framework 4, MSMQ, Custom SQL Server-based Queues, DAAB/Microsoft Enterprise Library, WCF (2014-2019), Azure DevOps, Azure Blob Storage, Azure CDN, Azure Cognitive Services, WPF, Windows Services, Silverlight, AppDynamics, Playwright, REST APIs, Full-Stack Service Architecture, Distributed Systems, Service-Oriented Architecture, API Design, TFS, Git"
+      "technologies": "C#, .NET Core, ASP.NET Core, ASP.NET MVC, ASP.NET WebForms, Angular, AngularJS, TypeScript, SQL Server, Entity Framework 4, MSMQ, Custom SQL Server-based Queues, DAAB/Microsoft Enterprise Library, Azure DevOps, Azure Blob Storage, Azure CDN, Azure Cognitive Services, WPF, Windows Services, Silverlight, AppDynamics, Playwright, REST APIs, Full-Stack Service Architecture, Distributed Systems, Service-Oriented Architecture, API Design, TFS, Git"
     },
     {
       "company": "Wairbut S.A",
