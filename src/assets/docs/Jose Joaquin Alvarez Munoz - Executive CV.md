@@ -8,12 +8,13 @@
 **Availability:** Immediate  
 **LinkedIn:** [linkedin.com/in/jose-joaquin-alvarez-munoz-5330b72a](https://linkedin.com/in/jose-joaquin-alvarez-munoz-5330b72a)  
 **Portfolio:** [{YOUR_DOMAIN}](https://{YOUR_DOMAIN})  
+**Schedule a meeting:** [calendly.com/josej-alvarezm/30min](https://calendly.com/josej-alvarezm/30min)  
 
 ---
 
 ## Executive Summary
 
-Senior Full-Stack Software Engineer with **25 years** developing enterprise systems in C#/.NET. Architected and delivered high-availability backend services handling **10,000+ concurrent users during peak campaign periods**. Optimized SQL Server stored procedures achieving **300% performance improvements** and reduced deployment times by **80%** through CI/CD automation. Decomposed monolithic CRM into multiple independent full-stack services, each with dedicated frontend, backend, and CI/CD pipelines. Mentored **10+ engineers** through code reviews, performance optimization techniques, and architectural decisions.
+Senior Full-Stack Software Engineer with **25 years** developing enterprise systems in C#/.NET. Architected high-availability backend services handling **10,000+ concurrent users during peak periods**. Optimized SQL Server stored procedures achieving **300% performance improvements** and reduced deployment times by **80%** through CI/CD automation. Decomposed monolithic CRM into independent full-stack services with dedicated pipelines. Mentored **10+ engineers** through code reviews and architectural decisions.
 
 ---
 
@@ -24,6 +25,7 @@ Senior Full-Stack Software Engineer with **25 years** developing enterprise syst
 - **C# & .NET:** 19+ years experience, .NET Core/5+, ASP.NET Core, Windows Services
 - **API Development:** RESTful APIs, Windows Services processing thousands of records per second
 - **Databases:** SQL Server & T-SQL (20+ years), Stored procedure optimization, Entity Framework 4 (~5 years total usage)
+- **Multi-threaded & Asynchronous Development:** Windows Services with async/await patterns for scalable, non-blocking operations
 - **Message Queues:** MSMQ (.NET Framework), custom SQL Server-based queue solutions for .NET Core migration
 - **Azure Services:** Blob Storage, CDN, Cognitive Services (content moderation)
 - **CI/CD:** Azure DevOps pipelines, Automated deployments reducing deployment time by 80%
@@ -38,11 +40,11 @@ Senior Full-Stack Software Engineer with **25 years** developing enterprise syst
 **Working Implementations & Technical Investigations:**
 
 - **Serverless & NoSQL:** Azure Functions (Node.js/TypeScript) and Cosmos DB - production deployment for portfolio site
-- **Frontend Framework Research:** React with TypeScript, component-based architecture, Bootstrap UI, Axios for API integration, custom hooks, service layer pattern - prototype for modern SPA development (development environment)
-- **Message-Driven Architecture:** RabbitMQ with pub/sub patterns - working implementation (development environment)
-- **Actor Model:** Akka.NET for concurrent processing - working implementation (development environment)
-- **Containerization:** Docker and Kubernetes orchestration - working implementation with pod replicas and self-healing (development environment)
-- **Caching Strategies:** Redis for distributed caching - working implementation (development environment)
+- **Frontend Framework Research:** React with TypeScript, Bootstrap UI, Axios integration - modern SPA prototype
+- **Message-Driven Architecture:** RabbitMQ with pub/sub patterns - working implementation
+- **Actor Model:** Akka.NET for concurrent processing - working implementation
+- **Containerization:** Docker and Kubernetes with pod replicas and self-healing - working implementation
+- **Caching Strategies:** Redis for distributed caching - working implementation
 
 **Development Practices:**
 
@@ -92,7 +94,7 @@ Senior Full-Stack Software Engineer with **25 years** developing enterprise syst
 - **Implemented containerization** with Docker and Kubernetes, testing pod replicas and self-healing capabilities for team proposals
 - **Implemented caching solutions** with Redis to demonstrate performance optimization strategies to team (development environment)
 
-**Technologies:** C#, .NET Core, ASP.NET Core, SQL Server, Entity Framework 4, MSMQ, Playwright, Azure (Blob Storage, CDN, Cognitive Services), Service-Oriented Architecture, REST APIs, WPF, Windows Services, Azure DevOps, TFS, AppDynamics, Git
+**Technologies:** C#, .NET Core, ASP.NET Core, SQL Server, Entity Framework 4, MSMQ, Playwright, Azure (Blob Storage, CDN, Cognitive Services), Service-Oriented Architecture, REST APIs, WPF, Windows Services, Azure DevOps, TFS, AppDynamics, Git, Winforms
 
 ### Wairbut S.A, Madrid
 
@@ -113,4 +115,4 @@ Senior Full-Stack Software Engineer with **25 years** developing enterprise syst
 - **Einfosagex Platform:** Technical architect for dual-system solution (Government of Extremadura)
 - **API development and integration** projects across multiple government and private sector clients
 
-**Technologies:** C#, VB.NET, WPF, ASP.NET, SQL Server, Oracle, Entity Framework 4, NHibernate, Selenium WebDriver, Unit Testing
+**Technologies:** C#, VB.NET, ASP.NET, SQL Server, Oracle, Entity Framework 4, NHibernate, Selenium WebDriver, Unit Testing, WPF, Winforms

@@ -1,18 +1,19 @@
 ## Jose Joaquín Álvarez Muñoz  
 
-**Senior Full-Stack Engineer | Technical Specialist**
+**Senior Full-Stack Software Engineer**
 
 **Email:** [{YOUR_EMAIL}](mailto:{YOUR_EMAIL})  
 **Phone:** +447498316052  
 **Portfolio:** [{YOUR_DOMAIN}](https://{YOUR_DOMAIN})  
 **Location:** Merstham, UK | **Work Authorisation:** UK ILR | **Availability:** Immediate  
-**LinkedIn:** [linkedin.com/in/jose-joaquin-alvarez-munoz-5330b72a](https://linkedin.com/in/jose-joaquin-alvarez-munoz-5330b72a)
+**LinkedIn:** [linkedin.com/in/jose-joaquin-alvarez-munoz-5330b72a](https://linkedin.com/in/jose-joaquin-alvarez-munoz-5330b72a)  
+**Schedule a meeting:** [calendly.com/josej-alvarezm/30min](https://calendly.com/josej-alvarezm/30min)  
 
 ---
 
 ## Executive Summary
 
-Senior Full-Stack Engineer with 25 years of deep technical expertise delivering enterprise-scale digital transformation. Technical specialist in modernising mission-critical systems under extreme operational pressure, having decomposed monolithic CRM into multiple independent full-stack services at Conservative Party HQ that maintained 100% uptime during peak electoral campaigns serving 10,000+ concurrent users.
+Senior Full-Stack software Engineer with 25 years of deep technical expertise delivering enterprise-scale digital transformation. Technical specialist in modernising mission-critical systems under extreme operational pressure, having decomposed monolithic CRM into multiple independent full-stack services at Conservative Party HQ that maintained 100% uptime during peak electoral campaigns serving 10,000+ concurrent users.
 
 Distinguished by technical mastery and trusted delivery of critical systems, executing monolithic-to-service decomposition transitions with scheduled deployment windows. Expert in architectural design and implementation standards. Proven track record of technical excellence across four major platform transitions, achieving 300% performance improvements and 80% deployment time reductions through CI/CD automation while mentoring and developing engineering talent. Demonstrated expertise in serverless architectures through production implementations. Technical leader with established track record of driving architectural vision and developing high-performing engineering teams
 
@@ -110,7 +111,7 @@ Senior engineer on mission-critical CRM platform serving political campaigns and
 - Mentored engineering colleagues enhancing team technical capabilities
 - Maintained system stability across multiple electoral campaigns through robust implementations
 
-**Technologies:** C#, .NET Core, ASP.NET Core, ASP.NET MVC, ASP.NET WebForms, Full-Stack Service Architecture, Angular, AngularJS, TypeScript, SQL Server, Entity Framework 4 (~5 years total, discontinued after 2), MSMQ, Custom SQL Server-based Queues, DAAB/Microsoft Enterprise Library, Azure DevOps, Azure Blob Storage, Azure CDN, Azure Cognitive Services, Windows Services, Silverlight, AppDynamics, REST APIs, Playwright, TFS, Git
+**Technologies:** C#, .NET Core, ASP.NET Core, ASP.NET MVC, ASP.NET WebForms, Full-Stack Service Architecture, Angular, AngularJS, TypeScript, SQL Server, Entity Framework 4 (~5 years total, discontinued after 2), MSMQ, Custom SQL Server-based Queues, DAAB/Microsoft Enterprise Library, Azure DevOps, Azure Blob Storage, Azure CDN, Azure Cognitive Services, Windows Services, Silverlight, AppDynamics, REST APIs, Playwright, TFS, Git, Winforms
 
 ### Wairbut S.A, Madrid
 
@@ -132,7 +133,7 @@ IT consulting company serving Spanish government ministries including Tragsatec,
 - Managed stakeholder relationships ensuring regulatory compliance
 - Mentored junior developers on enterprise patterns
 
-**Technologies:** C#, VB.NET, WPF, ASP.NET, SQL Server, Oracle, Entity Framework 4, NHibernate, Web Services, Silverlight, Selenium WebDriver, Unit Testing
+**Technologies:** C#, VB.NET, WPF, ASP.NET, SQL Server, Oracle, Entity Framework 4, NHibernate, Web Services, Silverlight, Selenium WebDriver, Unit Testing, Winforms
 
 ---
 
