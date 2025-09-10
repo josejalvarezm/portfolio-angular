@@ -1,7 +1,6 @@
 ﻿/* ===== MODERN TECHNOLOGIES COMPONENT STYLING ===== */
 
 /* Section Structure */
-
 .section-title {
   display: flex;
   align-items: center;
@@ -153,11 +152,8 @@
   margin: 0;
   font-size: 1.1rem;
   font-weight: 600;
-
   flex: 1;
 }
-
-/* Using the more comprehensive .category-count style defined later in the file */
 
 .category-technologies {
   display: flex;
@@ -221,7 +217,7 @@
   background: #6c757d;
 }
 
-/* ===== Continuous Innovation SECTION ===== */
+/* ===== INNOVATION & RESEARCH SECTION ===== */
 .learning-section {
   margin-bottom: 3rem;
 }
@@ -271,8 +267,6 @@
 .learning-category {
   font-size: 0.75rem;
 }
-
-/* Using the identical .status-badge style defined later in the file */
 
 /* ===== ACHIEVEMENTS SECTION ===== */
 .achievements-section {
@@ -356,29 +350,11 @@
   gap: 0.5rem;
 }
 
-.achievement-tag {
-  font-size: 0.7rem;
-  background: var(--clr-color-neutral-100);
-  color: var(--clr-color-neutral-700);
-  padding: 0.25rem 0.5rem;
-  border-radius: 8px;
-  font-weight: 500;
-}
-
 /* ===== RESPONSIVE DESIGN ===== */
 @media (max-width: 768px) {
-  .hero-skills-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .categories-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .learning-grid {
-    grid-template-columns: 1fr;
-  }
-
+  .hero-skills-grid,
+  .categories-grid,
+  .learning-grid,
   .achievements-grid {
     grid-template-columns: 1fr;
   }
@@ -410,9 +386,7 @@
   }
 }
 
-/* ===== CUSTOM BADGE STYLES ===== */
-
-/* Skill Level Badges */
+/* ===== BADGE STYLES ===== */
 .skill-level {
   font-size: 0.75rem;
   font-weight: 600;
@@ -425,7 +399,6 @@
   transition: all 0.2s ease;
 }
 
-/* Category Count Badge */
 .category-count {
   font-size: 0.75rem;
   padding: 0.4rem 0.75rem;
@@ -434,16 +407,6 @@
   border: 2px solid var(--clr-color-neutral-300);
 }
 
-/* Tech Years Badge */
-.tech-years {
-  font-size: 0.7rem;
-  padding: 0.3rem 0.6rem;
-  border-radius: 12px;
-  font-weight: 600;
-  border: 2px solid var(--clr-color-action-300);
-}
-
-/* Status Badge */
 .status-badge {
   font-size: 0.75rem;
   padding: 0.4rem 0.75rem;

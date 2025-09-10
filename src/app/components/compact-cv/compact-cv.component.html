@@ -1,11 +1,11 @@
 <div class="clr-row">
   <div class="clr-col-12">
     <div class="professional-download-section">
-      <h2 class="section-title">
+      <h2 class="section-title" cds-text="heading">
         <cds-icon shape="download"></cds-icon>
         Professional CV Downloads
       </h2>
-      <p class="section-subtitle">Ready-to-share PDF versions optimized for recruiters and hiring managers</p>
+      <p class="section-subtitle" cds-text="body">Ready-to-share PDF versions optimized for recruiters and hiring managers</p>
 
       <div class="clr-row">
         <div class="clr-col-md-6">
@@ -24,17 +24,17 @@
                 Perfect for initial screening and recruiter review. Includes key achievements,
                 core competencies, and professional highlights.
               </p>
-              <div class="card-features">
+              <div cds-layout="horizontal gap:xs m-t:md">
                 <span class="label label-info">3 Pages</span>
                 <span class="label label-success">ATS Optimized</span>
                 <span class="label">Quick Review</span>
               </div>
             </div>
             <div class="card-footer">
-              <button class="btn btn-primary btn-sm executive-btn"
+              <button class="btn btn-primary btn-sm" cds-layout="horizontal gap:xs align:center"
                       (click)="downloadFullCV('executive')">
                 <cds-icon shape="download"></cds-icon>
-                Download Executive CV
+                <span>Download Executive CV</span>
               </button>
             </div>
           </div>
@@ -56,17 +56,17 @@
                 Complete professional portfolio with detailed project descriptions,
                 full work history, and comprehensive technical skills.
               </p>
-              <div class="card-features">
+              <div cds-layout="horizontal gap:xs m-t:md">
                 <span class="label label-purple">5 Pages</span>
                 <span class="label label-warning">Detailed</span>
                 <span class="label">Complete History</span>
               </div>
             </div>
             <div class="card-footer">
-              <button class="btn btn-primary btn-sm extended-btn"
+              <button class="btn btn-primary btn-sm extended-btn" cds-layout="horizontal gap:xs align:center"
                       (click)="downloadFullCV('extended')">
                 <cds-icon shape="download"></cds-icon>
-                Download Extended CV
+                <span>Download Extended CV</span>
               </button>
             </div>
           </div>
@@ -85,20 +85,15 @@
     </div>
 
     <!-- CV Preview Section -->
-    <div class="card cv-content-card" role="region" aria-label="CV Content">
-      <div class="card-header">
-        <h2>Extended CV Content Preview</h2>
-        <div class="header-actions">
-          <button class="btn btn-sm btn-icon" (click)="loadMarkdownContent()" aria-label="Refresh CV content">
-            <cds-icon shape="refresh"></cds-icon>
-          </button>
-        </div>
+    <div class="card" role="region" aria-label="CV Content" cds-layout="m-t:lg">
+      <div class="card-header" cds-layout="horizontal align:stretch">
+        <h2 cds-text="section" cds-layout="align:left">Extended CV Content Preview</h2>
       </div>
       <div class="card-block">
         <!-- Loading State -->
         <div *ngIf="isLoading" class="loading-container">
           <span class="spinner spinner-lg" aria-label="Loading CV content"></span>
-          <p>Loading CV content...</p>
+          <p cds-text="secondary">Loading CV content...</p>
         </div>
 
         <!-- Error State -->
@@ -122,13 +117,13 @@
 
         <!-- Fallback if no content -->
         <div *ngIf="!isLoading && !error && !htmlContent" class="no-content">
-          <p>No CV content available at the moment.</p>
+          <p cds-text="secondary">No CV content available at the moment.</p>
         </div>
       </div>
 
       <!-- Export Options Footer -->
       <div class="card-footer">
-        <div class="export-options">
+                <div class="export-options">
           <h3 class="export-title">Export this preview as:</h3>
           <div class="btn-group btn-icon" role="group" aria-label="Export options">
             <button class="btn btn-sm btn-outline"

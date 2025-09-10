@@ -1,12 +1,11 @@
 ﻿<section class="home-page-section">
   <div class="home-page-banner" role="banner">
     <div class="banner-content-wrapper">
-      <div cds-layout="p-t:md" class="home-page-banner-headings">
+      <div cds-layout="p-t:xxl m-l:md" class="home-page-banner-headings">
         <h1 cds-text="display">{{ content?.banner?.heading || 'Welcome' }}</h1>
-        <p cds-layout="m-t:sm" cds-text="section">{{ content?.banner?.description || 'Loading...' }}</p>
-        <div cds-layout="m-t:md">
-          <button class="btn btn-primary"
-                  [routerLink]="content?.banner?.buttons?.primary?.route || '/experience'"
+        <p cds-layout="m-t:xxl" cds-text="section">{{ content?.banner?.description || 'Loading...' }}</p>
+        <div cds-layout="m-t:xxl">
+          <button class="btn btn-primary"                  [routerLink]="content?.banner?.buttons?.primary?.route || '/experience'"
                   tabindex="0"
                   [attr.aria-describedby]="content?.banner?.buttons?.primary?.ariaDescription ? 'experience-description' : null">
             {{ content?.banner?.buttons?.primary?.text || 'View My Experience' }}
@@ -17,10 +16,6 @@
                   [attr.aria-describedby]="content?.banner?.buttons?.secondary?.ariaDescription ? 'features-description' : null">
             {{ content?.banner?.buttons?.secondary?.text || 'Learn More' }}
           </button>
-          <span id="experience-description"
-                class="sr-only">{{ content?.banner?.buttons?.primary?.ariaDescription || 'Navigate to detailed professional experience and achievements' }}</span>
-          <span id="features-description"
-                class="sr-only">{{ content?.banner?.buttons?.secondary?.ariaDescription || 'Scroll to features section on this page' }}</span>
         </div>
       </div>
       <app-themed-image

@@ -1,8 +1,4 @@
-/* CV Content Display */
-.cv-content-card {
-  margin-top: 30px;
-}
-
+/* Loading and Error States */
 .loading-container {
   text-align: center;
   padding: 40px;
@@ -13,141 +9,136 @@
   color: #666;
 }
 
-.cv-content {
-  line-height: 1.6;
-  max-width: none;
-  padding: 20px;
-
-  border: 1px solid var(--clr-color-neutral-200, #e0e0e0);
-  border-radius: 8px;
-  margin-top: 10px;
-}
-
-.cv-content h1,
-.cv-content h2,
-.cv-content h3,
-.cv-content h4,
-.cv-content h5,
-.cv-content h6 {
-  color: var(--clr-color-action-600, #007cbb);
-  margin-top: 20px;
-  margin-bottom: 10px;
-}
-
-.cv-content h1 {
-  border-bottom: 2px solid var(--clr-color-action-600, #007cbb);
-  padding-bottom: 10px;
-}
-
-.cv-content h2 {
-  border-bottom: 1px solid var(--clr-color-neutral-300, #cccccc);
-  padding-bottom: 5px;
-}
-
-.cv-content ul,
-.cv-content ol {
-  margin-left: 20px;
-  margin-bottom: 15px;
-}
-
-.cv-content li {
-  margin-bottom: 5px;
-}
-
-.cv-content p {
-  margin-bottom: 15px;
-}
-
-.cv-content strong {
-  color: var(--clr-color-neutral-1000, #313131);
-}
-
-.cv-content code {
-  background-color: var(--clr-color-neutral-100, #f8f9fa);
-  padding: 2px 6px;
-  border-radius: 4px;
-  font-family: 'Courier New', monospace;
-  font-size: 0.9em;
-}
-
-.cv-content pre {
-  background-color: var(--clr-color-neutral-100, #f8f9fa);
-  padding: 15px;
-  border-radius: 8px;
-  overflow-x: auto;
-  margin: 15px 0;
-}
-
-.cv-content blockquote {
-  border-left: 4px solid var(--clr-color-action-600, #007cbb);
-  padding-left: 15px;
-  margin: 15px 0;
-  font-style: italic;
-  color: var(--clr-color-neutral-700, #666666);
-}
-
-.cv-content table {
-  width: 100%;
-  border-collapse: collapse;
-  margin: 15px 0;
-}
-
-.cv-content th,
-.cv-content td {
-  border: 1px solid var(--clr-color-neutral-300, #cccccc);
-  padding: 8px 12px;
-  text-align: left;
-}
-
-.cv-content th {
-  background-color: var(--clr-color-neutral-100, #f8f9fa);
-  font-weight: bold;
-}
-
 .no-content {
   text-align: center;
   padding: 40px;
   color: #666;
 }
 
-/* Card Features Labels */
-.card-features {
-  display: flex;
-  gap: 0.5rem;
-  flex-wrap: wrap;
-  margin-top: 1rem;
+/* CV Content Styling */
+.cv-content {
+  line-height: 1.6;
+  padding: 20px;
+  border: 1px solid var(--clr-color-neutral-200);
+  border-radius: 8px;
+  margin-top: 10px;
 }
 
-/* Export Options Button Styling */
-.export-options .btn cds-icon {
-  margin-right: 0.25rem;
-  /* Using Clarity's default blue color - no custom overrides */
+.cv-content h1,
+.cv-content h2 {
+  color: var(--clr-color-action-600);
+  margin-top: 20px;
+  margin-bottom: 10px;
 }
 
-/* Reorganized Layout Styles */
-
-/* CV Preview Card */
-.cv-content-card {
-  margin-bottom: 2rem;
+.cv-content h1 {
+  border-bottom: 2px solid var(--clr-color-action-600);
+  padding-bottom: 10px;
 }
 
-.cv-content-card .card-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+.cv-content h2 {
+  border-bottom: 1px solid var(--clr-color-neutral-300);
+  padding-bottom: 5px;
 }
 
-.cv-content-card .card-header h2 {
-  margin: 0;
-  font-size: 1.25rem;
+/* Professional Download Section */
+.professional-download-section {
+  margin-bottom: 3rem;
+  padding: 2rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--clr-global-bordercolor);
+}
+
+.section-title {
+  text-align: center;
+  margin-bottom: 0.5rem;
+  font-size: 1.75rem;
   font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
 }
 
-.header-actions .btn {
-  padding: 0.25rem;
-  min-width: auto;
+.section-subtitle {
+  text-align: center;
+  margin-bottom: 2rem;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
 }
 
+/* Card Icon Styling */
+.icon-placeholder.card-media-image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  margin-right: 1rem;
+  flex-shrink: 0;
+}
+
+.executive-download-card .icon-placeholder {
+  background: linear-gradient(135deg, #007cbb, #0056a3);
+}
+
+.extended-download-card .icon-placeholder {
+  background: linear-gradient(135deg, #9b56bb, #7a3d94);
+}
+
+.executive-icon,
+.extended-icon {
+  color: white !important;
+}
+
+/* Custom Label */
+.label-purple {
+  background-color: #9b56bb;
+  color: white;
+}
+
+/* Download Buttons */
+.extended-btn {
+  background-color: #9b56bb !important;
+  border-color: #9b56bb !important;
+  color: white !important;
+}
+
+.extended-btn:hover {
+  background-color: #7a3d94 !important;
+  border-color: #7a3d94 !important;
+}
+
+/* Section Divider */
+.section-divider {
+  display: flex;
+  align-items: center;
+  margin: 3rem 0;
+  gap: 1rem;
+}
+
+.divider-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--clr-global-bordercolor), transparent);
+}
+
+.divider-content {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  background-color: var(--clr-global-app-background);
+  border: 1px solid var(--clr-global-bordercolor);
+  border-radius: 2rem;
+  font-weight: 500;
+  font-size: 0.875rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+/* Export Options */
 .export-options {
   display: flex;
   align-items: center;
@@ -161,183 +152,20 @@
   font-weight: 500;
 }
 
-.export-options .btn-group {
-  margin: 0;
-}
-
-.export-options .btn {
-  padding: 0.25rem 0.5rem;
-  min-width: 60px;
-}
-
-.export-options .btn cds-icon {
-  margin-right: 0.25rem;
-}
-
-/* Professional Download Section */
-.professional-download-section {
-  margin-bottom: 3rem;
-  padding: 2rem;
-  border-radius: 0.5rem;
-  border: 1px solid var(--clr-global-bordercolor, #e0e0e0);
-}
-
-.section-title {
-  text-align: center;
-  margin-bottom: 0.5rem;
-  color: var(--clr-global-font-color, #313131);
-  font-size: 1.75rem;
-  font-weight: 500;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.75rem;
-}
-
-.section-title cds-icon {
-  color: var(--clr-global-info-color, #007cbb);
-}
-
-.section-subtitle {
-  text-align: center;
-  margin-bottom: 2rem;
-  font-size: 1rem;
-  max-width: 600px;
-  margin-left: auto;
-  margin-right: auto;
-}
-
-/* Card Media Blocks - Using Clarity Design System */
-
-.card-media-block {
-  display: flex;
-  align-items: flex-start;
-  margin-bottom: 1rem;
-}
-
-.icon-placeholder.card-media-image {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 60px;
-  height: 60px;
-  border-radius: 50%;
-  margin-right: 1rem;
-  flex-shrink: 0;
-}
-
-.executive-download-card .icon-placeholder.card-media-image {
-  background: linear-gradient(135deg, #007cbb, #0056a3);
-}
-
-.extended-download-card .icon-placeholder.card-media-image {
-  background: linear-gradient(135deg, #9b56bb, #7a3d94);
-}
-
-.executive-icon,
-.extended-icon {
-  color: white !important;
-}
-
-.label-purple {
-  background-color: #9b56bb;
-  color: white;
-}
-
-/* Professional Download Button Styling */
-.executive-btn,
-.extended-btn {
-  font-weight: 500;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-}
-
-.executive-btn:hover {
-  background-color: #005c8a;
-  border-color: #005c8a;
-}
-
-.executive-btn cds-icon {
-  color: white !important;
-}
-
-.extended-btn {
-  background-color: #9b56bb !important;
-  border-color: #9b56bb !important;
-  color: white !important;
-}
-
-.extended-btn:hover {
-  background-color: #7a3d94 !important;
-  border-color: #7a3d94 !important;
-  color: white !important;
-}
-
-.extended-btn cds-icon {
-  color: white !important;
-}
-
-.extended-btn:hover cds-icon {
-  color: white !important;
-}
-
-/* Improved Section Divider */
-.section-divider {
-  display: flex;
-  align-items: center;
-  margin: 3rem 0;
-  gap: 1rem;
-}
-
-.divider-line {
-  flex: 1;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, var(--clr-global-bordercolor, #ddd), transparent);
-}
-
-.divider-content {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.75rem 1.5rem;
-  background-color: var(--clr-global-app-background, #fafafa);
-  border: 1px solid var(--clr-global-bordercolor, #ddd);
-  border-radius: 2rem;
-  font-weight: 500;
-  font-size: 0.875rem;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
-}
-
-.divider-content cds-icon {
-  color: var(--clr-global-info-color, #007cbb);
-}
 
 /* Responsive Design */
 @media (max-width: 768px) {
   .export-options {
     flex-direction: column;
-    align-items: stretch !important;
+    align-items: stretch;
   }
 
   .export-options .btn-group {
     width: 100%;
   }
 
-  .export-options .btn {
-    flex: 1;
-  }
-
-  .cv-content-card .card-header {
-    flex-direction: column;
-    gap: 0.5rem;
-    align-items: flex-start;
-  }
-
   .professional-download-section {
     padding: 1.5rem;
-    margin-bottom: 2rem;
   }
 
   .section-title {
@@ -346,23 +174,9 @@
     gap: 0.5rem;
   }
 
-  .card-media-block {
-    flex-direction: column;
-    text-align: center;
-    align-items: center;
-  }
-
   .icon-placeholder.card-media-image {
     margin-right: 0;
     margin-bottom: 1rem;
-  }
-
-  .card-media-description {
-    text-align: center;
-  }
-
-  .card-features {
-    justify-content: center;
   }
 
   .section-divider {
@@ -373,11 +187,4 @@
     padding: 0.5rem 1rem;
     font-size: 0.8rem;
   }
-}
-
-/* Card Footer Styling */
-.cv-content-card .card-footer {
-  padding: 1rem !important;
-  background-color: var(--clr-global-app-background, #f5f5f5);
-  border-top: 1px solid var(--clr-global-bordercolor, #ddd);
 }

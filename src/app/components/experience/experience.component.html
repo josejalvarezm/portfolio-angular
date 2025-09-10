@@ -1,33 +1,33 @@
 ﻿<div class="experience-section" role="region" aria-labelledby="experience-header">
-  <h3 class="section-title" id="experience-header" role="heading" aria-level="2">
+  <h3 id="experience-header" role="heading" aria-level="2" cds-text="heading">
     <cds-icon shape="briefcase" size="24" aria-hidden="true"></cds-icon>
     Professional Experience
   </h3>
   
   <div class="experience-cards" role="list" aria-label="Professional experience">
     <div *ngFor="let exp of experiences; let expIndex = index" 
-         class="experience-card clr-card" 
+         class="experience-card card" 
          role="listitem"
          [attr.aria-labelledby]="'exp-header-' + expIndex">
       
       <!-- Card Header: Company, Role, Period -->
       <div class="card-header">
-        <h4 class="card-title" [attr.id]="'exp-header-' + expIndex" role="heading" aria-level="3">
+        <h4 [attr.id]="'exp-header-' + expIndex" role="heading" aria-level="3">
           <div class="company-role">
             <strong class="company-name">{{ exp.company }}</strong>
             <span class="role-title">{{ exp.role }}</span>
           </div>
         </h4>
         <div class="employment-meta">
-          <span class="period" [attr.aria-label]="'Employment period: ' + exp.period">
+          <span [attr.aria-label]="'Employment period: ' + exp.period">
             <cds-icon shape="calendar" size="16" aria-hidden="true"></cds-icon>
             {{ exp.period }}
           </span>
-          <span class="location" [attr.aria-label]="'Location: ' + exp.location">
+          <span [attr.aria-label]="'Location: ' + exp.location">
             <cds-icon shape="map-marker" size="16" aria-hidden="true"></cds-icon>
             {{ exp.location }}
           </span>
-          <span *ngIf="exp.reporting" class="reporting" [attr.aria-label]="'Reporting to: ' + exp.reporting">
+          <span *ngIf="exp.reporting" [attr.aria-label]="'Reporting to: ' + exp.reporting">
             <cds-icon shape="user" size="16" aria-hidden="true"></cds-icon>
             {{ exp.reporting }}
           </span>
@@ -35,16 +35,16 @@
       </div>
 
       <!-- Card Content: Description and Details -->
-      <div class="card-content">
-        <p class="job-description">{{ exp.description }}</p>
-          <!-- Achievements Section -->
-        <div class="achievements-section" *ngIf="exp.categories && exp.categories.length > 0">
+      <div class="card-block">
+        <p class="job-description card-text">{{ exp.description }}</p>
+        <!-- Achievements Section -->
+        <div *ngIf="exp.categories && exp.categories.length > 0">
           <h5 class="section-subtitle">
             <cds-icon shape="bullseye" size="18" aria-hidden="true"></cds-icon>
             Key Achievements
           </h5>
           
-          <div class="achievement-categories">
+          <div>
             <div class="category-section" *ngFor="let category of exp.categories; let i = index"
                  [attr.aria-labelledby]="'category-' + expIndex + '-' + i">
               <h6 class="category-title" [attr.id]="'category-' + expIndex + '-' + i">
@@ -53,7 +53,7 @@
               <ul class="achievement-list">                
                 <li class="achievement-item" *ngFor="let achievement of category.achievements">
                   <strong class="achievement-name">{{ achievement.title }}: </strong>
-                  <span class="achievement-detail">{{ achievement.description }}</span>
+                  <span>{{ achievement.description }}</span>
                 </li>
               </ul>
             </div>
@@ -63,18 +63,18 @@
 
       <!-- Card Footer: Technologies -->
       <div *ngIf="exp.technologies" class="card-footer">
-        <div class="technologies-section">
+        <div>
           <h6 class="tech-title">
-            <cds-icon shape="thin-client" size="16" aria-hidden="true"></cds-icon>
+            <cds-icon shape="thin-client" size="18" aria-hidden="true"></cds-icon>
             Technologies
           </h6>
-          <div class="tech-tags">
-            <span *ngFor="let tech of exp.technologies.split(', ')" 
-                  class="tech-tag clr-label"
-                  [attr.aria-label]="'Technology: ' + tech">
-              {{ tech }}
-            </span>
-          </div>
+        </div>
+        <div class="tech-tags">
+          <span *ngFor="let tech of exp.technologies.split(', ')" 
+                class="tech-tag label" cds-layout="m-b:xs"
+                [attr.aria-label]="'Technology: ' + tech">
+            {{ tech }}
+          </span>
         </div>
       </div>
     </div>
