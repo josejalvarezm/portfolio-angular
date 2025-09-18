@@ -1,6 +1,6 @@
 # Jose Joaquín Álvarez Muñoz
 
-## Senior Full-Stack Software Engineer
+## Principal Engineer | **.NET / Microservices Principles** | Distributed Systems | Cloud (Azure → AWS)
 
 **Email:** <{YOUR_EMAIL}>  
 **Phone:** +447498316052  
@@ -14,105 +14,123 @@
 
 ## Executive Summary
 
-Senior Full-Stack Software Engineer with **25 years** developing enterprise systems in C#/.NET. Architected high-availability backend services handling **10,000+ concurrent users during peak periods**. Optimized SQL Server stored procedures achieving **300% performance improvements** and reduced deployment times by **80%** through CI/CD automation. Decomposed monolithic CRM into independent full-stack services with dedicated pipelines. Mentored **10+ engineers** through code reviews and architectural decisions.
+Principal Engineer with extensive experience in **C# / .NET**, architecting enterprise systems including high‑availability backends serving **10,000+ concurrent users** and optimizing SQL Server stored procedures to run up to **3x faster**.
+
+Proven record of decomposing monolithic applications into **independent services**, pragmatically applying microservices principles (async messaging, resilience patterns) within real-world constraints like shared legacy databases.
+
+Hands‑on technical expert combining architectural ownership with coding, reviews, and production troubleshooting. Skilled in **CI/CD pipelines** and automated deployments, improving release cycles for enterprise applications.
+
+Strong **mentoring** background: trained engineers in SQL, facilitated pair programming, and raised delivery standards through collaborative practices. Motivated by solving complex engineering problems and building scalable, resilient systems.
 
 ---
 
 ## Technical Expertise
 
-**Production Experience - Enterprise:**
+- **Core Languages & Frameworks:** C#, .NET Core/5+, ASP.NET Core, TypeScript, Angular, RxJS
+- **Cloud & DevOps (Production):** Azure (Functions, Blob Storage, CDN, Cognitive Services, Static Web Apps, Cosmos DB), Azure DevOps CI/CD
+- **Databases & Messaging (Production):** SQL Server & T-SQL (20+ years, Performance Optimization), Cosmos DB, MSMQ
+- **Architecture & Design (Production):** Microservices Principles, Service Decomposition, Distributed Systems, SOA, REST APIs
+- **Practices & Leadership:** CI/CD Automation, Performance Profiling, Mentoring, Code Reviews, Pair Programming, Agile Methodologies
 
-- **C# & .NET:** 19+ years experience, .NET Core/5+, ASP.NET Core, Windows Services
-- **API Development:** RESTful APIs, Windows Services processing thousands of records per second
-- **Databases:** SQL Server & T-SQL (20+ years), Stored procedure optimization, Entity Framework 4 (~5 years total usage)
-- **Multi-threaded & Asynchronous Development:** Windows Services with async/await patterns for scalable, non-blocking operations
-- **Message Queues:** MSMQ (.NET Framework), custom SQL Server-based queue solutions for .NET Core migration
-- **Azure Services:** Blob Storage, CDN, Cognitive Services (content moderation)
-- **CI/CD:** Azure DevOps pipelines, Automated deployments reducing deployment time by 80%
-- **Performance:** SQL query optimization (300% improvements), Database indexing, AppDynamics monitoring
+## Technical Research & Prototyping  
 
-**Service Architecture & Design:**
-
-- **Service Decomposition:** Transformed monolithic CRM into independent full-stack services with individual CI/CD pipelines
-- **System Design:** N-tier architecture, Service-oriented architecture, distributed service patterns
-- **API Design:** RESTful principles, service boundaries, interface segregation
-
-**Working Implementations & Technical Investigations:**
-
-- **Serverless & NoSQL:** Azure Functions (Node.js/TypeScript) and Cosmos DB - production deployment for portfolio site
-- **Frontend Framework Research:** React with TypeScript, Bootstrap UI, Axios integration - modern SPA prototype
-- **Message-Driven Architecture:** RabbitMQ with pub/sub patterns - working implementation
-- **Actor Model:** Akka.NET for concurrent processing - working implementation
-- **Containerization:** Docker and Kubernetes with pod replicas and self-healing - working implementation
-- **Caching Strategies:** Redis for distributed caching - working implementation
-
-**Development Practices:**
-
-- **Version Control:** Git, Source control management, Branch strategies, TFS
-- **Code Quality:** Code reviews, Debugging, Performance profiling
-- **Development Process:** Agile development with rapid priority shifts
-- **Mentoring:** Code reviews, pair programming, knowledge sharing
-- **Testing:** Playwright, End-to-end testing, Unit testing
+- **Containerization & Orchestration:** Docker, Kubernetes (pod replicas, self-healing)
+- **Message Brokers & Patterns:** RabbitMQ (pub/sub patterns)
+- **Distributed Caching:** Redis
+- **Concurrency Models:** Akka.NET (Actor Model)
+- **Frontend Frameworks:** React, Bootstrap, Clarity Design, Axios
 
 ---
 
 ## Professional Experience
 
-### Conservative Campaign Headquarters (CCHQ) - Technology Division, London
+### UK National Campaign Organisation (Technology), London
 
-**Senior Full-Stack Software Engineer | July 2013 – June 2025** *(12 years)*
+**Senior Full‑Stack Software Engineer | July 2013 – June 2025** *(12 years)*
 *Reporting to the Head of Applications*
 
-**Backend Development & Distributed Systems:**
+**Backend Development & Distributed Systems**  
 
-- **Decomposed monolithic CRM** into multiple independent full-stack services, each with dedicated frontend, backend layers (Controllers, Business Logic, Data Access), and separate CI/CD pipelines, maintaining shared database for data consistency
-- **Built Windows Services** processing thousands of records per second for data queues and workflows during peak campaign periods
-- **Implemented message queue patterns** using MSMQ, later migrating to custom SQL Server-based queue solution when moving to .NET Core (MSMQ incompatibility)
-- **Integrated Azure services** including Blob Storage for image management and Cognitive Services for offensive content flagging in survey responses
-- **Developed CI/CD pipelines** with automated validation, reducing deployment time by 80%
+- Architected the decomposition of a monolithic CRM into independently deployable services, **pragmatically applying microservices principles** (independent deployment, async messaging, resilience) **within the constraint of a shared legacy database**.
+- Built Windows Services capable of processing thousands of records per second for data queues and workflows during peak campaign periods.
+- Implemented message queue patterns using MSMQ, later migrating to a custom SQL Server‑based queue solution to enable .NET Core adoption.
+- Integrated **Azure services** into production workloads, including Blob Storage for image management, CDN for performance, and Cognitive Services for content moderation of survey responses.
+- Developed automated CI/CD pipelines in Azure DevOps, reducing deployment times by **80%** and improving release reliability.
 
-**System Reliability & Performance:**
+**System Reliability & Performance**  
 
-- **Optimized SQL Server stored procedures** achieving 300% performance improvements through query optimization and indexing strategies
-- **Maintained high availability** for critical backend services serving 10,000+ concurrent users during peak campaign periods
-- **Performed code reviews, debugging, and supported testing efforts** to ensure system reliability
-- **Built data processing systems** with multi-layer error handling (operation auditing, database logging, Windows Event Log fallback), retry mechanisms, and AppDynamics monitoring
-- **Used Entity Framework 4** initially for data access layer (discontinued after ~2 years - EF4 migration scripts caused transaction log issues on multi-million row tables)
+- Optimised SQL Server stored procedures, achieving execution times up to **3x faster** through indexing and query tuning.
+- Maintained high availability for critical backend services serving **10,000+ concurrent users** during peak campaign activity.
+- Built data processing systems with multi‑layer error handling (operation auditing, database logging, Windows Event Log fallback), retry mechanisms, and AppDynamics monitoring.
+- Initially implemented Entity Framework 4 for the data access layer; made a strategic decision to revert to optimized T-SQL for high-volume operations after identifying performance and transaction log scalability constraints.
 
-**Technical Leadership & Collaboration:**
+**Technical Collaboration & Mentoring**  
 
-- **Designed distributed system architectures** including Windows Services and multi-layer component distribution
-- **Led technical migrations** from ASP.NET MVC to AngularJS and subsequently to Angular
-- **Mentored 10+ engineers** through peer reviews, debugging sessions, and SQL performance optimization training
-- **Resolved production issues** through log analysis, auditing, and root cause analysis
-- **Managed development workflow** using Azure DevOps for sprint planning and task coordination
-- **Collaborated with business stakeholders** to understand requirements and deliver solutions
+- Designed distributed system architectures combining Windows Services and multi‑layer component distribution.
+- Directed frontend migrations from ASP.NET MVC to AngularJS and subsequently Angular 17+, introducing RxJS for asynchronous data handling and reactive forms.
+- Mentored a team of **10+ engineers**, providing SQL training, pair programming and code reviews to raise delivery standards and improve team capability.
+- Investigated and resolved production incidents through log analysis, auditing and root‑cause investigation, ensuring system reliability under pressure.
+- Managed development workflow using Azure DevOps for sprint planning, task coordination and backlog management.
+- Collaborated with business stakeholders to translate campaign requirements into scalable, distributed system designs.
 
-**Technical Research & Advocacy (Personal Time):**
+**Technical Research & Advocacy (Personal Time)**  
 
-- **Built working implementations** with RabbitMQ and Akka.NET for concurrent message processing to advocate for adoption (development environment)
-- **Implemented containerization** with Docker and Kubernetes, testing pod replicas and self-healing capabilities for team proposals
-- **Implemented caching solutions** with Redis to demonstrate performance optimization strategies to team (development environment)
+- Built working implementations with RabbitMQ and Akka.NET for concurrent message processing to advocate for adoption within the team.
+- Implemented containerisation with Docker and Kubernetes, testing pod replicas and self‑healing capabilities for future proposals.
+- Experimented with Redis caching solutions to demonstrate performance optimisation strategies.
 
-**Technologies:** C#, .NET Core, ASP.NET Core, SQL Server, Entity Framework 4, MSMQ, Playwright, Azure (Blob Storage, CDN, Cognitive Services), Service-Oriented Architecture, REST APIs, WPF, Windows Services, Azure DevOps, TFS, AppDynamics, Git, Winforms
+**Technologies:**
+C#, .NET Core, ASP.NET Core, Angular 17+, RxJS, TypeScript, SQL Server, Entity Framework 4, MSMQ, Playwright, Azure (Blob Storage, CDN, Cognitive Services), Service‑Oriented Architecture, REST APIs, WPF, Windows Services, Azure DevOps, TFS, AppDynamics, Git, WinForms
 
 ### Wairbut S.A, Madrid
 
 **Senior Software Engineer / Technical Lead | September 2000 – February 2013** *(13 years)*
 
-**Team Leadership & Project Management:**
+**Team Leadership & Project Management**  
 
-- **Led development teams** on enterprise systems for Spanish government ministries and private sector
-- **Applied semi-Agile practices** on selected projects while following Métrica 3 framework requirements
-- **Technical architect** for complex dual-system solutions requiring cross-team coordination
-- **Delivered automotive analytics solutions** for dealership network optimisation (Urban Science)
-- **Implemented Entity Framework 4** for data access layer (~3 years usage)
-- **Developed unit tests and automated UI tests** using Selenium WebDriver for browser automation
+- Led development teams delivering enterprise systems for Spanish government ministries and private sector clients.
+- Acted as **technical architect** on complex dual‑system solutions requiring coordination across multiple teams.
+- Applied semi‑Agile practices on selected projects whilst adhering to the **Métrica 3** framework mandated for government contracts.
+- Directed delivery of automotive analytics solutions for dealership network optimisation (Urban Science).
+- Oversaw adoption of **Entity Framework 4** for data access layers (~3 years usage), balancing ORM benefits with performance considerations.
+- Introduced automated testing practices, developing unit tests and browser automation with **Selenium WebDriver** to improve quality assurance.
 
-**Key Projects:**
+**Key Projects**  
 
-- **Animal Health Inspection System:** Team lead for cattle traceability platform (Government of Aragon)
-- **Einfosagex Platform:** Technical architect for dual-system solution (Government of Extremadura)
-- **API development and integration** projects across multiple government and private sector clients
+- **Animal Health Inspection System (Government of Aragon):** Team lead for a cattle traceability platform ensuring compliance with EU regulations.
+- **Einfosagex Platform (Government of Extremadura):** Technical architect for a dual‑system solution integrating multiple government services.
+- **Automotive Analytics (Urban Science):** Delivered analytics platform for dealership network optimisation, supporting strategic decision‑making.
+- **API Development & Integration:** Designed and implemented APIs for interoperability across government and private sector systems.
 
-**Technologies:** C#, VB.NET, ASP.NET, SQL Server, Oracle, Entity Framework 4, NHibernate, Selenium WebDriver, Unit Testing, WPF, Winforms
+**Technologies**
+C#, VB.NET, ASP.NET, SQL Server, Oracle, Entity Framework 4, NHibernate, Selenium WebDriver, Unit Testing, WPF, WinForms
+
+---
+
+## Additional Projects
+
+**Portfolio Website ({YOUR_DOMAIN}) – 2025**
+Interactive online CV demonstrating modern architectural patterns:
+
+- Production **Angular 19** SPA with serverless backend architecture
+- **Azure Functions (Node.js)** with **Cosmos DB** for scalable API implementation
+- **Cost‑optimised infrastructure** via **Azure Static Web Apps** and **Cloudflare CDN** with custom domain and SSL/TLS
+- Automated **CI/CD pipelines** ensuring continuous deployment excellence
+
+**Other Technical Implementations (Research & Advocacy)**  
+
+- **Message‑Driven Architecture:** RabbitMQ with pub/sub patterns – working implementation
+- **Actor Model:** Akka.NET for concurrent processing – working implementation
+- **Containerisation:** Docker and Kubernetes with pod replicas and self‑healing – working implementation
+- **Caching Strategies:** Redis for distributed caching – working implementation
+- **Frontend Framework Research:** React with TypeScript, Bootstrap UI, Axios integration – modern SPA prototype
+- **Cost‑optimised infrastructure** via **Azure Static Web Apps** and **Cloudflare CDN** with custom domain and SSL/TLS
+- Automated **CI/CD pipelines** ensuring continuous deployment excellence
+
+**Other Technical Implementations (Research & Advocacy)**  
+
+- **Message‑Driven Architecture:** RabbitMQ with pub/sub patterns – working implementation
+- **Actor Model:** Akka.NET for concurrent processing – working implementation
+- **Containerisation:** Docker and Kubernetes with pod replicas and self‑healing – working implementation
+- **Caching Strategies:** Redis for distributed caching – working implementation
+- **Frontend Framework Research:** React with TypeScript, Bootstrap UI, Axios integration – modern SPA prototype
