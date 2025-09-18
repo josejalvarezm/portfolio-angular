@@ -43,7 +43,7 @@ export class HygraphService {
   getAllArticles(): Observable<BlogArticle[]> {
     const query = `
       query GetAllArticles {
-        articles(orderBy: publishedAt_DESC) {
+        posts(orderBy: publishedAt_DESC) {
           id
           title
           content
@@ -51,28 +51,18 @@ export class HygraphService {
           slug
           publishedAt
           updatedAt
-          tags
-          featuredImage {
-            url
-          }
-          author {
-            name
-            avatar {
-              url
-            }
-          }
         }
       }
     `;
 
-    return this.executeQuery<BlogListResponse>(query)
-      .pipe(map(response => response.articles));
+    return this.executeQuery<{ posts: BlogArticle[] }>(query)
+      .pipe(map(response => response.posts || []));
   }
 
   getArticleBySlug(slug: string): Observable<BlogArticle> {
     const query = `
       query GetArticleBySlug($slug: String!) {
-        article(where: { slug: $slug }) {
+        post(where: { slug: $slug }) {
           id
           title
           content
@@ -80,22 +70,12 @@ export class HygraphService {
           slug
           publishedAt
           updatedAt
-          tags
-          featuredImage {
-            url
-          }
-          author {
-            name
-            avatar {
-              url
-            }
-          }
         }
       }
     `;
 
-    return this.executeQuery<BlogDetailResponse>(query, { slug })
-      .pipe(map(response => response.article));
+    return this.executeQuery<{ post: BlogArticle }>(query, { slug })
+      .pipe(map(response => response.post));
   }
 
   getRecentArticles(limit: number = 5): Observable<BlogArticle[]> {
