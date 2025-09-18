@@ -62,9 +62,8 @@
     <!-- Article Body -->
     <div class="article-body">
       <div class="markdown-content" 
-           markdown 
-           [data]="article.content"
-           (ready)="onMarkdownReady()">
+           #markdownContainer
+           [innerHTML]="processedContent">
       </div>
     </div>
 
