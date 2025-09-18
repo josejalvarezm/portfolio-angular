@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { ClarityModule } from '@clr/angular';
-import { MockBlogService } from '../../services/mock-blog.service';
+import { HygraphService } from '../../services/hygraph.service';
 import { BlogArticle } from '../../models/blog.models';
 
 @Component({
@@ -16,7 +16,7 @@ export class BlogListComponent implements OnInit {
   loading = true;
   error: string | null = null;
 
-  constructor(private mockBlogService: MockBlogService) {}
+  constructor(private hygraphService: HygraphService) {}
 
   ngOnInit(): void {
     this.loadArticles();
@@ -26,7 +26,7 @@ export class BlogListComponent implements OnInit {
     this.loading = true;
     this.error = null;
 
-    this.mockBlogService.getAllArticles().subscribe({
+    this.hygraphService.getAllArticles().subscribe({
       next: (articles: BlogArticle[]) => {
         this.articles = articles;
         this.loading = false;

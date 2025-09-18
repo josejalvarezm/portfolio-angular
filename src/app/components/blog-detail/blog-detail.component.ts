@@ -8,7 +8,6 @@ import { takeUntil } from 'rxjs/operators';
 import mermaid from 'mermaid';
 
 import { HygraphService } from '../../services/hygraph.service';
-import { MockBlogService } from '../../services/mock-blog.service';
 import { BlogArticle } from '../../models/blog.models';
 
 @Component({
@@ -29,8 +28,7 @@ export class BlogDetailComponent implements OnInit, OnDestroy, AfterViewInit {
   constructor(
     private route: ActivatedRoute,
     private router: Router,
-    private hygraphService: HygraphService,
-    private mockBlogService: MockBlogService,
+  private hygraphService: HygraphService,
     private markdownService: MarkdownService
   ) {
     // Initialize Mermaid
@@ -71,7 +69,7 @@ export class BlogDetailComponent implements OnInit, OnDestroy, AfterViewInit {
     this.loading = true;
     this.error = null;
 
-    this.mockBlogService.getArticleBySlug(slug).subscribe({
+    this.hygraphService.getArticleBySlug(slug).subscribe({
       next: (article) => {
         this.article = article;
         if (article?.content) {
