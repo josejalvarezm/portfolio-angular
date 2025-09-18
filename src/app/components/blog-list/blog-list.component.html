@@ -1,0 +1,77 @@
+<div class="blog-list-container">
+  <div class="page-header">
+    <h1>Blog Articles</h1>
+    <p>Insights, tutorials, and thoughts on software development</p>
+  </div>
+
+  <!-- Loading State -->
+  <div class="loading-container" *ngIf="loading">
+    <clr-spinner clrMedium>Loading articles...</clr-spinner>
+  </div>
+
+  <!-- Error State -->
+  <clr-alert *ngIf="error && !loading" [clrAlertType]="'danger'" [clrAlertClosable]="false">
+    <clr-alert-item>
+      <span class="alert-text">{{ error }}</span>
+      <div class="alert-actions">
+        <button class="btn btn-sm btn-danger-outline" (click)="retryLoading()">
+          Retry
+        </button>
+      </div>
+    </clr-alert-item>
+  </clr-alert>
+
+  <!-- Articles Grid -->
+  <div class="articles-grid" *ngIf="!loading && !error">
+    <div class="article-card" *ngFor="let article of articles; trackBy: trackByArticleId">
+      <div class="card">
+        <div class="card-img" *ngIf="article.featuredImage">
+          <img [src]="article.featuredImage.url" [alt]="article.featuredImage.alt || article.title" loading="lazy">
+        </div>
+        
+        <div class="card-block">
+          <div class="card-header">
+            <h4 class="card-title">
+              <a [routerLink]="['/blog', article.slug]">{{ article.title }}</a>
+            </h4>
+          </div>
+          
+          <div class="card-text" *ngIf="article.excerpt">
+            <p>{{ article.excerpt }}</p>
+          </div>
+          
+          <div class="card-footer">
+            <div class="article-meta">
+              <span class="article-date">
+                <cds-icon shape="calendar" size="sm"></cds-icon>
+                {{ formatDate(article.publishedAt) }}
+              </span>
+              <span class="article-author" *ngIf="article.author">
+                <cds-icon shape="user" size="sm"></cds-icon>
+                {{ article.author.name }}
+              </span>
+            </div>
+            
+            <div class="article-tags" *ngIf="article.tags && article.tags.length > 0">
+              <span class="label label-info" *ngFor="let tag of article.tags">{{ tag }}</span>
+            </div>
+            
+            <div class="card-actions">
+              <a class="btn btn-sm btn-primary" [routerLink]="['/blog', article.slug]">
+                Read More
+                <cds-icon shape="arrow" direction="right" size="sm"></cds-icon>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Empty State -->
+  <div class="empty-state" *ngIf="!loading && !error && articles.length === 0">
+    <clr-icon shape="note" size="48"></clr-icon>
+    <h3>No Articles Yet</h3>
+    <p>Check back soon for new content!</p>
+  </div>
+</div>
