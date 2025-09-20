@@ -20,6 +20,7 @@ export class HygraphService {
     });
   }
 
+  // Maiden flight
   private executeQuery<T>(query: string, variables: any = {}): Observable<T> {
     const body = {
       query,

@@ -1,3 +1,4 @@
+
 <div class="blog-detail-container">
   <!-- Loading State -->
   <div class="loading-container" *ngIf="loading">
@@ -20,28 +21,23 @@
   </clr-alert>
 
   <!-- Article Content -->
-  <article class="article-content" *ngIf="article && !loading && !error">
-    <!-- Back Button -->
-    <div class="article-navigation">
-      <button class="btn btn-sm btn-outline" (click)="goBack()">
-        <cds-icon shape="arrow" direction="left" size="sm"></cds-icon>
-        Back to Blog
-      </button>
-    </div>
-
-    <!-- Article Header -->
-    <header class="article-header">
-      <div class="featured-image" *ngIf="article.featuredImage">
-        <img [src]="article.featuredImage.url" [alt]="article.featuredImage.alt || article.title" loading="lazy">
-      </div>
-      
-      <div class="article-meta-header">
+  <clr-main-container *ngIf="article && !loading && !error">
+    <main class="content-container">
+      <div class="blog-article-detail-fullwidth">
+        <div class="article-navigation">
+          <button class="btn btn-sm btn-outline" (click)="goBack()">
+            <cds-icon shape="arrow" direction="left" size="sm"></cds-icon>
+            Back to Blog
+          </button>
+        </div>
+        <div class="featured-image" *ngIf="article.featuredImage">
+          <img [src]="article.featuredImage.url" [alt]="article.featuredImage.alt || article.title" loading="lazy">
+        </div>
         <h1 class="article-title">{{ article.title }}</h1>
-        
         <div class="article-meta">
           <span class="article-date">
             <cds-icon shape="calendar" size="sm"></cds-icon>
-            Published {{ formatDate(article.publishedAt) }}
+            {{ formatDate(article.publishedAt) }}
           </span>
           <span class="article-author" *ngIf="article.author">
             <cds-icon shape="user" size="sm"></cds-icon>
@@ -51,30 +47,20 @@
             <cds-icon shape="refresh" size="sm"></cds-icon>
             Updated {{ formatDate(article.updatedAt) }}
           </span>
+          <span class="article-tags" *ngIf="article.tags && article.tags.length > 0">
+            <span class="label label-info mr-1 mb-1" *ngFor="let tag of article.tags">{{ tag }}</span>
+          </span>
         </div>
-        
-        <div class="article-tags" *ngIf="article.tags && article.tags.length > 0">
-          <span class="label label-info" *ngFor="let tag of article.tags">{{ tag }}</span>
+        <div class="blog-article-body">
+          <div class="markdown-content" #markdownContainer [innerHTML]="processedContent"></div>
+        </div>
+        <div>
+          <button class="btn btn-primary" (click)="goBack()">
+            <cds-icon shape="arrow" direction="left" size="sm"></cds-icon>
+            Back to All Articles
+          </button>
         </div>
       </div>
-    </header>
-
-    <!-- Article Body -->
-    <div class="article-body">
-      <div class="markdown-content" 
-           #markdownContainer
-           [innerHTML]="processedContent">
-      </div>
-    </div>
-
-    <!-- Article Footer -->
-    <footer class="article-footer">
-      <div class="article-actions">
-        <button class="btn btn-primary" (click)="goBack()">
-          <cds-icon shape="arrow" direction="left" size="sm"></cds-icon>
-          Back to All Articles
-        </button>
-      </div>
-    </footer>
-  </article>
+    </main>
+  </clr-main-container>
 </div>
