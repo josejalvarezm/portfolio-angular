@@ -15,7 +15,7 @@
 
 Principal Engineer with extensive experience in **C# / .NET**, architecting enterprise systems including high‑availability backends serving **10,000+ concurrent users** and optimizing SQL Server stored procedures to run up to **3x faster**. Proven record of decomposing monolithic applications into **independent services**, pragmatically applying microservices principles (async messaging, resilience patterns) within real-world constraints like shared legacy databases.
 
-Distinguished by technical mastery and trusted delivery of critical systems, executing monolithic-to-service decomposition transitions with scheduled deployment windows. Expert in architectural design and implementation standards. Proven track record of technical excellence across four major platform transitions, achieving 300% performance improvements and 80% deployment time reductions through CI/CD automation while mentoring and developing engineering talent. Demonstrated expertise in serverless architectures through production implementations. Technical leader with established track record of driving architectural vision and developing high-performing engineering teams
+Distinguished by technical mastery and trusted delivery of critical systems, executing monolithic-to-service decomposition transitions with scheduled deployment windows. Expert in architectural design and implementation standards. Proven track record of technical excellence across four major platform transitions, achieving 3x performance improvements and 80% deployment time reductions through CI/CD automation while mentoring and developing engineering talent. Demonstrated expertise in serverless architectures through production implementations. Technical leader with established track record of driving architectural vision and developing high-performing engineering teams
 
 ---
 
@@ -154,7 +154,7 @@ IT consulting company serving Spanish government ministries including Tragsatec,
 - **RESTful APIs:** Design and implementation with versioning strategies
 - **Service-Oriented Architecture:** Distributed system development with shared database
 - **Message Queue Systems:** MSMQ and custom SQL Server-based queue solutions
-- **Performance Engineering:** Systematic optimisation achieving 300% improvements
+- **Performance Engineering:** Systematic optimisation achieving 3x improvements
 - **Component-Based Architecture:** Modular frontend development
 
 ### Frontend Development
@@ -169,7 +169,7 @@ IT consulting company serving Spanish government ministries including Tragsatec,
 
 - **.NET Ecosystem:** From Framework to .NET Core, including service decomposition
 - **Windows Services:** Processing thousands of records per second with parallel execution
-- **Database Optimisation:** Execution plan analysis achieving 300% performance improvements
+- **Database Optimisation:** Execution plan analysis achieving 3x performance improvements
 - **Data Access:** DAAB, Enterprise Library, Entity Framework 4 (~5 years, discontinued after 2)
 - **Message Queues:** MSMQ, custom SQL Server-based queue solutions
 

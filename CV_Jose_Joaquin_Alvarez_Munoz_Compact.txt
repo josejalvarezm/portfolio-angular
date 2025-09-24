@@ -30,7 +30,7 @@ KEY ACHIEVEMENTS
 • Architecture Modernization: Migrated monolithic .NET Framework systems to modular .NET Core microservices architecture
 • Technology Evolution Contribution: Successfully navigated 4 major platform migrations (Silverlight → WebForms/MVC → AngularJS → Angular)
 • Performance Optimization: Modernized 3 major CRM applications, reducing page load times by 40%
-• Database Excellence: Optimized 50+ stored procedures, achieving up to 300% performance improvements
+• Database Excellence: Optimized 50+ stored procedures, achieving up to 3x performance improvements
 • Enterprise Delivery: Delivered 30+ applications for Spanish Government ministries
 • AI-Augmented Development Specialist: Achieved 3.5x productivity multiplier building production systems with AI collaboration (May-June 2025)
 
@@ -174,8 +174,8 @@ TECHNICAL ACHIEVEMENTS
 • Enterprise Architecture Design: Designed and implemented scalable microservices architecture
   at CCHQ successfully serving 10,000+ concurrent users during peak operational periods
 • Legacy System Modernization: Successfully migrated 3 major CRM applications from AngularJS
-  to Angular, achieving 300% performance improvements through modern architecture implementation
-• Database Performance Optimization: Delivered 300% performance improvements through advanced
+  to Angular, achieving 3x performance improvements through modern architecture implementation
+• Database Performance Optimization: Delivered 3x performance improvements through advanced
   T-SQL optimization, index restructuring, and execution plan analysis
 • Modern CI/CD Implementation: Implemented comprehensive CI/CD pipelines with Azure DevOps
   featuring manual approval gates for production deployments, reducing deployment time by 80%

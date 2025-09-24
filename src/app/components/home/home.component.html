@@ -5,44 +5,36 @@
         <h1 cds-text="display">{{ content?.banner?.heading || 'Welcome' }}</h1>
         <p cds-layout="m-t:xxl" cds-text="section">{{ content?.banner?.description || 'Loading...' }}</p>
         <div cds-layout="m-t:xxl">
-          <button class="btn btn-primary"                  [routerLink]="content?.banner?.buttons?.primary?.route || '/experience'"
-                  tabindex="0"
-                  [attr.aria-describedby]="content?.banner?.buttons?.primary?.ariaDescription ? 'experience-description' : null">
+          <button class="btn btn-primary" [routerLink]="content?.banner?.buttons?.primary?.route || '/experience'"
+            tabindex="0"
+            [attr.aria-describedby]="content?.banner?.buttons?.primary?.ariaDescription ? 'experience-description' : null">
             {{ content?.banner?.buttons?.primary?.text || 'View My Experience' }}
           </button>
-          <button class="btn btn-outline"
-                  (click)="scrollToFeatures()"
-                  tabindex="0"
-                  [attr.aria-describedby]="content?.banner?.buttons?.secondary?.ariaDescription ? 'features-description' : null">
+          <button class="btn btn-outline" (click)="scrollToFeatures()" tabindex="0"
+            [attr.aria-describedby]="content?.banner?.buttons?.secondary?.ariaDescription ? 'features-description' : null">
             {{ content?.banner?.buttons?.secondary?.text || 'Learn More' }}
           </button>
         </div>
       </div>
-      <app-themed-image
-        class="banner-small"
-        lightSrc="/assets/images/home/light-theme/banner-small.svg"
+      <app-themed-image class="banner-small" lightSrc="/assets/images/home/light-theme/banner-small.svg"
         darkSrc="/assets/images/home/dark-theme/banner-small.svg"
-        imageAlt="Professional developer illustration - mobile version"
-        loading="lazy">
+        imageAlt="Professional developer illustration - mobile version" loading="lazy">
       </app-themed-image>
     </div>
-    <app-themed-image
-      class="banner-large"
-      lightSrc="/assets/images/home/light-theme/home-page-banner.svg"
+    <app-themed-image class="banner-large" lightSrc="/assets/images/home/light-theme/home-page-banner.svg"
       darkSrc="/assets/images/home/dark-theme/home-page-banner.svg"
-      imageAlt="Professional developer workspace illustration - desktop version"
-      loading="lazy">
+      imageAlt="Professional developer workspace illustration - desktop version" loading="lazy">
     </app-themed-image>
   </div>
   <main id="main-content" class="main-content">
     <div class="home-page-content-wrapper">
       <div class="home-panel">
         <section class="features-section" id="features" aria-labelledby="features-heading" role="region">
-          <h2 id="features-heading"
-              class="section-title">{{ content?.features?.sectionTitle || 'What I Bring to Your Team' }}</h2>
+          <h2 id="features-heading" class="section-title">{{ content?.features?.sectionTitle || 'What I Bring to Your Team' }}
+          </h2>
           <div class="clr-row">
             <div class="clr-col-lg-4 clr-col-md-6 clr-col-12"
-                 *ngFor="let feature of content?.features?.items; trackBy: trackByFeature">
+              *ngFor="let feature of content?.features?.items; trackBy: trackByFeature">
               <div class="card">
                 <div class="card-block">
                   <div class="card-media-block">
@@ -57,9 +49,8 @@
                 </div>
 
                 <div class="card-footer">
-                  <a class="card-link"
-                     [routerLink]="feature.linkRoute"
-                     [attr.aria-label]="feature.ariaLabel">{{ feature.linkText }}</a>
+                  <a class="card-link" [routerLink]="feature.linkRoute" [attr.aria-label]="feature.ariaLabel">{{
+                    feature.linkText }}</a>
                 </div>
               </div>
             </div>
@@ -67,8 +58,8 @@
         </section>
 
         <section class="cv-compact-section" aria-labelledby="cv-heading" role="complementary">
-          <h2 id="cv-heading"
-              class="section-title">{{ content?.cvSection?.sectionTitle || 'Curriculum Vitae at a Glance' }}</h2>
+          <h2 id="cv-heading" class="section-title">{{ content?.cvSection?.sectionTitle || 'Curriculum Vitae at a
+            Glance' }}</h2>
 
           <!-- Contact Information -->
           <div class="clr-row">
@@ -79,26 +70,32 @@
                 </div>
                 <div class="card-block">
                   <div class="cv-contact-item">
-                    <cds-icon shape="user" aria-hidden="true"></cds-icon>
+                    <cds-icon shape="user" aria-hidden="true" size="md"></cds-icon>
                     <span>{{ content?.cvSection?.contact?.name || 'Jose Joaquin Alvarez Munoz' }}</span>
                   </div>
                   <div class="cv-contact-item">
-                    <cds-icon shape="envelope" aria-hidden="true"></cds-icon>
-                    <button class="btn btn-link contact-btn"
-                            (click)="openEmailClient()"
-                            [attr.aria-label]="content?.cvSection?.contact?.emailButton?.ariaLabel">
+                    <cds-icon shape="envelope" aria-hidden="true" size="md"></cds-icon>
+                    <button class="btn btn-link contact-btn" (click)="openEmailClient()"
+                      [attr.aria-label]="content?.cvSection?.contact?.emailButton?.ariaLabel">
                       {{ content?.cvSection?.contact?.emailButton?.text || 'Get in touch via email' }}
                     </button>
                   </div>
                   <div class="cv-contact-item">
-                    <cds-icon shape="network-globe" aria-hidden="true"></cds-icon>
-                    <a
-                      [href]="content?.cvSection?.contact?.linkedin?.url || 'https://www.linkedin.com/in/jose-joaquin-alvarez-munoz-5330b72a'"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="card-link"
+                    <img src="assets/images/home/icons/linkedin.svg" alt="LinkedIn icon" class="icon-linkedin"
+                      aria-hidden="true" width="24" height="24" style="margin-right: 0.5rem;" />
+                    <a [href]="content?.cvSection?.contact?.linkedin?.url || 'https://www.linkedin.com/in/jose-joaquin-alvarez-munoz-5330b72a'"
+                      target="_blank" rel="noopener noreferrer" class="card-link"
                       [attr.aria-label]="content?.cvSection?.contact?.linkedin?.ariaLabel">
                       {{ content?.cvSection?.contact?.linkedin?.text || 'View LinkedIn Profile' }}
+                    </a>
+                  </div>
+                  <div class="cv-contact-item">
+                    <img src="assets/images/home/icons/github.svg" alt="GitHub icon" class="icon-github"
+                      aria-hidden="true" width="24" height="24" style="margin-right: 0.5rem;" />
+                    <a [href]="content?.cvSection?.contact?.github?.url || 'https://github.com/josejalvarezm'"
+                      target="_blank" rel="noopener noreferrer" class="card-link"
+                      [attr.aria-label]="content?.cvSection?.contact?.github?.ariaLabel">
+                      {{ content?.cvSection?.contact?.github?.text || 'View GitHub Profile' }}
                     </a>
                   </div>
                 </div>
@@ -118,16 +115,14 @@
                     <ul class="list-unstyled">
                       <li
                         *ngFor="let highlight of content?.cvSection?.profile?.highlights?.items; trackBy: trackByHighlight">
-                        <cds-icon [attr.shape]="highlight.icon" aria-hidden="true"></cds-icon>
-                        <span>
-                        <strong>{{ highlight.title }}</strong> {{ highlight.description }}
-                          <a *ngIf="highlight.link"
-                             [href]="highlight.link.url"
-                             class="card-link"
-                             target="_blank"
-                             rel="noopener noreferrer"
-                             [attr.aria-label]="highlight.link.ariaLabel">{{ highlight.link.text }}</a>
-                      </span>
+                        <span style="display: inline-flex; align-items: center; gap: 0.1rem;">
+                          <cds-icon [attr.shape]="highlight.icon" aria-hidden="true" cds-layout="m-l:sm m-r:sm" size="md"></cds-icon>
+                          <span cds-text="body">
+                            <strong>{{ highlight.title }}</strong> {{ highlight.description }}
+                            <a *ngIf="highlight.link" [href]="highlight.link.url" class="card-link" target="_blank"
+                              rel="noopener noreferrer" [attr.aria-label]="highlight.link.ariaLabel">{{ highlight.link.text }}</a>
+                          </span>
+                        </span>
                       </li>
                     </ul>
                   </div>
@@ -146,29 +141,29 @@
                 <div class="card-block">
                   <div class="clr-row">
                     <div class="clr-col-lg-6 clr-col-md-12">
-                      <h4>{{ content?.cvSection?.skills?.currentStack?.title || 'Current Production Stack' }}</h4>
+                      <h4 cds-layout="m-b:sm">{{ content?.cvSection?.skills?.currentStack?.title || 'Current Production Stack' }}</h4>
                       <ul class="list">
                         <li *ngFor="let skill of content?.cvSection?.skills?.currentStack?.items; trackBy: trackBySkill"
-                            [innerHTML]="skill"></li>
+                          [innerHTML]="skill" cds-layout="m-b:sm"></li>
                       </ul>
                     </div>
                     <div class="clr-col-lg-6 clr-col-md-12">
-                      <h4>{{ content?.cvSection?.skills?.researchStack?.title || 'Research & Side Projects' }}</h4>
-                      <ul class="list">
-                        <li
-                          *ngFor="let skill of content?.cvSection?.skills?.researchStack?.items; trackBy: trackBySkill"
-                          [innerHTML]="skill"></li>
-                      </ul>
+                      <h4 cds-layout="m-b:sm">{{ content?.cvSection?.skills?.researchStack?.title || 'Research & Side Projects' }}</h4>
+                        <ul class="list">
+                          <li *ngFor="let skill of content?.cvSection?.skills?.researchStack?.items; trackBy: trackBySkill"
+                            [innerHTML]="skill" cds-layout="m-b:sm"></li>
+                        </ul>
                     </div>
                   </div>
                   <div class="tech-note">
                     <p>
-                      <em>{{ content?.cvSection?.skills?.note?.text || 'Explore the comprehensive technology timeline and detailed expertise in the Technologies section.' }}</em>
+                      <em>{{ content?.cvSection?.skills?.note?.text || 'Explore the comprehensive technology timeline
+                        and detailed expertise in the Technologies section.' }}</em>
                     </p>
-                    <a class="card-link"
-                       [routerLink]="content?.cvSection?.skills?.note?.linkRoute || '/technologies'"
-                       [attr.aria-label]="content?.cvSection?.skills?.note?.ariaLabel">
-                      {{ content?.cvSection?.skills?.note?.linkText || 'View detailed technology expertise and timeline →' }}
+                    <a class="card-link" [routerLink]="content?.cvSection?.skills?.note?.linkRoute || '/technologies'"
+                      [attr.aria-label]="content?.cvSection?.skills?.note?.ariaLabel">
+                      {{ content?.cvSection?.skills?.note?.linkText || 'View detailed technology expertise and timeline
+                      →' }}
                     </a>
                   </div>
                 </div>
@@ -184,23 +179,28 @@
                 </div>
                 <div class="card-block">
                   <div class="experience-summary">
-                    <h4>{{ content?.cvSection?.experience?.currentRole?.title || 'Senior Full-Stack Developer – Major UK Political Organization (2013 - present)' }}</h4>
-                    <p>{{ content?.cvSection?.experience?.currentRole?.description || 'Leading development of mission-critical CRM platform for election campaigns, handling large-scale voter data and campaign management systems.' }}</p>
+                    <h4>{{ content?.cvSection?.experience?.currentRole?.title || 'Senior Full-Stack Developer – Major UK
+                      Political Organization (2013 - present)' }}</h4>
+                    <p>{{ content?.cvSection?.experience?.currentRole?.description || 'Leading development of
+                      mission-critical CRM platform for election campaigns, handling large-scale voter data and campaign
+                      management systems.' }}</p>
                     <div class="key-achievements">
                       <div class="achievement-item"
-                           *ngFor="let achievement of content?.cvSection?.experience?.currentRole?.achievements; trackBy: trackByAchievement">
-                        <cds-icon [attr.shape]="achievement.icon" aria-hidden="true"></cds-icon>
-                        <span><strong>{{ achievement.title }}</strong> {{ achievement.description }}</span>
+                        *ngFor="let achievement of content?.cvSection?.experience?.currentRole?.achievements; trackBy: trackByAchievement">
+                        <span style="display: inline-flex; align-items: center; gap: 0.1rem;">
+                          <cds-icon [attr.shape]="achievement.icon" aria-hidden="true" size="md"></cds-icon>
+                          <span><strong>{{ achievement.title }}</strong> {{ achievement.description }}</span>
+                        </span>
                       </div>
                     </div>
 
-                    <p
-                      class="previous-experience">{{ content?.cvSection?.experience?.previousExperience || 'Previous employment: Wairbut S.A (September 2000 - February 2013)' }}</p>
+                    <p class="previous-experience">{{ content?.cvSection?.experience?.previousExperience || 'Previous
+                      employment: Wairbut S.A (September 2000 - February 2013)' }}</p>
                     <div class="experience-cta">
-                      <a class="card-link"
-                         [routerLink]="content?.cvSection?.experience?.cta?.route || '/experience'"
-                         [attr.aria-label]="content?.cvSection?.experience?.cta?.ariaLabel">
-                        {{ content?.cvSection?.experience?.cta?.text || 'View complete professional experience and detailed achievements →' }}
+                      <a class="card-link" [routerLink]="content?.cvSection?.experience?.cta?.route || '/experience'"
+                        [attr.aria-label]="content?.cvSection?.experience?.cta?.ariaLabel">
+                        {{ content?.cvSection?.experience?.cta?.text || 'View complete professional experience and
+                        detailed achievements →' }}
                       </a>
                     </div>
                   </div>
@@ -219,7 +219,8 @@
                 <div class="card-block">
                   <div class="card-text">{{ content?.cvSection?.education?.institution || 'University of Oviedo' }}
                   </div>
-                  <div>{{ content?.cvSection?.education?.description || 'Engineering with focus on Software Methodology, Mathematical Analysis, Algebra, Electronics and Physics.' }}</div>
+                  <div>{{ content?.cvSection?.education?.description || 'Engineering with focus on Software Methodology,
+                    Mathematical Analysis, Algebra, Electronics and Physics.' }}</div>
                 </div>
               </div>
             </div>
@@ -234,20 +235,24 @@
                 </div>
                 <div class="card-block">
                   <div class="card-text">
-                    <p>{{ content?.cvSection?.callToAction?.description || 'Explore my professional experience, technical skills, and education by navigating through the sections in the menu.' }}</p>
+                    <p>{{ content?.cvSection?.callToAction?.description || 'Explore my professional experience,
+                      technical skills, and education by navigating through the sections in the menu.' }}</p>
 
-                    <div class="learn-more-links"
-                         role="navigation"
-                         [attr.aria-label]="content?.cvSection?.callToAction?.navigationLabel || 'Section navigation'">
+                    <div class="learn-more-links" role="navigation"
+                      [attr.aria-label]="content?.cvSection?.callToAction?.navigationLabel || 'Section navigation'">
                       <div class="learn-more-item"
-                           *ngFor="let item of content?.cvSection?.callToAction?.items; trackBy: trackByCallToActionItem">
-                        <cds-icon [attr.shape]="item.icon" aria-hidden="true"></cds-icon>
-                        <div class="learn-more-content">
-                          <span><strong>{{ item.title }}</strong> {{ item.description }}</span>
-                          <a class="card-link"
-                             [routerLink]="item.linkRoute"
-                             [attr.aria-label]="item.ariaLabel">{{ item.linkText }}</a>
-                        </div>
+                        *ngFor="let item of content?.cvSection?.callToAction?.items; trackBy: trackByCallToActionItem">
+                        <span style="display: inline-flex; align-items: center; gap: 0.1rem; margin-bottom: 1rem;">
+                          <cds-icon [attr.shape]="item.icon" aria-hidden="true" size="md"></cds-icon>
+                          <span>
+                            <strong>{{ item.title }}</strong> {{ item.description }}
+                            <br>
+                            <a class="card-link" *ngIf="!item.external" [routerLink]="item.linkRoute"
+                              [attr.aria-label]="item.ariaLabel">{{ item.linkText }}</a>
+                            <a class="card-link" *ngIf="item.external" [href]="item.linkRoute" target="_blank"
+                              rel="noopener noreferrer" [attr.aria-label]="item.ariaLabel">{{ item.linkText }}</a>
+                          </span>
+                        </span>
                       </div>
                     </div>
                   </div>
@@ -255,8 +260,8 @@
                 <div class="card-footer">
                   <div class="download-options">
                     <a class="btn btn-primary btn-outline-primary"
-                       [routerLink]="content?.cvSection?.callToAction?.buttons?.secondary?.route || '/contact'"
-                       [attr.aria-label]="content?.cvSection?.callToAction?.buttons?.secondary?.ariaLabel">
+                      [routerLink]="content?.cvSection?.callToAction?.buttons?.secondary?.route || '/contact'"
+                      [attr.aria-label]="content?.cvSection?.callToAction?.buttons?.secondary?.ariaLabel">
                       {{ content?.cvSection?.callToAction?.buttons?.secondary?.text || 'Contact Me' }}
                     </a>
                   </div>

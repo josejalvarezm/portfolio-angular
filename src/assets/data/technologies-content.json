@@ -579,7 +579,7 @@
     },
     {
       "title": "Database Performance Optimization",
-      "description": "Optimized 50+ stored procedures, achieving 300% performance improvements through execution plan analysis",
+      "description": "Optimized 50+ stored procedures, achieving 3x performance improvements through execution plan analysis",
       "technologies": ["SQL Server", "T-SQL", "Performance Tuning"],
       "icon": "data-cluster"
     },
@@ -858,7 +858,7 @@
       ],
       "highlights": [
         "Led platform evolution through 4 major technology transitions",
-        "Optimized 50+ stored procedures achieving 300% performance gains",
+        "Optimized 50+ stored procedures achieving 3x performance gains",
         "Developed monitoring solutions with AppDynamics"
       ]
     },

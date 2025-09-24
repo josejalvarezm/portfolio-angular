@@ -61,6 +61,11 @@
         "url": "https://www.linkedin.com/in/jose-joaquin-alvarez-munoz-5330b72a",
         "ariaLabel": "View José Joaquín Álvarez Muñoz's LinkedIn profile in a new window"
       },
+      "github": {
+        "text": "GitHub",
+        "url": "https://github.com/josejalvarezm",
+        "ariaLabel": "View José Joaquín Álvarez Muñoz's GitHub profile in a new window"
+      },
       "location": "Surrey, UK • Remote",
       "authorization": "UK ILR"
     },
@@ -83,7 +88,7 @@
           {
             "icon": "pie-chart",
             "title": "Performance Engineering:",
-            "description": "Optimized 50+ stored procedures, achieving 300% improvements"
+            "description": "Optimized 50+ stored procedures, achieving 3x improvements"
           },
           {
             "icon": "success-standard",
@@ -146,7 +151,7 @@
           {
             "icon": "storage",
             "title": "Performance Excellence:",
-            "description": "Optimized 50+ stored procedures, achieving 300% improvements"
+            "description": "Optimized 50+ stored procedures, achieving 3x improvements"
           },
           {
             "icon": "code",
@@ -195,6 +200,24 @@
           "linkText": "Contact Me",
           "linkRoute": "/contact",
           "ariaLabel": "Contact form"
+        },
+        {
+          "icon": "note",
+          "title": "Blog:",
+          "description": "Technical insights and tutorials",
+          "linkText": "Read Posts",
+          "linkRoute": "https://blog.{YOUR_DOMAIN}/blog",
+          "ariaLabel": "Visit technical blog",
+          "external": true
+        },
+        {
+          "icon": "code",
+          "title": "GitHub:",
+          "description": "Open source projects and repositories",
+          "linkText": "View Code",
+          "linkRoute": "https://github.com/josejalvarezm",
+          "ariaLabel": "Visit GitHub profile",
+          "external": true
         }
       ],
       "buttons": {

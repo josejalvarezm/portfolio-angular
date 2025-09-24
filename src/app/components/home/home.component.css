@@ -1,0 +1,31 @@
+/* Icon spacing for contact section */
+.icon-linkedin,
+.icon-github {
+  margin-right: 0.5rem;
+}
+
+/* Align achievement icon and text */
+.achievement-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Align learn more items icon and text */
+.learn-more-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.learn-more-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+/* Add vertical gap between bulleted list items in skills section */
+.list li {
+  margin-bottom: 0.5rem;
+}

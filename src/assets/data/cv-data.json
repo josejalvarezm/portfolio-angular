@@ -16,7 +16,7 @@
     "Architecture Modernization: Migrated monolithic .NET Framework systems to modular .NET Core microservices architecture",
     "Technology Evolution Contribution: Successfully navigated 4 major platform migrations (Silverlight → WebForms/MVC → AngularJS → Angular)",
     "Performance Optimization: Modernized 3 major CRM applications, reducing page load times by 40%",
-    "Database Excellence: Optimized 50+ stored procedures, achieving up to 300% performance improvements",
+    "Database Excellence: Optimized 50+ stored procedures, achieving up to 3x performance improvements",
     "Enterprise Delivery: Delivered 30+ applications for Spanish Government ministries",
     "AI-Augmented Development Success: Achieved 3.5x productivity multiplier building production systems with AI collaboration (May-June 2025)"
   ],
@@ -143,11 +143,11 @@
   "technicalAchievements": [
     {
       "title": "Legacy System Modernization",
-      "description": "Successfully migrated 3 major CRM applications from AngularJS (2015-2025) to Angular, improving performance by 300%"
+      "description": "Successfully migrated 3 major CRM applications from AngularJS (2015-2025) to Angular, improving performance by 3x"
     },
     {
       "title": "Database Performance Optimization",
-      "description": "Achieved 300% performance improvements through advanced T-SQL optimization and index restructuring"
+      "description": "Achieved 3x performance improvements through advanced T-SQL optimization and index restructuring"
     },
     {
       "title": "Modern CI/CD Implementation",

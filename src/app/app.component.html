@@ -2,24 +2,22 @@
   <header class="header" role="banner" aria-label="Site header">
     <div class="branding">
       <button type="button" class="header-hamburger-trigger ng-star-inserted" aria-label="Open navigation menu"
-              (click)="toggleVerticalNav()" (keydown.enter)="toggleVerticalNav()" (keydown.space)="toggleVerticalNav()"
-              *ngIf="isMobile && isNavCollapsed">
+        (click)="toggleVerticalNav()" (keydown.enter)="toggleVerticalNav()" (keydown.space)="toggleVerticalNav()"
+        *ngIf="isMobile && isNavCollapsed">
         <span></span>
       </button>
       <span class="title" *ngIf="isMobile && isNavCollapsed">Jose Alvarez Professional Profile</span>
       <a href="javascript://" *ngIf="!isMobile || (isMobile && !isNavCollapsed)">
-        <img
-             src="assets/developer-miro-minimal.svg"
-             alt="Developer Icon"
-             [class.clickable]="isMobile && !isNavCollapsed"
-             (click)="isMobile && !isNavCollapsed ? toggleVerticalNav() : null"
-             (keydown.enter)="isMobile && !isNavCollapsed ? toggleVerticalNav() : null"
-             (keydown.space)="isMobile && !isNavCollapsed ? toggleVerticalNav() : null"
-             [attr.tabindex]="isMobile && !isNavCollapsed ? '0' : null"
-             [attr.role]="isMobile && !isNavCollapsed ? 'button' : null"
-             [attr.aria-label]="isMobile && !isNavCollapsed ? 'Toggle navigation menu' : null" />
-            </a>
-            <span class="title" *ngIf="!isMobile || (isMobile && !isNavCollapsed)">Jose Alvarez Professional Profile</span>
+        <img src="assets/developer-miro-minimal.svg" alt="Developer Icon"
+          [class.clickable]="isMobile && !isNavCollapsed"
+          (click)="isMobile && !isNavCollapsed ? toggleVerticalNav() : null"
+          (keydown.enter)="isMobile && !isNavCollapsed ? toggleVerticalNav() : null"
+          (keydown.space)="isMobile && !isNavCollapsed ? toggleVerticalNav() : null"
+          [attr.tabindex]="isMobile && !isNavCollapsed ? '0' : null"
+          [attr.role]="isMobile && !isNavCollapsed ? 'button' : null"
+          [attr.aria-label]="isMobile && !isNavCollapsed ? 'Toggle navigation menu' : null" />
+      </a>
+      <span class="title" *ngIf="!isMobile || (isMobile && !isNavCollapsed)">Jose Alvarez Professional Profile</span>
     </div>
     <div class="header-actions">
       <clr-select-container class="header-cv-select">
@@ -29,12 +27,11 @@
           <option value="extended">Extended CV (Detailed)</option>
         </select>
       </clr-select-container>
-      
+
       <app-theme-toggle class="ng-star-inserted">
-        <button cds-layout="m:none" class=""
-                aria-label="toggle to dark theme">
-          <cds-icon size="md" class="theme-toggle-icon" shape="moon" inverse="false"
-                    solid="false" aria-hidden="true"></cds-icon>
+        <button cds-layout="m:none" class="" aria-label="toggle to dark theme">
+          <cds-icon size="18" class="theme-toggle-icon" shape="moon" inverse="false" solid="false"
+            aria-hidden="true"></cds-icon>
           Dark
         </button>
       </app-theme-toggle>
@@ -42,42 +39,65 @@
   </header>
   <div class="content-container" style="padding: 0!important;">
     <!-- Overlay for mobile navigation -->
-    <div class="nav-overlay" [class.active]="!isNavCollapsed && isMobile" (click)="closeNavOnMobile()" (keydown.enter)="closeNavOnMobile()" tabindex="0" role="button" aria-label="Close navigation menu">
+    <div class="nav-overlay" [class.active]="!isNavCollapsed && isMobile" (click)="closeNavOnMobile()"
+      (keydown.enter)="closeNavOnMobile()" tabindex="0" role="button" aria-label="Close navigation menu">
 
-    <clr-vertical-nav [clrVerticalNavCollapsed]="isNavCollapsed" (clrVerticalNavCollapsedChange)="onNavCollapsedChange($event)" [class.mobile-nav]="isMobile" role="navigation" aria-label="Main navigation">
-      <a clrVerticalNavLink routerLink="/home" routerLinkActive="active" (click)="closeNavOnMobile()" (keydown.enter)="closeNavOnMobile()" aria-label="Navigate to Home page">
-        <cds-icon clrVerticalNavIcon shape="home" aria-hidden="true"></cds-icon>
-        Home
-      </a>
-      <a clrVerticalNavLink routerLink="/profile" routerLinkActive="active" (click)="closeNavOnMobile()" (keydown.enter)="closeNavOnMobile()" aria-label="Navigate to Profile page">
-        <cds-icon clrVerticalNavIcon shape="user" aria-hidden="true"></cds-icon>
-        Profile
-      </a>
-      <a clrVerticalNavLink routerLink="/technologies" routerLinkActive="active" (click)="closeNavOnMobile()" (keydown.enter)="closeNavOnMobile()" aria-label="Navigate to Skills page">
-        <cds-icon clrVerticalNavIcon shape="code" aria-hidden="true"></cds-icon>
-        Skills
-      </a>
-      <a clrVerticalNavLink routerLink="/experience" routerLinkActive="active" (click)="closeNavOnMobile()" (keydown.enter)="closeNavOnMobile()" aria-label="Navigate to Experience page">
-        <cds-icon clrVerticalNavIcon shape="briefcase" aria-hidden="true"></cds-icon>
-        Experience
-      </a>
-      <a clrVerticalNavLink routerLink="/education" routerLinkActive="active" (click)="closeNavOnMobile()" (keydown.enter)="closeNavOnMobile()" aria-label="Navigate to Education page">
-        <cds-icon clrVerticalNavIcon shape="book" aria-hidden="true"></cds-icon>
-        Education
-      </a>
-      <a clrVerticalNavLink routerLink="/blog" routerLinkActive="active" (click)="closeNavOnMobile()" (keydown.enter)="closeNavOnMobile()" aria-label="Navigate to Blog page">
-        <cds-icon clrVerticalNavIcon shape="note" aria-hidden="true"></cds-icon>
-        Blog
-      </a>
-      <a clrVerticalNavLink routerLink="/contact" routerLinkActive="active" (click)="closeNavOnMobile()" (keydown.enter)="closeNavOnMobile()" aria-label="Navigate to Contact page">
-        <cds-icon clrVerticalNavIcon shape="envelope" aria-hidden="true"></cds-icon>
-        Contact
-      </a>
-      <a clrVerticalNavLink routerLink="/compact-cv" routerLinkActive="active" (click)="closeNavOnMobile()" (keydown.enter)="closeNavOnMobile()" aria-label="Navigate to Compact CV page">
-        <cds-icon clrVerticalNavIcon shape="download" aria-hidden="true"></cds-icon>
-        Compact CV
-      </a>
-    </clr-vertical-nav>
+      <clr-vertical-nav [clrVerticalNavCollapsed]="isNavCollapsed"
+        (clrVerticalNavCollapsedChange)="onNavCollapsedChange($event)" [class.mobile-nav]="isMobile" role="navigation"
+        aria-label="Main navigation">
+        <a clrVerticalNavLink routerLink="/home" routerLinkActive="active" (click)="closeNavOnMobile()"
+          (keydown.enter)="closeNavOnMobile()" aria-label="Navigate to Home page">
+          <cds-icon clrVerticalNavIcon shape="home" aria-hidden="true" size="18"></cds-icon>
+          Home
+        </a>
+        <a clrVerticalNavLink routerLink="/profile" routerLinkActive="active" (click)="closeNavOnMobile()"
+          (keydown.enter)="closeNavOnMobile()" aria-label="Navigate to Profile page">
+          <cds-icon clrVerticalNavIcon shape="user" aria-hidden="true" size="18"></cds-icon>
+          Profile
+        </a>
+        <a clrVerticalNavLink routerLink="/technologies" routerLinkActive="active" (click)="closeNavOnMobile()"
+          (keydown.enter)="closeNavOnMobile()" aria-label="Navigate to Skills page">
+          <cds-icon clrVerticalNavIcon shape="code" aria-hidden="true" size="18"></cds-icon>
+          Skills
+        </a>
+        <a clrVerticalNavLink routerLink="/experience" routerLinkActive="active" (click)="closeNavOnMobile()"
+          (keydown.enter)="closeNavOnMobile()" aria-label="Navigate to Experience page">
+          <cds-icon clrVerticalNavIcon shape="briefcase" aria-hidden="true" size="18"></cds-icon>
+          Experience
+        </a>
+        <a clrVerticalNavLink routerLink="/education" routerLinkActive="active" (click)="closeNavOnMobile()"
+          (keydown.enter)="closeNavOnMobile()" aria-label="Navigate to Education page">
+          <cds-icon clrVerticalNavIcon shape="book" aria-hidden="true" size="18"></cds-icon>
+          Education
+        </a>
+        <a clrVerticalNavLink routerLink="/contact" routerLinkActive="active" (click)="closeNavOnMobile()"
+          (keydown.enter)="closeNavOnMobile()" aria-label="Navigate to Contact page">
+          <cds-icon clrVerticalNavIcon shape="envelope" aria-hidden="true" size="18"></cds-icon>
+          Contact
+        </a>
+        <a clrVerticalNavLink routerLink="/compact-cv" routerLinkActive="active" (click)="closeNavOnMobile()"
+          (keydown.enter)="closeNavOnMobile()" aria-label="Navigate to Compact CV page">
+          <cds-icon clrVerticalNavIcon shape="download" aria-hidden="true" size="18"></cds-icon>
+          Compact CV
+        </a>
+        <a clrVerticalNavLink href="https://blog.{YOUR_DOMAIN}/blog" target="_blank" rel="noopener"
+          aria-label="Open external blog in new tab">
+          <cds-icon clrVerticalNavIcon shape="note" aria-hidden="true" size="18"></cds-icon>
+          Blog
+        </a>
+        <a clrVerticalNavLink href="https://github.com/josejalvarezm" target="_blank" rel="noopener"
+          aria-label="Open GitHub profile in new tab">
+          <img src="assets/images/home/icons/github.svg" alt="GitHub icon" class="icon-github" aria-hidden="true"
+            width="18" height="18" />
+          GitHub
+        </a>
+        <a clrVerticalNavLink href="https://www.linkedin.com/in/jose-joaquin-alvarez-munoz-5330b72a" target="_blank" rel="noopener"
+          aria-label="Open LinkedIn profile in new tab">
+          <img src="assets/images/home/icons/linkedin.svg" alt="LinkedIn icon" class="icon-linkedin" aria-hidden="true"
+            width="18" height="18" />
+          LinkedIn
+        </a>
+      </clr-vertical-nav>
     </div>
     <div class="content-area" [class.loaded]="isContentLoaded" role="main" aria-label="Main content area">
       <router-outlet></router-outlet>

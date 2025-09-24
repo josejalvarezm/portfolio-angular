@@ -28,6 +28,11 @@ export interface ContactInfo {
     url: string;
     ariaLabel: string;
   };
+  github?: {
+    text: string;
+    url: string;
+    ariaLabel: string;
+  };
 }
 
 export interface ProfileHighlight {
@@ -87,6 +92,7 @@ export interface CallToActionItem {
   linkText: string;
   linkRoute: string;
   ariaLabel: string;
+  external?: boolean;
 }
 
 export interface ProjectMetric {
