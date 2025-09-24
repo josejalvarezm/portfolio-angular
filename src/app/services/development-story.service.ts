@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Observable, BehaviorSubject, combineLatest } from 'rxjs';
-import { map, tap } from 'rxjs/operators';
+import { Observable, BehaviorSubject } from 'rxjs';
+import { map } from 'rxjs/operators';
 
 /**
  * Interface for metric cards
@@ -81,31 +81,31 @@ export interface PageContent {
   sections: {
     developmentPerformance: {
       title: string;
-      cards: any;
+      cards: unknown;
     };
     businessImpact: {
       title: string;
-      cards: any;
+      cards: unknown;
     };
     keySuccessFactors: {
       title: string;
-      cards: any;
+      cards: unknown;
     };
     developmentTimeline: {
       title: string;
       chartTitle: string;
-      chartInsights: any;
+      chartInsights: unknown;
     };
     qualityAssurance: {
       title: string;
-      overviewLabels: any;
+      overviewLabels: unknown;
       chartTitle: string;
-      progressLabels: any;
+      progressLabels: unknown;
     };
     collaborationInsights: {
       title: string;
-      efficiencyLabels: any;
-      strengthsLabels: any;
+      efficiencyLabels: unknown;
+      strengthsLabels: unknown;
     };
     timeInvestment: {
       title: string;
@@ -120,16 +120,16 @@ export interface PageContent {
     collaborationQuality: {
       title: string;
       subtitle: string;
-      cards: any;
-      qualityInsights: any;
+      cards: unknown;
+      qualityInsights: unknown;
     };
     successMetrics: {
       title: string;
-      cards: any;
+      cards: unknown;
     };
     keyInsights: {
       title: string;
-      cards: any;
+      cards: unknown;
     };
   };
 }
@@ -139,7 +139,7 @@ export interface PageContent {
  */
 export interface TimelineChartData {
   labels: string[];
-  datasets: any[];
+  datasets: unknown[];
 }
 
 /**
@@ -298,7 +298,7 @@ export class DevelopmentStoryService {
   /**
    * Get chart options for timeline visualization
    */
-  getTimelineChartOptions(): any {
+  getTimelineChartOptions(): unknown {
     return {
       responsive: true,
       plugins: {

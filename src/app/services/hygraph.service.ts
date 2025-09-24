@@ -1,8 +1,8 @@
 import { Injectable } from '@angular/core';
-import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
-import { BlogArticle, BlogListResponse, BlogDetailResponse, HygraphResponse } from '../models/blog.models';
+import { BlogArticle } from '../models/blog.models';
 
 @Injectable({
   providedIn: 'root'
@@ -24,7 +24,7 @@ export class HygraphService {
       .pipe(map(response => response.article));
   }
 
-  getRecentArticles(limit: number = 5): Observable<BlogArticle[]> {
+  getRecentArticles(limit = 5): Observable<BlogArticle[]> {
     return this.http.get<{ articles: BlogArticle[] }>(`${this.apiUrl}/recent?limit=${limit}`)
       .pipe(map(response => response.articles || []));
   }

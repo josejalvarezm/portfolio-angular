@@ -62,7 +62,7 @@ export class CompactCvComponent implements OnInit {
       this.markdownContent = response || '';
 
       this.htmlContent = await marked(this.markdownContent);
-    } catch (err) {
+    } catch {
       this.error = 'Failed to load CV content. Please try again later.';
     } finally {
       this.isLoading = false;

@@ -173,12 +173,12 @@ export class AppComponent implements OnInit, AfterViewInit {  title = 'Jose Joaq
   }
 
   // Method to handle CV selection change
-  onCVSelectionChange(event: any): void {
-    const selectedValue = event.target.value;
-    if (selectedValue) {
-      this.downloadCV(selectedValue as 'executive' | 'extended');
+  onCVSelectionChange(event: Event): void {
+    const target = event.target as HTMLSelectElement | null;
+    if (target && target.value) {
+      this.downloadCV(target.value as 'executive' | 'extended');
       // Reset the select to show "Download CV" again
-      event.target.value = '';
+      target.value = '';
     }
   }
 

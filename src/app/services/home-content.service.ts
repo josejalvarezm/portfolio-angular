@@ -1,7 +1,7 @@
-  import { Injectable } from '@angular/core';
+import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Observable, BehaviorSubject, of } from 'rxjs';
-import { map, tap } from 'rxjs/operators';
+import { Observable, BehaviorSubject } from 'rxjs';
+import { map } from 'rxjs/operators';
 
 export interface ButtonConfig {
   text: string;
@@ -255,7 +255,7 @@ export class HomeContentService {
   }
 
   // Method to get production deployment info from JSON data
-  getProductionDeploymentInfo(): Observable<any> {
+  getProductionDeploymentInfo(): Observable<unknown> {
     return this.content$.pipe(
       map(content => {
         if (!content?.projectMetrics) return null;
@@ -276,7 +276,7 @@ export class HomeContentService {
   }
 
   // Method to get business impact metrics from JSON data
-  getBusinessImpactMetrics(): Observable<any> {
+  getBusinessImpactMetrics(): Observable<unknown> {
     return this.content$.pipe(
       map(content => {
         if (!content?.projectMetrics) return null;

@@ -29,12 +29,12 @@ export interface BlogDetailResponse {
 
 export interface HygraphResponse<T> {
   data: T;
-  errors?: Array<{
+  errors?: {
     message: string;
-    locations?: Array<{
+    locations?: {
       line: number;
       column: number;
-    }>;
+    }[];
     path?: string[];
-  }>;
+  }[];
 }

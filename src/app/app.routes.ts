@@ -30,16 +30,6 @@ export const routes: Routes = [
     path: 'compact-cv', 
     loadComponent: () => import('./components/compact-cv/compact-cv.component').then(m => m.CompactCvComponent)  
   },
-  { 
-    path: 'blog', 
-    loadComponent: () => import('./components/blog-list/blog-list.component').then(m => m.BlogListComponent),
-    title: 'Blog - Jose Alvarez'
-  },
-  { 
-    path: 'blog/:slug', 
-    loadComponent: () => import('./components/blog-detail/blog-detail.component').then(m => m.BlogDetailComponent),
-    title: 'Blog Article - Jose Alvarez'
-  },
   // Hidden pages - not accessible via navigation
   // { 
   //   path: 'about-project', 

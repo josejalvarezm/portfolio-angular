@@ -1,6 +1,6 @@
 ## Jose Joaquín Álvarez Muñoz  
 
-**Senior Full-Stack Software Engineer**
+**Principal Engineer | .NET / Microservices Principles | Distributed Systems | Azure & Cloud‑Agnostic Architecture**  
 
 **Email:** [{YOUR_EMAIL}](mailto:{YOUR_EMAIL})  
 **Phone:** +447498316052  
@@ -13,7 +13,7 @@
 
 ## Executive Summary
 
-Senior Full-Stack software Engineer with 25 years of deep technical expertise delivering enterprise-scale digital transformation. Technical specialist in modernising mission-critical systems under extreme operational pressure, having decomposed monolithic CRM into multiple independent full-stack services at Conservative Party HQ that maintained 100% uptime during peak electoral campaigns serving 10,000+ concurrent users.
+Principal Engineer with extensive experience in **C# / .NET**, architecting enterprise systems including high‑availability backends serving **10,000+ concurrent users** and optimizing SQL Server stored procedures to run up to **3x faster**. Proven record of decomposing monolithic applications into **independent services**, pragmatically applying microservices principles (async messaging, resilience patterns) within real-world constraints like shared legacy databases.
 
 Distinguished by technical mastery and trusted delivery of critical systems, executing monolithic-to-service decomposition transitions with scheduled deployment windows. Expert in architectural design and implementation standards. Proven track record of technical excellence across four major platform transitions, achieving 300% performance improvements and 80% deployment time reductions through CI/CD automation while mentoring and developing engineering talent. Demonstrated expertise in serverless architectures through production implementations. Technical leader with established track record of driving architectural vision and developing high-performing engineering teams
 
@@ -38,16 +38,16 @@ Distinguished by technical mastery and trusted delivery of critical systems, exe
 
 ### Database Performance Engineering
 
-- Optimised 50+ stored procedures using advanced execution plan analysis
+- Optimised SQL Server stored procedures, achieving execution times up to **3x faster** through indexing and query tuning
 - Designed comprehensive database solutions including table design, indexing strategies, constraint management, and temporal versioning
-- Achieved 300% performance improvements in critical query paths through systematic analysis
+- Maintained high availability for critical backend services serving **10,000+ concurrent users** during peak campaign activity
 - Engineered parallel processing solutions resolving resource contention in Windows Services
 - Implemented message queue patterns using MSMQ, later migrating to custom SQL Server-based queue solution for .NET Core compatibility
 - Responsible for pre-election performance assurance and system optimisation execution
 
 ### Engineering Excellence & Standards
 
-- Designed and implemented CI/CD pipelines with Azure DevOps reducing deployment time by 80%
+- Developed automated CI/CD pipelines in Azure DevOps, reducing deployment times by **80%** and improving release reliability
 - Implemented security protocols and compliance frameworks for sensitive political data
 - Executed production deployment strategies during critical electoral periods
 - Contributed to team coding standards, architectural patterns, and engineering best practices
@@ -64,16 +64,16 @@ Distinguished by technical mastery and trusted delivery of critical systems, exe
 
 ## Professional Experience
 
-### Conservative Party (CCHQ), London
+### UK National Campaign Organisation (Technology), London
 
-**Senior Full-Stack Engineer** | July 2013 – June 30th 2025  
-*Reported to Head of Applications*
+**Senior Full‑Stack Software Engineer** | July 2013 – June 2025 *(12 years)*  
+*Reporting to the Head of Applications*
 
 Senior engineer on mission-critical CRM platform serving political campaigns and voter engagement. Trusted technical specialist with significant autonomy in architectural decisions and implementation strategies throughout multiple platform evolutions.
 
 #### Technical Ownership & Contributions
 
-**2022-2025: Modern Architecture Implementation**
+**2022-2025: Modern Architecture Implementation**  
 
 - Architected cloud-native patterns with comprehensive Azure services integration (Blob Storage, CDN, Cognitive Services)
 - Provided architectural guidance for full-stack service evolution and performance optimisation initiatives
@@ -81,7 +81,7 @@ Senior engineer on mission-critical CRM platform serving political campaigns and
 - Built working implementations with Akka.NET and RabbitMQ patterns (development environment) to advocate for adoption
 - Entrusted by Head of Applications with critical architectural decisions and technical direction
 
-**2019-2022: Full-Stack Service Transformation Delivery**
+**2019-2022: Full-Stack Service Transformation Delivery**  
 
 - Decomposed monolithic .NET Framework CRM into independent .NET Core full-stack services with dedicated CI/CD pipelines
 - Designed service boundaries and RESTful APIs for inter-service communication with shared database
@@ -89,7 +89,7 @@ Senior engineer on mission-critical CRM platform serving political campaigns and
 - Achieved 40% improvement in system modularity through careful service design
 - Collaborated with Head of Applications on architectural direction
 
-**2016-2019: Frontend Architecture Expertise**
+**2016-2019: Frontend Architecture Expertise**  
 
 - Implemented AngularJS adoption across multiple SPAs and web applications
 - Designed component-based architecture establishing reusability patterns
@@ -97,7 +97,7 @@ Senior engineer on mission-critical CRM platform serving political campaigns and
 - Contributed technical expertise to frontend testing strategies
 - Collaborated with QA team to enhance testing practices
 
-**2013-2016: Full-Stack Development Foundation**
+**2013-2016: Full-Stack Development Foundation**  
 
 - Developed applications using Silverlight, WebForms, and MVC technologies
 - Implemented JavaScript-based frontend features across multiple applications
@@ -119,13 +119,13 @@ Senior engineer on mission-critical CRM platform serving political campaigns and
 
 IT consulting company serving Spanish government ministries including Tragsatec, Indra, SETSI, National Statistics Institute (INE), and Public Health Department of Madrid.
 
-**Key Projects & Leadership**
+**Key Projects & Leadership**  
 
 - **Animal Health Inspection System (2011):** Team lead for cattle traceability system (Government of Aragon) using WPF, C#, NHibernate with MVVM patterns
 - **Einfosagex Platform (2008-2013):** Technical architect for dual-system solution (Government of Extremadura) combining tablet-based WPF tools with web management portal
 - **Enterprise Portfolio:** Delivered multiple .NET projects across Spanish Government ministries following Métrica 3 methodology
 
-**Technical Contributions**
+**Technical Contributions**  
 
 - Led development teams on government compliance systems
 - Designed desktop and web applications handling sensitive agricultural and health data
@@ -180,6 +180,12 @@ IT consulting company serving Spanish government ministries including Tragsatec,
 - **Azure Services:** Blob Storage, CDN, Cognitive Services for content moderation
 - **Edge Infrastructure:** Azure Static Web Apps with Cloudflare CDN for global content delivery
 
+### Edge Architectures (Production)
+
+- **Cloudflare Workers:** Deployed serverless edge computing for globally distributed, zero‑cost hosting
+- **Cloudflare Pages:** Production deployment for technical blog with custom domain and SSL/TLS
+- **Infrastructure as Code:** Initiated Terraform‑based workflows to evaluate reproducible deployments and versioned infrastructure patterns
+
 ### DevOps & Practices
 
 - **CI/CD Implementation:** Azure DevOps pipelines reducing deployment time by 80%
@@ -192,27 +198,29 @@ IT consulting company serving Spanish government ministries including Tragsatec,
 
 ## Personal Projects & Innovation
 
-### Portfolio Website ({YOUR_DOMAIN}) - 2025
+### Portfolio Website ({YOUR_DOMAIN}) – 2025
 
-Interactive online CV showcasing professional experience through production serverless architecture:
+Interactive online CV demonstrating modern architectural patterns:
 
-- Built comprehensive portfolio site presenting CV and technical achievements with modern web technologies
-- Designed serverless architecture leveraging Azure Functions (Node.js/TypeScript) and Cosmos DB for optimal scalability
-- Implemented secure API patterns with comprehensive authentication and validation layers
-- Architected cost-optimised cloud infrastructure achieving zero operational costs through strategic service selection
-- Deployed production CI/CD workflows ensuring automated quality gates and reliable deployments
+- Production **Angular 19** SPA with serverless backend architecture
+- **Azure Functions (Node.js)** with **Cosmos DB** for scalable API implementation
+- **Cost‑optimised infrastructure** via **Azure Static Web Apps** and **Cloudflare CDN** with custom domain and SSL/TLS
+- Automated **CI/CD pipelines** ensuring continuous deployment excellence
 
-### Technical Research & Development
+### Technical Research & Advocacy (Personal Time)
 
-Working implementations and technical investigations (development environment):
+- Built working implementations with RabbitMQ and Akka.NET for concurrent message processing to advocate for adoption within the team
+- Implemented containerisation with Docker and Kubernetes, testing pod replicas and self‑healing capabilities for future proposals
+- Experimented with Redis caching solutions to demonstrate performance optimisation strategies
 
-- **Modern SPA Development:** React with TypeScript, component-based architecture, Bootstrap UI, Axios for API integration, custom hooks, service layer pattern - prototype for modern SPA development
-- **Container Orchestration:** Docker/Kubernetes implementations with pod replicas and self-healing capabilities
-- **Event-Driven Architecture:** RabbitMQ with Akka.NET for concurrent message processing
-- **Performance Optimization:** Redis caching and Dapper micro-ORM implementations
-- **Cost-Optimised Infrastructure:** Serverless and CDN architectures achieving zero operational costs (production - portfolio)
+### Other Technical Implementations (Research & Advocacy)
 
-These implementations were built to advocate for adoption and demonstrate technical capabilities to the team.
+- **Message‑Driven Architecture:** RabbitMQ with pub/sub patterns – working implementation
+- **Actor Model:** Akka.NET for concurrent processing – working implementation
+- **Containerisation:** Docker and Kubernetes with pod replicas and self‑healing – working implementation
+- **Caching Strategies:** Redis for distributed caching – working implementation
+- **Frontend Framework Research:** React with TypeScript, Bootstrap UI, Axios integration – modern SPA prototype
+- **Infrastructure as Code -Terraforms- (Exploratory):** Initiated Terraform‑based workflows to evaluate reproducible deployments and versioned infrastructure patterns, with ongoing work toward full automation
 
 ---
 

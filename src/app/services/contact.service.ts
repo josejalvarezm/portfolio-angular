@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
-import { HttpClient, HttpErrorResponse } from '@angular/common/http';
+import { HttpClient } from '@angular/common/http';
 import { Observable, BehaviorSubject, of } from 'rxjs';
-import { map, tap, catchError, retry, timeout } from 'rxjs/operators';
+import { map, catchError, retry, timeout } from 'rxjs/operators';
 import { environment } from '../../environments/environment';
 
 /**
@@ -102,7 +102,7 @@ export class ContactService {
         }
         return null;
       }),
-      catchError((error: HttpErrorResponse) => {
+      catchError(() => {
         return of(null);
       })
     );
@@ -117,7 +117,7 @@ export class ContactService {
         next: (content) => {
           this.contentSubject.next(content);
         },
-        error: (error) => {
+        error: () => {
           // You could provide default fallback content here if needed
         }
       });

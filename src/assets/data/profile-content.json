@@ -1,31 +1,32 @@
 {
   "name": "Jose Joaquín Álvarez Muñoz",
-  "title": "Senior Full-Stack Software Developer",
+  "title": "Principal Engineer | .NET / Microservices Principles | Distributed Systems | Azure & Cloud‑Agnostic Architecture",
   "email": "{YOUR_EMAIL}",
   "portfolio": "{YOUR_DOMAIN}",
   "linkedin": "https://www.linkedin.com/in/jose-joaquin-alvarez-munoz-5330b72a",
   "location": "Merstham, Surrey, UK",
   "workAuth": "UK Indefinite Leave to Remain",
+  "availability": "Immediate",
   "preference": "Full Remote",
-  "summary": "Senior Full-Stack Developer with 25 years of experience delivering mission-critical systems for political organizations and enterprise clients. Expert in C#/.NET ecosystem (19 years), Angular, and SQL Server (20+ years) with demonstrated success in modernizing legacy systems, decomposing monolithic systems into independent full-stack services with dedicated CI/CD pipelines, and architecting scalable solutions. Proven adaptability through multiple technology evolution cycles, from VB6 to modern web technologies, with a track record of successful system migrations and performance improvements in high-stakes environments.",
+  "summary": "Principal Engineer with extensive experience in **C# / .NET**, architecting enterprise systems including high‑availability backends serving **10,000+ concurrent users** and optimizing SQL Server stored procedures to run up to **3x faster**. Proven record of decomposing monolithic applications into **independent services**, pragmatically applying microservices principles (async messaging, resilience patterns) within real-world constraints like shared legacy databases. Hands‑on technical expert combining architectural ownership with coding, reviews, and production troubleshooting. Skilled in **CI/CD pipelines** and automated deployments, improving release cycles for enterprise applications. Strong **mentoring** background: developed engineering capabilities through code reviews, pair programming, technical training, and collaborative practices that raised delivery standards across teams. Motivated by solving complex engineering problems and building scalable, resilient systems.",
   "keyAchievements": [
-    "Architecture Modernization: Decomposed monolithic CRM into multiple independent full-stack services, each with dedicated frontend, backend, and CI/CD pipelines",
-    "Technology Evolution Contribution: Successfully navigated 4 major platform migrations (Silverlight → WebForms/MVC → AngularJS → Angular)",
-    "Performance Optimization: Modernized 3 major CRM applications, reducing page load times by 40%",
-    "Database Excellence: Optimized 50+ stored procedures, achieving 300% performance improvements",
-    "Enterprise Delivery: Delivered 30+ applications for Spanish Government ministries",
+    "Architecture Modernization: Co‑architected decomposition of monolithic CRM into independently deployable services, serving **10,000+ concurrent users** during peak campaign periods",
+    "Performance Excellence: Optimized SQL Server stored procedures, achieving execution times up to **3x faster** through indexing and query tuning",
+    "DevOps Automation: Developed automated CI/CD pipelines in Azure DevOps, reducing deployment times by **80%** and improving release reliability",
+    "Technology Leadership: Successfully navigated 4 major platform migrations (Silverlight → WebForms/MVC → AngularJS → Angular)",
+    "Enterprise Delivery: Delivered 30+ applications for Spanish Government ministries following Métrica 3 framework",
     "High-Performance Services: Built Windows Services processing thousands of records per second with MSMQ and custom SQL Server-based queue solutions"
   ],
   "portfolioProject": {
-    "title": "Modern Serverless Architecture Implementation",
+    "title": "Portfolio Website ({YOUR_DOMAIN})",
     "url": "{YOUR_DOMAIN}",
     "period": "2025",
-    "description": "Production serverless application showcasing modern architectural patterns and development practices",
+    "description": "Interactive online CV demonstrating modern architectural patterns",
     "architecturalHighlights": [
-      "Serverless Architecture: Azure Functions (Node.js/TypeScript) for scalable, cost-effective backend",
-      "Modern Frontend: Angular 19 with standalone components and Clarity Design System",
-      "Zero-Cost Infrastructure: Optimized cloud services achieving $1/month operational cost",
-      "Enterprise CI/CD: Automated deployment pipelines with comprehensive quality gates"
+      "Production **Angular 19** SPA with serverless backend architecture",
+      "**Azure Functions (Node.js)** with **Cosmos DB** for scalable API implementation",
+      "**Cost‑optimised infrastructure** via **Azure Static Web Apps** and **Cloudflare CDN** with custom domain and SSL/TLS",
+      "Automated **CI/CD pipelines** ensuring continuous deployment excellence"
     ],
     "technicalImplementation": [
       "Angular 19 with latest architectural patterns",

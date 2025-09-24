@@ -6,7 +6,7 @@ import { environment } from './environments/environment';
 // Configure Lit development mode based on environment
 // This affects Clarity Design System components that use Lit
 if (typeof window !== 'undefined') {
-  (window as any).litDevMode = environment.litDevMode;
+  (window as typeof window & { litDevMode?: boolean }).litDevMode = environment.litDevMode;
 }
 
 bootstrapApplication(AppComponent, appConfig)

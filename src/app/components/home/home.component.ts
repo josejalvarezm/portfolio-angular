@@ -119,7 +119,7 @@ export class HomeComponent implements OnInit, OnDestroy {
 
   private destroy$ = new Subject<void>();
   content: HomeContent | null = null;
-  projectMetrics: any = null;
+  projectMetrics: unknown = null;
 
   constructor(
     private homeContentService: HomeContentService,
@@ -134,7 +134,7 @@ export class HomeComponent implements OnInit, OnDestroy {
         next: (content) => {
           this.content = content;
         },
-        error: (error) => {
+        error: () => {
           // Error handling
         }
       });
@@ -145,7 +145,7 @@ export class HomeComponent implements OnInit, OnDestroy {
         next: (metrics) => {
           this.projectMetrics = metrics;
         },
-        error: (error) => {
+        error: () => {
           // Error handling
         }
       });
@@ -183,12 +183,12 @@ export class HomeComponent implements OnInit, OnDestroy {
   }
 
   // TrackBy function for features
-  trackByFeature(index: number, feature: any): string {
+  trackByFeature(index: number, feature: { title?: string }): string | number {
     return feature.title || index;
   }
 
   // TrackBy function for profile highlights
-  trackByHighlight(index: number, highlight: any): string {
+  trackByHighlight(index: number, highlight: { title?: string }): string | number {
     return highlight.title || index;
   }
 
@@ -198,32 +198,32 @@ export class HomeComponent implements OnInit, OnDestroy {
   }
 
   // TrackBy function for achievements
-  trackByAchievement(index: number, achievement: any): string {
+  trackByAchievement(index: number, achievement: { title?: string }): string {
     return achievement.title || index.toString();
   }
 
   // TrackBy function for call-to-action items
-  trackByCallToActionItem(index: number, item: any): string {
+  trackByCallToActionItem(index: number, item: { title?: string }): string {
     return item.title || index.toString();
   }
 
   // TrackBy function for project metrics
-  trackByMetric(index: number, metric: any): any {
+  trackByMetric(index: number, metric: { label?: string }): string | number {
     return metric.label || index;
   }
 
   // TrackBy function for timeline steps
-  trackByTimelineStep(index: number, step: any): any {
+  trackByTimelineStep(index: number, step: { title?: string }): string | number {
     return step.title || index;
   }
 
   // TrackBy function for tech stack
-  trackByTechStack(index: number, tech: any): any {
+  trackByTechStack(index: number, tech: { name?: string }): string | number {
     return tech.name || index;
   }
 
   // TrackBy function for business impact
-  trackByBusinessImpact(index: number, impact: any): any {
+  trackByBusinessImpact(index: number, impact: { label?: string }): string | number {
     return impact.label || index;
   }
 

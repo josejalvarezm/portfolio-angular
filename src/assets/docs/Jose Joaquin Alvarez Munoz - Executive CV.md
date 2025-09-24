@@ -1,6 +1,6 @@
 # Jose Joaquín Álvarez Muñoz
 
-## Principal Engineer | **.NET / Microservices Principles** | Distributed Systems | Cloud (Azure → AWS)
+## Principal Engineer | .NET / Microservices Principles | Distributed Systems | Azure & Cloud‑Agnostic Architecture
 
 **Email:** <{YOUR_EMAIL}>  
 **Phone:** +447498316052  
@@ -8,7 +8,6 @@
 **Availability:** Immediate  
 **LinkedIn:** [linkedin.com/in/jose-joaquin-alvarez-munoz-5330b72a](https://linkedin.com/in/jose-joaquin-alvarez-munoz-5330b72a)  
 **Portfolio:** [{YOUR_DOMAIN}](https://{YOUR_DOMAIN})  
-**Schedule a meeting:** [calendly.com/josej-alvarezm/30min](https://calendly.com/josej-alvarezm/30min)  
 
 ---
 
@@ -20,7 +19,7 @@ Proven record of decomposing monolithic applications into **independent services
 
 Hands‑on technical expert combining architectural ownership with coding, reviews, and production troubleshooting. Skilled in **CI/CD pipelines** and automated deployments, improving release cycles for enterprise applications.
 
-Strong **mentoring** background: trained engineers in SQL, facilitated pair programming, and raised delivery standards through collaborative practices. Motivated by solving complex engineering problems and building scalable, resilient systems.
+Strong **mentoring** background: developed engineering capabilities through code reviews, pair programming, technical training, and collaborative practices that raised delivery standards across teams. Motivated by solving complex engineering problems and building scalable, resilient systems.
 
 ---
 
@@ -38,7 +37,9 @@ Strong **mentoring** background: trained engineers in SQL, facilitated pair prog
 - **Message Brokers & Patterns:** RabbitMQ (pub/sub patterns)
 - **Distributed Caching:** Redis
 - **Concurrency Models:** Akka.NET (Actor Model)
-- **Frontend Frameworks:** React, Bootstrap, Clarity Design, Axios
+- **Frontend Frameworks:** React, Bootstrap, Clarity Design
+- **Edge Architectures (Production):** Deployed Cloudflare Workers and Pages for globally distributed, zero‑cost hosting of my technical blog.
+- **Infrastructure as Code -Terraforms- (Exploratory):** Initiated Terraform‑based workflows to evaluate reproducible deployments and versioned infrastructure patterns, with ongoing work toward full automation.
 
 ---
 
@@ -51,7 +52,7 @@ Strong **mentoring** background: trained engineers in SQL, facilitated pair prog
 
 **Backend Development & Distributed Systems**  
 
-- Architected the decomposition of a monolithic CRM into independently deployable services, **pragmatically applying microservices principles** (independent deployment, async messaging, resilience) **within the constraint of a shared legacy database**.
+- **Co‑architected decomposition:** Collaborated with senior leadership to decompose a monolithic CRM into independently deployable services, **pragmatically applying microservices principles** (independent deployment, async messaging, resilience) **within the constraint of a shared legacy database**.
 - Built Windows Services capable of processing thousands of records per second for data queues and workflows during peak campaign periods.
 - Implemented message queue patterns using MSMQ, later migrating to a custom SQL Server‑based queue solution to enable .NET Core adoption.
 - Integrated **Azure services** into production workloads, including Blob Storage for image management, CDN for performance, and Cognitive Services for content moderation of survey responses.
@@ -125,12 +126,4 @@ Interactive online CV demonstrating modern architectural patterns:
 - **Caching Strategies:** Redis for distributed caching – working implementation
 - **Frontend Framework Research:** React with TypeScript, Bootstrap UI, Axios integration – modern SPA prototype
 - **Cost‑optimised infrastructure** via **Azure Static Web Apps** and **Cloudflare CDN** with custom domain and SSL/TLS
-- Automated **CI/CD pipelines** ensuring continuous deployment excellence
-
-**Other Technical Implementations (Research & Advocacy)**  
-
-- **Message‑Driven Architecture:** RabbitMQ with pub/sub patterns – working implementation
-- **Actor Model:** Akka.NET for concurrent processing – working implementation
-- **Containerisation:** Docker and Kubernetes with pod replicas and self‑healing – working implementation
-- **Caching Strategies:** Redis for distributed caching – working implementation
-- **Frontend Framework Research:** React with TypeScript, Bootstrap UI, Axios integration – modern SPA prototype
+- Automated **CI/CD pipelines** ensuring continuous deployment excellence  

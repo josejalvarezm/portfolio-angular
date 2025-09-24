@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { Observable, of } from 'rxjs';
+import { Observable } from 'rxjs';
 import { HttpClient } from '@angular/common/http';
 import { map } from 'rxjs/operators';
 
@@ -85,19 +85,19 @@ export class RealProjectMetricsService {
   constructor(private http: HttpClient) { }
 
   getRealMetrics(): Observable<RealProjectMetrics> {
-    return this.http.get<any>(this.dataUrl).pipe(
+    return this.http.get<{ realProjectMetrics: RealProjectMetrics }>(this.dataUrl).pipe(
       map(data => data.realProjectMetrics)
     );
   }
 
-  calculateRealTimelinePhases(): Observable<any> {
-    return this.http.get<any>(this.dataUrl).pipe(
+  calculateRealTimelinePhases(): Observable<unknown> {
+    return this.http.get<{ realTimelinePhases: unknown }>(this.dataUrl).pipe(
       map(data => data.realTimelinePhases)
     );
   }
 
-  getProductivityInsights(): Observable<any> {
-    return this.http.get<any>(this.dataUrl).pipe(
+  getProductivityInsights(): Observable<unknown> {
+    return this.http.get<{ productivityInsights: unknown }>(this.dataUrl).pipe(
       map(data => data.productivityInsights)
     );
   }

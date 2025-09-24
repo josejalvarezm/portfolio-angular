@@ -352,6 +352,20 @@
           "level": "Advanced"
         },
         {
+          "name": "Cloudflare Workers",
+          "experience": "2024-Present (Production)",
+          "experienceYears": 1,
+          "proficiencyPercent": 85,
+          "level": "Advanced"
+        },
+        {
+          "name": "Cloudflare Pages",
+          "experience": "2024-Present (Production)",
+          "experienceYears": 1,
+          "proficiencyPercent": 85,
+          "level": "Advanced"
+        },
+        {
           "name": "Azure Functions (Node.js/TypeScript)",
           "experience": "2025",
           "experienceYears": 1,
@@ -399,6 +413,74 @@
           "experienceYears": 1,
           "proficiencyPercent": 80,
           "level": "Advanced"
+        }
+      ]
+    },
+    {
+      "name": "Technical Research & Prototyping",
+      "icon": "nodes",
+      "technologies": [
+        {
+          "name": "Containerization & Orchestration",
+          "experience": "Docker, Kubernetes (pod replicas, self-healing)",
+          "experienceYears": 1,
+          "proficiencyPercent": 75,
+          "level": "Advanced"
+        },
+        {
+          "name": "Message Brokers & Patterns",
+          "experience": "RabbitMQ (pub/sub patterns)",
+          "experienceYears": 1,
+          "proficiencyPercent": 75,
+          "level": "Advanced"
+        },
+        {
+          "name": "Distributed Caching",
+          "experience": "Redis",
+          "experienceYears": 1,
+          "proficiencyPercent": 70,
+          "level": "Advanced"
+        },
+        {
+          "name": "Concurrency Models",
+          "experience": "Akka.NET (Actor Model)",
+          "experienceYears": 1,
+          "proficiencyPercent": 70,
+          "level": "Advanced"
+        },
+        {
+          "name": "Frontend Frameworks",
+          "experience": "React, Bootstrap, Clarity Design",
+          "experienceYears": 1,
+          "proficiencyPercent": 75,
+          "level": "Advanced"
+        }
+      ]
+    },
+    {
+      "name": "Edge Architectures (Production)",
+      "icon": "cloud",
+      "technologies": [
+        {
+          "name": "Cloudflare Workers",
+          "experience": "Globally distributed, zero‑cost hosting",
+          "experienceYears": 1,
+          "proficiencyPercent": 85,
+          "level": "Advanced"
+        },
+        {
+          "name": "Cloudflare Pages",
+          "experience": "Technical blog deployment",
+          "experienceYears": 1,
+          "proficiencyPercent": 85,
+          "level": "Advanced"
+        },
+        {
+          "name": "Infrastructure as Code",
+          "experience": "Terraform‑based workflows (Exploratory)",
+          "experienceYears": 1,
+          "proficiencyPercent": 65,
+          "level": "Intermediate"
         }
       ]
     },

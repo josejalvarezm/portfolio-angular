@@ -23,7 +23,7 @@ export class EducationComponent implements OnInit, OnDestroy {
         next: (education) => {
           this.education = education;
         },
-        error: (error) => {
+        error: () => {
           // Error handling
         }
       })
