@@ -77,8 +77,10 @@ ClarityIcons.addIcons(
   templateUrl: './app.component.html',
   styleUrl: './app.component.css'
 })
-export class AppComponent implements OnInit, AfterViewInit {  title = 'Jose Joaquín Álvarez Muñoz - CV';
-  isDarkTheme = true;
+export class AppComponent implements OnInit, AfterViewInit {
+  title = 'Jose Joaquín Álvarez Muñoz - CV';
+  isDarkTheme = false;
+  private themeObserver?: MutationObserver;
   isLoading = true;
   isContentLoaded = false;
   isNavCollapsed = false;
@@ -92,7 +94,10 @@ export class AppComponent implements OnInit, AfterViewInit {  title = 'Jose Joaq
   }
 
   ngOnInit() {
-    document.body.setAttribute('cds-theme', this.isDarkTheme ? 'dark' : 'light');
+    // Initialize theme from body attribute
+    this.syncThemeFromBody();
+    this.themeObserver = new MutationObserver(() => this.syncThemeFromBody());
+    this.themeObserver.observe(document.body, { attributes: true, attributeFilter: ['cds-theme'] });
 
     // Listen for navigation end events
     this.router.events.pipe(
@@ -110,6 +115,16 @@ export class AppComponent implements OnInit, AfterViewInit {  title = 'Jose Joaq
         this.isLoading = false;
       }, 150);
     });
+  }
+  ngOnDestroy() {
+    if (this.themeObserver) {
+      this.themeObserver.disconnect();
+    }
+  }
+
+  private syncThemeFromBody() {
+    const theme = document.body.getAttribute('cds-theme');
+    this.isDarkTheme = theme === 'dark';
   }
 
   ngAfterViewInit() {
