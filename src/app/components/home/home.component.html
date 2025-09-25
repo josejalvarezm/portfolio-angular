@@ -81,7 +81,7 @@
                     </button>
                   </div>
                   <div class="cv-contact-item">
-                    <img src="assets/images/home/icons/linkedin.svg" alt="LinkedIn icon" class="icon-linkedin"
+                    <img [src]="currentTheme === 'dark' ? 'assets/images/home/icons/linkedin-dark.svg' : 'assets/images/home/icons/linkedin.svg'" alt="LinkedIn icon" class="icon-linkedin"
                       aria-hidden="true" width="24" height="24" style="margin-right: 0.5rem;" />
                     <a [href]="content?.cvSection?.contact?.linkedin?.url || 'https://www.linkedin.com/in/jose-joaquin-alvarez-munoz-5330b72a'"
                       target="_blank" rel="noopener noreferrer" class="card-link"
@@ -90,7 +90,7 @@
                     </a>
                   </div>
                   <div class="cv-contact-item">
-                    <img src="assets/images/home/icons/github.svg" alt="GitHub icon" class="icon-github"
+                    <img [src]="currentTheme === 'dark' ? 'assets/images/home/icons/github-dark.svg' : 'assets/images/home/icons/github.svg'" alt="GitHub icon" class="icon-github"
                       aria-hidden="true" width="24" height="24" style="margin-right: 0.5rem;" />
                     <a [href]="content?.cvSection?.contact?.github?.url || 'https://github.com/josejalvarezm'"
                       target="_blank" rel="noopener noreferrer" class="card-link"

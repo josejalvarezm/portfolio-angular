@@ -113,9 +113,12 @@ ClarityIcons.addIcons(
   // encapsulation: ViewEncapsulation.None,
 })
 export class HomeComponent implements OnInit, OnDestroy {
+  currentTheme: 'light' | 'dark' = 'light';
+
   // Timeline enums for template use
   ClrTimelineLayout = ClrTimelineLayout;
   ClrTimelineStepState = ClrTimelineStepState;
+  private themeObserver?: MutationObserver;
 
   private destroy$ = new Subject<void>();
   content: HomeContent | null = null;
@@ -128,6 +131,11 @@ export class HomeComponent implements OnInit, OnDestroy {
   ) {}
 
   ngOnInit(): void {
+    // Detect initial theme
+    this.setThemeFromBody();
+    // Listen for theme changes (if theme is toggled via attribute)
+    this.themeObserver = new MutationObserver(() => this.setThemeFromBody());
+    this.themeObserver.observe(document.body, { attributes: true, attributeFilter: ['cds-theme'] });
     this.homeContentService.getContent()
       .pipe(takeUntil(this.destroy$))
       .subscribe({
@@ -152,8 +160,18 @@ export class HomeComponent implements OnInit, OnDestroy {
   }
 
   ngOnDestroy(): void {
+    // Disconnect theme observer if present
+    if (this.themeObserver) {
+      this.themeObserver.disconnect();
+    }
     this.destroy$.next();
     this.destroy$.complete();
+  }
+
+  // Helper to set theme from body attribute
+  private setThemeFromBody(): void {
+    const theme = document.body.getAttribute('cds-theme');
+    this.currentTheme = theme === 'dark' ? 'dark' : 'light';
   }
 
   // Method to open email client - delegated to service
