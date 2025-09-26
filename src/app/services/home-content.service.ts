@@ -219,48 +219,34 @@ export class HomeContentService {
   }
 
   private loadContent(): void {
-    console.log('🏠 HomeContentService: Starting to load content');
     // Try to load from new API first, fallback to local JSON
     this.loadFromApi().subscribe({
       next: (content) => {
-        console.log('✅ HomeContentService: Successfully loaded content from API');
         this.contentSubject.next(content);
       },
       error: (error) => {
-        console.warn('❌ HomeContentService: API loading failed, falling back to local JSON:', error);
+        console.error('HomeContentService API failed, using fallback:', error);
         this.loadFromLocal();
       }
     });
   }
 
   private loadFromApi(): Observable<HomeContent> {
-    console.log('🌐 HomeContentService: Loading data from dedicated home API endpoint');
     
     // Load from dedicated home endpoint - json_content is already extracted by CV API service
     return this.cvApiService.loadHome().pipe(
       map((homeContent) => {
-        console.log('🔗 HomeContentService: Home content received:', !!homeContent);
-        console.log('🔍 HomeContentService: Content structure:', homeContent);
-        
         if (homeContent) {
-          console.log('📋 HomeContentService: Content sections found:', {
-            hasBanner: !!(homeContent as any).banner,
-            hasFeatures: !!(homeContent as any).features,
-            hasCvSection: !!(homeContent as any).cvSection,
-            hasProjectMetrics: !!(homeContent as any).projectMetrics
-          });
-          
           // Validate the essential structure
           const content = homeContent as any;
           if (content.banner && content.features && content.cvSection) {
-            console.log('🎉 HomeContentService: All essential sections present, using API content');
             return content as HomeContent;
           } else {
-            console.warn('⚠️ HomeContentService: Missing essential sections, using fallback');
+            console.warn('HomeContentService: Missing essential sections, using fallback');
             return this.createFallbackHomeContent();
           }
         } else {
-          console.warn('⚠️ HomeContentService: No content received from API, using fallback');
+          console.warn('HomeContentService: No content received from API, using fallback');
           return this.createFallbackHomeContent();
         }
       })
@@ -285,17 +271,9 @@ export class HomeContentService {
     technologies?: TechnologiesData, 
     contact?: ContactData
   ): HomeContent {
-    // Add comprehensive null checks and error handling
-    console.log('🔍 Building home content from API data:', { 
-      hasProfile: !!profile, 
-      hasExperience: !!experience, 
-      hasTechnologies: !!technologies, 
-      hasContact: !!contact 
-    });
-    
     // Handle completely undefined API responses
     if (!profile && !experience && !technologies && !contact) {
-      console.warn('⚠️ All API data is undefined, using complete fallback');
+      console.warn('All API data is undefined, using complete fallback');
       return this.createFallbackHomeContent();
     }
     
@@ -303,8 +281,6 @@ export class HomeContentService {
     let currentExperience: any = null;
     if (experience && experience.experiences && Array.isArray(experience.experiences) && experience.experiences.length > 0) {
       currentExperience = experience.experiences[0];
-    } else {
-      console.warn('⚠️ No experience data available, using fallback for experience section');
     }
     
     return {
@@ -374,7 +350,6 @@ export class HomeContentService {
   }
 
   private buildHomeContentFromHomeApi(homeData: HomeData): HomeContent {
-    console.log('🏗️ Building home content from dedicated Home API data');
     
     return {
       banner: {
@@ -776,12 +751,10 @@ export class HomeContentService {
 
   // Fallback methods for handling undefined API data
   private createFallbackHomeContent(): HomeContent {
-    console.log('📋 Creating complete fallback home content');
     return this.createFallbackContent(); // Use existing fallback
   }
 
   private createFallbackFeatures(): FeatureItem[] {
-    console.log('📋 Creating fallback features');
     return [
       {
         icon: 'code',

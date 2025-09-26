@@ -98,13 +98,10 @@ export class CvApiService {
   }
 
   private initializeService(): void {
-    // Log cache status on initialization
-    console.log(`🚀 CvApiService initialized with ${CvApiService.cache.size} cached items`);
-    
     // Clear expired cache entries on initialization
     this.clearExpiredCache();
     
-    // Set up periodic cache cleanup (every 10 minutes instead of 5)
+    // Set up periodic cache cleanup (every 10 minutes)
     timer(10 * 60 * 1000, 10 * 60 * 1000).subscribe(() => {
       this.clearExpiredCache();
     });
@@ -134,34 +131,28 @@ export class CvApiService {
     const endpoint = `${this.baseUrl}/api/cvs/1/sections/${section}`;
     const fallbackFile = `${section}-content.json`;
     
-    console.log(`🌐 CV API: Loading ${section} from ${endpoint}`);
-    
     this.setLoadingState(section, true);
     
     return this.getCachedOrFetch(
       cacheKey,
       () => this.http.get<any>(endpoint).pipe(
-        tap(() => console.log(`📡 Making HTTP request to: ${endpoint}`)),
         map(response => {
-          console.log(`✅ API Response received for ${section}:`, response);
           // Handle the actual API response structure with json_content
           if (response && response.json_content) {
-            console.log(`🔍 Extracting json_content for ${section}:`, !!response.json_content);
             return response.json_content as T;
           } else {
-            console.warn(`⚠️ No json_content found in ${section} response:`, response);
+            console.warn(`No json_content found in ${section} response, using raw response`);
             return response as T;
           }
         }),
         catchError(error => {
-          console.error(`❌ API Error for ${section}:`, error);
+          console.error(`API Error for ${section}:`, error);
           return this.handleApiError<T>(error, fallbackFile, data => data as T);
         })
       ),
       this.SECTION_TTL[section] || this.DEFAULT_TTL
     ).pipe(
       tap(data => {
-        console.log(`💾 Section data updated for ${section}:`, !!data);
         this.updateSectionData(section, data);
       }),
       finalize(() => this.setLoadingState(section, false))
@@ -236,7 +227,6 @@ export class CvApiService {
    */
   clearCache(): void {
     CvApiService.cache.clear();
-    console.log('CV API cache cleared');
   }
 
   /**
@@ -245,7 +235,6 @@ export class CvApiService {
   clearSectionCache(section: SectionType): void {
     const cacheKey = `cv-section-${section}`;
     CvApiService.cache.delete(cacheKey);
-    console.log(`Cache cleared for section: ${section}`);
   }
 
   /**
@@ -308,7 +297,6 @@ export class CvApiService {
             }
             
             const delay = Math.pow(2, retryAttempt) * 1000; // Exponential backoff
-            console.log(`Retry attempt ${retryAttempt} for ${cacheKey} in ${delay}ms`);
             return timer(delay);
           })
         )
@@ -324,8 +312,6 @@ export class CvApiService {
     console.error('API Error:', error);
     
     if (environment.enableApiFallback) {
-      console.log(`Falling back to local file: ${fallbackFile}`);
-      
       return this.http.get(`${this.fallbackPath}/${fallbackFile}`).pipe(
         map(data => parser(data)),
         catchError(fallbackError => {
