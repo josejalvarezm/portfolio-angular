@@ -38,7 +38,7 @@ export const cvApiInterceptor: HttpInterceptorFn = (req, next) => {
   // Enhanced request with appropriate headers based on request type
   const enhancedRequest = enhanceRequest(req, requestId);
   
-  logRequest(enhancedRequest, requestId);
+  logRequest();
   activeRequests.add(requestId);
 
   return next(enhancedRequest).pipe(
@@ -166,7 +166,7 @@ function generateRequestId(): string {
   return `req_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
 }
 
-function logRequest(_req: HttpRequest<unknown>, _requestId: string): void {
+function logRequest(): void {
   if (environment.debug?.enableApiLogging) {
     // Removed debug logging implementation
     console.groupEnd();

@@ -5,10 +5,8 @@ import {
   catchError, 
   tap, 
   map, 
-  retry, 
   retryWhen, 
-  mergeMap, 
-  takeUntil,
+  mergeMap,
   finalize 
 } from 'rxjs/operators';
 import { environment } from '../../environments/environment';

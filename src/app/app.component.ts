@@ -1,4 +1,4 @@
-import { Component, OnInit, AfterViewInit } from '@angular/core';
+import { Component, OnInit, AfterViewInit, OnDestroy } from '@angular/core';
 import { ClarityModule, ClrIconModule } from '@clr/angular';
 import { RouterModule, Router, NavigationEnd } from '@angular/router';
 import { CommonModule } from '@angular/common';
@@ -77,7 +77,7 @@ ClarityIcons.addIcons(
   templateUrl: './app.component.html',
   styleUrl: './app.component.css'
 })
-export class AppComponent implements OnInit, AfterViewInit {
+export class AppComponent implements OnInit, AfterViewInit, OnDestroy {
   title = 'Jose Joaquín Álvarez Muñoz - CV';
   isDarkTheme = false;
   private themeObserver?: MutationObserver;
