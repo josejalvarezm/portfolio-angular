@@ -1,8 +1,8 @@
-import { Component, OnInit, AfterViewInit, OnDestroy } from '@angular/core';
+import { Component, OnInit, OnDestroy } from '@angular/core';
 import { ClarityModule, ClrIconModule } from '@clr/angular';
-import { RouterModule, Router, NavigationEnd, NavigationStart, RouteConfigLoadStart, RouteConfigLoadEnd } from '@angular/router';
+import { RouterModule, Router, NavigationEnd, NavigationStart } from '@angular/router';
 import { CommonModule } from '@angular/common';
-import { filter, map } from 'rxjs/operators';
+import { map } from 'rxjs/operators';
 import { CvApiService } from './services/cv-api.service';
 import { Subscription } from 'rxjs';
 import {
@@ -79,7 +79,7 @@ ClarityIcons.addIcons(
   templateUrl: './app.component.html',
   styleUrl: './app.component.css'
 })
-export class AppComponent implements OnInit, AfterViewInit, OnDestroy {
+export class AppComponent implements OnInit, OnDestroy {
   title = 'Jose Joaquín Álvarez Muñoz - CV';
   isDarkTheme = false;
   private themeObserver?: MutationObserver;
@@ -140,13 +140,12 @@ export class AppComponent implements OnInit, AfterViewInit, OnDestroy {
     this.isDarkTheme = theme === 'dark';
   }
 
-  ngAfterViewInit() {
-    // Component ready - no additional setup needed
-  }
   toggleTheme() {
     this.isDarkTheme = !this.isDarkTheme;
     document.body.setAttribute('cds-theme', this.isDarkTheme ? 'dark' : 'light');
-  }  toggleVerticalNav() {
+  }
+  
+  toggleVerticalNav() {
     this.isNavCollapsed = !this.isNavCollapsed;
 
     // Prevent body scroll when navigation is open on mobile

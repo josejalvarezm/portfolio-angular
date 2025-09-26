@@ -137,8 +137,6 @@ export class HomeComponent implements OnInit, OnDestroy {
     // Listen for theme changes (if theme is toggled via attribute)
     this.themeObserver = new MutationObserver(() => this.setThemeFromBody());
     this.themeObserver.observe(document.body, { attributes: true, attributeFilter: ['cds-theme'] });
-    // Get resolved data from route
-    const resolvedData = this.route.snapshot.data['data'];
     // Load content directly from services
     this.homeContentService.getContent()
       .pipe(takeUntil(this.destroy$))
