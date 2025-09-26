@@ -45,7 +45,6 @@ export const cvApiInterceptor: HttpInterceptorFn = (req, next) => {
 
   return next(enhancedRequest).pipe(
     timeout(environment.api?.timeout || 10000),
-    tap(event => logResponse(event, requestId, startTime)),
     catchError(error => handleError(error, req, requestId, startTime)),
     finalize(() => {
       activeRequests.delete(requestId);
@@ -133,9 +132,7 @@ function handleError(
   };
 
   // Log to external service in production (if available)
-  if (environment.production) {
-    logToExternalService(enhancedError);
-  }
+  // (Removed: logToExternalService)
 
   return throwError(() => enhancedError);
 }
@@ -170,29 +167,11 @@ function logRequest(req: HttpRequest<any>, requestId: string): void {
   if (environment.debug?.enableApiLogging) {
     const requestType = isInternalApiRequest(req) ? 'INTERNAL' : 'EXTERNAL';
     const headerCount = req.headers.keys().length;
-    
-    console.group(`🚀 ${requestType} API Request [${requestId}] - ${headerCount} headers`);
-    console.log('Method:', req.method);
-    console.log('URL:', req.url);
-    console.log('Type:', requestType);
-    console.log('Headers:', req.headers.keys().map(key => `${key}: ${req.headers.get(key)}`));
-    if (req.body) {
-      console.log('Body:', req.body);
-    }
+  
     console.groupEnd();
   }
 }
 
-function logResponse(event: HttpEvent<any>, requestId: string, startTime: number): void {
-  if (event instanceof HttpResponse && environment.debug?.enableApiLogging) {
-    const duration = performance.now() - startTime;
-    console.group(`✅ API Response [${requestId}] - ${duration.toFixed(2)}ms`);
-    console.log('Status:', event.status, event.statusText);
-    console.log('Headers:', event.headers.keys().map(key => `${key}: ${event.headers.get(key)}`));
-    console.log('Body:', event.body);
-    console.groupEnd();
-  }
-}
 
 function logError(error: HttpErrorResponse, requestId: string, duration: number): void {
   if (environment.debug?.enableApiLogging) {
@@ -212,11 +191,6 @@ function logRequestCompletion(requestId: string, startTime: number): void {
   }
 }
 
-function logToExternalService(error: any): void {
-  // In a real application, you might send this to a logging service
-  // like Azure Application Insights, Sentry, or LogRocket
-  console.warn('External logging not implemented:', error);
-}
 
 /**
  * Get active requests count for monitoring

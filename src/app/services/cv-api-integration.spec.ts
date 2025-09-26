@@ -265,7 +265,7 @@ describe('Component Integration Example', () => {
           this.cvApiService.loadProfile()
             .pipe(takeUntil(this.destroy$))
             .subscribe({
-              next: data => console.log('Data loaded:', data),
+              next: () => {},
               error: error => console.error('Loading failed:', error)
             });
         }

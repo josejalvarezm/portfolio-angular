@@ -70,15 +70,13 @@ export class ContactService {
     private http: HttpClient,
     private cvApiService: CvApiService
   ) {
-    this.loadContent();
+  this.loadContent();
   }
 
   private loadContent(): void {
-    console.log('🌐 ContactService: Starting to load content');
     // Try to load from CV API first, fallback to local JSON
     this.loadFromApi().subscribe({
       next: (content) => {
-        console.log('✅ ContactService: Successfully loaded content from API');
         this.contentSubject.next(content);
       },
       error: (error) => {
@@ -89,18 +87,14 @@ export class ContactService {
   }
 
   private loadFromApi(): Observable<ContactContent> {
-    console.log('🌐 ContactService: Loading data from contact API endpoint');
     
     // Load from dedicated contact endpoint - json_content is already extracted by CV API service
     return this.cvApiService.loadContact().pipe(
       map((contactData) => {
-        console.log('🔗 ContactService: Contact content received:', !!contactData);
-        console.log('🔍 ContactService: Content structure:', contactData);
         
         if (contactData) {
           // Transform the API data to match the expected ContactContent interface
           const content = contactData as any;
-          console.log('🔄 ContactService: Transforming API data to ContactContent format');
           
           return this.transformApiDataToContactContent(content);
         } else {
@@ -112,33 +106,26 @@ export class ContactService {
   }
 
   private transformApiDataToContactContent(apiData: any): ContactContent {
-    console.log('🔄 ContactService: Transforming API data');
     
-    // Transform the ContactData from API to ContactContent expected by the app
-    const personalInfo = apiData.personalInfo || {};
-    const contactMethods = apiData.contactMethods || [];
-    
-    const emailContact = contactMethods.find((method: any) => method.type === 'email');
-    const linkedinContact = contactMethods.find((method: any) => method.type === 'linkedin');
-    
+    // CV API service already extracts json_content, so apiData is the contact object directly
+    // The structure matches our ContactContent interface exactly
     return {
       contactInfo: {
-        name: personalInfo.name || 'José Joaquín Álvarez Muñoz',
-        email: emailContact?.value || personalInfo.email || '{YOUR_EMAIL}',
-        linkedin: linkedinContact?.value || 'https://www.linkedin.com/in/jose-joaquin-alvarez-munoz-5330b72a',
-        availability: personalInfo.availability || apiData.preferences?.workArrangement || 'Available for opportunities',
-        residency: personalInfo.location || 'Surrey, UK',
-        address: personalInfo.location || 'Surrey, UK'
+        name: apiData.contactInfo?.name || 'José Joaquín Álvarez Muñoz',
+        email: apiData.contactInfo?.email || '{YOUR_EMAIL}',
+        linkedin: apiData.contactInfo?.linkedin || 'https://www.linkedin.com/in/jose-joaquin-alvarez-munoz-5330b72a',
+        availability: apiData.contactInfo?.availability || 'Available for opportunities',
+        residency: apiData.contactInfo?.residency || 'Surrey, UK',
+        address: apiData.contactInfo?.address || 'Surrey, UK'
       },
       emailDefaults: {
-        subject: 'Professional Inquiry',
-        body: `Hello ${personalInfo.name || 'José'},\n\nI found your profile and would like to discuss...`
+        subject: apiData.emailDefaults?.subject || 'Professional Inquiry',
+        body: apiData.emailDefaults?.body || `Hello ${apiData.contactInfo?.name || 'José'},\n\nI found your profile and would like to discuss...`
       }
     };
   }
 
   private createFallbackContactContent(): ContactContent {
-    console.log('📋 ContactService: Creating fallback contact content');
     return {
       contactInfo: {
         name: 'José Joaquín Álvarez Muñoz',

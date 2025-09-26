@@ -151,11 +151,9 @@ export class TechnologiesService {
   }
 
   private loadContent(): void {
-    console.log('🌐 TechnologiesService: Starting to load content');
     // Try to load from API first, fallback to local JSON
     this.loadFromApi().subscribe({
       next: (content) => {
-        console.log('✅ TechnologiesService: Successfully loaded content from API');
         this.contentSubject.next(content);
       },
       error: (error) => {
@@ -166,26 +164,16 @@ export class TechnologiesService {
   }
 
   private loadFromApi(): Observable<TechnologiesContent> {
-    console.log('🌐 TechnologiesService: Loading data from technologies API endpoint');
     
     // Load from dedicated technologies endpoint - json_content is already extracted by CV API service
     return this.cvApiService.loadTechnologies().pipe(
       map((technologiesData) => {
-        console.log('🔗 TechnologiesService: Technologies content received:', !!technologiesData);
-        console.log('🔍 TechnologiesService: Content structure:', technologiesData);
         
         if (technologiesData) {
           // The technologiesData should already be the json_content from the API
           const content = technologiesData as any;
-          console.log('📋 TechnologiesService: Content sections found:', {
-            hasHeroSkills: !!(content.heroSkills),
-            hasTechnologyCategories: !!(content.technologyCategories),
-            hasCurrentlyLearning: !!(content.currentlyLearning),
-            hasKeyAchievements: !!(content.keyAchievements)
-          });
           
           if (content.heroSkills || content.technologyCategories) {
-            console.log('🎉 TechnologiesService: Essential sections present, using API content');
             return content as TechnologiesContent;
           } else {
             console.warn('⚠️ TechnologiesService: Missing essential sections, using fallback');
@@ -200,23 +188,19 @@ export class TechnologiesService {
   }
 
   private loadFromLocal(): void {
-    console.log('📁 TechnologiesService: Loading from local JSON file');
     this.http.get<TechnologiesContent>('/assets/data/technologies-content.json')
       .subscribe({
         next: (content) => {
-          console.log('✅ TechnologiesService: Local JSON loaded successfully');
           this.contentSubject.next(content);
         },
         error: (error) => {
           console.error('❌ TechnologiesService: Error loading local JSON:', error);
-          console.log('📋 TechnologiesService: Using fallback content');
           this.contentSubject.next(this.createFallbackTechnologiesContent());
         }
       });
   }
 
   private createFallbackTechnologiesContent(): TechnologiesContent {
-    console.log('📋 TechnologiesService: Creating fallback technologies content');
     return {
       heroSkills: [
         {

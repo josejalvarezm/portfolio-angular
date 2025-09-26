@@ -47,49 +47,38 @@ export class EducationService {
   }
 
   private initializeService(): void {
-    console.log('🏫 EducationService: Initializing service');
     this.loadContent();
   }
 
   private loadContent(): void {
-    console.log('📚 EducationService: Starting to load education content');
-    
     // Try API first, then fallback to local file, then fallback content
     this.loadFromApi().pipe(
       switchMap(apiContent => {
         if (apiContent) {
-          console.log('✅ EducationService: Successfully loaded from API');
           return of(apiContent);
         }
-        console.log('⚠️ EducationService: API failed, trying local file');
         return this.loadFromFile();
       }),
       switchMap(fileContent => {
         if (fileContent) {
-          console.log('✅ EducationService: Successfully loaded from local file');
           return of(fileContent);
         }
-        console.log('📋 EducationService: File loading failed, using fallback content');
         return of(this.createFallbackEducationContent());
       }),
-      tap(content => {
-        console.log('🎯 EducationService: Final content loaded:', content);
-      }),
       catchError(error => {
-        console.error('❌ EducationService: All loading methods failed:', error);
+        console.error('EducationService: All loading methods failed:', error);
         return of(this.createFallbackEducationContent());
       })
     ).subscribe({
       next: (content) => this.contentSubject.next(content),
       error: (error) => {
-        console.error('❌ EducationService: Critical error in loadContent:', error);
+        console.error('EducationService: Critical error in loadContent:', error);
         this.contentSubject.next(this.createFallbackEducationContent());
       }
     });
   }
 
   private loadFromApi(): Observable<EducationContent | null> {
-    console.log('🌐 EducationService: Loading from CV API');
     return this.cvApiService.loadSection('education').pipe(
       map(apiData => {
         if (apiData) {
@@ -98,48 +87,48 @@ export class EducationService {
         return null;
       }),
       catchError(error => {
-        console.error('❌ EducationService: API loading failed:', error);
+        console.error('EducationService: API loading failed:', error);
         return of(null);
       })
     );
   }
 
   private loadFromFile(): Observable<EducationContent | null> {
-    console.log('📁 EducationService: Loading from local file');
     return this.http.get<EducationContent>('/assets/data/education-content.json').pipe(
       catchError(error => {
-        console.error('❌ EducationService: File loading failed:', error);
+        console.error('EducationService: File loading failed:', error);
         return of(null);
       })
     );
   }
 
   private transformApiDataToEducationContent(apiData: any): EducationContent {
-    console.log('🔄 EducationService: Transforming API data');
+    // CV API service already extracts json_content, so apiData is the education object directly
+    let educationObj = apiData;
     
-    // Transform the EducationData from API to EducationContent expected by the app
-    const institution = apiData.institution || {};
-    const degree = apiData.degree || {};
+    // Handle if it's nested under 'education' key
+    if (apiData.education) {
+      educationObj = apiData.education;
+    }
     
     return {
       education: {
-        institution: institution.name || 'Universidad Técnica Federico Santa María',
-        degree: degree.title || 'Engineer in Computer Science',
-        location: institution.location || 'Valparaíso, Chile',
-        focusAreas: apiData.focusAreas || degree.focusAreas || [
+        institution: educationObj.institution || 'Universidad Técnica Federico Santa María',
+        degree: educationObj.degree || 'Engineer in Computer Science',
+        location: educationObj.location || 'Valparaíso, Chile',
+        focusAreas: educationObj.focusAreas || [
           'Software Engineering',
           'Distributed Systems',
           'Web Technologies',
           'Database Design'
         ],
-        description: apiData.description || degree.description || 
+        description: educationObj.description || 
           'Comprehensive engineering program focusing on software development, system architecture, and modern web technologies.'
       }
     };
   }
 
   private createFallbackEducationContent(): EducationContent {
-    console.log('📋 EducationService: Creating fallback education content');
     return {
       education: {
         institution: 'Universidad Técnica Federico Santa María',

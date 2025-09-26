@@ -216,7 +216,7 @@ export class CvApiService {
     
     sections.forEach(section => {
       this.loadSection(section).subscribe({
-        next: () => console.log(`Preloaded ${section} section`),
+        next: () => {},
         error: (error) => console.warn(`Failed to preload ${section} section:`, error)
       });
     });
@@ -273,11 +273,8 @@ export class CvApiService {
     const cached = CvApiService.cache.get(cacheKey);
     
     if (cached && !this.isCacheExpired(cached)) {
-      console.log(`🎯 Cache hit for: ${cacheKey} (${CvApiService.cache.size} items in cache)`);
       return of(cached.data);
     }
-
-    console.log(`🔍 Cache miss for: ${cacheKey}, fetching... (${CvApiService.cache.size} items in cache)`);
     
     return fetchFn().pipe(
       tap(data => {
@@ -286,7 +283,6 @@ export class CvApiService {
           timestamp: new Date(),
           ttl
         });
-        console.log(`💾 Cached ${cacheKey} (now ${CvApiService.cache.size} items in cache)`);
       }),
       retryWhen(errors =>
         errors.pipe(
@@ -398,9 +394,7 @@ export class CvApiService {
     
     expiredKeys.forEach(key => CvApiService.cache.delete(key));
     
-    if (expiredKeys.length > 0) {
-      console.log(`🧹 Cleared ${expiredKeys.length} expired cache entries (${CvApiService.cache.size} remaining)`);
-    }
+    // Only log errors/warnings in production
   }
 
   private parseVersionsFallback(data: any): CvVersionsResponse {

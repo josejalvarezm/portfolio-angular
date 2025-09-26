@@ -784,7 +784,6 @@ export class HomeContentService {
   }
 
   private createFallbackProjectMetrics(): any {
-    console.log('📋 Creating fallback project metrics');
     return {
       sectionTitle: 'Project Metrics',
       subtitle: 'Professional achievements and impact',
@@ -802,7 +801,6 @@ export class HomeContentService {
   }
 
   private createFallbackContactInfo(): any {
-    console.log('📋 Creating fallback contact info');
     return {
       cardTitle: 'Contact',
       email: 'contact@example.com',
@@ -816,7 +814,6 @@ export class HomeContentService {
   }
 
   private createFallbackSkillsSection(): any {
-    console.log('📋 Creating fallback skills section');
     return {
       cardTitle: 'Skills',
       categories: [
