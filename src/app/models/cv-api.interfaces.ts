@@ -156,17 +156,17 @@ export interface EducationData {
   education: Education[];
   certifications: Certification[];
   continuousLearning: {
-    courses: Array<{
+    courses: {
       name: string;
       provider: string;
       completionDate: string;
       topics: string[];
-    }>;
-    conferences: Array<{
+    }[];
+    conferences: {
       name: string;
       year: string;
       role: 'Attendee' | 'Speaker' | 'Organizer';
-    }>;
+    }[];
   };
 }
 
@@ -177,12 +177,12 @@ export interface HomeData {
   subtitle: string;
   description: string;
   highlights: string[];
-  ctaButtons: Array<{
+  ctaButtons: {
     text: string;
     route: string;
     type: 'primary' | 'secondary';
     ariaLabel: string;
-  }>;
+  }[];
   featuredContent: {
     currentPosition: string;
     yearsExperience: number;
@@ -221,12 +221,12 @@ export interface ContactData {
     noticePeriod: string;
     relocation: boolean;
   };
-  socialProfiles: Array<{
+  socialProfiles: {
     platform: string;
     url: string;
     username: string;
     isPublic: boolean;
-  }>;
+  }[];
 }
 
 // Achievements Section Interfaces
@@ -282,7 +282,7 @@ export interface SectionLoadingStates {
 export interface ApiError {
   code: string;
   message: string;
-  details?: any;
+  details?: Record<string, unknown>;
   timestamp: string;
   path?: string;
 }

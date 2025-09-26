@@ -216,7 +216,7 @@ export class CvApiService {
     
     sections.forEach(section => {
       this.loadSection(section).subscribe({
-        next: () => {},
+        next: () => { /* Preload success */ },
         error: (error) => console.warn(`Failed to preload ${section} section:`, error)
       });
     });

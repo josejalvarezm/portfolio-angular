@@ -143,7 +143,7 @@ export class ProfileService {
   initialize(): void {
     if (!this.profileDataSubject.value && !this.cvApiService.isSectionCached('profile')) {
       this.loadProfileData().subscribe({
-        next: () => {},
+        next: () => { /* Profile loaded */ },
         error: (error) => console.error('Failed to load profile data:', error)
       });
     }

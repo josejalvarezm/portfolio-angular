@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, BehaviorSubject } from 'rxjs';
-import { map, switchMap, tap, catchError } from 'rxjs/operators';
+import { map, switchMap, catchError } from 'rxjs/operators';
 import { of } from 'rxjs';
 import { CvApiService } from './cv-api.service';
 
@@ -102,27 +102,26 @@ export class EducationService {
     );
   }
 
-  private transformApiDataToEducationContent(apiData: any): EducationContent {
+  private transformApiDataToEducationContent(apiData: unknown): EducationContent {
     // CV API service already extracts json_content, so apiData is the education object directly
-    let educationObj = apiData;
+    const data = apiData as Record<string, unknown>;
     
-    // Handle if it's nested under 'education' key
-    if (apiData.education) {
-      educationObj = apiData.education;
-    }
+    // Handle if it's nested under 'education' key or direct education properties
+    const educationData = data['education'] || data;
+    const edu = educationData as Record<string, unknown>;
     
     return {
       education: {
-        institution: educationObj.institution || 'Universidad Técnica Federico Santa María',
-        degree: educationObj.degree || 'Engineer in Computer Science',
-        location: educationObj.location || 'Valparaíso, Chile',
-        focusAreas: educationObj.focusAreas || [
+        institution: (edu['institution'] as string) || 'Universidad Técnica Federico Santa María',
+        degree: (edu['degree'] as string) || 'Engineer in Computer Science',
+        location: (edu['location'] as string) || 'Valparaíso, Chile',
+        focusAreas: (edu['focusAreas'] as string[]) || [
           'Software Engineering',
           'Distributed Systems',
           'Web Technologies',
           'Database Design'
         ],
-        description: educationObj.description || 
+        description: (edu['description'] as string) || 
           'Comprehensive engineering program focusing on software development, system architecture, and modern web technologies.'
       }
     };

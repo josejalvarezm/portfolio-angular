@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Observable, BehaviorSubject, of } from 'rxjs';
-import { map, catchError, retry, timeout } from 'rxjs/operators';
+import { Observable, BehaviorSubject } from 'rxjs';
+import { map } from 'rxjs/operators';
 import { environment } from '../../environments/environment';
 import { CvApiService } from './cv-api.service';
 
@@ -34,15 +34,7 @@ export interface ContactContent {
   emailDefaults: EmailDefaults;
 }
 
-/**
- * Azure Function API Response interface
- */
-interface ApiResponse<T> {
-  success: boolean;
-  data?: T;
-  error?: string;
-  timestamp: string;
-}
+
 
 /**
  * Contact Service
@@ -94,7 +86,7 @@ export class ContactService {
         
         if (contactData) {
           // Transform the API data to match the expected ContactContent interface
-          const content = contactData as any;
+          const content = contactData as { contactInfo?: ContactInfo; emailDefaults?: EmailDefaults };
           
           return this.transformApiDataToContactContent(content);
         } else {
@@ -105,7 +97,10 @@ export class ContactService {
     );
   }
 
-  private transformApiDataToContactContent(apiData: any): ContactContent {
+  private transformApiDataToContactContent(apiData: {
+    contactInfo?: ContactInfo;
+    emailDefaults?: EmailDefaults;
+  }): ContactContent {
     
     // CV API service already extracts json_content, so apiData is the contact object directly
     // The structure matches our ContactContent interface exactly

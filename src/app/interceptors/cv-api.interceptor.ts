@@ -1,12 +1,10 @@
 import { 
   HttpInterceptorFn,
   HttpRequest, 
-  HttpEvent, 
-  HttpErrorResponse,
-  HttpResponse
+  HttpErrorResponse
 } from '@angular/common/http';
 import { Observable, throwError } from 'rxjs';
-import { catchError, tap, timeout, finalize } from 'rxjs/operators';
+import { catchError, timeout, finalize } from 'rxjs/operators';
 import { environment } from '../../environments/environment';
 
 // Global state for active requests tracking
@@ -53,27 +51,27 @@ export const cvApiInterceptor: HttpInterceptorFn = (req, next) => {
   );
 };
 
-function isApiRequest(req: HttpRequest<any>): boolean {
+function isApiRequest(req: HttpRequest<unknown>): boolean {
   return req.url.includes('api.d1.worker.{YOUR_DOMAIN}') || 
          req.url.includes('/api/');
 }
 
-function isInternalApiRequest(req: HttpRequest<any>): boolean {
+function isInternalApiRequest(req: HttpRequest<unknown>): boolean {
   // Only consider internal APIs (not external Cloudflare Worker)
   return req.url.includes('/api/') && 
          !req.url.includes('api.d1.worker.{YOUR_DOMAIN}') &&
          !req.url.includes('://');
 }
 
-function isExternalApiRequest(req: HttpRequest<any>): boolean {
+function isExternalApiRequest(req: HttpRequest<unknown>): boolean {
   // External APIs like Cloudflare Worker
   return req.url.includes('api.d1.worker.{YOUR_DOMAIN}') ||
          req.url.startsWith('http://') ||
          req.url.startsWith('https://');
 }
 
-function enhanceRequest(req: HttpRequest<any>, requestId: string): HttpRequest<any> {
-  const headers: { [key: string]: string } = {};
+function enhanceRequest(req: HttpRequest<unknown>, requestId: string): HttpRequest<unknown> {
+  const headers: Record<string, string> = {};
 
   if (isInternalApiRequest(req)) {
     // Add custom headers only for internal APIs
@@ -109,7 +107,7 @@ function enhanceRequest(req: HttpRequest<any>, requestId: string): HttpRequest<a
 
 function handleError(
   error: HttpErrorResponse, 
-  originalRequest: HttpRequest<any>,
+  originalRequest: HttpRequest<unknown>,
   requestId: string,
   startTime: number
 ): Observable<never> {
@@ -137,37 +135,40 @@ function handleError(
   return throwError(() => enhancedError);
 }
 
-function categorizeError(error: HttpErrorResponse | any): string {
-  if (error.status === 0) {
-    return 'NETWORK_ERROR';
-  } else if (error.status >= 400 && error.status < 500) {
-    return 'CLIENT_ERROR';
-  } else if (error.status >= 500) {
-    return 'SERVER_ERROR';
-  } else if (error.name === 'TimeoutError' || error.message?.includes('timeout')) {
-    return 'TIMEOUT_ERROR';
-  } else {
-    return 'UNKNOWN_ERROR';
+function categorizeError(error: HttpErrorResponse | Error): string {
+  if (error instanceof HttpErrorResponse) {
+    if (error.status === 0) {
+      return 'NETWORK_ERROR';
+    } else if (error.status >= 400 && error.status < 500) {
+      return 'CLIENT_ERROR';
+    } else if (error.status >= 500) {
+      return 'SERVER_ERROR';
+    }
   }
+  
+  if (error.name === 'TimeoutError' || error.message?.includes('timeout')) {
+    return 'TIMEOUT_ERROR';
+  }
+  
+  return 'UNKNOWN_ERROR';
 }
 
-function isRetryableError(error: HttpErrorResponse | any): boolean {
+function isRetryableError(error: HttpErrorResponse | Error): boolean {
   // Network errors, timeouts, and 5xx errors are retryable
-  return error.status === 0 || 
-         error.status >= 500 || 
-         error.name === 'TimeoutError' ||
-         error.message?.includes('timeout');
+  if (error instanceof HttpErrorResponse) {
+    return error.status === 0 || error.status >= 500;
+  }
+  
+  return error.name === 'TimeoutError' || error.message?.includes('timeout') || false;
 }
 
 function generateRequestId(): string {
   return `req_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
 }
 
-function logRequest(req: HttpRequest<any>, requestId: string): void {
+function logRequest(_req: HttpRequest<unknown>, _requestId: string): void {
   if (environment.debug?.enableApiLogging) {
-    const requestType = isInternalApiRequest(req) ? 'INTERNAL' : 'EXTERNAL';
-    const headerCount = req.headers.keys().length;
-  
+    // Removed debug logging implementation
     console.groupEnd();
   }
 }
