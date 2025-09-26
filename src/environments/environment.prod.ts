@@ -2,8 +2,41 @@ export const environment = {
   production: true,
   // Disable Lit development mode for production builds
   litDevMode: false,
-  // API Configuration
-  apiUrl: 'https://mycv-function-app-dea8gdh2g3bge6fe.westeurope-01.azurewebsites.net/api', // Production Azure Functions URL
-  // Enable fallback in production for resilience (fallback to static JSON if API fails)
-  enableApiFallback: true
+  
+  // Cloudflare Workers API Configuration
+  apiUrl: 'https://api.d1.worker.{YOUR_DOMAIN}',
+  
+  // Fallback configuration - critical for production resilience
+  enableApiFallback: true,
+  fallbackPath: '/assets/data',
+  
+  // API Request Configuration
+  api: {
+    timeout: 8000, // 8 seconds - shorter for production
+    retryAttempts: 2, // Fewer retries in production
+    retryDelay: 2000, // 2 second base delay
+    enableCache: true,
+    fallbackToLocal: true
+  },
+  
+  // Caching Configuration - longer TTL in production
+  cache: {
+    defaultTtl: 30 * 60 * 1000, // 30 minutes
+    maxEntries: 100,
+    sectionSpecificTtl: {
+      profile: 60 * 60 * 1000,     // 1 hour
+      technologies: 45 * 60 * 1000, // 45 minutes
+      experience: 60 * 60 * 1000,   // 1 hour
+      education: 2 * 60 * 60 * 1000, // 2 hours
+      contact: 90 * 60 * 1000,      // 1.5 hours
+      achievements: 45 * 60 * 1000  // 45 minutes
+    }
+  },
+  
+  // Production specific settings
+  debug: {
+    enableApiLogging: false,
+    enableCacheLogging: false,
+    enablePerformanceLogging: false
+  }
 };

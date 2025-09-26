@@ -70,7 +70,7 @@
           </h6>
         </div>
         <div class="tech-tags">
-          <span *ngFor="let tech of exp.technologies.split(', ')" 
+          <span *ngFor="let tech of exp.technologies" 
                 class="tech-tag label" cds-layout="m-b:xs"
                 [attr.aria-label]="'Technology: ' + tech">
             {{ tech }}

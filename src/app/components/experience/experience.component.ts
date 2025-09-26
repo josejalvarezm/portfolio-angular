@@ -3,7 +3,8 @@ import { CommonModule } from '@angular/common';
 import { ClarityModule } from '@clr/angular';
 import { ClrTimelineLayout, ClrTimelineStepState } from '@clr/angular';
 import { Subscription } from 'rxjs';
-import { ExperienceService, Experience } from '../../services/experience.service';
+import { ExperienceService } from '../../services/experience.service';
+import { Experience } from '../../models/cv-api.interfaces';
 import {
   ClarityIcons,
   briefcaseIcon,

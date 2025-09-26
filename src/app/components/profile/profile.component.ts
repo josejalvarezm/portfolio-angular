@@ -3,7 +3,8 @@ import { CommonModule } from '@angular/common';
 import { ClarityModule } from '@clr/angular';
 import { CdsCardModule } from '@cds/angular/card';
 import { CdsDividerModule } from '@cds/angular/divider';
-import { ProfileService, ProfileData } from '../../services/profile.service';
+import { ProfileService } from '../../services/profile.service';
+import { ProfileData } from '../../models/cv-api.interfaces';
 
 @Component({
   selector: 'app-profile',

@@ -1,80 +1,43 @@
 import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
-import { Observable, BehaviorSubject } from 'rxjs';
-import { map } from 'rxjs/operators';
+import { Observable, BehaviorSubject, map, take, filter } from 'rxjs';
+import { CvApiService } from './cv-api.service';
+import { ExperienceData, Experience, Achievement } from '../models/cv-api.interfaces';
 
 /**
- * Interface for individual achievement items
- */
-export interface Achievement {
-  title: string;
-  description: string;
-}
-
-/**
- * Interface for achievement categories
- */
-export interface AchievementCategory {
-  title: string;
-  achievements: Achievement[];
-}
-
-/**
- * Interface for professional experience items
- */
-export interface Experience {
-  company: string;
-  location: string;
-  period: string;
-  role: string;
-  reporting?: string;
-  description: string;
-  categories: AchievementCategory[];
-  technologies: string;
-}
-
-/**
- * Main interface for all experience-related content
- */
-export interface ExperienceContent {
-  experiences: Experience[];
-}
-
-/**
- * Experience Service
+ * Experience Service - Updated for Cloudflare Workers API Integration
  *
- * Provides all professional experience data for the application including:
- * - Professional work history
- * - Roles, responsibilities, and achievements
- * - Technology stacks and expertise
- * - Project details and accomplishments
+ * This service now acts as a facade over the CvApiService for experience-specific operations
+ * while maintaining backward compatibility with existing components.
  */
 @Injectable({
   providedIn: 'root'
 })
 export class ExperienceService {
-  private contentSubject = new BehaviorSubject<ExperienceContent | null>(null);
-  public content$ = this.contentSubject.asObservable();
+  private experienceDataSubject = new BehaviorSubject<ExperienceData | null>(null);
+  public content$ = this.experienceDataSubject.asObservable();
 
-  constructor(private http: HttpClient) {
-    this.loadContent();
+  constructor(private cvApiService: CvApiService) {
+    this.initializeService();
   }
 
-  private loadContent(): void {
-    this.http.get<ExperienceContent>('/assets/data/experience-content.json')
-      .subscribe({
-        next: (content) => this.contentSubject.next(content),
-        error: (error) => {
-          console.error('Error loading experience content:', error);
-          // You could load fallback content here if needed
-        }
-      });
+  private initializeService(): void {
+    // Subscribe to experience data from CV API service
+    this.cvApiService.experience$.subscribe(experienceData => {
+      this.experienceDataSubject.next(experienceData);
+    });
+  }
+
+  /**
+   * Load experience data from API with caching and fallback
+   */
+  loadContent(): Observable<ExperienceData> {
+    return this.cvApiService.loadExperience();
   }
 
   /**
    * Get all professional experience data
    */
-  getContent(): Observable<ExperienceContent | null> {
+  getContent(): Observable<ExperienceData | null> {
     return this.content$;
   }
 
@@ -110,7 +73,7 @@ export class ExperienceService {
         if (!content?.experiences) return [];
 
         const allTechs = content.experiences
-          .map(exp => exp.technologies.split(', '))
+          .map(exp => exp.technologies || [])
           .flat()
           .map(tech => tech.trim());
 
@@ -120,21 +83,12 @@ export class ExperienceService {
   }
 
   /**
-   * Get total years of experience
-   * @returns Total years based on experience periods
+   * Get total years of experience from API summary
+   * @returns Total years from the API data
    */
   getTotalYearsOfExperience(): Observable<number> {
     return this.content$.pipe(
-      map(content => {
-        if (!content?.experiences) return 0;
-
-        // Calculate based on the periods - this is a simplified calculation
-        // For a more accurate calculation, you might want to parse the actual dates
-        return content.experiences.reduce((total, exp) => {
-          const yearMatch = exp.period.match(/(\d+)\+?\s*years?/i);
-          return total + (yearMatch ? parseInt(yearMatch[1]) : 0);
-        }, 0);
-      })
+      map(content => content?.summary?.totalYearsExperience || 0)
     );
   }
 
@@ -160,5 +114,99 @@ export class ExperienceService {
         return achievements;
       })
     );
+  }
+
+  /**
+   * Get experience summary data
+   */
+  getExperienceSummary(): Observable<ExperienceData['summary'] | undefined> {
+    return this.content$.pipe(
+      map(content => content?.summary)
+    );
+  }
+
+  /**
+   * Get current role/most recent experience
+   */
+  getCurrentRole(): Observable<Experience | undefined> {
+    return this.content$.pipe(
+      map(content => {
+        if (!content?.experiences?.length) return undefined;
+        // Assuming experiences are ordered with most recent first
+        return content.experiences[0];
+      })
+    );
+  }
+
+  /**
+   * Get experiences by industry
+   */
+  getExperiencesByIndustry(): Observable<{[industry: string]: Experience[]}> {
+    return this.content$.pipe(
+      map(content => {
+        if (!content?.experiences) return {};
+        
+        const byIndustry: {[industry: string]: Experience[]} = {};
+        content.experiences.forEach(exp => {
+          // This would need to be enhanced based on how industry data is stored
+          const industry = 'Technology'; // Default or derive from company data
+          if (!byIndustry[industry]) {
+            byIndustry[industry] = [];
+          }
+          byIndustry[industry].push(exp);
+        });
+        
+        return byIndustry;
+      })
+    );
+  }
+
+  /**
+   * Refresh experience data (bypass cache)
+   */
+  refreshExperienceData(): Observable<ExperienceData> {
+    return this.cvApiService.refreshSection<ExperienceData>('experience');
+  }
+
+  /**
+   * Get loading state for experience section
+   */
+  getLoadingState(): Observable<boolean> {
+    return this.cvApiService.getSectionLoadingState('experience').pipe(
+      map(state => state.isLoading)
+    );
+  }
+
+  /**
+   * Wait for experience data to be loaded
+   */
+  async waitForData(): Promise<ExperienceData> {
+    const currentData = this.experienceDataSubject.value;
+    if (currentData) {
+      return currentData;
+    }
+
+    // Load data if not already loaded
+    if (!this.cvApiService.isSectionCached('experience')) {
+      this.cvApiService.loadExperience().subscribe();
+    }
+
+    // Wait for data to be available
+    return this.experienceDataSubject.pipe(
+      filter((data): data is ExperienceData => data !== null),
+      take(1)
+    ).toPromise() as Promise<ExperienceData>;
+  }
+
+  /**
+   * Initialize experience data loading
+   */
+  initialize(): void {
+    if (!this.experienceDataSubject.value && !this.cvApiService.isSectionCached('experience')) {
+      this.loadContent().subscribe({
+        next: (data) => console.log('Experience data loaded successfully'),
+        error: (error) => console.error('Failed to load experience data:', error)
+      });
+    }
   }
 }
