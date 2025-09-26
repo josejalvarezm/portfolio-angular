@@ -84,17 +84,13 @@
   transition: opacity 0.2s ease;
 }
 
-[cds-theme="dark"] .route-loading-overlay {
+:host-context(body[cds-theme="dark"]) .route-loading-overlay {
   background: rgba(30, 30, 30, 0.95);
 }
 
 .route-loading-content {
   text-align: center;
   padding: 2rem;
-  background: var(--clr-color-neutral-0);
-  border-radius: var(--clr-border-radius);
-  box-shadow: var(--clr-box-shadow);
-  border: 1px solid var(--clr-color-neutral-300);
   min-width: 200px;
 }
 
