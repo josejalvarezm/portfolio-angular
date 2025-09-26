@@ -1,7 +1,7 @@
 ﻿import { Component, OnInit, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ClarityModule, ClrIconModule, ClrTimelineLayout, ClrTimelineStepState } from '@clr/angular';
-import { RouterModule, Router } from '@angular/router';
+import { RouterModule, Router, ActivatedRoute } from '@angular/router';
 import { Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
 import {
@@ -127,7 +127,8 @@ export class HomeComponent implements OnInit, OnDestroy {
   constructor(
     private homeContentService: HomeContentService,
     private cvService: CvService,
-    private router: Router
+    private router: Router,
+    private route: ActivatedRoute
   ) {}
 
   ngOnInit(): void {
@@ -136,13 +137,17 @@ export class HomeComponent implements OnInit, OnDestroy {
     // Listen for theme changes (if theme is toggled via attribute)
     this.themeObserver = new MutationObserver(() => this.setThemeFromBody());
     this.themeObserver.observe(document.body, { attributes: true, attributeFilter: ['cds-theme'] });
+    // Get resolved data from route
+    const resolvedData = this.route.snapshot.data['data'];
+    // Load content directly from services
     this.homeContentService.getContent()
       .pipe(takeUntil(this.destroy$))
       .subscribe({
         next: (content) => {
           this.content = content;
         },
-        error: () => {
+        error: (error) => {
+          console.error('Error loading home content:', error);
           // Error handling
         }
       });

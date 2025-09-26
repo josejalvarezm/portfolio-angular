@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { ClarityModule } from '@clr/angular';
 import { CdsCardModule } from '@cds/angular/card';
 import { CdsDividerModule } from '@cds/angular/divider';
+import { ActivatedRoute } from '@angular/router';
 import { ProfileService } from '../../services/profile.service';
 import { ProfileData } from '../../models/cv-api.interfaces';
 
@@ -16,9 +17,19 @@ import { ProfileData } from '../../models/cv-api.interfaces';
 export class ProfileComponent implements OnInit {
   profileData: ProfileData | null = null;
   
-  constructor(private profileService: ProfileService) {}
+  constructor(
+    private profileService: ProfileService,
+    private route: ActivatedRoute
+  ) {}
 
   async ngOnInit(): Promise<void> {
-    this.profileData = await this.profileService.waitForData();
+    // Get resolved data from route
+    const resolvedData = this.route.snapshot.data['data'];
+    if (resolvedData && resolvedData.profileContent) {
+      this.profileData = resolvedData.profileContent;
+    } else {
+      // Fallback to service loading if resolve failed
+      this.profileData = await this.profileService.waitForData();
+    }
   }
 }

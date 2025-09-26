@@ -9,6 +9,20 @@
   overflow-y: hidden;
 }
 
+// Loading wrapper styling
+.content-loading-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 300px;
+  padding: 2rem;
+  text-align: center;
+  
+  clr-spinner {
+    margin: 0 auto;
+  }
+}
+
 // Host-level styles with responsive design
 :host {
   // Font family for headings

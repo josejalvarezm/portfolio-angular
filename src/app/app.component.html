@@ -41,7 +41,6 @@
     <!-- Overlay for mobile navigation -->
     <div class="nav-overlay" [class.active]="!isNavCollapsed && isMobile" (click)="closeNavOnMobile()"
       (keydown.enter)="closeNavOnMobile()" tabindex="0" role="button" aria-label="Close navigation menu">
-
       <clr-vertical-nav [clrVerticalNavCollapsed]="isNavCollapsed"
         (clrVerticalNavCollapsedChange)="onNavCollapsedChange($event)" [class.mobile-nav]="isMobile" role="navigation"
         aria-label="Main navigation">
@@ -99,7 +98,14 @@
         </a>
       </clr-vertical-nav>
     </div>
-    <div class="content-area" [class.loaded]="isContentLoaded" role="main" aria-label="Main content area">
+    <div class="content-area" role="main" aria-label="Main content area">
+      <!-- Simple navigation loading indicator -->
+      <div class="route-loading-overlay" *ngIf="isRouteLoading" role="status" aria-label="Loading page">
+        <div class="route-loading-content">
+          <clr-spinner size="lg">Loading...</clr-spinner>
+        </div>
+      </div>
+      
       <router-outlet></router-outlet>
     </div>
   </div>

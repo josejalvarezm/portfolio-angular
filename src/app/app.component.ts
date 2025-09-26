@@ -1,8 +1,10 @@
 import { Component, OnInit, AfterViewInit, OnDestroy } from '@angular/core';
 import { ClarityModule, ClrIconModule } from '@clr/angular';
-import { RouterModule, Router, NavigationEnd } from '@angular/router';
+import { RouterModule, Router, NavigationEnd, NavigationStart, RouteConfigLoadStart, RouteConfigLoadEnd } from '@angular/router';
 import { CommonModule } from '@angular/common';
-import { filter } from 'rxjs/operators';
+import { filter, map } from 'rxjs/operators';
+import { CvApiService } from './services/cv-api.service';
+import { Subscription } from 'rxjs';
 import {
   ClarityIcons,
   userIcon,
@@ -81,12 +83,13 @@ export class AppComponent implements OnInit, AfterViewInit, OnDestroy {
   title = 'Jose Joaquín Álvarez Muñoz - CV';
   isDarkTheme = false;
   private themeObserver?: MutationObserver;
-  isLoading = true;
-  isContentLoaded = false;
+  private loadingSubscription?: Subscription;
+  isRouteLoading = false;
+  isApiLoading = false;
   isNavCollapsed = false;
   isMobile = false;
 
-  constructor(private router: Router) {
+  constructor(private router: Router, private cvApiService: CvApiService) {
     // Initialize navigation state based on screen size
     this.checkScreenSize();
     // Listen for window resize events
@@ -99,26 +102,36 @@ export class AppComponent implements OnInit, AfterViewInit, OnDestroy {
     this.themeObserver = new MutationObserver(() => this.syncThemeFromBody());
     this.themeObserver.observe(document.body, { attributes: true, attributeFilter: ['cds-theme'] });
 
-    // Listen for navigation end events
-    this.router.events.pipe(
-      filter(event => event instanceof NavigationEnd)
-    ).subscribe(() => {
-      // Scroll to top on route change
-      window.scrollTo(0, 0);
-      // Alternative method for better browser support
-      document.documentElement.scrollTop = 0;
-      document.body.scrollTop = 0;
+    // Subscribe to API loading states
+    this.loadingSubscription = this.cvApiService.loadingStates$.pipe(
+      map(states => Object.values(states).some(state => state.isLoading))
+    ).subscribe(isLoading => {
+      this.isApiLoading = isLoading;
+    });
 
-      // Small delay to ensure component is fully rendered
-      setTimeout(() => {
-        this.isContentLoaded = true;
-        this.isLoading = false;
-      }, 150);
+    // Listen for router events to show loading during navigation
+    this.router.events.subscribe(event => {
+      if (event instanceof NavigationStart) {
+        this.isRouteLoading = true;
+      } else if (event instanceof NavigationEnd) {
+        // Small delay to let component initialize
+        setTimeout(() => {
+          this.isRouteLoading = false;
+        }, 150);
+        
+        // Scroll to top on route change
+        window.scrollTo(0, 0);
+        document.documentElement.scrollTop = 0;
+        document.body.scrollTop = 0;
+      }
     });
   }
   ngOnDestroy() {
     if (this.themeObserver) {
       this.themeObserver.disconnect();
+    }
+    if (this.loadingSubscription) {
+      this.loadingSubscription.unsubscribe();
     }
   }
 
@@ -128,11 +141,7 @@ export class AppComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   ngAfterViewInit() {
-    // Hide initial loading after view is initialized
-    setTimeout(() => {
-      this.isLoading = false;
-      this.isContentLoaded = true;
-    }, 300);
+    // Component ready - no additional setup needed
   }
   toggleTheme() {
     this.isDarkTheme = !this.isDarkTheme;
