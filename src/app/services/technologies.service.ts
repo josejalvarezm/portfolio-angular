@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, BehaviorSubject } from 'rxjs';
 import { map } from 'rxjs/operators';
+import { CvApiService } from './cv-api.service';
 
 /**
  * Interface for technology items with name and experience
@@ -142,19 +143,122 @@ export class TechnologiesService {
   private contentSubject = new BehaviorSubject<TechnologiesContent | null>(null);
   public content$ = this.contentSubject.asObservable();
 
-  constructor(private http: HttpClient) {
+  constructor(
+    private http: HttpClient,
+    private cvApiService: CvApiService
+  ) {
     this.loadContent();
   }
 
   private loadContent(): void {
+    console.log('🌐 TechnologiesService: Starting to load content');
+    // Try to load from API first, fallback to local JSON
+    this.loadFromApi().subscribe({
+      next: (content) => {
+        console.log('✅ TechnologiesService: Successfully loaded content from API');
+        this.contentSubject.next(content);
+      },
+      error: (error) => {
+        console.warn('❌ TechnologiesService: API loading failed, falling back to local JSON:', error);
+        this.loadFromLocal();
+      }
+    });
+  }
+
+  private loadFromApi(): Observable<TechnologiesContent> {
+    console.log('🌐 TechnologiesService: Loading data from technologies API endpoint');
+    
+    // Load from dedicated technologies endpoint - json_content is already extracted by CV API service
+    return this.cvApiService.loadTechnologies().pipe(
+      map((technologiesData) => {
+        console.log('🔗 TechnologiesService: Technologies content received:', !!technologiesData);
+        console.log('🔍 TechnologiesService: Content structure:', technologiesData);
+        
+        if (technologiesData) {
+          // The technologiesData should already be the json_content from the API
+          const content = technologiesData as any;
+          console.log('📋 TechnologiesService: Content sections found:', {
+            hasHeroSkills: !!(content.heroSkills),
+            hasTechnologyCategories: !!(content.technologyCategories),
+            hasCurrentlyLearning: !!(content.currentlyLearning),
+            hasKeyAchievements: !!(content.keyAchievements)
+          });
+          
+          if (content.heroSkills || content.technologyCategories) {
+            console.log('🎉 TechnologiesService: Essential sections present, using API content');
+            return content as TechnologiesContent;
+          } else {
+            console.warn('⚠️ TechnologiesService: Missing essential sections, using fallback');
+            return this.createFallbackTechnologiesContent();
+          }
+        } else {
+          console.warn('⚠️ TechnologiesService: No content received from API, using fallback');
+          return this.createFallbackTechnologiesContent();
+        }
+      })
+    );
+  }
+
+  private loadFromLocal(): void {
+    console.log('📁 TechnologiesService: Loading from local JSON file');
     this.http.get<TechnologiesContent>('/assets/data/technologies-content.json')
       .subscribe({
-        next: (content) => this.contentSubject.next(content),
+        next: (content) => {
+          console.log('✅ TechnologiesService: Local JSON loaded successfully');
+          this.contentSubject.next(content);
+        },
         error: (error) => {
-          console.error('Error loading technologies content:', error);
-          // You could load fallback content here if needed
+          console.error('❌ TechnologiesService: Error loading local JSON:', error);
+          console.log('📋 TechnologiesService: Using fallback content');
+          this.contentSubject.next(this.createFallbackTechnologiesContent());
         }
       });
+  }
+
+  private createFallbackTechnologiesContent(): TechnologiesContent {
+    console.log('📋 TechnologiesService: Creating fallback technologies content');
+    return {
+      heroSkills: [
+        {
+          name: 'C#/.NET',
+          experience: '19 years',
+          experienceYears: 19,
+          proficiencyPercent: 95,
+          level: 'Expert',
+          icon: 'code'
+        },
+        {
+          name: 'Angular',
+          experience: '3+ years',
+          experienceYears: 3,
+          proficiencyPercent: 85,
+          level: 'Advanced',
+          icon: 'web'
+        },
+        {
+          name: 'SQL Server',
+          experience: '20+ years',
+          experienceYears: 20,
+          proficiencyPercent: 90,
+          level: 'Expert',
+          icon: 'database'
+        }
+      ],
+      technologyCategories: [],
+      currentlyLearning: [],
+      keyAchievements: [],
+      coreStack: [],
+      technicalExpertise: {
+        frontend: [],
+        backend: [],
+        database: [],
+        cloudDevOps: [],
+        legacy: []
+      },
+      technologyEvolution: [],
+      currentResearch: [],
+      technologyEras: []
+    };
   }
 
   getContent(): Observable<TechnologiesContent | null> {

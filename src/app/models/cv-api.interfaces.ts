@@ -170,6 +170,33 @@ export interface EducationData {
   };
 }
 
+// Home Section Interfaces
+export interface HomeData {
+  id: number;
+  title: string;
+  subtitle: string;
+  description: string;
+  highlights: string[];
+  ctaButtons: Array<{
+    text: string;
+    route: string;
+    type: 'primary' | 'secondary';
+    ariaLabel: string;
+  }>;
+  featuredContent: {
+    currentPosition: string;
+    yearsExperience: number;
+    keySkills: string[];
+    availabilityStatus: string;
+  };
+  metrics?: {
+    projectsCompleted: number;
+    technologiesMastered: number;
+    yearsExperience: number;
+    teamSize: number;
+  };
+}
+
 // Contact Section Interfaces
 export interface ContactMethod {
   type: 'email' | 'linkedin' | 'github' | 'phone' | 'website';
@@ -248,6 +275,7 @@ export interface SectionLoadingStates {
   education: LoadingState;
   contact: LoadingState;
   achievements: LoadingState;
+  home: LoadingState;
 }
 
 // API Error Interfaces
@@ -281,6 +309,7 @@ export interface CacheConfig {
     education: number;
     contact: number;
     achievements: number;
+    home: number;
   };
 }
 
@@ -294,7 +323,7 @@ export interface ApiRequestConfig {
 }
 
 // Section Types for Type Safety
-export type SectionType = 'profile' | 'technologies' | 'experience' | 'education' | 'contact' | 'achievements';
+export type SectionType =  'profile' | 'technologies' | 'experience' | 'education' | 'contact' | 'achievements' | 'home';
 
 // Generic Section Data Union Type
 export type SectionData = 
@@ -303,7 +332,8 @@ export type SectionData =
   | ExperienceData 
   | EducationData 
   | ContactData 
-  | AchievementsData;
+  | AchievementsData
+  | HomeData;
 
 // API Endpoints Configuration
 export interface ApiEndpoints {
@@ -315,6 +345,7 @@ export interface ApiEndpoints {
     education: string;
     contact: string;
     achievements: string;
+    home: string;
   };
 }
 

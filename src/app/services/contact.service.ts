@@ -3,6 +3,7 @@ import { HttpClient } from '@angular/common/http';
 import { Observable, BehaviorSubject, of } from 'rxjs';
 import { map, catchError, retry, timeout } from 'rxjs/operators';
 import { environment } from '../../environments/environment';
+import { CvApiService } from './cv-api.service';
 
 /**
  * Interface for contact information
@@ -65,47 +66,93 @@ export class ContactService {
   private readonly apiUrl = environment.apiUrl;
   private readonly enableFallback = environment.enableApiFallback;
 
-  constructor(private http: HttpClient) {
+  constructor(
+    private http: HttpClient,
+    private cvApiService: CvApiService
+  ) {
     this.loadContent();
   }
 
   private loadContent(): void {
-
-    this.loadFromStaticFile();
-    // Try to load from Azure Function API first
-/*     this.loadFromApi().subscribe({
+    console.log('🌐 ContactService: Starting to load content');
+    // Try to load from CV API first, fallback to local JSON
+    this.loadFromApi().subscribe({
       next: (content) => {
-        if (content) {
-          this.contentSubject.next(content);
-        } else if (this.enableFallback) {
-          this.loadFromStaticFile();
-        }
+        console.log('✅ ContactService: Successfully loaded content from API');
+        this.contentSubject.next(content);
       },
       error: (error) => {
-        if (this.enableFallback) {
-          this.loadFromStaticFile();
-        }
+        console.warn('❌ ContactService: API loading failed, falling back to local JSON:', error);
+        this.loadFromStaticFile();
       }
-    }); */
+    });
   }
 
-  /**
-   * Load contact data from Azure Function API
-   */
-  private loadFromApi(): Observable<ContactContent | null> {
-    return this.http.get<ApiResponse<ContactContent>>(`${this.apiUrl}/contact`).pipe(
-      timeout(1600),
-      retry(1), // Retry up to 2 times on failure
-      map(response => {
-        if (response.success && response.data) {
-          return response.data;
+  private loadFromApi(): Observable<ContactContent> {
+    console.log('🌐 ContactService: Loading data from contact API endpoint');
+    
+    // Load from dedicated contact endpoint - json_content is already extracted by CV API service
+    return this.cvApiService.loadContact().pipe(
+      map((contactData) => {
+        console.log('🔗 ContactService: Contact content received:', !!contactData);
+        console.log('🔍 ContactService: Content structure:', contactData);
+        
+        if (contactData) {
+          // Transform the API data to match the expected ContactContent interface
+          const content = contactData as any;
+          console.log('🔄 ContactService: Transforming API data to ContactContent format');
+          
+          return this.transformApiDataToContactContent(content);
+        } else {
+          console.warn('⚠️ ContactService: No content received from API, using fallback');
+          return this.createFallbackContactContent();
         }
-        return null;
-      }),
-      catchError(() => {
-        return of(null);
       })
     );
+  }
+
+  private transformApiDataToContactContent(apiData: any): ContactContent {
+    console.log('🔄 ContactService: Transforming API data');
+    
+    // Transform the ContactData from API to ContactContent expected by the app
+    const personalInfo = apiData.personalInfo || {};
+    const contactMethods = apiData.contactMethods || [];
+    
+    const emailContact = contactMethods.find((method: any) => method.type === 'email');
+    const linkedinContact = contactMethods.find((method: any) => method.type === 'linkedin');
+    
+    return {
+      contactInfo: {
+        name: personalInfo.name || 'José Joaquín Álvarez Muñoz',
+        email: emailContact?.value || personalInfo.email || '{YOUR_EMAIL}',
+        linkedin: linkedinContact?.value || 'https://www.linkedin.com/in/jose-joaquin-alvarez-munoz-5330b72a',
+        availability: personalInfo.availability || apiData.preferences?.workArrangement || 'Available for opportunities',
+        residency: personalInfo.location || 'Surrey, UK',
+        address: personalInfo.location || 'Surrey, UK'
+      },
+      emailDefaults: {
+        subject: 'Professional Inquiry',
+        body: `Hello ${personalInfo.name || 'José'},\n\nI found your profile and would like to discuss...`
+      }
+    };
+  }
+
+  private createFallbackContactContent(): ContactContent {
+    console.log('📋 ContactService: Creating fallback contact content');
+    return {
+      contactInfo: {
+        name: 'José Joaquín Álvarez Muñoz',
+        email: '{YOUR_EMAIL}',
+        linkedin: 'https://www.linkedin.com/in/jose-joaquin-alvarez-munoz-5330b72a',
+        availability: 'Available for opportunities',
+        residency: 'Surrey, UK',
+        address: 'Surrey, UK'
+      },
+      emailDefaults: {
+        subject: 'Professional Inquiry',
+        body: 'Hello José,\n\nI found your profile and would like to discuss...'
+      }
+    };
   }
 
   /**

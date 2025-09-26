@@ -21,9 +21,22 @@ export class ExperienceService {
   }
 
   private initializeService(): void {
+    console.log('🌐 ExperienceService: Initializing and loading experience data');
+    
     // Subscribe to experience data from CV API service
     this.cvApiService.experience$.subscribe(experienceData => {
+      console.log('🔗 ExperienceService: Experience data received:', !!experienceData);
       this.experienceDataSubject.next(experienceData);
+    });
+
+    // Trigger the initial load of experience data
+    this.loadContent().subscribe({
+      next: (experienceData) => {
+        console.log('✅ ExperienceService: Experience data loaded successfully');
+      },
+      error: (error) => {
+        console.error('❌ ExperienceService: Failed to load experience data:', error);
+      }
     });
   }
 

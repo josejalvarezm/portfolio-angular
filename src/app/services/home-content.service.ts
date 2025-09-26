@@ -1,13 +1,14 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, BehaviorSubject, combineLatest } from 'rxjs';
-import { map, switchMap } from 'rxjs/operators';
+import { map, switchMap, tap } from 'rxjs/operators';
 import { CvApiService } from './cv-api.service';
 import { 
   ProfileData, 
   ExperienceData, 
   TechnologiesData, 
   ContactData, 
+  HomeData,
   Experience,
   Achievement as ApiAchievement 
 } from '../models/cv-api.interfaces';
@@ -218,27 +219,51 @@ export class HomeContentService {
   }
 
   private loadContent(): void {
+    console.log('🏠 HomeContentService: Starting to load content');
     // Try to load from new API first, fallback to local JSON
     this.loadFromApi().subscribe({
-      next: (content) => this.contentSubject.next(content),
+      next: (content) => {
+        console.log('✅ HomeContentService: Successfully loaded content from API');
+        this.contentSubject.next(content);
+      },
       error: (error) => {
-        console.warn('API loading failed, falling back to local JSON:', error);
+        console.warn('❌ HomeContentService: API loading failed, falling back to local JSON:', error);
         this.loadFromLocal();
       }
     });
   }
 
   private loadFromApi(): Observable<HomeContent> {
-    // Combine multiple API sections to build home content
-    return combineLatest([
-      this.cvApiService.loadProfile(),
-      this.cvApiService.loadExperience(),
-      this.cvApiService.loadTechnologies(),
-      this.cvApiService.loadContact()
-    ]).pipe(
-      map(([profile, experience, technologies, contact]) => 
-        this.buildHomeContentFromApi(profile, experience, technologies, contact)
-      )
+    console.log('🌐 HomeContentService: Loading data from dedicated home API endpoint');
+    
+    // Load from dedicated home endpoint - json_content is already extracted by CV API service
+    return this.cvApiService.loadHome().pipe(
+      map((homeContent) => {
+        console.log('🔗 HomeContentService: Home content received:', !!homeContent);
+        console.log('🔍 HomeContentService: Content structure:', homeContent);
+        
+        if (homeContent) {
+          console.log('📋 HomeContentService: Content sections found:', {
+            hasBanner: !!(homeContent as any).banner,
+            hasFeatures: !!(homeContent as any).features,
+            hasCvSection: !!(homeContent as any).cvSection,
+            hasProjectMetrics: !!(homeContent as any).projectMetrics
+          });
+          
+          // Validate the essential structure
+          const content = homeContent as any;
+          if (content.banner && content.features && content.cvSection) {
+            console.log('🎉 HomeContentService: All essential sections present, using API content');
+            return content as HomeContent;
+          } else {
+            console.warn('⚠️ HomeContentService: Missing essential sections, using fallback');
+            return this.createFallbackHomeContent();
+          }
+        } else {
+          console.warn('⚠️ HomeContentService: No content received from API, using fallback');
+          return this.createFallbackHomeContent();
+        }
+      })
     );
   }
 
@@ -255,18 +280,37 @@ export class HomeContentService {
   }
 
   private buildHomeContentFromApi(
-    profile: ProfileData, 
-    experience: ExperienceData, 
-    technologies: TechnologiesData, 
-    contact: ContactData
+    profile?: ProfileData, 
+    experience?: ExperienceData, 
+    technologies?: TechnologiesData, 
+    contact?: ContactData
   ): HomeContent {
-    // Transform API data into HomeContent structure
-    const currentExperience = experience.experiences?.[0]; // Most recent
+    // Add comprehensive null checks and error handling
+    console.log('🔍 Building home content from API data:', { 
+      hasProfile: !!profile, 
+      hasExperience: !!experience, 
+      hasTechnologies: !!technologies, 
+      hasContact: !!contact 
+    });
+    
+    // Handle completely undefined API responses
+    if (!profile && !experience && !technologies && !contact) {
+      console.warn('⚠️ All API data is undefined, using complete fallback');
+      return this.createFallbackHomeContent();
+    }
+    
+    // Safely access nested properties with comprehensive fallbacks
+    let currentExperience: any = null;
+    if (experience && experience.experiences && Array.isArray(experience.experiences) && experience.experiences.length > 0) {
+      currentExperience = experience.experiences[0];
+    } else {
+      console.warn('⚠️ No experience data available, using fallback for experience section');
+    }
     
     return {
       banner: {
-        heading: `${profile.name} - ${profile.title}`,
-        description: profile.summary.substring(0, 200) + '...',
+        heading: `${profile?.name || 'Professional'} - ${profile?.title || 'Software Engineer'}`,
+        description: (profile?.summary || 'Experienced software engineer').substring(0, 200) + '...',
         buttons: {
           primary: {
             text: 'View Full CV',
@@ -284,28 +328,28 @@ export class HomeContentService {
         sectionTitle: 'What I Do',
         items: this.buildFeaturesFromTechnologies(technologies)
       },
-      projectMetrics: this.buildProjectMetricsFromProfile(profile),
+      projectMetrics: profile ? this.buildProjectMetricsFromProfile(profile) : this.createFallbackProjectMetrics(),
       cvSection: {
         sectionTitle: 'Professional Overview',
-        contact: this.buildContactInfoFromApi(contact, profile),
+        contact: (contact && profile) ? this.buildContactInfoFromApi(contact, profile) : this.createFallbackContactInfo(),
         profile: {
           cardTitle: 'Profile',
-          description: profile.summary,
+          description: profile?.summary || 'Experienced software engineer with a passion for creating innovative solutions.',
           highlights: {
             title: 'Key Achievements',
-            items: profile.keyAchievements.slice(0, 3).map(achievement => ({
+            items: (profile?.keyAchievements || []).slice(0, 3).map(achievement => ({
               icon: 'star',
               title: achievement.split(':')[0],
               description: achievement.split(':')[1] || achievement
             }))
           }
         },
-        skills: this.buildSkillsFromTechnologies(technologies),
+        skills: technologies ? this.buildSkillsFromTechnologies(technologies) : this.createFallbackSkillsSection(),
         experience: this.buildExperienceFromApi(currentExperience),
         education: {
           cardTitle: 'Education',
           institution: 'Professional Experience',
-          description: `${experience.summary?.totalYearsExperience || 0}+ years in enterprise software development`
+          description: `${experience?.summary?.totalYearsExperience || 0}+ years in enterprise software development`
         },
         callToAction: {
           cardTitle: 'Let\'s Connect',
@@ -329,16 +373,113 @@ export class HomeContentService {
     };
   }
 
-  private buildFeaturesFromTechnologies(technologies: TechnologiesData): FeatureItem[] {
+  private buildHomeContentFromHomeApi(homeData: HomeData): HomeContent {
+    console.log('🏗️ Building home content from dedicated Home API data');
+    
+    return {
+      banner: {
+        heading: homeData.title || 'Welcome to My Portfolio',
+        description: homeData.description || 'Passionate about creating innovative solutions',
+        buttons: {
+          primary: homeData.ctaButtons?.find(btn => btn.type === 'primary') || {
+            text: 'View My Work',
+            route: '/experience',
+            ariaLabel: 'Navigate to experience section'
+          },
+          secondary: homeData.ctaButtons?.find(btn => btn.type === 'secondary') || {
+            text: 'Contact Me',
+            route: '/contact',
+            ariaLabel: 'Navigate to contact section'
+          }
+        }
+      },
+      features: {
+        sectionTitle: 'What I Do',
+        items: this.createFallbackFeatures() // Use fallback for now
+      },
+      projectMetrics: this.createFallbackProjectMetrics(), // Use fallback for now
+      cvSection: {
+        sectionTitle: 'Professional Overview',
+        contact: this.createFallbackContactInfo(), // Use fallback for now
+        profile: {
+          cardTitle: 'Profile',
+          description: homeData.description || 'Experienced software engineer with a passion for innovation.',
+          highlights: {
+            title: 'Key Achievements',
+            items: (homeData.highlights || []).slice(0, 3).map(highlight => ({
+              icon: 'star',
+              title: highlight.split(':')[0] || highlight,
+              description: highlight.split(':')[1] || ''
+            }))
+          }
+        },
+        skills: this.createFallbackSkillsSection(), // Use fallback for now
+        experience: {
+          cardTitle: 'Current Role',
+          currentRole: {
+            title: homeData.featuredContent?.currentPosition || homeData.subtitle || 'Software Engineer',
+            description: homeData.description || 'Passionate about creating innovative solutions',
+            achievements: (homeData.highlights || []).slice(0, 3).map(highlight => ({
+              icon: 'award',
+              title: highlight.split(':')[0] || highlight,
+              description: highlight.split(':')[1] || ''
+            }))
+          },
+          previousExperience: `${homeData.featuredContent?.yearsExperience || 0}+ years of professional experience`,
+          cta: {
+            text: 'View Full Experience',
+            route: '/experience',
+            ariaLabel: 'Navigate to detailed experience page'
+          }
+        },
+        education: {
+          cardTitle: 'Education',
+          institution: 'Professional Experience',
+          description: `${homeData.featuredContent?.yearsExperience || 0}+ years in enterprise software development`
+        },
+        callToAction: {
+          cardTitle: 'Let\'s Connect',
+          description: 'Ready to discuss your next project or opportunity',
+          navigationLabel: 'Contact Options',
+          items: [],
+          buttons: {
+            primary: {
+              text: 'View Full CV',
+              route: '/cv',
+              ariaLabel: 'View complete curriculum vitae'
+            },
+            secondary: {
+              text: 'Contact Me',
+              route: '/contact',
+              ariaLabel: 'Get in touch'
+            }
+          }
+        }
+      }
+    };
+  }
+
+  private buildFeaturesFromTechnologies(technologies?: TechnologiesData): FeatureItem[] {
     // Extract core technologies and create feature items
+    if (!technologies) {
+      console.warn('⚠️ Technologies data is undefined, using fallback features');
+      return this.createFallbackFeatures();
+    }
+    
     const coreSkills = technologies.coreSkills?.slice(0, 3) || [];
+    
+    if (coreSkills.length === 0) {
+      console.warn('⚠️ No core skills found, using fallback features');
+      return this.createFallbackFeatures();
+    }
+    
     return coreSkills.map(tech => ({
       icon: 'code',
-      title: tech.name,
-      description: tech.description || `${tech.experienceYears}+ years experience`,
+      title: tech?.name || 'Technology',
+      description: tech?.description || `${tech?.experienceYears || 0}+ years experience`,
       linkText: 'Learn More',
       linkRoute: '/technologies',
-      ariaLabel: `Learn more about ${tech.name}`
+      ariaLabel: `Learn more about ${tech?.name || 'this technology'}`
     }));
   }
 
@@ -631,5 +772,94 @@ export class HomeContentService {
 
     const mailtoLink = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     window.open(mailtoLink, '_self');
+  }
+
+  // Fallback methods for handling undefined API data
+  private createFallbackHomeContent(): HomeContent {
+    console.log('📋 Creating complete fallback home content');
+    return this.createFallbackContent(); // Use existing fallback
+  }
+
+  private createFallbackFeatures(): FeatureItem[] {
+    console.log('📋 Creating fallback features');
+    return [
+      {
+        icon: 'code',
+        title: 'Frontend Development',
+        description: 'Modern web applications with Angular and React',
+        linkText: 'Learn More',
+        linkRoute: '/technologies',
+        ariaLabel: 'Learn more about frontend development'
+      },
+      {
+        icon: 'server',
+        title: 'Backend Services',
+        description: 'Scalable APIs and microservices',
+        linkText: 'Learn More',
+        linkRoute: '/technologies',
+        ariaLabel: 'Learn more about backend development'
+      },
+      {
+        icon: 'cloud',
+        title: 'Cloud Solutions',
+        description: 'Azure and AWS cloud architecture',
+        linkText: 'Learn More',
+        linkRoute: '/technologies',
+        ariaLabel: 'Learn more about cloud solutions'
+      }
+    ];
+  }
+
+  private createFallbackProjectMetrics(): any {
+    console.log('📋 Creating fallback project metrics');
+    return {
+      sectionTitle: 'Project Metrics',
+      subtitle: 'Professional achievements and impact',
+      keyMetrics: [
+        { icon: 'code', value: '5+', label: 'Years Experience', description: 'Professional software development' },
+        { icon: 'project-diagram', value: '10+', label: 'Projects', description: 'Successfully delivered' },
+        { icon: 'users', value: '3+', label: 'Team Lead', description: 'Experience leading teams' }
+      ],
+      realWorldAchievements: [
+        { icon: 'award', title: 'Full Stack Development', description: 'End-to-end application development' },
+        { icon: 'cloud', title: 'Cloud Architecture', description: 'Scalable cloud solutions' },
+        { icon: 'code-branch', title: 'DevOps Integration', description: 'CI/CD and automation' }
+      ]
+    };
+  }
+
+  private createFallbackContactInfo(): any {
+    console.log('📋 Creating fallback contact info');
+    return {
+      cardTitle: 'Contact',
+      email: 'contact@example.com',
+      phone: 'Available upon request',
+      location: 'Remote / Flexible',
+      availability: {
+        status: 'Open to opportunities',
+        message: 'Ready to discuss new projects'
+      }
+    };
+  }
+
+  private createFallbackSkillsSection(): any {
+    console.log('📋 Creating fallback skills section');
+    return {
+      cardTitle: 'Skills',
+      categories: [
+        {
+          name: 'Frontend',
+          skills: ['Angular', 'React', 'TypeScript', 'HTML/CSS']
+        },
+        {
+          name: 'Backend',
+          skills: ['Node.js', 'C#', 'Python', 'REST APIs']
+        },
+        {
+          name: 'Cloud',
+          skills: ['Azure', 'AWS', 'Docker', 'Kubernetes']
+        }
+      ]
+    };
   }
 }

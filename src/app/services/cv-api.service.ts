@@ -21,6 +21,7 @@ import {
   EducationData,
   ContactData,
   AchievementsData,
+  HomeData,
   SectionType,
   SectionData,
   LoadingState,
@@ -48,8 +49,8 @@ export class CvApiService {
   private readonly baseUrl = environment.apiUrl || 'https://api.d1.worker.{YOUR_DOMAIN}';
   private readonly fallbackPath = '/assets/data';
   
-  // Cache storage
-  private cache = new Map<string, CachedResponse<any>>();
+  // Cache storage - use static to persist across service instances
+  private static cache = new Map<string, CachedResponse<any>>();
   private readonly DEFAULT_TTL = 15 * 60 * 1000; // 15 minutes
   private readonly SECTION_TTL = {
     profile: 30 * 60 * 1000,     // 30 minutes
@@ -57,7 +58,8 @@ export class CvApiService {
     experience: 25 * 60 * 1000,   // 25 minutes
     education: 60 * 60 * 1000,    // 1 hour
     contact: 45 * 60 * 1000,      // 45 minutes
-    achievements: 20 * 60 * 1000  // 20 minutes
+    achievements: 20 * 60 * 1000, // 20 minutes
+    home: 10 * 60 * 1000         // 10 minutes (shorter cache for home content)
   };
 
   // Loading states
@@ -67,7 +69,8 @@ export class CvApiService {
     experience: { isLoading: false },
     education: { isLoading: false },
     contact: { isLoading: false },
-    achievements: { isLoading: false }
+    achievements: { isLoading: false },
+    home: { isLoading: false }
   });
 
   public loadingStates$ = this.loadingStatesSubject.asObservable();
@@ -79,6 +82,7 @@ export class CvApiService {
   private educationSubject = new BehaviorSubject<EducationData | null>(null);
   private contactSubject = new BehaviorSubject<ContactData | null>(null);
   private achievementsSubject = new BehaviorSubject<AchievementsData | null>(null);
+  private homeSubject = new BehaviorSubject<HomeData | null>(null);
 
   // Public observables
   public profile$ = this.profileSubject.asObservable();
@@ -87,17 +91,21 @@ export class CvApiService {
   public education$ = this.educationSubject.asObservable();
   public contact$ = this.contactSubject.asObservable();
   public achievements$ = this.achievementsSubject.asObservable();
+  public home$ = this.homeSubject.asObservable();
 
   constructor(private http: HttpClient) {
     this.initializeService();
   }
 
   private initializeService(): void {
+    // Log cache status on initialization
+    console.log(`🚀 CvApiService initialized with ${CvApiService.cache.size} cached items`);
+    
     // Clear expired cache entries on initialization
     this.clearExpiredCache();
     
-    // Set up periodic cache cleanup
-    timer(0, 5 * 60 * 1000).subscribe(() => {
+    // Set up periodic cache cleanup (every 10 minutes instead of 5)
+    timer(10 * 60 * 1000, 10 * 60 * 1000).subscribe(() => {
       this.clearExpiredCache();
     });
   }
@@ -126,17 +134,36 @@ export class CvApiService {
     const endpoint = `${this.baseUrl}/api/cvs/1/sections/${section}`;
     const fallbackFile = `${section}-content.json`;
     
+    console.log(`🌐 CV API: Loading ${section} from ${endpoint}`);
+    
     this.setLoadingState(section, true);
     
     return this.getCachedOrFetch(
       cacheKey,
-      () => this.http.get<ApiResponse<T>>(endpoint).pipe(
-        map(response => response.data),
-        catchError(error => this.handleApiError<T>(error, fallbackFile, data => data as T))
+      () => this.http.get<any>(endpoint).pipe(
+        tap(() => console.log(`📡 Making HTTP request to: ${endpoint}`)),
+        map(response => {
+          console.log(`✅ API Response received for ${section}:`, response);
+          // Handle the actual API response structure with json_content
+          if (response && response.json_content) {
+            console.log(`🔍 Extracting json_content for ${section}:`, !!response.json_content);
+            return response.json_content as T;
+          } else {
+            console.warn(`⚠️ No json_content found in ${section} response:`, response);
+            return response as T;
+          }
+        }),
+        catchError(error => {
+          console.error(`❌ API Error for ${section}:`, error);
+          return this.handleApiError<T>(error, fallbackFile, data => data as T);
+        })
       ),
       this.SECTION_TTL[section] || this.DEFAULT_TTL
     ).pipe(
-      tap(data => this.updateSectionData(section, data)),
+      tap(data => {
+        console.log(`💾 Section data updated for ${section}:`, !!data);
+        this.updateSectionData(section, data);
+      }),
       finalize(() => this.setLoadingState(section, false))
     );
   }
@@ -184,10 +211,17 @@ export class CvApiService {
   }
 
   /**
+   * Load home section
+   */
+  loadHome(): Observable<HomeData> {
+    return this.loadSection<HomeData>('home');
+  }
+
+  /**
    * Preload all sections for better performance
    */
   preloadAllSections(): void {
-    const sections: SectionType[] = ['profile', 'technologies', 'experience', 'education', 'contact', 'achievements'];
+    const sections: SectionType[] = ['profile', 'technologies', 'experience', 'education', 'contact', 'achievements', 'home'];
     
     sections.forEach(section => {
       this.loadSection(section).subscribe({
@@ -201,7 +235,7 @@ export class CvApiService {
    * Clear all cached data
    */
   clearCache(): void {
-    this.cache.clear();
+    CvApiService.cache.clear();
     console.log('CV API cache cleared');
   }
 
@@ -210,7 +244,7 @@ export class CvApiService {
    */
   clearSectionCache(section: SectionType): void {
     const cacheKey = `cv-section-${section}`;
-    this.cache.delete(cacheKey);
+    CvApiService.cache.delete(cacheKey);
     console.log(`Cache cleared for section: ${section}`);
   }
 
@@ -236,7 +270,7 @@ export class CvApiService {
    */
   isSectionCached(section: SectionType): boolean {
     const cacheKey = `cv-section-${section}`;
-    const cached = this.cache.get(cacheKey);
+    const cached = CvApiService.cache.get(cacheKey);
     return cached ? !this.isCacheExpired(cached) : false;
   }
 
@@ -247,22 +281,23 @@ export class CvApiService {
     fetchFn: () => Observable<T>,
     ttl: number
   ): Observable<T> {
-    const cached = this.cache.get(cacheKey);
+    const cached = CvApiService.cache.get(cacheKey);
     
     if (cached && !this.isCacheExpired(cached)) {
-      console.log(`Cache hit for: ${cacheKey}`);
+      console.log(`🎯 Cache hit for: ${cacheKey} (${CvApiService.cache.size} items in cache)`);
       return of(cached.data);
     }
 
-    console.log(`Cache miss for: ${cacheKey}, fetching...`);
+    console.log(`🔍 Cache miss for: ${cacheKey}, fetching... (${CvApiService.cache.size} items in cache)`);
     
     return fetchFn().pipe(
       tap(data => {
-        this.cache.set(cacheKey, {
+        CvApiService.cache.set(cacheKey, {
           data,
           timestamp: new Date(),
           ttl
         });
+        console.log(`💾 Cached ${cacheKey} (now ${CvApiService.cache.size} items in cache)`);
       }),
       retryWhen(errors =>
         errors.pipe(
@@ -353,6 +388,9 @@ export class CvApiService {
       case 'achievements':
         this.achievementsSubject.next(data as AchievementsData);
         break;
+      case 'home':
+        this.homeSubject.next(data as HomeData);
+        break;
     }
   }
 
@@ -366,16 +404,16 @@ export class CvApiService {
     const now = new Date().getTime();
     const expiredKeys: string[] = [];
     
-    this.cache.forEach((cached, key) => {
+    CvApiService.cache.forEach((cached: CachedResponse<any>, key: string) => {
       if (this.isCacheExpired(cached)) {
         expiredKeys.push(key);
       }
     });
     
-    expiredKeys.forEach(key => this.cache.delete(key));
+    expiredKeys.forEach(key => CvApiService.cache.delete(key));
     
     if (expiredKeys.length > 0) {
-      console.log(`Cleared ${expiredKeys.length} expired cache entries`);
+      console.log(`🧹 Cleared ${expiredKeys.length} expired cache entries (${CvApiService.cache.size} remaining)`);
     }
   }
 
