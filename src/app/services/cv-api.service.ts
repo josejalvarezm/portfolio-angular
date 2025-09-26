@@ -47,7 +47,7 @@ export class CvApiService {
   private readonly fallbackPath = '/assets/data';
   
   // Cache storage - use static to persist across service instances
-  private static cache = new Map<string, CachedResponse<any>>();
+  private static cache = new Map<string, CachedResponse<Record<string, unknown>>>();
   private readonly DEFAULT_TTL = 15 * 60 * 1000; // 15 minutes
   private readonly SECTION_TTL = {
     profile: 30 * 60 * 1000,     // 30 minutes
@@ -132,14 +132,14 @@ export class CvApiService {
     
     return this.getCachedOrFetch(
       cacheKey,
-      () => this.http.get<any>(endpoint).pipe(
+      () => this.http.get<{json_content: T}>(endpoint).pipe(
         map(response => {
           // Handle the actual API response structure with json_content
           if (response && response.json_content) {
             return response.json_content as T;
           } else {
             console.warn(`No json_content found in ${section} response, using raw response`);
-            return response as T;
+            return response as unknown as T;
           }
         }),
         catchError(error => {
@@ -270,13 +270,13 @@ export class CvApiService {
     const cached = CvApiService.cache.get(cacheKey);
     
     if (cached && !this.isCacheExpired(cached)) {
-      return of(cached.data);
+      return of(cached.data as T);
     }
     
     return fetchFn().pipe(
       tap(data => {
         CvApiService.cache.set(cacheKey, {
-          data,
+          data: data as Record<string, unknown>,
           timestamp: new Date(),
           ttl
         });
@@ -300,7 +300,7 @@ export class CvApiService {
   private handleApiError<T>(
     error: HttpErrorResponse,
     fallbackFile: string,
-    parser: (data: any) => T
+    parser: (data: unknown) => T
   ): Observable<T> {
     console.error('API Error:', error);
     
@@ -321,11 +321,11 @@ export class CvApiService {
     return throwError(this.createApiError(
       error.status?.toString() || 'UNKNOWN_ERROR',
       error.message || 'An unknown error occurred',
-      error
+      { status: error.status, statusText: error.statusText, url: error.url }
     ));
   }
 
-  private createApiError(code: string, message: string, details?: any): ApiError {
+  private createApiError(code: string, message: string, details?: Record<string, unknown>): ApiError {
     return {
       code,
       message,
@@ -373,7 +373,7 @@ export class CvApiService {
     }
   }
 
-  private isCacheExpired(cached: CachedResponse<any>): boolean {
+  private isCacheExpired(cached: CachedResponse<Record<string, unknown>>): boolean {
     const now = new Date().getTime();
     const cacheTime = cached.timestamp.getTime();
     return (now - cacheTime) > cached.ttl;

@@ -238,9 +238,9 @@ export class HomeContentService {
       map((homeContent) => {
         if (homeContent) {
           // Validate the essential structure
-          const content = homeContent as any;
-          if (content.banner && content.features && content.cvSection) {
-            return content as HomeContent;
+          const content = homeContent as unknown as Record<string, unknown>;
+          if (content['banner'] && content['features'] && content['cvSection']) {
+            return content as unknown as HomeContent;
           } else {
             console.warn('HomeContentService: Missing essential sections, using fallback');
             return this.createFallbackHomeContent();
@@ -278,7 +278,7 @@ export class HomeContentService {
     }
     
     // Safely access nested properties with comprehensive fallbacks
-    let currentExperience: any = null;
+    let currentExperience: Experience | undefined = undefined;
     if (experience && experience.experiences && Array.isArray(experience.experiences) && experience.experiences.length > 0) {
       currentExperience = experience.experiences[0];
     }
@@ -307,7 +307,7 @@ export class HomeContentService {
       projectMetrics: profile ? this.buildProjectMetricsFromProfile(profile) : this.createFallbackProjectMetrics(),
       cvSection: {
         sectionTitle: 'Professional Overview',
-        contact: (contact && profile) ? this.buildContactInfoFromApi(contact, profile) : this.createFallbackContactInfo(),
+        contact: (contact && profile) ? this.buildContactInfoFromApi(contact, profile) : this.createFallbackContactInfo() as ContactInfo,
         profile: {
           cardTitle: 'Profile',
           description: profile?.summary || 'Experienced software engineer with a passion for creating innovative solutions.',
@@ -375,7 +375,7 @@ export class HomeContentService {
       projectMetrics: this.createFallbackProjectMetrics(), // Use fallback for now
       cvSection: {
         sectionTitle: 'Professional Overview',
-        contact: this.createFallbackContactInfo(), // Use fallback for now
+        contact: this.createFallbackContactInfo() as ContactInfo, // Use fallback for now
         profile: {
           cardTitle: 'Profile',
           description: homeData.description || 'Experienced software engineer with a passion for innovation.',
@@ -783,7 +783,7 @@ export class HomeContentService {
     ];
   }
 
-  private createFallbackProjectMetrics(): any {
+  private createFallbackProjectMetrics(): HomeContent['projectMetrics'] {
     return {
       sectionTitle: 'Project Metrics',
       subtitle: 'Professional achievements and impact',
@@ -800,7 +800,7 @@ export class HomeContentService {
     };
   }
 
-  private createFallbackContactInfo(): any {
+  private createFallbackContactInfo(): unknown {
     return {
       cardTitle: 'Contact',
       email: 'contact@example.com',
@@ -813,23 +813,23 @@ export class HomeContentService {
     };
   }
 
-  private createFallbackSkillsSection(): any {
+  private createFallbackSkillsSection(): SkillsSection {
     return {
       cardTitle: 'Skills',
-      categories: [
-        {
-          name: 'Frontend',
-          skills: ['Angular', 'React', 'TypeScript', 'HTML/CSS']
-        },
-        {
-          name: 'Backend',
-          skills: ['Node.js', 'C#', 'Python', 'REST APIs']
-        },
-        {
-          name: 'Cloud',
-          skills: ['Azure', 'AWS', 'Docker', 'Kubernetes']
-        }
-      ]
+      currentStack: {
+        title: 'Current Stack',
+        items: ['Angular', 'TypeScript', 'Node.js', 'Azure', 'C#']
+      },
+      researchStack: {
+        title: 'Research & Learning',
+        items: ['React', 'Python', 'AWS', 'Docker', 'Kubernetes']
+      },
+      note: {
+        text: 'Continuously learning and adapting to new technologies',
+        linkText: 'View Technologies',
+        linkRoute: '/technologies',
+        ariaLabel: 'Navigate to technologies page'
+      }
     };
   }
 }
