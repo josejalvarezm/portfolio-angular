@@ -171,10 +171,10 @@ export class TechnologiesService {
         
         if (technologiesData) {
           // The technologiesData should already be the json_content from the API
-          const content = technologiesData as any;
+          const content = technologiesData as unknown as Record<string, unknown>;
           
-          if (content.heroSkills || content.technologyCategories) {
-            return content as TechnologiesContent;
+          if (content['heroSkills'] || content['technologyCategories']) {
+            return content as unknown as TechnologiesContent;
           } else {
             console.warn('⚠️ TechnologiesService: Missing essential sections, using fallback');
             return this.createFallbackTechnologiesContent();

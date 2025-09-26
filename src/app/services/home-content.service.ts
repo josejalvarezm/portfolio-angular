@@ -462,7 +462,7 @@ export class HomeContentService {
     return {
       sectionTitle: 'Portfolio Project',
       subtitle: profile.portfolioProject?.title || 'Professional Portfolio',
-      realWorldAchievements: profile.keyAchievements.slice(0, 4).map((achievement, index) => ({
+      realWorldAchievements: profile.keyAchievements.slice(0, 4).map((achievement) => ({
         icon: 'award',
         title: achievement.split(':')[0],
         description: achievement.split(':')[1] || achievement,

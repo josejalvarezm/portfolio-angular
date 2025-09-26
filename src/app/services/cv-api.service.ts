@@ -25,8 +25,7 @@ import {
   LoadingState,
   SectionLoadingStates,
   CachedResponse,
-  ApiError,
-  ApiErrorResponse
+  ApiError
 } from '../models/cv-api.interfaces';
 
 /**
@@ -381,10 +380,9 @@ export class CvApiService {
   }
 
   private clearExpiredCache(): void {
-    const now = new Date().getTime();
     const expiredKeys: string[] = [];
     
-    CvApiService.cache.forEach((cached: CachedResponse<any>, key: string) => {
+    CvApiService.cache.forEach((cached: CachedResponse<Record<string, unknown>>, key: string) => {
       if (this.isCacheExpired(cached)) {
         expiredKeys.push(key);
       }
@@ -395,7 +393,7 @@ export class CvApiService {
     // Only log errors/warnings in production
   }
 
-  private parseVersionsFallback(data: any): CvVersionsResponse {
+  private parseVersionsFallback(): CvVersionsResponse {
     // Fallback parser for cv-data.json
     return {
       versions: [{

@@ -274,7 +274,7 @@ export class SectionLoadingComponent implements OnInit, OnDestroy {
   progressValue: number | null = null;
   progressClass = '';
   loadingMessages: string[] = [];
-  skeletonLines: Array<{ width: number; height: number }> = [];
+  skeletonLines: { width: number; height: number }[] = [];
   shouldShow = false;
 
   private destroy$ = new Subject<void>();

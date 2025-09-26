@@ -148,12 +148,12 @@ export class ExperienceService {
   /**
    * Get experiences by industry
    */
-  getExperiencesByIndustry(): Observable<{[industry: string]: Experience[]}> {
+  getExperiencesByIndustry(): Observable<Record<string, Experience[]>> {
     return this.content$.pipe(
       map(content => {
         if (!content?.experiences) return {};
         
-        const byIndustry: {[industry: string]: Experience[]} = {};
+        const byIndustry: Record<string, Experience[]> = {};
         content.experiences.forEach(exp => {
           // This would need to be enhanced based on how industry data is stored
           const industry = 'Technology'; // Default or derive from company data
