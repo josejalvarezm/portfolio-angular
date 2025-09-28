@@ -1,9 +1,9 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ClarityModule } from '@clr/angular';
 import { HttpClient } from '@angular/common/http';
-import { Observable } from 'rxjs';
-import { CvService, CVData } from '../../services/cv.service';
+import { Observable, Subscription } from 'rxjs';
+import { CvService, CVData, MarkdownCVResponse } from '../../services/cv.service';
 import { marked } from 'marked';
 import {
   ClarityIcons,
@@ -42,70 +42,129 @@ ClarityIcons.addIcons(
   templateUrl: './compact-cv.component.html',
   styleUrl: './compact-cv.component.css'
 })
-export class CompactCvComponent implements OnInit {
+export class CompactCvComponent implements OnInit, OnDestroy {
   markdownContent = '';
   htmlContent = '';
   isLoading = false;
   error = '';
+  cvId = 1; // Default CV ID, can be changed using setCvId() method
+  cvMetadata: MarkdownCVResponse | null = null; // Store CV metadata for dynamic filenames
+  
+  private subscription?: Subscription;
 
   constructor(private cvService: CvService, private http: HttpClient) {}
 
   ngOnInit(): void {
     this.loadMarkdownContent();
   }
-  async loadMarkdownContent(): Promise<void> {
+
+  loadMarkdownContent(): void {
     this.isLoading = true;
     this.error = '';
 
-    try {
-      const response = await this.http.get('assets/docs/Jose Joaquin Alvarez Munoz - Extended CV.md', { responseType: 'text' }).toPromise();
-      this.markdownContent = response || '';
+    // Clean up previous subscription
+    if (this.subscription) {
+      this.subscription.unsubscribe();
+    }
 
-      this.htmlContent = await marked(this.markdownContent);
-    } catch {
-      this.error = 'Failed to load CV content. Please try again later.';
-    } finally {
-      this.isLoading = false;
+    // Trigger the service to load markdown content with proper fallback chain
+    this.cvService.loadMarkdownCV(this.cvId);
+    
+    // Subscribe to the markdown content observable
+    this.subscription = this.cvService.getMarkdownCV().subscribe({
+      next: async (response) => {
+        if (response) {
+          this.cvMetadata = response;
+          this.markdownContent = response.content;
+          this.htmlContent = await marked(this.markdownContent);
+          this.error = '';
+        } else {
+          this.error = 'CV content not available';
+          this.markdownContent = 'CV not available';
+          this.htmlContent = await marked(this.markdownContent);
+        }
+        this.isLoading = false;
+      },
+      error: async (error) => {
+        console.error('Error loading CV content:', error);
+        this.error = 'Failed to load CV content. Please try again later.';
+        
+        // Use fallback content to ensure something is displayed
+        this.markdownContent = 'CV not available';
+        this.htmlContent = await marked(this.markdownContent);
+        this.isLoading = false;
+      }
+    });
+  }
+
+  ngOnDestroy(): void {
+    if (this.subscription) {
+      this.subscription.unsubscribe();
     }
   }
 
-  downloadTextCV(): void {
-    // Export the actual markdown content as plain text
+  downloadMarkdownCV(): void {
+    // Export the markdown content
     if (!this.markdownContent) {
       return;
     }
 
-    const blob = new Blob([this.markdownContent], { type: 'text/plain;charset=utf-8' });
-    this.downloadFile(blob, 'Jose_Joaquin_Alvarez_Munoz_Extended_CV.txt');
+    // Use dynamic filename from API response or fallback to default
+    const fileName = this.cvMetadata?.file_name || 'Jose_Joaquin_Alvarez_Munoz_Extended_CV.md';
+    const blob = new Blob([this.markdownContent], { type: 'text/markdown;charset=utf-8' });
+    this.downloadFile(blob, fileName);
   }
 
-  downloadHtmlCV(): void {
-    // Export the rendered HTML content with proper styling
-    if (!this.htmlContent) {
+  downloadTextCV(): void {
+    // Export the markdown content as plain text
+    if (!this.markdownContent) {
       return;
     }
 
-    const styledHtml = this.generateStyledHtml();
-    const blob = new Blob([styledHtml], { type: 'text/html;charset=utf-8' });
-    this.downloadFile(blob, 'Jose_Joaquin_Alvarez_Munoz_Extended_CV.html');
+    // Use dynamic filename from API response or fallback to default
+    const fileName = this.cvMetadata?.file_name?.replace('.md', '.txt') || 'Jose_Joaquin_Alvarez_Munoz_Extended_CV.txt';
+    const blob = new Blob([this.markdownContent], { type: 'text/plain;charset=utf-8' });
+    this.downloadFile(blob, fileName);
   }
 
-  openPrintableCV(): void {
-    // Open the markdown-based content in a print-optimized window
-    if (!this.htmlContent) {
+  openMarkdownViewer(): void {
+    // Open the markdown content in a new window for viewing/printing
+    if (!this.markdownContent) {
       return;
     }
 
     const printWindow = window.open('', '_blank', 'width=800,height=600,scrollbars=yes,toolbar=yes,menubar=yes');
 
     if (printWindow) {
-      const printableHtml = this.generatePrintableHtml();
+      const title = this.cvMetadata?.cv_name || 'Jose Joaquin Alvarez Muñoz - Extended CV';
+      const htmlContent = `<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>${title}</title>
+    <style>
+        body { font-family: 'Courier New', monospace; margin: 40px; line-height: 1.6; white-space: pre-wrap; }
+        .controls { text-align: center; margin: 20px 0; padding: 15px; background: #f5f5f5; border: 1px solid #ddd; }
+        .btn { background: #007cbb; color: white; padding: 10px 20px; border: none; border-radius: 4px; cursor: pointer; margin: 0 10px; }
+        .btn:hover { background: #005c8a; }
+        @media print { .controls { display: none; } }
+    </style>
+</head>
+<body>
+    <div class="controls">
+        <button class="btn" onclick="window.print()">🖨️ Print</button>
+        <button class="btn" onclick="window.close()">✕ Close</button>
+    </div>
+    <div class="content">${this.markdownContent}</div>
+</body>
+</html>`;
+
       printWindow.document.open();
-      printWindow.document.write(printableHtml);
-      printWindow.document.title = 'Jose Joaquin Alvarez Muñoz - Extended CV (Print Version)';
+      printWindow.document.write(htmlContent);
+      printWindow.document.title = title;
       printWindow.document.close();
 
-      // Wait for content to load before focusing
       printWindow.addEventListener('load', () => {
         printWindow.focus();
       });
@@ -114,6 +173,17 @@ export class CompactCvComponent implements OnInit {
 
   getCVData(): Observable<CVData> {
     return this.cvService.getCVData();
+  }
+
+  // Method to set a different CV ID and reload content
+  setCvId(cvId: number): void {
+    this.cvId = cvId;
+    this.loadMarkdownContent();
+  }
+
+  // Method to refresh the current CV content
+  refreshCV(): void {
+    this.loadMarkdownContent();
   }
 
   getCurrentDate(): string {
@@ -153,224 +223,7 @@ export class CompactCvComponent implements OnInit {
     window.URL.revokeObjectURL(url);
   }
 
-  // Generate styled HTML for download
-  private generateStyledHtml(): string {
-    const currentDate = new Date().toLocaleDateString('en-GB', {
-      year: 'numeric',
-      month: 'long',
-      day: 'numeric'
-    });
 
-    return `<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Jose Joaquin Alvarez Muñoz - Extended CV</title>
-    <style>
-        body {
-            font-family: 'Arial', 'Helvetica', sans-serif;
-            line-height: 1.6;
-            margin: 40px;
-            background: white;
-            color: #333;
-            font-size: 12pt;
-        }
 
-        h1, h2, h3, h4, h5, h6 {
-            color: #007cbb;
-            margin-top: 24px;
-            margin-bottom: 12px;
-        }
 
-        h1 {
-            border-bottom: 2px solid #007cbb;
-            padding-bottom: 10px;
-            font-size: 24pt;
-        }
-
-        h2 {
-            font-size: 18pt;
-            border-bottom: 1px solid #007cbb;
-            padding-bottom: 5px;
-        }
-
-        h3 {
-            font-size: 14pt;
-        }
-
-        ul, ol {
-            margin: 10px 0;
-            padding-left: 20px;
-        }
-
-        li {
-            margin-bottom: 5px;
-        }
-
-        p {
-            margin: 10px 0;
-        }
-
-        strong {
-            color: #007cbb;
-        }
-
-        .footer {
-            margin-top: 40px;
-            padding-top: 20px;
-            border-top: 1px solid #ddd;
-            text-align: center;
-            font-size: 10pt;
-            color: #666;
-        }
-    </style>
-</head>
-<body>
-    ${this.htmlContent}
-
-    <div class="footer">
-        Generated from {YOUR_DOMAIN} - ${currentDate}
-    </div>
-</body>
-</html>`;
-  }
-
-  // Generate print-optimized HTML
-  private generatePrintableHtml(): string {
-    const currentDate = new Date().toLocaleDateString('en-GB', {
-      year: 'numeric',
-      month: 'long',
-      day: 'numeric'
-    });
-
-    return `<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Jose Joaquin Alvarez Muñoz - Extended CV (Print Version)</title>
-    <style>
-        @page {
-            size: A4;
-            margin: 0.75in;
-        }
-
-        @media print {
-            body {
-                margin: 0;
-                -webkit-print-color-adjust: exact;
-                color-adjust: exact;
-            }
-
-            .no-print {
-                display: none !important;
-            }
-
-            h1, h2, h3 {
-                page-break-after: avoid;
-            }
-
-            ul, ol, p {
-                page-break-inside: avoid;
-            }
-        }
-
-        body {
-            font-family: 'Arial', 'Helvetica', sans-serif;
-            line-height: 1.5;
-            margin: 0;
-            background: white;
-            color: #000;
-            font-size: 11pt;
-        }
-
-        h1, h2, h3, h4, h5, h6 {
-            color: #000;
-            margin-top: 20px;
-            margin-bottom: 10px;
-        }
-
-        h1 {
-            border-bottom: 2px solid #000;
-            padding-bottom: 8px;
-            font-size: 18pt;
-            text-align: center;
-        }
-
-        h2 {
-            font-size: 14pt;
-            border-bottom: 1px solid #000;
-            padding-bottom: 4px;
-        }
-
-        h3 {
-            font-size: 12pt;
-        }
-
-        ul, ol {
-            margin: 8px 0;
-            padding-left: 18px;
-        }
-
-        li {
-            margin-bottom: 3px;
-        }
-
-        p {
-            margin: 8px 0;
-        }
-
-        strong {
-            font-weight: bold;
-        }
-
-        .print-controls {
-            text-align: center;
-            margin: 20px 0;
-            padding: 15px;
-            background: #f5f5f5;
-            border: 1px solid #ddd;
-            border-radius: 5px;
-        }
-
-        .print-btn {
-            background: #007cbb;
-            color: white;
-            padding: 10px 20px;
-            border: none;
-            border-radius: 4px;
-            cursor: pointer;
-            margin: 0 10px;
-            font-size: 12pt;
-        }
-
-        .print-btn:hover {
-            background: #005c8a;
-        }
-
-        .footer {
-            margin-top: 30px;
-            padding-top: 15px;
-            border-top: 1px solid #ddd;
-            text-align: center;
-            font-size: 9pt;
-            color: #666;
-        }
-    </style>
-</head>
-<body>
-    <div class="print-controls no-print">
-        <button class="print-btn" onclick="window.print()">🖨️ Print CV</button>
-        <button class="print-btn" onclick="window.close()">✕ Close Window</button>
-    </div>
-
-    ${this.htmlContent}
-
-    <div class="footer">
-        Generated from {YOUR_DOMAIN} - ${currentDate}
-    </div>
-</body>
-</html>`;
-  }
 }

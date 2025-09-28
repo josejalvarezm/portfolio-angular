@@ -1,7 +1,20 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Observable } from 'rxjs';
-import { map } from 'rxjs/operators';
+import { Observable, BehaviorSubject, of } from 'rxjs';
+import { map, switchMap, catchError } from 'rxjs/operators';
+import { environment } from '../../environments/environment';
+
+export interface MarkdownCVResponse {
+  id: number;
+  cv_id: number;
+  cv_name: string;
+  file_name: string;
+  content: string;
+  file_size: number;
+  created_at: string;
+  updated_at: string;
+  mime_type: string;
+}
 
 export interface CVData {
   personalInfo: {
@@ -70,8 +83,18 @@ export interface CVData {
 })
 export class CvService {
   private cvDataUrl = 'assets/data/cv-data.json';
+  
+  // Markdown CV management
+  private markdownContentSubject = new BehaviorSubject<MarkdownCVResponse | null>(null);
+  public markdownContent$ = this.markdownContentSubject.asObservable();
 
-  constructor(private http: HttpClient) {}
+  // Environment-based configuration following contact.service.ts pattern
+  private readonly apiUrl = environment.apiUrl;
+  private readonly enableFallback = environment.enableApiFallback;
+
+  constructor(
+    private http: HttpClient
+  ) {}
 
   getCVData(): Observable<CVData> {
     return this.http.get<CVData>(this.cvDataUrl);
@@ -970,5 +993,165 @@ Immediately
     link.href = filePath;
     link.download = fileName;
     link.click();
+  }
+
+  /**
+   * Load markdown CV content for the specified CV ID with proper fallback chain
+   * @param cvId The ID of the CV to fetch
+   */
+  loadMarkdownCV(cvId: number): void {
+    if (environment.debug?.enableApiLogging) {
+      console.log(`📋 CvService: Starting markdown CV load for ID: ${cvId}`);
+    }
+    
+    // Try API first, then fallback to local file, then fallback content
+    this.loadMarkdownFromApi(cvId).pipe(
+      switchMap(apiContent => {
+        if (apiContent) {
+          if (environment.debug?.enableApiLogging) {
+            console.log('✅ CvService: Successfully loaded markdown from API');
+          }
+          return of(apiContent);
+        }
+        console.warn('⚠️ CvService: API loading failed, falling back to local file');
+        return this.loadMarkdownFromFile();
+      }),
+      switchMap(fileContent => {
+        if (fileContent) {
+          if (environment.debug?.enableApiLogging) {
+            console.log('✅ CvService: Successfully loaded markdown from file');
+          }
+          return of(fileContent);
+        }
+        console.warn('⚠️ CvService: File loading failed, using fallback content');
+        return of(this.createFallbackMarkdownContent());
+      }),
+      catchError(error => {
+        console.error('🚨 CvService: All markdown loading methods failed:', error);
+        return of(this.createFallbackMarkdownContent());
+      })
+    ).subscribe({
+      next: (content) => {
+        this.markdownContentSubject.next(content);
+        if (environment.debug?.enableApiLogging) {
+          console.log('✅ CvService: Markdown content loaded successfully:', content.cv_name);
+        }
+      },
+      error: (error) => {
+        console.error('🚨 CvService: Critical error in loadMarkdownCV:', error);
+        this.markdownContentSubject.next(this.createFallbackMarkdownContent());
+      }
+    });
+  }
+
+  private loadMarkdownFromApi(cvId: number): Observable<MarkdownCVResponse | null> {
+    const apiUrl = `${this.apiUrl}/api/cvs/${cvId}/markdown`;
+    
+    if (environment.debug?.enableApiLogging) {
+      console.log(`🔄 CvService: Loading markdown CV ${cvId} from API:`, apiUrl);
+    }
+    
+    return this.http.get<MarkdownCVResponse>(apiUrl).pipe(
+      catchError(error => {
+        console.warn('❌ CvService: API markdown loading failed:', error);
+        if (!this.enableFallback) {
+          console.error('🚨 CvService: Fallback disabled, API failure is critical');
+        }
+        return of(null);
+      })
+    );
+  }
+
+  private loadMarkdownFromFile(): Observable<MarkdownCVResponse | null> {
+    const filePath = 'assets/docs/Jose Joaquin Alvarez Munoz - Extended CV.md';
+    
+    if (environment.debug?.enableApiLogging) {
+      console.log('📄 CvService: Falling back to local markdown file:', filePath);
+    }
+    
+    return this.http.get(filePath, { responseType: 'text' }).pipe(
+      map(content => ({
+        id: 0,
+        cv_id: 1,
+        cv_name: 'Jose Joaquín Álvarez Muñoz - Extended CV (Offline)',
+        file_name: 'Jose_Joaquin_Alvarez_Munoz_Extended_CV.md',
+        content: content,
+        file_size: content.length,
+        created_at: new Date().toISOString(),
+        updated_at: new Date().toISOString(),
+        mime_type: 'text/markdown'
+      } as MarkdownCVResponse)),
+      catchError(error => {
+        console.warn('❌ CvService: File markdown loading failed:', error);
+        return of(null);
+      })
+    );
+  }
+
+  private createFallbackMarkdownContent(): MarkdownCVResponse {
+    return {
+      id: 0,
+      cv_id: 1,
+      cv_name: 'CV Content Unavailable',
+      file_name: 'cv_unavailable.md',
+      content: '# CV Content Unavailable\n\nSorry, the CV content could not be loaded at this time. Please try again later or contact the administrator.',
+      file_size: 0,
+      created_at: new Date().toISOString(),
+      updated_at: new Date().toISOString(),
+      mime_type: 'text/markdown'
+    };
+  }
+
+  /**
+   * Get the current markdown CV content
+   * @returns Observable containing the current markdown CV response
+   */
+  getMarkdownCV(): Observable<MarkdownCVResponse | null> {
+    return this.markdownContent$;
+  }
+
+  /**
+   * Convenience method to get just the markdown content as a string
+   * @returns Observable containing only the markdown content string
+   */
+  getMarkdownContent(): Observable<string> {
+    return this.markdownContent$.pipe(
+      map(response => response?.content || 'CV not available')
+    );
+  }
+
+  /**
+   * Manually refresh markdown CV data (useful for retry scenarios)
+   * @param cvId The ID of the CV to refresh
+   */
+  refreshMarkdownCV(cvId: number): void {
+    this.loadMarkdownCV(cvId);
+  }
+
+  /**
+   * Check if data is loaded from API or fallback content
+   */
+  isMarkdownFromApi(): Observable<boolean> {
+    return this.markdownContent$.pipe(
+      map(content => {
+        if (!content) return false;
+        // API content will have proper ID and timestamps, fallback will have id: 0
+        return content.id > 0;
+      })
+    );
+  }
+
+  /**
+   * Get data source information for debugging
+   */
+  getMarkdownDataSource(): Observable<'api' | 'file' | 'fallback' | 'unknown'> {
+    return this.markdownContent$.pipe(
+      map(content => {
+        if (!content) return 'unknown';
+        if (content.id > 0) return 'api';
+        if (content.cv_name.includes('(Offline)')) return 'file';
+        return 'fallback';
+      })
+    );
   }
 }

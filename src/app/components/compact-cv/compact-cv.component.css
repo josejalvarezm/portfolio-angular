@@ -22,23 +22,97 @@
   border: 1px solid var(--clr-color-neutral-200);
   border-radius: 8px;
   margin-top: 10px;
+  background-color: var(--clr-color-neutral-0);
 }
 
+/* Rendered Markdown Styling */
 .cv-content h1,
-.cv-content h2 {
+.cv-content h2,
+.cv-content h3,
+.cv-content h4,
+.cv-content h5,
+.cv-content h6 {
   color: var(--clr-color-action-600);
-  margin-top: 20px;
-  margin-bottom: 10px;
+  margin-top: 24px;
+  margin-bottom: 12px;
+  font-weight: 600;
 }
 
 .cv-content h1 {
+  font-size: 2em;
   border-bottom: 2px solid var(--clr-color-action-600);
   padding-bottom: 10px;
 }
 
 .cv-content h2 {
+  font-size: 1.5em;
   border-bottom: 1px solid var(--clr-color-neutral-300);
   padding-bottom: 5px;
+}
+
+.cv-content h3 {
+  font-size: 1.25em;
+}
+
+.cv-content p {
+  margin: 12px 0;
+}
+
+.cv-content ul,
+.cv-content ol {
+  margin: 12px 0;
+  padding-left: 24px;
+}
+
+.cv-content li {
+  margin-bottom: 6px;
+}
+
+.cv-content strong {
+  color: var(--clr-color-action-700);
+  font-weight: 600;
+}
+
+.cv-content em {
+  font-style: italic;
+}
+
+.cv-content code {
+  background-color: var(--clr-color-neutral-100);
+  padding: 2px 4px;
+  border-radius: 3px;
+  font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+  font-size: 0.9em;
+}
+
+.cv-content pre {
+  background-color: var(--clr-color-neutral-100);
+  padding: 16px;
+  border-radius: 6px;
+  overflow-x: auto;
+  margin: 16px 0;
+}
+
+.cv-content pre code {
+  background: none;
+  padding: 0;
+}
+
+.cv-content blockquote {
+  border-left: 4px solid var(--clr-color-action-600);
+  padding-left: 16px;
+  margin: 16px 0;
+  color: var(--clr-color-neutral-700);
+  font-style: italic;
+}
+
+.cv-content a {
+  color: var(--clr-color-action-600);
+  text-decoration: none;
+}
+
+.cv-content a:hover {
+  text-decoration: underline;
 }
 
 /* Professional Download Section */

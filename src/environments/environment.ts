@@ -3,7 +3,7 @@ export const environment = {
   // Keep Lit in development mode for development builds
   litDevMode: true,
   
-  // Cloudflare Workers API Configuration
+  // Cloudflare Workers API Configuration - Single worker for all CV data
   apiUrl: 'https://api.d1.worker.{YOUR_DOMAIN}',
   
   // Fallback configuration

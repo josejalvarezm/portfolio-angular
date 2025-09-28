@@ -3,7 +3,7 @@ export const environment = {
   // Disable Lit development mode for production builds
   litDevMode: false,
   
-  // Cloudflare Workers API Configuration
+  // Cloudflare Workers API Configuration - Single worker for all CV data
   apiUrl: 'https://api.d1.worker.{YOUR_DOMAIN}',
   
   // Fallback configuration - critical for production resilience

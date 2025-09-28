@@ -108,7 +108,7 @@
           </div>
         </div>
 
-        <!-- CV Content -->
+        <!-- CV Content (Rendered Markdown) -->
         <div *ngIf="!isLoading && !error && htmlContent"
              class="cv-content"
              [innerHTML]="htmlContent"
@@ -127,16 +127,16 @@
           <h3 class="export-title">Export this preview as:</h3>
           <div class="btn-group btn-icon" role="group" aria-label="Export options">
             <button class="btn btn-sm btn-outline"
-                    (click)="downloadTextCV()"
-                    title="Export Extended CV as plain text (ATS friendly)">
+                    (click)="downloadMarkdownCV()"
+                    title="Export CV as Markdown file">
               <cds-icon shape="file"></cds-icon>
-              TXT
+              Markdown
             </button>
             <button class="btn btn-sm btn-outline"
-                    (click)="downloadHtmlCV()"
-                    title="Export Extended CV as HTML with formatting">
-              <cds-icon shape="world"></cds-icon>
-              HTML
+                    (click)="downloadTextCV()"
+                    title="Export CV as plain text (ATS friendly)">
+              <cds-icon shape="file-group"></cds-icon>
+              TXT
             </button>
             <button class="btn btn-sm btn-outline"
                     (click)="downloadCompactPDF()"
@@ -145,10 +145,10 @@
               PDF
             </button>
             <button class="btn btn-sm btn-outline"
-                    (click)="openPrintableCV()"
-                    title="Open Extended CV print preview">
+                    (click)="openMarkdownViewer()"
+                    title="Open CV in new window for viewing/printing">
               <cds-icon shape="printer"></cds-icon>
-              Print
+              View/Print
             </button>
           </div>
         </div>
