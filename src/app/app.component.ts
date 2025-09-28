@@ -249,33 +249,25 @@ export class AppComponent implements OnInit, OnDestroy {
       const subscription = this.cvService.getMarkdownCV().subscribe({
         next: async (response) => {
           try {
-            console.log('📥 Received API response:', response);
+            console.log('CV content received from API');
             
             if (response && response.content) {
-              console.log('📝 Markdown content length:', response.content.length);
-              
               // Convert markdown to HTML
               const marked = await import('marked');
               const htmlContent = await marked.marked(response.content);
-              
-              console.log('🔄 HTML content length:', htmlContent.length);
-              console.log('🔍 HTML preview:', htmlContent.substring(0, 200) + '...');
 
-              // Generate filename
+              // Generate filename based on type and CV metadata
               const fileName = type === 'executive'
-                ? 'Jose_Joaquin_Alvarez_Munoz_Executive_CV.pdf'
-                : 'Jose_Joaquin_Alvarez_Munoz_Extended_CV.pdf';
+                ? response.file_name?.replace('.md', '_Executive.pdf') || 'Jose_Joaquin_Alvarez_Munoz_Executive_CV.pdf'
+                : response.file_name?.replace('.md', '_Extended.pdf') || 'Jose_Joaquin_Alvarez_Munoz_Extended_CV.pdf';
 
-              console.log('📁 Generating PDF with filename:', fileName);
-
-              // Generate PDF with simple approach
+              // Generate PDF
               await this.pdfGenerator.generatePdf(htmlContent, fileName);
               
-              console.log('✅ PDF generation completed');
+              console.log('PDF generated successfully:', fileName);
             } else {
-              console.warn('⚠️ No content received from API');
-              // Fallback to test content
-              await this.pdfGenerator.generatePdf('<h1>Jose Álvarez</h1><p>Professional CV</p><p>Test content for PDF generation.</p>', 'Test_CV.pdf');
+              console.warn('No CV content available from API');
+              alert('No CV content available. Please try again later.');
             }
           } catch (pdfError) {
             console.error('❌ PDF generation error:', pdfError);
