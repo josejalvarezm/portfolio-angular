@@ -4,6 +4,7 @@ import { ClarityModule } from '@clr/angular';
 import { HttpClient } from '@angular/common/http';
 import { Observable, Subscription } from 'rxjs';
 import { CvService, CVData, MarkdownCVResponse } from '../../services/cv.service';
+import { PdfGeneratorService } from '../../services/pdf-generator.service';
 import { marked } from 'marked';
 import {
   ClarityIcons,
@@ -52,7 +53,11 @@ export class CompactCvComponent implements OnInit, OnDestroy {
   
   private subscription?: Subscription;
 
-  constructor(private cvService: CvService, private http: HttpClient) {}
+  constructor(
+    private cvService: CvService, 
+    private http: HttpClient,
+    private pdfGenerator: PdfGeneratorService
+  ) {}
 
   ngOnInit(): void {
     this.loadMarkdownContent();
@@ -213,7 +218,65 @@ export class CompactCvComponent implements OnInit, OnDestroy {
     window.URL.revokeObjectURL(url);
   }
 
+  /**
+   * Generate and download PDF from the rendered markdown content
+   */
+  async downloadGeneratedPDF(): Promise<void> {
+    if (!this.htmlContent || this.isLoading) {
+      console.warn('No content available for PDF generation');
+      return;
+    }
 
+    try {
+      // Show loading state
+      this.isLoading = true;
 
+      // Generate filename based on CV metadata
+      const fileName = this.cvMetadata?.file_name?.replace('.md', '.pdf') || 
+                      'Jose_Joaquin_Alvarez_Munoz_CV.pdf';
 
+      // Get executive PDF options for professional formatting
+      const pdfOptions = this.pdfGenerator.getExecutiveOptions(fileName);
+
+      // Generate PDF from the rendered HTML content
+      await this.pdfGenerator.generatePdf(this.htmlContent, fileName, pdfOptions);
+
+    } catch (error) {
+      console.error('Error generating PDF:', error);
+      this.error = 'Failed to generate PDF. Please try again.';
+    } finally {
+      this.isLoading = false;
+    }
+  }
+
+  /**
+   * Generate and download extended PDF from the rendered markdown content
+   */
+  async downloadGeneratedExtendedPDF(): Promise<void> {
+    if (!this.htmlContent || this.isLoading) {
+      console.warn('No content available for PDF generation');
+      return;
+    }
+
+    try {
+      // Show loading state
+      this.isLoading = true;
+
+      // Generate filename for extended version
+      const fileName = this.cvMetadata?.file_name?.replace('.md', '_Extended.pdf') || 
+                      'Jose_Joaquin_Alvarez_Munoz_Extended_CV.pdf';
+
+      // Get extended PDF options for detailed formatting
+      const pdfOptions = this.pdfGenerator.getExtendedOptions(fileName);
+
+      // Generate PDF from the rendered HTML content
+      await this.pdfGenerator.generatePdf(this.htmlContent, fileName, pdfOptions);
+
+    } catch (error) {
+      console.error('Error generating extended PDF:', error);
+      this.error = 'Failed to generate extended PDF. Please try again.';
+    } finally {
+      this.isLoading = false;
+    }
+  }
 }

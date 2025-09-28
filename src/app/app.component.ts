@@ -4,6 +4,8 @@ import { RouterModule, Router, NavigationEnd, NavigationStart } from '@angular/r
 import { CommonModule } from '@angular/common';
 import { map } from 'rxjs/operators';
 import { CvApiService } from './services/cv-api.service';
+import { CvService } from './services/cv.service';
+import { PdfGeneratorService } from './services/pdf-generator.service';
 import { Subscription } from 'rxjs';
 import {
   ClarityIcons,
@@ -89,7 +91,12 @@ export class AppComponent implements OnInit, OnDestroy {
   isNavCollapsed = false;
   isMobile = false;
 
-  constructor(private router: Router, private cvApiService: CvApiService) {
+  constructor(
+    private router: Router, 
+    private cvApiService: CvApiService,
+    private cvService: CvService,
+    private pdfGenerator: PdfGeneratorService
+  ) {
     // Initialize navigation state based on screen size
     this.checkScreenSize();
     // Listen for window resize events
@@ -199,7 +206,16 @@ export class AppComponent implements OnInit, OnDestroy {
   onCVSelectionChange(event: Event): void {
     const target = event.target as HTMLSelectElement | null;
     if (target && target.value) {
-      this.downloadCV(target.value as 'executive' | 'extended');
+      const value = target.value;
+      
+      if (value === 'executive-generated') {
+        this.generatePDFFromAPI('executive');
+      } else if (value === 'extended-generated') {
+        this.generatePDFFromAPI('extended');
+      } else {
+        this.downloadCV(value as 'executive' | 'extended');
+      }
+      
       // Reset the select to show "Download CV" again
       target.value = '';
     }
@@ -219,5 +235,48 @@ export class AppComponent implements OnInit, OnDestroy {
     link.href = filePath;
     link.download = fileName;
     link.click();
+  }
+
+  // Method to generate PDF from API content
+  async generatePDFFromAPI(type: 'executive' | 'extended' = 'executive'): Promise<void> {
+    try {
+      // Load markdown content from API
+      this.cvService.loadMarkdownCV(1); // Default CV ID
+
+      // Subscribe to get the content
+      const subscription = this.cvService.getMarkdownCV().subscribe({
+        next: async (response) => {
+          if (response && response.content) {
+            // Convert markdown to HTML
+            const marked = await import('marked');
+            const htmlContent = await marked.marked(response.content);
+
+            // Generate filename
+            const fileName = type === 'executive'
+              ? 'Jose_Joaquin_Alvarez_Munoz_Executive_CV.pdf'
+              : 'Jose_Joaquin_Alvarez_Munoz_Extended_CV.pdf';
+
+            // Get appropriate PDF options
+            const pdfOptions = type === 'executive'
+              ? this.pdfGenerator.getExecutiveOptions(fileName)
+              : this.pdfGenerator.getExtendedOptions(fileName);
+
+            // Generate PDF
+            await this.pdfGenerator.generatePdf(htmlContent, fileName, pdfOptions);
+          }
+          subscription.unsubscribe();
+        },
+        error: (error) => {
+          console.error('Error loading CV content for PDF generation:', error);
+          // Fallback to asset-based download
+          this.downloadCV(type);
+          subscription.unsubscribe();
+        }
+      });
+    } catch (error) {
+      console.error('Error generating PDF from API:', error);
+      // Fallback to asset-based download
+      this.downloadCV(type);
+    }
   }
 }

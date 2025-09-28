@@ -142,7 +142,14 @@
                     (click)="downloadCompactPDF()"
                     title="Download Executive CV PDF (from assets)">
               <cds-icon shape="file-zip"></cds-icon>
-              PDF
+              PDF (Assets)
+            </button>
+            <button class="btn btn-sm btn-primary"
+                    (click)="downloadGeneratedPDF()"
+                    [disabled]="isLoading || !htmlContent"
+                    title="Generate PDF from current content">
+              <cds-icon shape="download"></cds-icon>
+              Generate PDF
             </button>
             <button class="btn btn-sm btn-outline"
                     (click)="openMarkdownViewer()"
