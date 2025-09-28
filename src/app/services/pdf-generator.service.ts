@@ -19,7 +19,6 @@ export class PdfGeneratorService {
 
   async generatePdf(htmlContent: string, fileName: string = 'document.pdf', customOptions?: Partial<PdfOptions>): Promise<void> {
     try {
-      console.log('Starting PDF generation with PDFMake...');
 
       // Dynamic imports for PDFMake and fonts
       const pdfMakeModule = await import('pdfmake/build/pdfmake');

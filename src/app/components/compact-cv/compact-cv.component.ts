@@ -201,9 +201,25 @@ export class CompactCvComponent implements OnInit, OnDestroy {
     this.downloadFullCV('executive');
   }
 
-  downloadFullCV(type: 'executive' | 'extended'): void {
-    // Use the service method that handles API-first approach with fallback
-    this.cvService.downloadPdfCV(type);
+  async downloadFullCV(type: 'executive' | 'extended'): Promise<void> {
+    if (!this.htmlContent || this.isLoading) {
+      console.warn('No content available for PDF generation');
+      return;
+    }
+
+    try {
+      // Use the PDF generator with tight spacing for both executive and extended
+      const options = type === 'executive' 
+        ? this.pdfGenerator.getExecutiveOptions()
+        : this.pdfGenerator.getExtendedOptions();
+
+      await this.pdfGenerator.generatePdf(this.htmlContent, options.filename, options);
+      console.log(`${type} CV PDF generated successfully`);
+    } catch (error) {
+      console.error(`Error generating ${type} PDF:`, error);
+      // Fallback to the original service method if PDF generation fails  
+      this.cvService.downloadPdfCV(type);
+    }
   }
 
   // Helper method to download files
