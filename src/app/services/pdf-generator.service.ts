@@ -39,8 +39,13 @@ export class PdfGeneratorService {
       tempDiv.innerHTML = htmlContent;
       document.body.appendChild(tempDiv);
 
-      // Convert HTML to PDFMake format
-      const content = htmlToPdfmake(tempDiv.innerHTML);
+        // Convert HTML to PDFMake format with forced paragraph margin
+        const content = htmlToPdfmake(tempDiv.innerHTML, {
+          defaultStyles: {
+            p: { margin: [0, 0, 0, 0] },
+            div: { margin: [0, 0, 0, 0] }
+          }
+        });
 
       // Remove the temporary div
       document.body.removeChild(tempDiv);
@@ -52,11 +57,11 @@ export class PdfGeneratorService {
           font: 'Roboto'
         },
         styles: {
-          'h1': { fontSize: 22, bold: true, margin: [0, 0, 0, 20] as [number, number, number, number] },
-          'h2': { fontSize: 18, bold: true, margin: [0, 10, 0, 10] as [number, number, number, number] },
-          'h3': { fontSize: 16, bold: true, margin: [0, 5, 0, 5] as [number, number, number, number] },
-          'h4': { fontSize: 14, bold: true, margin: [0, 5, 0, 5] as [number, number, number, number] },
-          'p': { margin: [0, 0, 0, 10] as [number, number, number, number] },
+          'h1': { fontSize: 22, bold: true, margin: [0, 0, 0, 0] as [number, number, number, number] },
+          'h2': { fontSize: 18, bold: true, margin: [0, 10, 0, 0] as [number, number, number, number] },
+          'h3': { fontSize: 16, bold: true, margin: [0, 5, 0, 0] as [number, number, number, number] },
+          'h4': { fontSize: 14, bold: true, margin: [0, 5, 0, 0] as [number, number, number, number] },
+          'p': { margin: [0, 0, 0, 0] as [number, number, number, number] },
           'ul': { margin: [0, 0, 0, 10] as [number, number, number, number] },
           'ol': { margin: [0, 0, 0, 10] as [number, number, number, number] },
         },
