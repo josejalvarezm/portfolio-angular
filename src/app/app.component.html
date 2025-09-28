@@ -21,8 +21,12 @@
     </div>
     <div class="header-actions">
       <clr-select-container class="header-cv-select">
-        <select clrSelect name="cvType" (change)="onCVSelectionChange($event)" aria-label="Download CV options">
-          <option value="" disabled selected>Download CV</option>
+        <select clrSelect name="cvType" (change)="onCVSelectionChange($event)" 
+                aria-label="Download CV options" 
+                [disabled]="isPdfGenerating">
+          <option value="" disabled selected>
+            {{ isPdfGenerating ? 'Generating PDF...' : 'Download CV' }}
+          </option>
           <option value="executive-generated">Executive CV</option>
           <option value="extended-generated">Extended CV</option>
         </select>

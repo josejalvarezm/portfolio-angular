@@ -88,6 +88,7 @@ export class AppComponent implements OnInit, OnDestroy {
   private loadingSubscription?: Subscription;
   isRouteLoading = false;
   isApiLoading = false;
+  isPdfGenerating = false;
   isNavCollapsed = false;
   isMobile = false;
 
@@ -237,56 +238,75 @@ export class AppComponent implements OnInit, OnDestroy {
     link.click();
   }
 
-  // Method to generate PDF from API content
+  // Method to generate PDF from API content with proper loading states
   async generatePDFFromAPI(type: 'executive' | 'extended' = 'executive'): Promise<void> {
     try {
+      this.isPdfGenerating = true;
       console.log('🚀 Starting PDF generation from API...');
       
-      // Load markdown content from API
-      this.cvService.loadMarkdownCV(1); // Default CV ID
-
-      // Subscribe to get the content
-      const subscription = this.cvService.getMarkdownCV().subscribe({
-        next: async (response) => {
-          try {
-            console.log('CV content received from API');
-            
+      // First, trigger the API call and wait for the response
+      this.cvService.loadMarkdownCV(1); // Trigger the API call
+      
+      // Create a promise that waits for the API response
+      const cvContent = await new Promise<any>((resolve, reject) => {
+        const subscription = this.cvService.getMarkdownCV().subscribe({
+          next: (response) => {
             if (response && response.content) {
-              // Convert markdown to HTML
-              const marked = await import('marked');
-              const htmlContent = await marked.marked(response.content);
-
-              // Generate filename based on type and CV metadata
-              const fileName = type === 'executive'
-                ? response.file_name?.replace('.md', '_Executive.pdf') || 'Jose_Joaquin_Alvarez_Munoz_Executive_CV.pdf'
-                : response.file_name?.replace('.md', '_Extended.pdf') || 'Jose_Joaquin_Alvarez_Munoz_Extended_CV.pdf';
-
-              // Generate PDF
-              await this.pdfGenerator.generatePdf(htmlContent, fileName);
-              
-              console.log('PDF generated successfully:', fileName);
+              console.log('✅ CV content received, length:', response.content.length);
+              subscription.unsubscribe();
+              resolve(response);
+            } else if (response === null) {
+              // Still loading, wait for next emission
+              console.log('⏳ Still waiting for API response...');
             } else {
-              console.warn('No CV content available from API');
-              alert('No CV content available. Please try again later.');
+              // Empty response after API call completed
+              subscription.unsubscribe();
+              reject(new Error('No CV content available from API'));
             }
-          } catch (pdfError) {
-            console.error('❌ PDF generation error:', pdfError);
-            alert(`PDF Generation Error: ${pdfError}`);
+          },
+          error: (apiError) => {
+            console.error('❌ API error:', apiError);
+            subscription.unsubscribe();
+            reject(apiError);
           }
+        });
+        
+        // Timeout after 10 seconds
+        setTimeout(() => {
           subscription.unsubscribe();
-        },
-        error: (error) => {
-          console.error('❌ API error:', error);
-          // Generate test PDF to check if the issue is with API or PDF generation
-          this.pdfGenerator.generatePdf('<h1>Test CV</h1><p>API failed, generating test PDF</p>', 'Test_CV.pdf')
-            .then(() => console.log('✅ Test PDF generated'))
-            .catch(err => console.error('❌ Test PDF failed:', err));
-          subscription.unsubscribe();
-        }
+          reject(new Error('API request timeout - please try again'));
+        }, 10000);
       });
+
+      // Now we have the content, proceed with PDF generation
+      if (cvContent && cvContent.content) {
+        console.log('🔄 Converting markdown to HTML...');
+        
+        // Convert markdown to HTML
+        const marked = await import('marked');
+        const htmlContent = await marked.marked(cvContent.content);
+
+        // Generate filename based on type and CV metadata
+        const fileName = type === 'executive'
+          ? cvContent.file_name?.replace('.md', '_Executive.pdf') || 'Jose_Joaquin_Alvarez_Munoz_Executive_CV.pdf'
+          : cvContent.file_name?.replace('.md', '_Extended.pdf') || 'Jose_Joaquin_Alvarez_Munoz_Extended_CV.pdf';
+
+        console.log('📄 Generating PDF with filename:', fileName);
+
+        // Generate PDF
+        await this.pdfGenerator.generatePdf(htmlContent, fileName);
+        
+        console.log('✅ PDF generated successfully:', fileName);
+      } else {
+        throw new Error('Invalid CV content received from API');
+      }
+      
     } catch (error) {
-      console.error('❌ General error:', error);
-      alert(`Error: ${error}`);
+      console.error('❌ PDF generation error:', error);
+      // Show a brief, non-intrusive error message
+      console.error('PDF generation failed. Please check console for details.');
+    } finally {
+      this.isPdfGenerating = false;
     }
   }
 }
