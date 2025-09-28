@@ -63,7 +63,7 @@ We'll use Clarity's main container layout pattern with:
           <!-- Optional profile image -->
           <div class="card-media-description">
             <span class="card-media-title">Jose Joaquín Álvarez Muñoz</span>
-            <span class="card-media-text">Senior Full-Stack Software Developer</span>
+            <span class="card-media-text">Principal Engineer</span>
           </div>
         </div>
         <div class="card-text">
