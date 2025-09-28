@@ -53,14 +53,15 @@ export class PdfGeneratorService {
       const docDefinition = {
         content: content,
         defaultStyle: {
-          font: 'Roboto'
+          font: 'Roboto',
+          alignment: 'justify'
         },
         styles: {
           'h1': { fontSize: 22, bold: true, margin: [0, 0, 0, 0] as [number, number, number, number] },
           'h2': { fontSize: 18, bold: true, margin: [0, 10, 0, 0] as [number, number, number, number] },
           'h3': { fontSize: 16, bold: true, margin: [0, 5, 0, 0] as [number, number, number, number] },
           'h4': { fontSize: 14, bold: true, margin: [0, 5, 0, 0] as [number, number, number, number] },
-          'p': { margin: [0, 0, 0, 0] as [number, number, number, number] },
+          'p': { margin: [0, 0, 0, 0] as [number, number, number, number], alignment: 'justify' },
           'ul': { margin: [0, 0, 0, 10] as [number, number, number, number] },
           'ol': { margin: [0, 0, 0, 10] as [number, number, number, number] },
         },
