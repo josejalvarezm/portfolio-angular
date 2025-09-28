@@ -93,21 +93,24 @@ export class PdfGeneratorService {
         }
       };
 
-      // Create a container optimized for PDF generation
+      // Create a VISIBLE container for debugging (we'll make it visible temporarily)
       const container = document.createElement('div');
-      container.style.position = 'absolute';
-      container.style.left = '-9999px';
-      container.style.top = '0';
-      container.style.width = '8.5in';
-      container.style.minHeight = '11in';
+      container.style.position = 'fixed';
+      container.style.left = '50px';
+      container.style.top = '50px';
+      container.style.width = '700px';
+      container.style.height = '500px';
       container.style.backgroundColor = 'white';
-      container.style.padding = '0.5in';
+      container.style.border = '3px solid red';
+      container.style.padding = '20px';
       container.style.margin = '0';
       container.style.fontFamily = 'Times, serif';
       container.style.fontSize = '12pt';
-      container.style.lineHeight = '1.5';
+      container.style.lineHeight = '1.4';
       container.style.color = 'black';
-      container.style.boxSizing = 'border-box';
+      container.style.zIndex = '10000';
+      container.style.overflow = 'auto';
+      container.style.boxShadow = '0 4px 8px rgba(0,0,0,0.3)';
       
       // Process HTML content for professional PDF formatting
       let processedContent = htmlContent;
@@ -123,61 +126,89 @@ export class PdfGeneratorService {
       processedContent = processedContent.replace(/<strong>/gi, '<strong style="color: #2c3e50; font-weight: 600;">');
       processedContent = processedContent.replace(/<em>/gi, '<em style="color: #7f8c8d; font-style: italic;">');
       
-      // Wrap in professional container
+      // Create test content if original content is empty or problematic
+      const testContent = `
+        <h1>José Joaquín Álvarez Muñoz</h1>
+        <h2>Professional CV - Test Generation</h2>
+        <p><strong>Content Status:</strong> Original content length = ${htmlContent?.length || 0}</p>
+        <p>This is a test PDF to verify the generation is working.</p>
+        <hr>
+        <h3>Original Content Preview:</h3>
+        <div style="border: 1px solid #ccc; padding: 10px; background: #f9f9f9; font-size: 10pt;">
+          ${processedContent ? processedContent.substring(0, 1000) + '...' : 'No content available'}
+        </div>
+      `;
+
+      // Use test content for now to ensure PDF works
       const finalContent = `
-        <div style="color: #333; font-family: 'Times New Roman', Times, serif; font-size: 11pt; line-height: 1.4; background: white; padding: 0; margin: 0;">
-          ${processedContent}
+        <div style="color: black; font-family: Arial, sans-serif; font-size: 12pt; line-height: 1.4; background: white; padding: 20px;">
+          ${testContent}
         </div>
       `;
       
       container.innerHTML = finalContent;
       
-      // Add container to DOM (hidden off-screen)
+      // Add container to DOM (visible for debugging)
       document.body.appendChild(container);
-      console.log('📦 PDF container created and added to DOM');
-      console.log('📄 Content prepared for PDF generation');
+      console.log('📦 VISIBLE PDF container added - you should see a RED border');
+      console.log('📄 Content length:', container.innerHTML.length);
+      console.log('📝 Content preview:', container.innerHTML.substring(0, 300));
       
-      // Wait for content to render
-      await new Promise(resolve => setTimeout(resolve, 500));
+      // Wait for rendering and show user the content
+      await new Promise(resolve => setTimeout(resolve, 1000));
       
-      console.log('🔄 Generating PDF...');
+      const shouldProceed = confirm('You should see the content in a RED bordered box. Does it look correct? Click OK to generate PDF, Cancel to stop.');
       
-      // Updated options for better compatibility  
-      const updatedOptions = {
-        margin: 0.5,
+      if (!shouldProceed) {
+        document.body.removeChild(container);
+        throw new Error('PDF generation cancelled by user');
+      }
+      
+      console.log('🔄 User confirmed content looks good, generating PDF...');
+      
+      // Simple, reliable options for PDF generation
+      const pdfOptions = {
+        margin: 20,
         filename: fileName,
         image: { 
           type: 'jpeg' as const, 
-          quality: 0.98 
+          quality: 0.95 
         },
         html2canvas: { 
-          scale: 1,
+          scale: 2,
           useCORS: true,
           allowTaint: true,
-          backgroundColor: '#ffffff',
-          logging: false,
-          letterRendering: true
+          backgroundColor: 'white',
+          logging: true
         },
         jsPDF: { 
-          unit: 'in', 
-          format: 'letter', 
-          orientation: 'portrait' as const,
-          compress: true
+          unit: 'mm', 
+          format: 'a4', 
+          orientation: 'portrait' as const
         }
       };
       
       try {
+        console.log('About to call html2pdf with options:', pdfOptions);
+        
         // Generate the PDF
-        await html2pdf().from(container).set(updatedOptions).save();
-        console.log('✅ PDF generated successfully!');
+        const result = await html2pdf().from(container).set(pdfOptions).save();
+        console.log('✅ PDF generated successfully!', result);
+        
+        alert('PDF generation completed! Check your downloads folder.');
+        
       } catch (pdfError) {
         console.error('❌ PDF generation failed:', pdfError);
+        alert(`PDF generation failed: ${pdfError instanceof Error ? pdfError.message : String(pdfError)}`);
         throw pdfError;
       } finally {
-        // Clean up the container
-        if (document.body.contains(container)) {
-          document.body.removeChild(container);
-        }
+        // Clean up the container after a delay
+        setTimeout(() => {
+          if (document.body.contains(container)) {
+            document.body.removeChild(container);
+            console.log('Container removed from DOM');
+          }
+        }, 3000);
       }
 
     } catch (error) {
