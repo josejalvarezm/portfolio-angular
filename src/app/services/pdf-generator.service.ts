@@ -75,9 +75,9 @@ export class PdfGeneratorService {
         throw new Error('No HTML content provided for PDF generation');
       }
 
-      // High-quality options for crisp text rendering
+      // High-quality options for crisp text rendering with better margins
       const options = {
-        margin: 0.5,
+        margin: 15, // 15mm margins on all sides to prevent text truncation
         filename: fileName,
         image: { 
           type: 'png' as const, 
@@ -118,10 +118,10 @@ export class PdfGeneratorService {
       overlay.style.justifyContent = 'center';
       overlay.style.fontFamily = 'Arial, sans-serif';
       overlay.innerHTML = `
-        <div style="text-align: center; padding: 20px; background: white; border-radius: 8px; box-shadow: 0 4px 20px rgba(0,0,0,0.15);">
+        <div style="text-align: center; padding: 20px; background: white; border-radius: 8px; box-shadow: 0 4px 20px rgba(0,0,0,0.15); font-family: 'Metropolis', 'Clarity City', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;">
           <div style="width: 50px; height: 50px; border: 4px solid #f3f3f3; border-top: 4px solid #3498db; border-radius: 50%; animation: spin 2s linear infinite; margin: 0 auto 15px;"></div>
-          <h3 style="margin: 0 0 10px 0; color: #2c3e50;">Generating PDF...</h3>
-          <p style="margin: 0; color: #7f8c8d; font-size: 14px;">Please wait while we prepare your CV</p>
+          <h3 style="margin: 0 0 10px 0; color: #2c3e50; font-family: 'Metropolis', 'Clarity City', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-weight: 600;">Generating PDF...</h3>
+          <p style="margin: 0; color: #7f8c8d; font-size: 14px; font-family: 'Metropolis', 'Clarity City', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;">Please wait while we prepare your CV</p>
           <style>
             @keyframes spin {
               0% { transform: rotate(0deg); }
@@ -138,7 +138,7 @@ export class PdfGeneratorService {
       container.style.width = '210mm'; // A4 width in mm for precise sizing
       container.style.minHeight = '297mm'; // A4 height in mm
       container.style.backgroundColor = 'white';
-      container.style.padding = '20mm';
+      container.style.padding = '10mm'; // Reduced padding since PDF margins are larger
       container.style.margin = '20px auto';
       container.style.fontFamily = '"Times New Roman", "Liberation Serif", serif'; // Better font for PDF
       container.style.fontSize = '12pt'; // Use points for better PDF rendering
@@ -212,9 +212,9 @@ export class PdfGeneratorService {
       
       console.log('🔄 Starting PDF generation (no user confirmation this time)...');
       
-      // High-quality options for crisp text
+      // High-quality options for crisp text with proper margins
       const pdfOptions = {
-        margin: 0.5,
+        margin: 15, // 15mm margins on all sides to prevent text truncation
         filename: fileName,
         image: { 
           type: 'png' as const, 
