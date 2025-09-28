@@ -140,7 +140,7 @@ export class PdfGeneratorService {
       container.style.backgroundColor = 'white';
       container.style.padding = '10mm'; // Reduced padding since PDF margins are larger
       container.style.margin = '20px auto';
-      container.style.fontFamily = '"Times New Roman", "Liberation Serif", serif'; // Better font for PDF
+      container.style.fontFamily = '"Segoe UI", "Helvetica Neue", Arial, sans-serif'; // Modern professional font for PDF
       container.style.fontSize = '12pt'; // Use points for better PDF rendering
       container.style.lineHeight = '1.5';
       container.style.color = '#000000'; // Pure black for crisp text
@@ -156,40 +156,40 @@ export class PdfGeneratorService {
       // Process HTML content for professional PDF formatting
       let processedContent = htmlContent;
       
-      // Enhance content with consistent Times New Roman font throughout
-      processedContent = processedContent.replace(/<h1>/gi, '<h1 style="color: #000000; font-family: \'Times New Roman\', serif; font-size: 18pt; margin: 0 0 12pt 0; font-weight: bold; text-align: center; border-bottom: 1pt solid #000000; padding-bottom: 6pt;">');
-      processedContent = processedContent.replace(/<h2>/gi, '<h2 style="color: #000000; font-family: \'Times New Roman\', serif; font-size: 14pt; margin: 12pt 0 6pt 0; font-weight: bold; border-bottom: 0.5pt solid #666666; padding-bottom: 2pt;">');
-      processedContent = processedContent.replace(/<h3>/gi, '<h3 style="color: #000000; font-family: \'Times New Roman\', serif; font-size: 12pt; margin: 8pt 0 4pt 0; font-weight: bold;">');
-      processedContent = processedContent.replace(/<h4>/gi, '<h4 style="color: #000000; font-family: \'Times New Roman\', serif; font-size: 11pt; margin: 6pt 0 3pt 0; font-weight: bold;">');
-      processedContent = processedContent.replace(/<h5>/gi, '<h5 style="color: #000000; font-family: \'Times New Roman\', serif; font-size: 10pt; margin: 4pt 0 2pt 0; font-weight: bold;">');
-      processedContent = processedContent.replace(/<h6>/gi, '<h6 style="color: #000000; font-family: \'Times New Roman\', serif; font-size: 9pt; margin: 3pt 0 2pt 0; font-weight: bold;">');
-      processedContent = processedContent.replace(/<p>/gi, '<p style="color: #000000; font-family: \'Times New Roman\', serif; font-size: 11pt; margin: 4pt 0; line-height: 1.4; text-align: justify;">');
-      processedContent = processedContent.replace(/<ul>/gi, '<ul style="color: #000000; font-family: \'Times New Roman\', serif; font-size: 11pt; margin: 6pt 0 6pt 15pt; line-height: 1.4;">');
-      processedContent = processedContent.replace(/<ol>/gi, '<ol style="color: #000000; font-family: \'Times New Roman\', serif; font-size: 11pt; margin: 6pt 0 6pt 15pt; line-height: 1.4;">');
-      processedContent = processedContent.replace(/<li>/gi, '<li style="color: #000000; font-family: \'Times New Roman\', serif; font-size: 11pt; margin: 2pt 0; line-height: 1.4;">');
-      processedContent = processedContent.replace(/<strong>/gi, '<strong style="color: #000000; font-family: \'Times New Roman\', serif; font-weight: bold;">');
-      processedContent = processedContent.replace(/<em>/gi, '<em style="color: #000000; font-family: \'Times New Roman\', serif; font-style: italic;">');
-      processedContent = processedContent.replace(/<b>/gi, '<b style="color: #000000; font-family: \'Times New Roman\', serif; font-weight: bold;">');
-      processedContent = processedContent.replace(/<i>/gi, '<i style="color: #000000; font-family: \'Times New Roman\', serif; font-style: italic;">');
-      processedContent = processedContent.replace(/<span>/gi, '<span style="color: #000000; font-family: \'Times New Roman\', serif;">');
-      processedContent = processedContent.replace(/<div>/gi, '<div style="color: #000000; font-family: \'Times New Roman\', serif;">');
-      processedContent = processedContent.replace(/<a>/gi, '<a style="color: #000000; font-family: \'Times New Roman\', serif; text-decoration: underline;">');
-      processedContent = processedContent.replace(/<code>/gi, '<code style="color: #000000; font-family: \'Times New Roman\', monospace; background-color: #f5f5f5; padding: 1pt 2pt;">');
-      processedContent = processedContent.replace(/<pre>/gi, '<pre style="color: #000000; font-family: \'Times New Roman\', monospace; background-color: #f5f5f5; padding: 6pt; margin: 6pt 0;">');
+      // Enhance content with consistent modern professional font throughout
+      processedContent = processedContent.replace(/<h1>/gi, '<h1 style="color: #000000; font-family: \'Segoe UI\', \'Helvetica Neue\', Arial, sans-serif; font-size: 18pt; margin: 0 0 12pt 0; font-weight: bold; text-align: center; border-bottom: 1pt solid #000000; padding-bottom: 6pt;">');
+      processedContent = processedContent.replace(/<h2>/gi, '<h2 style="color: #000000; font-family: \'Segoe UI\', \'Helvetica Neue\', Arial, sans-serif; font-size: 14pt; margin: 12pt 0 6pt 0; font-weight: bold; border-bottom: 0.5pt solid #666666; padding-bottom: 2pt;">');
+      processedContent = processedContent.replace(/<h3>/gi, '<h3 style="color: #000000; font-family: \'Segoe UI\', \'Helvetica Neue\', Arial, sans-serif; font-size: 12pt; margin: 8pt 0 4pt 0; font-weight: bold;">');
+      processedContent = processedContent.replace(/<h4>/gi, '<h4 style="color: #000000; font-family: \'Segoe UI\', \'Helvetica Neue\', Arial, sans-serif; font-size: 11pt; margin: 6pt 0 3pt 0; font-weight: bold;">');
+      processedContent = processedContent.replace(/<h5>/gi, '<h5 style="color: #000000; font-family: \'Segoe UI\', \'Helvetica Neue\', Arial, sans-serif; font-size: 10pt; margin: 4pt 0 2pt 0; font-weight: bold;">');
+      processedContent = processedContent.replace(/<h6>/gi, '<h6 style="color: #000000; font-family: \'Segoe UI\', \'Helvetica Neue\', Arial, sans-serif; font-size: 9pt; margin: 3pt 0 2pt 0; font-weight: bold;">');
+      processedContent = processedContent.replace(/<p>/gi, '<p style="color: #000000; font-family: \'Segoe UI\', \'Helvetica Neue\', Arial, sans-serif; font-size: 11pt; margin: 4pt 0; line-height: 1.4; text-align: justify;">');
+      processedContent = processedContent.replace(/<ul>/gi, '<ul style="color: #000000; font-family: \'Segoe UI\', \'Helvetica Neue\', Arial, sans-serif; font-size: 11pt; margin: 6pt 0 6pt 15pt; line-height: 1.4;">');
+      processedContent = processedContent.replace(/<ol>/gi, '<ol style="color: #000000; font-family: \'Segoe UI\', \'Helvetica Neue\', Arial, sans-serif; font-size: 11pt; margin: 6pt 0 6pt 15pt; line-height: 1.4;">');
+      processedContent = processedContent.replace(/<li>/gi, '<li style="color: #000000; font-family: \'Segoe UI\', \'Helvetica Neue\', Arial, sans-serif; font-size: 11pt; margin: 2pt 0; line-height: 1.4;">');
+      processedContent = processedContent.replace(/<strong>/gi, '<strong style="color: #000000; font-family: \'Segoe UI\', \'Helvetica Neue\', Arial, sans-serif; font-weight: bold;">');
+      processedContent = processedContent.replace(/<em>/gi, '<em style="color: #000000; font-family: \'Segoe UI\', \'Helvetica Neue\', Arial, sans-serif; font-style: italic;">');
+      processedContent = processedContent.replace(/<b>/gi, '<b style="color: #000000; font-family: \'Segoe UI\', \'Helvetica Neue\', Arial, sans-serif; font-weight: bold;">');
+      processedContent = processedContent.replace(/<i>/gi, '<i style="color: #000000; font-family: \'Segoe UI\', \'Helvetica Neue\', Arial, sans-serif; font-style: italic;">');
+      processedContent = processedContent.replace(/<span>/gi, '<span style="color: #000000; font-family: \'Segoe UI\', \'Helvetica Neue\', Arial, sans-serif;">');
+      processedContent = processedContent.replace(/<div>/gi, '<div style="color: #000000; font-family: \'Segoe UI\', \'Helvetica Neue\', Arial, sans-serif;">');
+      processedContent = processedContent.replace(/<a>/gi, '<a style="color: #000000; font-family: \'Segoe UI\', \'Helvetica Neue\', Arial, sans-serif; text-decoration: underline;">');
+      processedContent = processedContent.replace(/<code>/gi, '<code style="color: #000000; font-family: \'Consolas\', \'Monaco\', \'Courier New\', monospace; background-color: #f5f5f5; padding: 1pt 2pt;">');
+      processedContent = processedContent.replace(/<pre>/gi, '<pre style="color: #000000; font-family: \'Consolas\', \'Monaco\', \'Courier New\', monospace; background-color: #f5f5f5; padding: 6pt; margin: 6pt 0;">');
       
-      // High-quality content with scoped Times New Roman font (only for PDF container)
+      // High-quality content with scoped modern professional font (only for PDF container)
       const simpleContent = `
         <style>
           .pdf-content-container * {
-            font-family: 'Times New Roman', serif !important;
+            font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif !important;
             color: #000000 !important;
           }
         </style>
-        <div class="pdf-content-container" style="font-family: 'Times New Roman', serif; font-size: 12pt; line-height: 1.5; color: #000000; text-rendering: optimizeLegibility;">
-          <h1 style="font-size: 18pt; color: #000000; margin-bottom: 12pt; text-align: center; font-weight: bold; font-family: 'Times New Roman', serif;">José Joaquín Álvarez Muñoz</h1>
-          <h2 style="font-size: 14pt; color: #000000; margin: 12pt 0 6pt 0; font-weight: bold; font-family: 'Times New Roman', serif;">Professional CV</h2>
+        <div class="pdf-content-container" style="font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; font-size: 12pt; line-height: 1.5; color: #000000; text-rendering: optimizeLegibility;">
+          <h1 style="font-size: 18pt; color: #000000; margin-bottom: 12pt; text-align: center; font-weight: bold; font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;">José Joaquín Álvarez Muñoz</h1>
+          <h2 style="font-size: 14pt; color: #000000; margin: 12pt 0 6pt 0; font-weight: bold; font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;">Professional CV</h2>
           <hr style="margin: 12pt 0; border: 0.5pt solid #000000;">
-          <div style="font-size: 11pt; color: #000000; line-height: 1.4; font-family: 'Times New Roman', serif;">
+          <div style="font-size: 11pt; color: #000000; line-height: 1.4; font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;">
             ${processedContent || 'No content processed'}
           </div>
         </div>
