@@ -1154,4 +1154,67 @@ Immediately
       })
     );
   }
+
+  /**
+   * Download CV as PDF from Cloudflare Workers API
+   * Follows established service pattern with fallback to local assets
+   */
+  downloadPdfCV(type: 'executive' | 'extended' = 'executive'): void {
+    const cvId = 1; // CV ID in the database
+    const template = type === 'executive' ? 'executive' : 'default';
+    
+    const fileName = type === 'executive'
+      ? 'Jose Joaquin Alvarez Munoz - Executive CV.pdf'
+      : 'Jose Joaquin Alvarez Munoz - Extended CV.pdf';
+
+    // Try API first, then fallback to local assets
+    if (this.apiUrl && this.enableFallback) {
+      this.downloadPdfFromApi(cvId, template, fileName, type);
+    } else {
+      this.downloadPdfFromAssets(type, fileName);
+    }
+  }
+
+  /**
+   * Download PDF from Cloudflare Workers API
+   */
+  private downloadPdfFromApi(cvId: number, template: string, fileName: string, type: 'executive' | 'extended'): void {
+    const apiUrl = `${this.apiUrl}/api/cvs/${cvId}/pdf?template=${template}`;
+    
+    console.log('🚀 CvService: Attempting PDF download from API:', apiUrl);
+    
+    // Create download link that calls the API
+    const link = document.createElement('a');
+    link.href = apiUrl;
+    link.download = fileName;
+    link.target = '_blank'; // Opens in new tab if download fails
+    
+    // Handle fallback if API fails
+    link.onerror = () => {
+      console.warn('⚠️ CvService: API download failed, falling back to local assets');
+      this.downloadPdfFromAssets(type, fileName);
+    };
+    
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  }
+
+  /**
+   * Fallback: Download PDF from local assets
+   */
+  private downloadPdfFromAssets(type: 'executive' | 'extended', fileName: string): void {
+    const filePath = type === 'executive'
+      ? 'assets/docs/ExecutiveCV/Jose Joaquin Alvarez Munoz - Executive CV.pdf'
+      : 'assets/docs/ExtendedCV/Jose Joaquin Alvarez Munoz - Extended CV.pdf';
+
+    console.log('📂 CvService: Downloading PDF from local assets:', filePath);
+    
+    const link = document.createElement('a');
+    link.href = filePath;
+    link.download = fileName;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  }
 }

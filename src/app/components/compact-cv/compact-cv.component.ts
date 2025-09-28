@@ -197,18 +197,8 @@ export class CompactCvComponent implements OnInit, OnDestroy {
   }
 
   downloadFullCV(type: 'executive' | 'extended'): void {
-    const fileName = type === 'executive'
-      ? 'Jose Joaquin Alvarez Munoz - Executive CV.pdf'
-      : 'Jose Joaquin Alvarez Munoz - Extended CV.pdf';
-
-    const filePath = type === 'executive'
-      ? 'assets/docs/ExecutiveCV/Jose Joaquin Alvarez Munoz - Executive CV.pdf'
-      : 'assets/docs/ExtendedCV/Jose Joaquin Alvarez Munoz - Extended CV.pdf';
-
-    const link = document.createElement('a');
-    link.href = filePath;
-    link.download = fileName;
-    link.click();
+    // Use the service method that handles API-first approach with fallback
+    this.cvService.downloadPdfCV(type);
   }
 
   // Helper method to download files
