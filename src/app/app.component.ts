@@ -240,43 +240,61 @@ export class AppComponent implements OnInit, OnDestroy {
   // Method to generate PDF from API content
   async generatePDFFromAPI(type: 'executive' | 'extended' = 'executive'): Promise<void> {
     try {
+      console.log('🚀 Starting PDF generation from API...');
+      
       // Load markdown content from API
       this.cvService.loadMarkdownCV(1); // Default CV ID
 
       // Subscribe to get the content
       const subscription = this.cvService.getMarkdownCV().subscribe({
         next: async (response) => {
-          if (response && response.content) {
-            // Convert markdown to HTML
-            const marked = await import('marked');
-            const htmlContent = await marked.marked(response.content);
+          try {
+            console.log('📥 Received API response:', response);
+            
+            if (response && response.content) {
+              console.log('📝 Markdown content length:', response.content.length);
+              
+              // Convert markdown to HTML
+              const marked = await import('marked');
+              const htmlContent = await marked.marked(response.content);
+              
+              console.log('🔄 HTML content length:', htmlContent.length);
+              console.log('🔍 HTML preview:', htmlContent.substring(0, 200) + '...');
 
-            // Generate filename
-            const fileName = type === 'executive'
-              ? 'Jose_Joaquin_Alvarez_Munoz_Executive_CV.pdf'
-              : 'Jose_Joaquin_Alvarez_Munoz_Extended_CV.pdf';
+              // Generate filename
+              const fileName = type === 'executive'
+                ? 'Jose_Joaquin_Alvarez_Munoz_Executive_CV.pdf'
+                : 'Jose_Joaquin_Alvarez_Munoz_Extended_CV.pdf';
 
-            // Get appropriate PDF options
-            const pdfOptions = type === 'executive'
-              ? this.pdfGenerator.getExecutiveOptions(fileName)
-              : this.pdfGenerator.getExtendedOptions(fileName);
+              console.log('📁 Generating PDF with filename:', fileName);
 
-            // Generate PDF
-            await this.pdfGenerator.generatePdf(htmlContent, fileName, pdfOptions);
+              // Generate PDF with simple approach
+              await this.pdfGenerator.generatePdf(htmlContent, fileName);
+              
+              console.log('✅ PDF generation completed');
+            } else {
+              console.warn('⚠️ No content received from API');
+              // Fallback to test content
+              await this.pdfGenerator.generatePdf('<h1>Jose Álvarez</h1><p>Professional CV</p><p>Test content for PDF generation.</p>', 'Test_CV.pdf');
+            }
+          } catch (pdfError) {
+            console.error('❌ PDF generation error:', pdfError);
+            alert(`PDF Generation Error: ${pdfError}`);
           }
           subscription.unsubscribe();
         },
         error: (error) => {
-          console.error('Error loading CV content for PDF generation:', error);
-          // Fallback to asset-based download
-          this.downloadCV(type);
+          console.error('❌ API error:', error);
+          // Generate test PDF to check if the issue is with API or PDF generation
+          this.pdfGenerator.generatePdf('<h1>Test CV</h1><p>API failed, generating test PDF</p>', 'Test_CV.pdf')
+            .then(() => console.log('✅ Test PDF generated'))
+            .catch(err => console.error('❌ Test PDF failed:', err));
           subscription.unsubscribe();
         }
       });
     } catch (error) {
-      console.error('Error generating PDF from API:', error);
-      // Fallback to asset-based download
-      this.downloadCV(type);
+      console.error('❌ General error:', error);
+      alert(`Error: ${error}`);
     }
   }
 }

@@ -68,32 +68,125 @@ export class PdfGeneratorService {
     customOptions?: Partial<PdfOptions>
   ): Promise<void> {
     try {
-      // Merge custom options with defaults
-      const options: PdfOptions = {
-        ...this.defaultOptions,
-        ...customOptions,
-        filename: fileName
+      console.log('🎯 Starting PDF generation...');
+      console.log('📄 Content length:', htmlContent?.length || 0);
+      
+      if (!htmlContent || htmlContent.trim().length === 0) {
+        throw new Error('No HTML content provided for PDF generation');
+      }
+
+      // Simplified options for better compatibility
+      const options = {
+        margin: 1,
+        filename: fileName,
+        image: { type: 'jpeg' as const, quality: 0.98 },
+        html2canvas: { 
+          scale: 2,
+          useCORS: true,
+          allowTaint: true,
+          backgroundColor: '#ffffff'
+        },
+        jsPDF: { 
+          unit: 'in', 
+          format: 'letter', 
+          orientation: 'portrait' as const
+        }
       };
 
-      // Create a temporary container for the content
-      const container = this.createPdfContainer(htmlContent);
-      document.body.appendChild(container);
-
-      // Wait for any images to load
-      await this.waitForImages(container);
-
-      // Generate the PDF
-      await html2pdf()
-        .set(options)
-        .from(container)
-        .save();
-
-      // Clean up
-      document.body.removeChild(container);
+      // Create a container with STATIC positioning (html2pdf works better with static elements)
+      const container = document.createElement('div');
+      // Use static positioning instead of fixed
+      container.style.position = 'static';
+      container.style.width = '8.5in';
+      container.style.minHeight = '11in';
+      container.style.backgroundColor = 'white';
+      container.style.border = '2px solid blue';
+      container.style.padding = '0.5in';
+      container.style.margin = '20px auto';
+      container.style.fontFamily = 'Times, serif';
+      container.style.fontSize = '12pt';
+      container.style.lineHeight = '1.5';
+      container.style.color = 'black';
+      container.style.boxSizing = 'border-box';
+      
+      // Use the actual HTML content with inline styles for PDF compatibility
+      let cleanedContent = htmlContent;
+      // Add inline styles for better PDF rendering
+      cleanedContent = cleanedContent.replace(/<h1>/gi, '<h1 style="color: black; font-size: 24pt; margin: 12pt 0; font-weight: bold;">');
+      cleanedContent = cleanedContent.replace(/<h2>/gi, '<h2 style="color: black; font-size: 18pt; margin: 10pt 0; font-weight: bold;">');
+      cleanedContent = cleanedContent.replace(/<p>/gi, '<p style="color: black; font-size: 12pt; margin: 6pt 0;">');
+      
+      // Wrap in a container with base styles
+      const finalContent = `
+        <div style="color: black; font-family: Times, serif; font-size: 12pt; line-height: 1.4; background: white;">
+          <h1 style="color: black; font-size: 24pt; margin: 12pt 0; font-weight: bold;">José Joaquín Álvarez Muñoz</h1>
+          <h2 style="color: black; font-size: 16pt; margin: 8pt 0;">Professional CV</h2>
+          ${cleanedContent}
+        </div>
+      `;
+      
+      container.innerHTML = finalContent;
+      
+      // Insert at the beginning of body for better compatibility
+      document.body.insertBefore(container, document.body.firstChild);
+      console.log('📦 Container added to DOM with static positioning');
+      console.log('📄 Container content length:', container.innerHTML.length);
+      
+      // Scroll to the container so user can see it
+      container.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      
+      // Wait longer for rendering and show alert
+      await new Promise(resolve => setTimeout(resolve, 2000));
+      alert('You should see a BLUE bordered container above. This content will be converted to PDF. Click OK to generate.');
+      
+      console.log('🔄 Starting PDF generation with updated options...');
+      
+      // Updated options for better compatibility  
+      const updatedOptions = {
+        margin: 0.5,
+        filename: fileName,
+        image: { 
+          type: 'jpeg' as const, 
+          quality: 0.98 
+        },
+        html2canvas: { 
+          scale: 1,
+          useCORS: true,
+          allowTaint: true,
+          backgroundColor: '#ffffff',
+          logging: false,
+          letterRendering: true
+        },
+        jsPDF: { 
+          unit: 'in', 
+          format: 'letter', 
+          orientation: 'portrait' as const,
+          compress: true
+        }
+      };
+      
+      try {
+        // Try the PDF generation
+        console.log('Calling html2pdf...');
+        await html2pdf().from(container).set(updatedOptions).save();
+        console.log('✅ PDF generation completed successfully!');
+      } catch (pdfError) {
+        console.error('❌ PDF library error:', pdfError);
+        throw pdfError;
+      }
+      
+      console.log('✅ PDF generated successfully');
+      
+      // Remove container after a delay so user can see it worked
+      setTimeout(() => {
+        if (document.body.contains(container)) {
+          document.body.removeChild(container);
+        }
+      }, 2000);
 
     } catch (error) {
-      console.error('Error generating PDF:', error);
-      throw new Error('Failed to generate PDF. Please try again.');
+      console.error('❌ PDF generation error:', error);
+      throw new Error(`Failed to generate PDF: ${error}`);
     }
   }
 
@@ -396,5 +489,34 @@ export class PdfGeneratorService {
         compress: true
       }
     };
+  }
+
+  /**
+   * Prepare HTML content for PDF generation with inline styles
+   */
+  private prepareContentForPdf(htmlContent: string): string {
+    // Clean and prepare content for PDF
+    let cleanContent = htmlContent;
+    
+    // Remove any existing style attributes that might interfere
+    cleanContent = cleanContent.replace(/style\s*=\s*"[^"]*"/gi, '');
+    
+    // Add inline styles for better PDF rendering
+    cleanContent = cleanContent.replace(/<h1>/gi, '<h1 style="color: black; font-size: 24pt; margin: 12pt 0 6pt 0; font-weight: bold;">');
+    cleanContent = cleanContent.replace(/<h2>/gi, '<h2 style="color: black; font-size: 18pt; margin: 10pt 0 5pt 0; font-weight: bold;">');
+    cleanContent = cleanContent.replace(/<h3>/gi, '<h3 style="color: black; font-size: 14pt; margin: 8pt 0 4pt 0; font-weight: bold;">');
+    cleanContent = cleanContent.replace(/<p>/gi, '<p style="color: black; font-size: 12pt; margin: 6pt 0; line-height: 1.4;">');
+    cleanContent = cleanContent.replace(/<ul>/gi, '<ul style="color: black; font-size: 12pt; margin: 6pt 0; padding-left: 20pt;">');
+    cleanContent = cleanContent.replace(/<ol>/gi, '<ol style="color: black; font-size: 12pt; margin: 6pt 0; padding-left: 20pt;">');
+    cleanContent = cleanContent.replace(/<li>/gi, '<li style="color: black; font-size: 12pt; margin: 2pt 0;">');
+    cleanContent = cleanContent.replace(/<strong>/gi, '<strong style="color: black; font-weight: bold;">');
+    cleanContent = cleanContent.replace(/<em>/gi, '<em style="color: black; font-style: italic;">');
+    
+    // Wrap in a container with base styles
+    return `
+      <div style="color: black; font-family: Times, serif; font-size: 12pt; line-height: 1.4; background: white; padding: 0; margin: 0;">
+        ${cleanContent}
+      </div>
+    `;
   }
 }
