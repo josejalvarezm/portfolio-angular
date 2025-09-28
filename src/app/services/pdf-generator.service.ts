@@ -101,7 +101,8 @@ export class PdfGeneratorService {
           format: 'a4', 
           orientation: 'portrait' as const,
           compress: false // Disable compression for better quality
-        }
+        },
+        enableLinks: true // Enable text selection and links
       };
 
       // Create a modal overlay to hide the page content during PDF generation
@@ -188,8 +189,6 @@ export class PdfGeneratorService {
           }
         </style>
         <div class="pdf-content-container" style="font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; font-size: 12pt; line-height: 1.5; color: #000000; text-rendering: optimizeLegibility;">
-          <h1 style="font-size: 18pt; color: #000000; margin-bottom: 12pt; text-align: center; font-weight: bold; font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;">José Joaquín Álvarez Muñoz</h1>
-          <h2 style="font-size: 14pt; color: #000000; margin: 12pt 0 6pt 0; font-weight: bold; font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;">Professional CV</h2>
           <hr style="margin: 12pt 0; border: 0.5pt solid #000000;">
           <div style="font-size: 11pt; color: #000000; line-height: 1.4; font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;">
             ${processedContent || 'No content processed'}
@@ -237,7 +236,8 @@ export class PdfGeneratorService {
           format: 'a4', 
           orientation: 'portrait' as const,
           compress: false // No compression for better quality
-        }
+        },
+        enableLinks: true // Enable text selection and links
       };
       
       try {
