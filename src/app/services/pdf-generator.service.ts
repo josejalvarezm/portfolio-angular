@@ -12,7 +12,7 @@ export class PdfGeneratorService {
   
   private readonly defaultOptions: Partial<PdfOptions> = {
     filename: 'CV.pdf',
-    margin: [30, 30, 30, 30], // [left, top, right, bottom] in pt - increased for better readability
+    margin: [43, 43, 43, 43], // [left, top, right, bottom] in pt - 15mm printer-safe margins
   };
 
   constructor() {}
@@ -88,17 +88,17 @@ export class PdfGeneratorService {
     }
   }
 
-  getExecutiveOptions(fileName: string = 'Jose_Joaquin_Alvarez_Munoz_Executive_CV.pdf'): Partial<PdfOptions> {
+  getExecutiveOptions(fileName: string = 'Executive_CV.pdf'): Partial<PdfOptions> {
     return {
       filename: fileName,
-      margin: [30, 40, 30, 45], // [left, top, right, bottom] in pt - increased for better readability
+      margin: [43, 43, 43, 57], // [left, top, right, bottom] in pt - 15mm sides, 20mm bottom (printer-safe)
     };
   }
 
-  getExtendedOptions(fileName: string = 'Jose_Joaquin_Alvarez_Munoz_Extended_CV.pdf'): Partial<PdfOptions> {
+  getExtendedOptions(fileName: string = 'Extended_CV.pdf'): Partial<PdfOptions> {
     return {
       filename: fileName,
-      margin: [35, 45, 35, 50], // [left, top, right, bottom] in pt - increased for better readability
+      margin: [57, 57, 57, 57], // [left, top, right, bottom] in pt - 20mm all around (professional binding margins)
     };
   }
 }
