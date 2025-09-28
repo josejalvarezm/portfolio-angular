@@ -93,24 +93,22 @@ export class PdfGeneratorService {
         }
       };
 
-      // Create a VISIBLE container for debugging (we'll make it visible temporarily)
+      // Create container with BODY positioning (html2pdf works best with body children)
       const container = document.createElement('div');
-      container.style.position = 'fixed';
-      container.style.left = '50px';
-      container.style.top = '50px';
-      container.style.width = '700px';
-      container.style.height = '500px';
+      container.id = 'pdf-content-' + Date.now();
+      container.style.position = 'static'; // Static positioning works better
+      container.style.width = '8in';
+      container.style.minHeight = '10in';
       container.style.backgroundColor = 'white';
-      container.style.border = '3px solid red';
-      container.style.padding = '20px';
-      container.style.margin = '0';
-      container.style.fontFamily = 'Times, serif';
-      container.style.fontSize = '12pt';
+      // container.style.border = '2px solid blue'; // Remove debug border
+      container.style.padding = '0.5in';
+      container.style.margin = '20px auto';
+      container.style.fontFamily = 'Arial, sans-serif';
+      container.style.fontSize = '12px';
       container.style.lineHeight = '1.4';
       container.style.color = 'black';
-      container.style.zIndex = '10000';
-      container.style.overflow = 'auto';
-      container.style.boxShadow = '0 4px 8px rgba(0,0,0,0.3)';
+      container.style.display = 'block';
+      container.style.pageBreakInside = 'avoid';
       
       // Process HTML content for professional PDF formatting
       let processedContent = htmlContent;
@@ -126,89 +124,88 @@ export class PdfGeneratorService {
       processedContent = processedContent.replace(/<strong>/gi, '<strong style="color: #2c3e50; font-weight: 600;">');
       processedContent = processedContent.replace(/<em>/gi, '<em style="color: #7f8c8d; font-style: italic;">');
       
-      // Create test content if original content is empty or problematic
-      const testContent = `
-        <h1>José Joaquín Álvarez Muñoz</h1>
-        <h2>Professional CV - Test Generation</h2>
-        <p><strong>Content Status:</strong> Original content length = ${htmlContent?.length || 0}</p>
-        <p>This is a test PDF to verify the generation is working.</p>
-        <hr>
-        <h3>Original Content Preview:</h3>
-        <div style="border: 1px solid #ccc; padding: 10px; background: #f9f9f9; font-size: 10pt;">
-          ${processedContent ? processedContent.substring(0, 1000) + '...' : 'No content available'}
-        </div>
-      `;
-
-      // Use test content for now to ensure PDF works
-      const finalContent = `
-        <div style="color: black; font-family: Arial, sans-serif; font-size: 12pt; line-height: 1.4; background: white; padding: 20px;">
-          ${testContent}
+      // Simplified content with basic inline styles that html2pdf can handle
+      const simpleContent = `
+        <div style="font-family: Arial, sans-serif; font-size: 12px; line-height: 1.4; color: black;">
+          <h1 style="font-size: 20px; color: black; margin-bottom: 10px; text-align: center;">José Joaquín Álvarez Muñoz</h1>
+          <h2 style="font-size: 16px; color: black; margin: 15px 0 8px 0;">Professional CV</h2>
+          <p style="font-size: 12px; color: black; margin: 5px 0;">
+            Content Length: ${htmlContent?.length || 0} characters
+          </p>
+          <hr style="margin: 15px 0; border: 1px solid black;">
+          <div style="font-size: 11px; color: black; line-height: 1.3;">
+            ${processedContent || 'No content processed'}
+          </div>
         </div>
       `;
       
-      container.innerHTML = finalContent;
+      container.innerHTML = simpleContent;
       
-      // Add container to DOM (visible for debugging)
-      document.body.appendChild(container);
-      console.log('📦 VISIBLE PDF container added - you should see a RED border');
-      console.log('📄 Content length:', container.innerHTML.length);
-      console.log('📝 Content preview:', container.innerHTML.substring(0, 300));
+      // Insert at the very beginning of body (some html2pdf versions are picky about this)
+      document.body.insertBefore(container, document.body.firstChild);
       
-      // Wait for rendering and show user the content
-      await new Promise(resolve => setTimeout(resolve, 1000));
+      console.log('📦 Container added to DOM with ID:', container.id);
+      console.log('📄 Container dimensions:', container.offsetWidth, 'x', container.offsetHeight);
+      console.log('📝 Content ready for PDF');
       
-      const shouldProceed = confirm('You should see the content in a RED bordered box. Does it look correct? Click OK to generate PDF, Cancel to stop.');
+      // Wait for rendering (reduced time for smoother UX)
+      await new Promise(resolve => setTimeout(resolve, 800));
       
-      if (!shouldProceed) {
-        document.body.removeChild(container);
-        throw new Error('PDF generation cancelled by user');
-      }
+      console.log('🔄 Starting PDF generation (no user confirmation this time)...');
       
-      console.log('🔄 User confirmed content looks good, generating PDF...');
-      
-      // Simple, reliable options for PDF generation
+      // Minimal, most compatible options
       const pdfOptions = {
-        margin: 20,
+        margin: 0.5,
         filename: fileName,
-        image: { 
-          type: 'jpeg' as const, 
-          quality: 0.95 
-        },
+        image: { type: 'jpeg' as const, quality: 0.9 },
         html2canvas: { 
-          scale: 2,
-          useCORS: true,
+          scale: 1,
+          logging: true,
           allowTaint: true,
-          backgroundColor: 'white',
-          logging: true
+          useCORS: true
         },
         jsPDF: { 
-          unit: 'mm', 
-          format: 'a4', 
+          unit: 'in', 
+          format: 'letter', 
           orientation: 'portrait' as const
         }
       };
       
       try {
-        console.log('About to call html2pdf with options:', pdfOptions);
+        console.log('Calling html2pdf with element ID:', container.id);
+        console.log('Element exists in DOM:', document.getElementById(container.id) !== null);
+        console.log('Element has content:', container.innerHTML.length > 0);
         
-        // Generate the PDF
-        const result = await html2pdf().from(container).set(pdfOptions).save();
-        console.log('✅ PDF generated successfully!', result);
+        // Try a different approach - use the element directly
+        const element = document.getElementById(container.id);
+        if (!element) {
+          throw new Error('Container element not found in DOM');
+        }
         
-        alert('PDF generation completed! Check your downloads folder.');
+        // Generate PDF using the element reference
+        await html2pdf(element, pdfOptions);
+        console.log('✅ PDF generated using element reference');
         
       } catch (pdfError) {
-        console.error('❌ PDF generation failed:', pdfError);
-        alert(`PDF generation failed: ${pdfError instanceof Error ? pdfError.message : String(pdfError)}`);
-        throw pdfError;
+        console.error('❌ First method failed, trying alternative approach:', pdfError);
+        
+        try {
+          // Alternative: Try html2pdf with .from() method
+          await html2pdf().from(container).set(pdfOptions).save();
+          console.log('✅ PDF generated using .from() method');
+        } catch (secondError) {
+          console.error('❌ Second method also failed:', secondError);
+          alert(`PDF generation failed. Error: ${secondError instanceof Error ? secondError.message : String(secondError)}`);
+          throw secondError;
+        }
       } finally {
-        // Clean up the container after a delay
+        // Clean up container after PDF generation
         setTimeout(() => {
           if (document.body.contains(container)) {
             document.body.removeChild(container);
-            console.log('Container removed from DOM');
+            console.log('PDF generation complete, container cleaned up');
           }
-        }, 3000);
+        }, 2000);
       }
 
     } catch (error) {
