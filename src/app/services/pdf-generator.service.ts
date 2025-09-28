@@ -93,6 +93,34 @@ export class PdfGeneratorService {
         }
       };
 
+      // Create a modal overlay to hide the page content during PDF generation
+      const overlay = document.createElement('div');
+      overlay.id = 'pdf-overlay-' + Date.now();
+      overlay.style.position = 'fixed';
+      overlay.style.top = '0';
+      overlay.style.left = '0';
+      overlay.style.width = '100%';
+      overlay.style.height = '100%';
+      overlay.style.backgroundColor = 'rgba(255, 255, 255, 0.95)';
+      overlay.style.zIndex = '9999';
+      overlay.style.display = 'flex';
+      overlay.style.alignItems = 'center';
+      overlay.style.justifyContent = 'center';
+      overlay.style.fontFamily = 'Arial, sans-serif';
+      overlay.innerHTML = `
+        <div style="text-align: center; padding: 20px; background: white; border-radius: 8px; box-shadow: 0 4px 20px rgba(0,0,0,0.15);">
+          <div style="width: 50px; height: 50px; border: 4px solid #f3f3f3; border-top: 4px solid #3498db; border-radius: 50%; animation: spin 2s linear infinite; margin: 0 auto 15px;"></div>
+          <h3 style="margin: 0 0 10px 0; color: #2c3e50;">Generating PDF...</h3>
+          <p style="margin: 0; color: #7f8c8d; font-size: 14px;">Please wait while we prepare your CV</p>
+          <style>
+            @keyframes spin {
+              0% { transform: rotate(0deg); }
+              100% { transform: rotate(360deg); }
+            }
+          </style>
+        </div>
+      `;
+
       // Create container with BODY positioning (html2pdf works best with body children)
       const container = document.createElement('div');
       container.id = 'pdf-content-' + Date.now();
@@ -100,7 +128,6 @@ export class PdfGeneratorService {
       container.style.width = '8in';
       container.style.minHeight = '10in';
       container.style.backgroundColor = 'white';
-      // container.style.border = '2px solid blue'; // Remove debug border
       container.style.padding = '0.5in';
       container.style.margin = '20px auto';
       container.style.fontFamily = 'Arial, sans-serif';
@@ -140,6 +167,9 @@ export class PdfGeneratorService {
       `;
       
       container.innerHTML = simpleContent;
+      
+      // Add overlay first to cover the page
+      document.body.appendChild(overlay);
       
       // Insert at the very beginning of body (some html2pdf versions are picky about this)
       document.body.insertBefore(container, document.body.firstChild);
@@ -199,13 +229,18 @@ export class PdfGeneratorService {
           throw secondError;
         }
       } finally {
-        // Clean up container after PDF generation
+        // Clean up both container and overlay after PDF generation
         setTimeout(() => {
           if (document.body.contains(container)) {
             document.body.removeChild(container);
-            console.log('PDF generation complete, container cleaned up');
+            console.log('PDF container cleaned up');
           }
-        }, 2000);
+          if (document.body.contains(overlay)) {
+            document.body.removeChild(overlay);
+            console.log('PDF overlay cleaned up');
+          }
+          console.log('PDF generation complete, cleanup finished');
+        }, 1000); // Reduced cleanup time for better UX
       }
 
     } catch (error) {
