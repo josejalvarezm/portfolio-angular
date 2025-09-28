@@ -75,9 +75,10 @@ export class PdfGeneratorService {
         throw new Error('No HTML content provided for PDF generation');
       }
 
-      // High-quality options for crisp text rendering with better margins
+      // Optimized margins to prevent text truncation - less left margin, more space for content
+      const marginSettings: [number, number, number, number] = [10, 12, 8, 8]; // [top, right, bottom, left] in mm - reduced left/bottom, minimal top
       const options = {
-        margin: 15, // 15mm margins on all sides to prevent text truncation
+        margin: marginSettings,
         filename: fileName,
         image: { 
           type: 'png' as const, 
@@ -138,7 +139,7 @@ export class PdfGeneratorService {
       container.style.width = '210mm'; // A4 width in mm for precise sizing
       container.style.minHeight = '297mm'; // A4 height in mm
       container.style.backgroundColor = 'white';
-      container.style.padding = '10mm'; // Reduced padding since PDF margins are larger
+      container.style.padding = '8mm 6mm'; // Reduced padding to work with optimized margins
       container.style.margin = '20px auto';
       container.style.fontFamily = '"Segoe UI", "Helvetica Neue", Arial, sans-serif'; // Modern professional font for PDF
       container.style.fontSize = '12pt'; // Use points for better PDF rendering
@@ -212,9 +213,10 @@ export class PdfGeneratorService {
       
       console.log('🔄 Starting PDF generation (no user confirmation this time)...');
       
-      // High-quality options for crisp text with proper margins
+      // Optimized margins to prevent text truncation - asymmetric for better content fit
+      const marginTuple: [number, number, number, number] = [10, 12, 8, 8]; // [top, right, bottom, left] in mm - reduced for better content fit
       const pdfOptions = {
-        margin: 15, // 15mm margins on all sides to prevent text truncation
+        margin: marginTuple,
         filename: fileName,
         image: { 
           type: 'png' as const, 
