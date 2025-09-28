@@ -12,7 +12,7 @@ export class PdfGeneratorService {
   
   private readonly defaultOptions: Partial<PdfOptions> = {
     filename: 'CV.pdf',
-    margin: [20, 30, 20, 30], // [left, top, right, bottom] in pt
+    margin: [30, 30, 30, 30], // [left, top, right, bottom] in pt - increased for better readability
   };
 
   constructor() {}
@@ -65,6 +65,17 @@ export class PdfGeneratorService {
           'ol': { margin: [0, 0, 0, 10] as [number, number, number, number] },
         },
         pageMargins: customOptions?.margin || this.defaultOptions.margin,
+        
+        // Add pagination in footer, right corner
+        footer: function(currentPage: number, pageCount: number) {
+          return {
+            text: `Page ${currentPage} of ${pageCount}`,
+            alignment: 'right',
+            fontSize: 9,
+            color: '#666666',
+            margin: [0, 0, 35, 20] as [number, number, number, number] // [left, top, right, bottom]
+          };
+        }
       };
 
       pdfMake.createPdf(docDefinition).download(fileName);
@@ -79,14 +90,14 @@ export class PdfGeneratorService {
   getExecutiveOptions(fileName: string = 'Jose_Joaquin_Alvarez_Munoz_Executive_CV.pdf'): Partial<PdfOptions> {
     return {
       filename: fileName,
-      margin: [18, 20, 18, 20], // [left, top, right, bottom] in pt
+      margin: [30, 40, 30, 45], // [left, top, right, bottom] in pt - increased for better readability
     };
   }
 
   getExtendedOptions(fileName: string = 'Jose_Joaquin_Alvarez_Munoz_Extended_CV.pdf'): Partial<PdfOptions> {
     return {
       filename: fileName,
-      margin: [20, 25, 20, 25], // [left, top, right, bottom] in pt
+      margin: [35, 45, 35, 50], // [left, top, right, bottom] in pt - increased for better readability
     };
   }
 }
