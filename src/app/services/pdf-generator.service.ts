@@ -75,21 +75,31 @@ export class PdfGeneratorService {
         throw new Error('No HTML content provided for PDF generation');
       }
 
-      // Simplified options for better compatibility
+      // High-quality options for crisp text rendering
       const options = {
-        margin: 1,
+        margin: 0.5,
         filename: fileName,
-        image: { type: 'jpeg' as const, quality: 0.98 },
+        image: { 
+          type: 'png' as const, 
+          quality: 1.0 // Maximum quality for crisp text
+        },
         html2canvas: { 
-          scale: 2,
+          scale: 3, // Higher scale for sharper text
           useCORS: true,
           allowTaint: true,
-          backgroundColor: '#ffffff'
+          backgroundColor: '#ffffff',
+          letterRendering: true, // Better text rendering
+          dpi: 300, // High DPI for print quality
+          width: 2480, // High resolution width (8.5" * 300dpi)
+          height: 3508, // High resolution height (11.7" * 300dpi)
+          scrollX: 0,
+          scrollY: 0
         },
         jsPDF: { 
-          unit: 'in', 
-          format: 'letter', 
-          orientation: 'portrait' as const
+          unit: 'mm', 
+          format: 'a4', 
+          orientation: 'portrait' as const,
+          compress: false // Disable compression for better quality
         }
       };
 
@@ -121,46 +131,49 @@ export class PdfGeneratorService {
         </div>
       `;
 
-      // Create container with BODY positioning (html2pdf works best with body children)
+      // Create container optimized for high-quality text rendering
       const container = document.createElement('div');
       container.id = 'pdf-content-' + Date.now();
       container.style.position = 'static'; // Static positioning works better
-      container.style.width = '8in';
-      container.style.minHeight = '10in';
+      container.style.width = '210mm'; // A4 width in mm for precise sizing
+      container.style.minHeight = '297mm'; // A4 height in mm
       container.style.backgroundColor = 'white';
-      container.style.padding = '0.5in';
+      container.style.padding = '20mm';
       container.style.margin = '20px auto';
-      container.style.fontFamily = 'Arial, sans-serif';
-      container.style.fontSize = '12px';
-      container.style.lineHeight = '1.4';
-      container.style.color = 'black';
+      container.style.fontFamily = '"Times New Roman", "Liberation Serif", serif'; // Better font for PDF
+      container.style.fontSize = '12pt'; // Use points for better PDF rendering
+      container.style.lineHeight = '1.5';
+      container.style.color = '#000000'; // Pure black for crisp text
       container.style.display = 'block';
       container.style.pageBreakInside = 'avoid';
+      container.style.textRendering = 'optimizeLegibility'; // Better text rendering
+      // Font smoothing properties for better text quality
+      const styleEl = container.style as any;
+      styleEl.fontSmooth = 'always';
+      styleEl.webkitFontSmoothing = 'antialiased';
+      styleEl.mozOsxFontSmoothing = 'grayscale';
       
       // Process HTML content for professional PDF formatting
       let processedContent = htmlContent;
       
-      // Enhance content with professional CV styling
-      processedContent = processedContent.replace(/<h1>/gi, '<h1 style="color: #2c3e50; font-size: 22pt; margin: 0 0 16pt 0; font-weight: bold; text-align: center; border-bottom: 2pt solid #3498db; padding-bottom: 8pt;">');
-      processedContent = processedContent.replace(/<h2>/gi, '<h2 style="color: #34495e; font-size: 16pt; margin: 16pt 0 8pt 0; font-weight: 600; border-bottom: 1pt solid #bdc3c7; padding-bottom: 4pt;">');
-      processedContent = processedContent.replace(/<h3>/gi, '<h3 style="color: #2c3e50; font-size: 14pt; margin: 12pt 0 6pt 0; font-weight: 600;">');
-      processedContent = processedContent.replace(/<p>/gi, '<p style="color: #333; font-size: 11pt; margin: 6pt 0; line-height: 1.4; text-align: justify;">');
-      processedContent = processedContent.replace(/<ul>/gi, '<ul style="color: #333; font-size: 11pt; margin: 8pt 0 8pt 20pt; line-height: 1.4;">');
-      processedContent = processedContent.replace(/<ol>/gi, '<ol style="color: #333; font-size: 11pt; margin: 8pt 0 8pt 20pt; line-height: 1.4;">');
-      processedContent = processedContent.replace(/<li>/gi, '<li style="color: #333; margin: 3pt 0;">');
-      processedContent = processedContent.replace(/<strong>/gi, '<strong style="color: #2c3e50; font-weight: 600;">');
-      processedContent = processedContent.replace(/<em>/gi, '<em style="color: #7f8c8d; font-style: italic;">');
+      // Enhance content with professional CV styling optimized for PDF
+      processedContent = processedContent.replace(/<h1>/gi, '<h1 style="color: #000000; font-family: \'Times New Roman\', serif; font-size: 18pt; margin: 0 0 12pt 0; font-weight: bold; text-align: center; border-bottom: 1pt solid #000000; padding-bottom: 6pt;">');
+      processedContent = processedContent.replace(/<h2>/gi, '<h2 style="color: #000000; font-family: \'Times New Roman\', serif; font-size: 14pt; margin: 12pt 0 6pt 0; font-weight: bold; border-bottom: 0.5pt solid #666666; padding-bottom: 2pt;">');
+      processedContent = processedContent.replace(/<h3>/gi, '<h3 style="color: #000000; font-family: \'Times New Roman\', serif; font-size: 12pt; margin: 8pt 0 4pt 0; font-weight: bold;">');
+      processedContent = processedContent.replace(/<p>/gi, '<p style="color: #000000; font-family: \'Times New Roman\', serif; font-size: 11pt; margin: 4pt 0; line-height: 1.4; text-align: justify;">');
+      processedContent = processedContent.replace(/<ul>/gi, '<ul style="color: #000000; font-family: \'Times New Roman\', serif; font-size: 11pt; margin: 6pt 0 6pt 15pt; line-height: 1.4;">');
+      processedContent = processedContent.replace(/<ol>/gi, '<ol style="color: #000000; font-family: \'Times New Roman\', serif; font-size: 11pt; margin: 6pt 0 6pt 15pt; line-height: 1.4;">');
+      processedContent = processedContent.replace(/<li>/gi, '<li style="color: #000000; margin: 2pt 0;">');
+      processedContent = processedContent.replace(/<strong>/gi, '<strong style="color: #000000; font-weight: bold;">');
+      processedContent = processedContent.replace(/<em>/gi, '<em style="color: #000000; font-style: italic;">');
       
-      // Simplified content with basic inline styles that html2pdf can handle
+      // High-quality content with professional PDF styling
       const simpleContent = `
-        <div style="font-family: Arial, sans-serif; font-size: 12px; line-height: 1.4; color: black;">
-          <h1 style="font-size: 20px; color: black; margin-bottom: 10px; text-align: center;">José Joaquín Álvarez Muñoz</h1>
-          <h2 style="font-size: 16px; color: black; margin: 15px 0 8px 0;">Professional CV</h2>
-          <p style="font-size: 12px; color: black; margin: 5px 0;">
-            Content Length: ${htmlContent?.length || 0} characters
-          </p>
-          <hr style="margin: 15px 0; border: 1px solid black;">
-          <div style="font-size: 11px; color: black; line-height: 1.3;">
+        <div style="font-family: 'Times New Roman', 'Liberation Serif', serif; font-size: 12pt; line-height: 1.5; color: #000000; text-rendering: optimizeLegibility;">
+          <h1 style="font-size: 18pt; color: #000000; margin-bottom: 12pt; text-align: center; font-weight: bold; font-family: 'Times New Roman', serif;">José Joaquín Álvarez Muñoz</h1>
+          <h2 style="font-size: 14pt; color: #000000; margin: 12pt 0 6pt 0; font-weight: bold; font-family: 'Times New Roman', serif;">Professional CV</h2>
+          <hr style="margin: 12pt 0; border: 0.5pt solid #000000;">
+          <div style="font-size: 11pt; color: #000000; line-height: 1.4; font-family: 'Times New Roman', serif;">
             ${processedContent || 'No content processed'}
           </div>
         </div>
@@ -183,21 +196,28 @@ export class PdfGeneratorService {
       
       console.log('🔄 Starting PDF generation (no user confirmation this time)...');
       
-      // Minimal, most compatible options
+      // High-quality options for crisp text
       const pdfOptions = {
         margin: 0.5,
         filename: fileName,
-        image: { type: 'jpeg' as const, quality: 0.9 },
+        image: { 
+          type: 'png' as const, 
+          quality: 1.0 
+        },
         html2canvas: { 
-          scale: 1,
-          logging: true,
+          scale: 3, // Higher scale for better text quality
+          logging: false, // Disable logging for cleaner output
           allowTaint: true,
-          useCORS: true
+          useCORS: true,
+          letterRendering: true, // Better text rendering
+          dpi: 300, // High DPI
+          backgroundColor: '#ffffff'
         },
         jsPDF: { 
-          unit: 'in', 
-          format: 'letter', 
-          orientation: 'portrait' as const
+          unit: 'mm', 
+          format: 'a4', 
+          orientation: 'portrait' as const,
+          compress: false // No compression for better quality
         }
       };
       
