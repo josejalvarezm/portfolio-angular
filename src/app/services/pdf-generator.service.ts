@@ -116,7 +116,7 @@ export class PdfGeneratorService {
       overlay.style.display = 'flex';
       overlay.style.alignItems = 'center';
       overlay.style.justifyContent = 'center';
-      overlay.style.fontFamily = 'Arial, sans-serif';
+      overlay.style.fontFamily = "'Metropolis', 'Clarity City', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
       overlay.innerHTML = `
         <div style="text-align: center; padding: 20px; background: white; border-radius: 8px; box-shadow: 0 4px 20px rgba(0,0,0,0.15); font-family: 'Metropolis', 'Clarity City', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;">
           <div style="width: 50px; height: 50px; border: 4px solid #f3f3f3; border-top: 4px solid #3498db; border-radius: 50%; animation: spin 2s linear infinite; margin: 0 auto 15px;"></div>
@@ -177,15 +177,15 @@ export class PdfGeneratorService {
       processedContent = processedContent.replace(/<code>/gi, '<code style="color: #000000; font-family: \'Times New Roman\', monospace; background-color: #f5f5f5; padding: 1pt 2pt;">');
       processedContent = processedContent.replace(/<pre>/gi, '<pre style="color: #000000; font-family: \'Times New Roman\', monospace; background-color: #f5f5f5; padding: 6pt; margin: 6pt 0;">');
       
-      // High-quality content with consistent Times New Roman font
+      // High-quality content with scoped Times New Roman font (only for PDF container)
       const simpleContent = `
         <style>
-          * {
+          .pdf-content-container * {
             font-family: 'Times New Roman', serif !important;
             color: #000000 !important;
           }
         </style>
-        <div style="font-family: 'Times New Roman', serif; font-size: 12pt; line-height: 1.5; color: #000000; text-rendering: optimizeLegibility;">
+        <div class="pdf-content-container" style="font-family: 'Times New Roman', serif; font-size: 12pt; line-height: 1.5; color: #000000; text-rendering: optimizeLegibility;">
           <h1 style="font-size: 18pt; color: #000000; margin-bottom: 12pt; text-align: center; font-weight: bold; font-family: 'Times New Roman', serif;">José Joaquín Álvarez Muñoz</h1>
           <h2 style="font-size: 14pt; color: #000000; margin: 12pt 0 6pt 0; font-weight: bold; font-family: 'Times New Roman', serif;">Professional CV</h2>
           <hr style="margin: 12pt 0; border: 0.5pt solid #000000;">
