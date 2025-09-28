@@ -32,7 +32,7 @@ export class PdfGeneratorService {
   
   private readonly defaultOptions: PdfOptions = {
     filename: 'CV.pdf',
-    margin: [20, 15, 20, 15], // [top, right, bottom, left] in mm
+    margin: [25, 20, 25, 20], // [top, right, bottom, left] in mm - increased margins to prevent truncation
     image: { 
       type: 'jpeg', 
       quality: 0.95 
@@ -75,8 +75,8 @@ export class PdfGeneratorService {
         throw new Error('No HTML content provided for PDF generation');
       }
 
-      // Optimized margins to prevent text truncation - less left margin, more space for content
-      const marginSettings: [number, number, number, number] = [10, 12, 8, 8]; // [top, right, bottom, left] in mm - reduced left/bottom, minimal top
+      // Increased margins to prevent text truncation - ensure content fits within page boundaries
+      const marginSettings: [number, number, number, number] = [20, 20, 20, 15]; // [top, right, bottom, left] in mm - generous margins for all sides
       const options = {
         margin: marginSettings,
         filename: fileName,
@@ -136,11 +136,12 @@ export class PdfGeneratorService {
       const container = document.createElement('div');
       container.id = 'pdf-content-' + Date.now();
       container.style.position = 'static'; // Static positioning works better
-      container.style.width = '210mm'; // A4 width in mm for precise sizing
-      container.style.minHeight = '297mm'; // A4 height in mm
+      const contentWidth = 210 - 15 - 20; // A4 width (210mm) - left margin - right margin
+      container.style.width = `${contentWidth}mm`; // Set width to available page area
+      container.style.boxSizing = 'border-box'; // Include padding and border in the element's total width and height
       container.style.backgroundColor = 'white';
-      container.style.padding = '8mm 6mm'; // Reduced padding to work with optimized margins
-      container.style.margin = '20px auto';
+      container.style.padding = '0'; // No padding - let margins handle spacing
+      container.style.margin = '0 auto';
       container.style.fontFamily = '"Segoe UI", "Helvetica Neue", Arial, sans-serif'; // Modern professional font for PDF
       container.style.fontSize = '12pt'; // Use points for better PDF rendering
       container.style.lineHeight = '1.5';
@@ -213,8 +214,8 @@ export class PdfGeneratorService {
       
       console.log('🔄 Starting PDF generation (no user confirmation this time)...');
       
-      // Optimized margins to prevent text truncation - asymmetric for better content fit
-      const marginTuple: [number, number, number, number] = [10, 12, 8, 8]; // [top, right, bottom, left] in mm - reduced for better content fit
+      // Proper margins to prevent text truncation on all sides
+      const marginTuple: [number, number, number, number] = [20, 20, 20, 15]; // [top, right, bottom, left] in mm - sufficient space on all sides
       const pdfOptions = {
         margin: marginTuple,
         filename: fileName,
@@ -562,7 +563,7 @@ export class PdfGeneratorService {
   getExecutiveOptions(fileName: string = 'Jose_Joaquin_Alvarez_Munoz_Executive_CV.pdf'): Partial<PdfOptions> {
     return {
       filename: fileName,
-      margin: [15, 12, 15, 12],
+      margin: [20, 18, 20, 18], // Increased margins to prevent truncation
       jsPDF: {
         unit: 'mm',
         format: 'a4',
@@ -578,7 +579,7 @@ export class PdfGeneratorService {
   getExtendedOptions(fileName: string = 'Jose_Joaquin_Alvarez_Munoz_Extended_CV.pdf'): Partial<PdfOptions> {
     return {
       filename: fileName,
-      margin: [20, 15, 20, 15],
+      margin: [25, 20, 25, 20], // Increased margins to prevent truncation
       jsPDF: {
         unit: 'mm',
         format: 'a4',
