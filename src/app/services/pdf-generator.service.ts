@@ -36,6 +36,18 @@ export class PdfGeneratorService {
       // Create a temporary div to hold the HTML content
       const tempDiv = document.createElement('div');
       tempDiv.innerHTML = htmlContent;
+      
+      // Remove only empty paragraphs (not br tags - those are needed for line breaks)
+      const allParagraphs = tempDiv.querySelectorAll('p');
+      allParagraphs.forEach(p => {
+        // Remove paragraph if it's completely empty or only contains whitespace
+        const text = p.textContent?.trim();
+        const hasOnlyBr = p.childNodes.length === 1 && p.querySelector('br');
+        if (!text || hasOnlyBr) {
+          p.remove();
+        }
+      });
+      
       document.body.appendChild(tempDiv);
 
         // Convert HTML to PDFMake format with forced margins for all elements
@@ -48,28 +60,85 @@ export class PdfGeneratorService {
             h3: { margin: [0, 0, 0, 0] },
             h4: { margin: [0, 0, 0, 0] },
             h5: { margin: [0, 0, 0, 0] },
-            h6: { margin: [0, 0, 0, 0] }
+            h6: { margin: [0, 0, 0, 0] },
+            br: { margin: [0, 0, 0, 0] }
           }
         });
 
       // Remove the temporary div
       document.body.removeChild(tempDiv);
 
+      // Recursively fix margins in the PDFMake content tree
+      const fixMargins = (node: any): any => {
+        if (!node) return node;
+        
+        if (Array.isArray(node)) {
+          return node.map(item => fixMargins(item));
+        }
+        
+        if (typeof node === 'object') {
+          // Fix margin for this node based on its style
+          if (node.style === 'html-h1') {
+            node.margin = [0, 0, 0, 4];
+          } else if (node.style === 'html-h2') {
+            node.margin = [0, 0, 0, 3];
+          } else if (node.style === 'html-h3') {
+            node.margin = [0, 0, 0, 2];
+          } else if (node.style === 'html-h4') {
+            node.margin = [0, 0, 0, 2];
+          } else if (node.style === 'html-p') {
+            node.margin = [0, 0, 0, 4];
+          } else if (node.style === 'html-ul' || node.style === 'html-ol') {
+            node.margin = [0, 2, 0, 4];
+          } else if (node.style === 'html-li') {
+            node.margin = [0, 0, 0, 1];
+          } else if (node.margin) {
+            // If it has a margin but no recognized style, minimize it
+            node.margin = [0, 0, 0, 2];
+          }
+          
+          // Recursively fix children
+          if (node.stack) {
+            node.stack = fixMargins(node.stack);
+          }
+          if (node.text && Array.isArray(node.text)) {
+            node.text = fixMargins(node.text);
+          }
+          if (node.ul) {
+            node.ul = fixMargins(node.ul);
+          }
+          if (node.ol) {
+            node.ol = fixMargins(node.ol);
+          }
+          if (node.table) {
+            if (node.table.body) {
+              node.table.body = fixMargins(node.table.body);
+            }
+          }
+        }
+        
+        return node;
+      };
+      
+      const fixedContent = fixMargins(content);
+
       // Define the document definition with professional styling
       const docDefinition = {
-        content: content,
+        content: fixedContent,
         defaultStyle: {
           font: 'Roboto',
-          alignment: 'justify'
+          fontSize: 10,
+          alignment: 'justify',
+          lineHeight: 1.15
         },
         styles: {
-          'h1': { fontSize: 20, bold: true, margin: [0, 0, 0, 0] as [number, number, number, number] },
-          'h2': { fontSize: 16, bold: true, margin: [0, 0, 0, 0] as [number, number, number, number] },
-          'h3': { fontSize: 14, bold: true, margin: [0, 0, 0, 0] as [number, number, number, number] },
-          'h4': { fontSize: 12, bold: true, margin: [0, 0, 0, 0] as [number, number, number, number] },
-          'p': { margin: [0, 0, 0, 0] as [number, number, number, number], alignment: 'justify' },
-          'ul': { margin: [0, 0, 0, 0] as [number, number, number, number] },
-          'ol': { margin: [0, 0, 0, 0] as [number, number, number, number] },
+          'h1': { fontSize: 16, bold: true, margin: [0, 0, 0, 4] as [number, number, number, number], lineHeight: 1 },
+          'h2': { fontSize: 13, bold: true, margin: [0, 0, 0, 3] as [number, number, number, number], lineHeight: 1 },
+          'h3': { fontSize: 11, bold: true, margin: [0, 0, 0, 2] as [number, number, number, number], lineHeight: 1 },
+          'h4': { fontSize: 10, bold: true, margin: [0, 0, 0, 2] as [number, number, number, number], lineHeight: 1 },
+          'p': { margin: [0, 0, 0, 4] as [number, number, number, number], alignment: 'justify', lineHeight: 1.15 },
+          'ul': { margin: [0, 2, 0, 4] as [number, number, number, number] },
+          'ol': { margin: [0, 2, 0, 4] as [number, number, number, number] },
         },
         pageMargins: customOptions?.margin || this.defaultOptions.margin,
         
