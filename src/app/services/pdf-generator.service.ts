@@ -38,11 +38,17 @@ export class PdfGeneratorService {
       tempDiv.innerHTML = htmlContent;
       document.body.appendChild(tempDiv);
 
-        // Convert HTML to PDFMake format with forced paragraph margin
+        // Convert HTML to PDFMake format with forced margins for all elements
         const content = htmlToPdfmake(tempDiv.innerHTML, {
           defaultStyles: {
             p: { margin: [0, 0, 0, 0] },
-            div: { margin: [0, 0, 0, 0] }
+            div: { margin: [0, 0, 0, 0] },
+            h1: { margin: [0, 0, 0, 0] },
+            h2: { margin: [0, 0, 0, 0] },
+            h3: { margin: [0, 0, 0, 0] },
+            h4: { margin: [0, 0, 0, 0] },
+            h5: { margin: [0, 0, 0, 0] },
+            h6: { margin: [0, 0, 0, 0] }
           }
         });
 
@@ -57,13 +63,13 @@ export class PdfGeneratorService {
           alignment: 'justify'
         },
         styles: {
-          'h1': { fontSize: 22, bold: true, margin: [0, 0, 0, 0] as [number, number, number, number] },
-          'h2': { fontSize: 18, bold: true, margin: [0, 10, 0, 0] as [number, number, number, number] },
-          'h3': { fontSize: 16, bold: true, margin: [0, 5, 0, 0] as [number, number, number, number] },
-          'h4': { fontSize: 14, bold: true, margin: [0, 5, 0, 0] as [number, number, number, number] },
+          'h1': { fontSize: 20, bold: true, margin: [0, 0, 0, 0] as [number, number, number, number] },
+          'h2': { fontSize: 16, bold: true, margin: [0, 0, 0, 0] as [number, number, number, number] },
+          'h3': { fontSize: 14, bold: true, margin: [0, 0, 0, 0] as [number, number, number, number] },
+          'h4': { fontSize: 12, bold: true, margin: [0, 0, 0, 0] as [number, number, number, number] },
           'p': { margin: [0, 0, 0, 0] as [number, number, number, number], alignment: 'justify' },
-          'ul': { margin: [0, 0, 0, 10] as [number, number, number, number] },
-          'ol': { margin: [0, 0, 0, 10] as [number, number, number, number] },
+          'ul': { margin: [0, 0, 0, 0] as [number, number, number, number] },
+          'ol': { margin: [0, 0, 0, 0] as [number, number, number, number] },
         },
         pageMargins: customOptions?.margin || this.defaultOptions.margin,
         
