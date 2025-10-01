@@ -174,7 +174,41 @@ export class CvApiService {
    * Load experience section
    */
   loadExperience(): Observable<ExperienceData> {
-    return this.loadSection<ExperienceData>('experience');
+    return this.loadSection<ExperienceData>('experience').pipe(
+      map(data => this.normalizeExperienceData(data))
+    );
+  }
+
+  /**
+   * Normalize experience data to ensure technologies is always an array
+   */
+  private normalizeExperienceData(data: ExperienceData): ExperienceData {
+    if (!data || !data.experiences) {
+      return data;
+    }
+
+    return {
+      ...data,
+      experiences: data.experiences.map(exp => ({
+        ...exp,
+        technologies: this.normalizeStringArray(exp.technologies)
+      }))
+    };
+  }
+
+  /**
+   * Convert string or array to array of strings
+   */
+  private normalizeStringArray(value: string | string[]): string[] {
+    if (Array.isArray(value)) {
+      return value;
+    }
+    
+    if (typeof value === 'string') {
+      return value.split(',').map(item => item.trim()).filter(item => item.length > 0);
+    }
+    
+    return [];
   }
 
   /**
@@ -356,7 +390,9 @@ export class CvApiService {
         this.technologiesSubject.next(data as TechnologiesData);
         break;
       case 'experience':
-        this.experienceSubject.next(data as ExperienceData);
+        // Normalize experience data before emitting to subscribers
+        const normalizedData = this.normalizeExperienceData(data as ExperienceData);
+        this.experienceSubject.next(normalizedData);
         break;
       case 'education':
         this.educationSubject.next(data as EducationData);

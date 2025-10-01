@@ -62,7 +62,7 @@
       </div>
 
       <!-- Card Footer: Technologies -->
-      <div *ngIf="exp.technologies" class="card-footer">
+      <div *ngIf="exp.technologies && exp.technologies.length > 0" class="card-footer">
         <div>
           <h6 class="tech-title">
             <cds-icon shape="thin-client" size="18" aria-hidden="true"></cds-icon>
