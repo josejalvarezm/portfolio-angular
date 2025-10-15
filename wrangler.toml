@@ -1,0 +1,6 @@
+name = "my-cv"
+compatibility_date = "2025-01-15"
+pages_build_output_dir = "dist/my-cv/browser"
+
+[site]
+bucket = "dist/my-cv/browser"
