@@ -129,13 +129,32 @@
                   console.log('Turnstile verification successful, token:', token?.substring(0, 20) + '...');
                   verified = true;
                   turnstileToken = token;
-                  loadChatbot();
+                  
+                  // If iframe already exists, send fresh token to it
+                  if (iframe && iframe.contentWindow) {
+                    console.log('Sending fresh token to iframe');
+                    iframe.contentWindow.postMessage({
+                      type: 'tokenRefresh',
+                      token: token
+                    }, CHATBOT_ORIGIN);
+                  } else {
+                    // Initial load - create the chatbot iframe
+                    loadChatbot();
+                  }
                 },
                 'error-callback': function() {
                   console.error('Turnstile error - site key may be invalid for this domain');
                   console.error('Domain:', window.location.hostname);
                   console.error('Site key:', siteKey);
                   alert('Turnstile verification failed. The site key may not be configured for this domain (' + window.location.hostname + '). Please check Cloudflare Turnstile settings.');
+                  
+                  // If iframe exists, notify it of the error
+                  if (iframe && iframe.contentWindow) {
+                    iframe.contentWindow.postMessage({
+                      type: 'tokenRefresh',
+                      error: 'Turnstile verification failed'
+                    }, CHATBOT_ORIGIN);
+                  }
                 },
                 theme: 'light',
                 size: 'normal'
@@ -193,6 +212,16 @@
       
       // Listen for messages from chatbot (height updates and token requests)
       window.addEventListener('message', function(e) {
+        // Filter out non-chatbot messages (Angular DevTools, browser extensions, etc.)
+        if (!e.data || typeof e.data !== 'object') {
+          return;
+        }
+        
+        // Only process messages with our expected types
+        if (!e.data.type || (e.data.type !== 'resize' && e.data.type !== 'requestToken')) {
+          return;
+        }
+        
         console.log('Received postMessage:', e.origin, e.data);
         if (e.origin !== CHATBOT_ORIGIN) {
           console.warn('Ignoring message from unexpected origin:', e.origin);
@@ -216,23 +245,18 @@
         if (msg.type === 'requestToken') {
           console.log('Chatbot requested fresh Turnstile token');
           if (window.turnstile && turnstileWidgetId) {
-            // Execute invisible challenge to get fresh token
-            window.turnstile.execute(turnstileWidgetId, {
-              callback: function(freshToken) {
-                console.log('Fresh token generated, sending to iframe');
-                iframe.contentWindow.postMessage({
-                  type: 'tokenRefresh',
-                  token: freshToken
-                }, CHATBOT_ORIGIN);
-              },
-              'error-callback': function() {
-                console.error('Failed to refresh Turnstile token');
-                iframe.contentWindow.postMessage({
-                  type: 'tokenRefresh',
-                  error: 'Failed to refresh token'
-                }, CHATBOT_ORIGIN);
-              }
-            });
+            // Reset and execute the widget to get a fresh token
+            try {
+              window.turnstile.reset(turnstileWidgetId);
+              console.log('Turnstile widget reset, waiting for new token...');
+              // The callback defined in the widget will automatically fire with the new token
+            } catch (error) {
+              console.error('Failed to reset Turnstile widget:', error);
+              iframe.contentWindow.postMessage({
+                type: 'tokenRefresh',
+                error: 'Failed to reset Turnstile'
+              }, CHATBOT_ORIGIN);
+            }
           } else {
             console.error('Turnstile widget not available for token refresh');
             iframe.contentWindow.postMessage({
