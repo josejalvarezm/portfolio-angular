@@ -37,7 +37,8 @@ import {
   dashboardIcon,
   // Add new icons for CV dropdown
   fileGroupIcon,
-  angleIcon
+  angleIcon,
+  chatBubbleIcon
 } from '@cds/core/icon';
 import {ThemeToggleComponent} from './shared/theme-toggle/theme-toggle.component';
 
@@ -71,7 +72,8 @@ ClarityIcons.addIcons(
   dashboardIcon,
   // Add new icons for CV dropdown
   fileGroupIcon,
-  angleIcon
+  angleIcon,
+  chatBubbleIcon
 );
 
 @Component({
