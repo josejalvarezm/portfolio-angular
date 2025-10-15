@@ -64,12 +64,8 @@
       <h3 style="margin:0 0 12px 0;color:#333;font-size:18px;font-weight:600;">Verify you're human</h3>
       <p style="margin:0 0 24px 0;color:#666;font-size:14px;">Complete this quick check to start chatting</p>
       <div style="display:flex;justify-content:center;">
-        <div class="cf-turnstile" 
-             data-sitekey=""
-             data-callback="onCVChatbotTurnstileSuccess"
-             data-theme="light"
-             data-size="normal">
-        </div>
+        <!-- Turnstile widget will be rendered here programmatically -->
+        <div id="cv-turnstile-widget"></div>
       </div>
     </div>
     
@@ -90,6 +86,7 @@
   let verified = false;
   let isOpen = false;
   let turnstileToken = null; // Store Turnstile token
+  let turnstileWidgetId = null; // Store widget ID for programmatic rendering
 
   const openBtn = document.getElementById('cv-chatbot-open-btn');
   const closeBtn = document.getElementById('cv-chatbot-close-btn');
@@ -97,13 +94,19 @@
   const challenge = document.getElementById('cv-chatbot-challenge');
   const frameWrapper = document.getElementById('cv-chatbot-frame-wrapper');
 
-  // Set correct Turnstile site key based on environment
+  // Determine correct site key based on environment
   const isLocalhost = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
   const siteKey = isLocalhost ? TURNSTILE_SITE_KEY_DEV : TURNSTILE_SITE_KEY_PROD;
-  const turnstileWidget = document.querySelector('.cf-turnstile');
-  if (turnstileWidget) {
-    turnstileWidget.setAttribute('data-sitekey', siteKey);
-  }
+  
+  console.log('Chatbot widget initialized:', { isLocalhost, siteKey, hostname: window.location.hostname });
+
+  // Turnstile success callback - MUST be defined before rendering widget
+  window.onCVChatbotTurnstileSuccess = function(token) {
+    console.log('Turnstile verification successful, token:', token?.substring(0, 20) + '...');
+    verified = true;
+    turnstileToken = token; // Store the token
+    loadChatbot();
+  };
 
   // Open chat widget
   openBtn.addEventListener('click', function() {
@@ -114,6 +117,39 @@
       if (!verified) {
         challenge.style.display = 'block';
         frameWrapper.style.display = 'none';
+        
+        // Render Turnstile widget programmatically when widget opens
+        if (!turnstileWidgetId && window.turnstile) {
+          const container = document.getElementById('cv-turnstile-widget');
+          if (container) {
+            try {
+              turnstileWidgetId = window.turnstile.render(container, {
+                sitekey: siteKey,
+                callback: function(token) {
+                  console.log('Turnstile verification successful, token:', token?.substring(0, 20) + '...');
+                  verified = true;
+                  turnstileToken = token;
+                  loadChatbot();
+                },
+                'error-callback': function() {
+                  console.error('Turnstile error - site key may be invalid for this domain');
+                  console.error('Domain:', window.location.hostname);
+                  console.error('Site key:', siteKey);
+                  alert('Turnstile verification failed. The site key may not be configured for this domain (' + window.location.hostname + '). Please check Cloudflare Turnstile settings.');
+                },
+                theme: 'light',
+                size: 'normal'
+              });
+              console.log('Turnstile widget rendered successfully:', { widgetId: turnstileWidgetId, siteKey: siteKey, domain: window.location.hostname });
+            } catch (error) {
+              console.error('Failed to render Turnstile widget:', error);
+            }
+          } else {
+            console.error('Turnstile container not found');
+          }
+        } else if (!window.turnstile) {
+          console.error('Turnstile API not loaded. Check if Cloudflare script is blocked.');
+        }
       } else {
         loadChatbot();
       }
@@ -126,32 +162,42 @@
     isOpen = false;
   });
 
-  // Turnstile success callback (global function required by Turnstile)
-  window.onCVChatbotTurnstileSuccess = function(token) {
-    console.log('Turnstile verification successful');
-    verified = true;
-    turnstileToken = token; // Store the token
-    loadChatbot();
-  };
-
   function loadChatbot() {
+    console.log('loadChatbot() called');
     challenge.style.display = 'none';
     frameWrapper.style.display = 'block';
     
     if (!iframe) {
+      console.log('Creating iframe with origin:', CHATBOT_ORIGIN);
       iframe = document.createElement('iframe');
       // Pass Turnstile token as query parameter
-      iframe.src = CHATBOT_ORIGIN + '?turnstile=' + encodeURIComponent(turnstileToken);
+      const iframeSrc = CHATBOT_ORIGIN + '?turnstile=' + encodeURIComponent(turnstileToken);
+      console.log('Iframe URL:', iframeSrc);
+      iframe.src = iframeSrc;
       iframe.style.width = '100%';
       iframe.style.height = '100%';
       iframe.style.border = 'none';
       iframe.title = 'CV Chatbot Assistant';
       iframe.allow = 'clipboard-read; clipboard-write';
+      
+      // Add load and error handlers
+      iframe.onload = function() {
+        console.log('Iframe loaded successfully');
+      };
+      iframe.onerror = function(e) {
+        console.error('Iframe load error:', e);
+      };
+      
       frameWrapper.appendChild(iframe);
+      console.log('Iframe appended to DOM');
       
       // Listen for height updates from chatbot
       window.addEventListener('message', function(e) {
-        if (e.origin !== CHATBOT_ORIGIN) return;
+        console.log('Received postMessage:', e.origin, e.data);
+        if (e.origin !== CHATBOT_ORIGIN) {
+          console.warn('Ignoring message from unexpected origin:', e.origin);
+          return;
+        }
         
         const msg = e.data || {};
         if (msg.type === 'resize') {
@@ -160,9 +206,12 @@
             const maxHeight = window.innerHeight - 150;
             const finalHeight = Math.min(Math.max(newHeight + 64, 400), maxHeight);
             wrapper.style.height = finalHeight + 'px';
+            console.log('Resized widget to:', finalHeight + 'px');
           }
         }
       });
+    } else {
+      console.log('Iframe already exists, showing it');
     }
   }
 
