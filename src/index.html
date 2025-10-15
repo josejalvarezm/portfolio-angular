@@ -130,16 +130,17 @@
                   verified = true;
                   turnstileToken = token;
                   
-                  // If iframe already exists, send fresh token to it
-                  if (iframe && iframe.contentWindow) {
-                    console.log('Sending fresh token to iframe');
+                  // Always load/show chatbot first, then send token if it's a refresh
+                  if (!iframe) {
+                    // Initial load - create the chatbot iframe
+                    loadChatbot();
+                  } else {
+                    // Refresh - iframe already exists, just send fresh token
+                    console.log('Sending fresh token to existing iframe');
                     iframe.contentWindow.postMessage({
                       type: 'tokenRefresh',
                       token: token
                     }, CHATBOT_ORIGIN);
-                  } else {
-                    // Initial load - create the chatbot iframe
-                    loadChatbot();
                   }
                 },
                 'error-callback': function() {
