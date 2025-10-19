@@ -33,6 +33,8 @@
   
   <!-- Cloudflare Turnstile for chatbot verification -->
   <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+  <!-- Widget stylesheet (externalized) -->
+  <link rel="stylesheet" href="assets/cv-chatbot-widget.css">
 </head>
 <body cds-theme="dark">
   <app-root></app-root>
@@ -44,284 +46,49 @@
 
 <!-- CV Chatbot Widget begin -->
 <div id="cv-chatbot-container" style="position:fixed;bottom:24px;right:24px;z-index:9999;">
-  <button id="cv-chatbot-open-btn" style="display:flex;align-items:center;gap:8px;padding:14px 24px;background:#0D233A;color:white;border:none;border-radius:28px;cursor:pointer;box-shadow:0 4px 16px rgba(0,105,255,0.3);font-size:15px;font-weight:600;transition:all 0.3s ease;">
+  <button id="cv-chatbot-open-btn" class="cv-chatbot-open-btn" aria-expanded="false" aria-controls="cv-chatbot-wrapper" aria-label="Open chat with CV assistant">
     <cds-icon shape="chat-bubble" style="width:20px;height:20px;"></cds-icon>
     <span>Chat with CV Bot</span>
   </button>
-  
-  <div id="cv-chatbot-wrapper" style="display:none;width:420px;max-width:calc(100vw - 48px);height:650px;max-height:calc(100vh - 100px);background:white;border-radius:16px;box-shadow:0 8px 32px rgba(0,0,0,0.2);overflow:hidden;position:absolute;bottom:70px;right:0;">
-    <!-- Header -->
-    <div style="background:#0D233A;color:white;padding:16px;display:flex;justify-content:space-between;align-items:center;">
+
+  <div id="cv-chatbot-wrapper" class="cv-chatbot-wrapper" style="display:none;width:420px;max-width:calc(100vw - 48px);height:650px;max-height:calc(100vh - 100px);background:white;border-radius:16px;box-shadow:0 8px 32px rgba(0,0,0,0.2);overflow:hidden;position:absolute;bottom:70px;right:0;">
+    <div class="cv-chatbot-header" style="background:#0D233A;color:white;padding:16px;display:flex;justify-content:space-between;align-items:center;">
       <div style="display:flex;align-items:center;gap:10px;">
         <cds-icon shape="chat-bubble" style="width:24px;height:24px;"></cds-icon>
-        <span style="font-weight:600;font-size:16px;">CV Assistant</span>
+        <span style="font-weight:600;font-size:16px;">CV Assistant (Preview)</span>
       </div>
-      <button id="cv-chatbot-close-btn" style="background:transparent;border:none;color:white;font-size:24px;cursor:pointer;padding:0;width:32px;height:32px;display:flex;align-items:center;justify-content:center;border-radius:4px;">×</button>
+      <button id="cv-chatbot-close-btn" class="cv-chatbot-close-btn" aria-label="Close chat">×</button>
     </div>
-    
-    <!-- Turnstile challenge (shown before iframe loads) -->
-    <div id="cv-chatbot-challenge" style="padding:60px 40px;text-align:center;background:#f8f9fa;">
+
+    <div id="cv-chatbot-challenge" class="cv-chatbot-challenge" style="padding:60px 40px;text-align:center;background:#f8f9fa;">
       <h3 style="margin:0 0 12px 0;color:#333;font-size:18px;font-weight:600;">Verify you're human</h3>
       <p style="margin:0 0 24px 0;color:#666;font-size:14px;">Complete this quick check to start chatting</p>
       <div style="display:flex;justify-content:center;">
-        <!-- Turnstile widget will be rendered here programmatically -->
         <div id="cv-turnstile-widget"></div>
       </div>
     </div>
-    
-    <!-- Iframe container (shown after verification) -->
+
     <div id="cv-chatbot-frame-wrapper" style="display:none;width:100%;height:calc(100% - 64px);"></div>
   </div>
 </div>
 
-<script>
-(function() {
-  'use strict';
-  
-  const CHATBOT_ORIGIN = 'https://chatbot.ui.{YOUR_DOMAIN}';
-  const TURNSTILE_SITE_KEY_PROD = '0x4AAAAAAB6vJSywYKJKEfgj';
-  const TURNSTILE_SITE_KEY_DEV = '1x00000000000000000000AA'; // Test key - always passes
-  
-  let iframe = null;
-  let verified = false;
-  let isOpen = false;
-  let turnstileToken = null; // Store Turnstile token
-  let turnstileWidgetId = null; // Store widget ID for programmatic rendering
-
-  const openBtn = document.getElementById('cv-chatbot-open-btn');
-  const closeBtn = document.getElementById('cv-chatbot-close-btn');
-  const wrapper = document.getElementById('cv-chatbot-wrapper');
-  const challenge = document.getElementById('cv-chatbot-challenge');
-  const frameWrapper = document.getElementById('cv-chatbot-frame-wrapper');
-
-  // Determine correct site key based on environment
-  const isLocalhost = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
-  const siteKey = isLocalhost ? TURNSTILE_SITE_KEY_DEV : TURNSTILE_SITE_KEY_PROD;
-  
-  console.log('Chatbot widget initialized:', { isLocalhost, siteKey, hostname: window.location.hostname });
-
-  // Turnstile success callback - MUST be defined before rendering widget
-  window.onCVChatbotTurnstileSuccess = function(token) {
-    console.log('Turnstile verification successful, token:', token?.substring(0, 20) + '...');
-    verified = true;
-    turnstileToken = token; // Store the token
-    loadChatbot();
-  };
-
-  // Open chat widget
-  openBtn.addEventListener('click', function() {
-    if (!isOpen) {
-      wrapper.style.display = 'block';
-      isOpen = true;
-      
-      if (!verified) {
-        challenge.style.display = 'block';
-        frameWrapper.style.display = 'none';
-        
-        // Render Turnstile widget programmatically when widget opens
-        if (!turnstileWidgetId && window.turnstile) {
-          const container = document.getElementById('cv-turnstile-widget');
-          if (container) {
-            try {
-              turnstileWidgetId = window.turnstile.render(container, {
-                sitekey: siteKey,
-                callback: function(token) {
-                  console.log('Turnstile verification successful, token:', token?.substring(0, 20) + '...');
-                  verified = true;
-                  turnstileToken = token;
-                  
-                  // Always load/show chatbot first, then send token if it's a refresh
-                  if (!iframe) {
-                    // Initial load - create the chatbot iframe
-                    loadChatbot();
-                  } else {
-                    // Refresh - iframe already exists, just send fresh token
-                    console.log('Sending fresh token to existing iframe');
-                    iframe.contentWindow.postMessage({
-                      type: 'tokenRefresh',
-                      token: token
-                    }, CHATBOT_ORIGIN);
-                  }
-                },
-                'error-callback': function() {
-                  console.error('Turnstile error - site key may be invalid for this domain');
-                  console.error('Domain:', window.location.hostname);
-                  console.error('Site key:', siteKey);
-                  alert('Turnstile verification failed. The site key may not be configured for this domain (' + window.location.hostname + '). Please check Cloudflare Turnstile settings.');
-                  
-                  // If iframe exists, notify it of the error
-                  if (iframe && iframe.contentWindow) {
-                    iframe.contentWindow.postMessage({
-                      type: 'tokenRefresh',
-                      error: 'Turnstile verification failed'
-                    }, CHATBOT_ORIGIN);
-                  }
-                },
-                theme: 'light',
-                size: 'normal'
-              });
-              console.log('Turnstile widget rendered successfully:', { widgetId: turnstileWidgetId, siteKey: siteKey, domain: window.location.hostname });
-            } catch (error) {
-              console.error('Failed to render Turnstile widget:', error);
-            }
-          } else {
-            console.error('Turnstile container not found');
-          }
-        } else if (!window.turnstile) {
-          console.error('Turnstile API not loaded. Check if Cloudflare script is blocked.');
-        }
-      } else {
-        loadChatbot();
-      }
-    }
-  });
-
-  // Close chat widget
-  closeBtn.addEventListener('click', function() {
-    wrapper.style.display = 'none';
-    isOpen = false;
-  });
-
-  function loadChatbot() {
-    console.log('loadChatbot() called');
-    challenge.style.display = 'none';
-    frameWrapper.style.display = 'block';
-    
-    if (!iframe) {
-      console.log('Creating iframe with origin:', CHATBOT_ORIGIN);
-      iframe = document.createElement('iframe');
-      // Pass Turnstile token as query parameter
-      const iframeSrc = CHATBOT_ORIGIN + '?turnstile=' + encodeURIComponent(turnstileToken);
-      console.log('Iframe URL:', iframeSrc);
-      iframe.src = iframeSrc;
-      iframe.style.width = '100%';
-      iframe.style.height = '100%';
-      iframe.style.border = 'none';
-      iframe.title = 'CV Chatbot Assistant';
-      iframe.allow = 'clipboard-read; clipboard-write';
-      
-      // Add load and error handlers
-      iframe.onload = function() {
-        console.log('Iframe loaded successfully');
-      };
-      iframe.onerror = function(e) {
-        console.error('Iframe load error:', e);
-      };
-      
-      frameWrapper.appendChild(iframe);
-      console.log('Iframe appended to DOM');
-      
-      // Listen for messages from chatbot (height updates and token requests)
-      window.addEventListener('message', function(e) {
-        // Filter out non-chatbot messages (Angular DevTools, browser extensions, etc.)
-        if (!e.data || typeof e.data !== 'object') {
-          return;
-        }
-        
-        // Only process messages with our expected types
-        if (!e.data.type || (e.data.type !== 'resize' && e.data.type !== 'requestToken')) {
-          return;
-        }
-        
-        console.log('Received postMessage:', e.origin, e.data);
-        if (e.origin !== CHATBOT_ORIGIN) {
-          console.warn('Ignoring message from unexpected origin:', e.origin);
-          return;
-        }
-        
-        const msg = e.data || {};
-        
-        // Handle resize requests
-        if (msg.type === 'resize') {
-          const newHeight = parseInt(msg.height, 10);
-          if (newHeight && newHeight > 0) {
-            const maxHeight = window.innerHeight - 150;
-            const finalHeight = Math.min(Math.max(newHeight + 64, 400), maxHeight);
-            wrapper.style.height = finalHeight + 'px';
-            console.log('Resized widget to:', finalHeight + 'px');
-          }
-        }
-        
-        // Handle token refresh requests
-        if (msg.type === 'requestToken') {
-          console.log('Chatbot requested fresh Turnstile token');
-          if (window.turnstile && turnstileWidgetId) {
-            // Reset and execute the widget to get a fresh token
-            try {
-              window.turnstile.reset(turnstileWidgetId);
-              console.log('Turnstile widget reset, waiting for new token...');
-              // The callback defined in the widget will automatically fire with the new token
-            } catch (error) {
-              console.error('Failed to reset Turnstile widget:', error);
-              iframe.contentWindow.postMessage({
-                type: 'tokenRefresh',
-                error: 'Failed to reset Turnstile'
-              }, CHATBOT_ORIGIN);
-            }
-          } else {
-            console.error('Turnstile widget not available for token refresh');
-            iframe.contentWindow.postMessage({
-              type: 'tokenRefresh',
-              error: 'Turnstile not available'
-            }, CHATBOT_ORIGIN);
-          }
-        }
-      });
-    } else {
-      console.log('Iframe already exists, showing it');
-    }
-  }
-
-  // Mobile responsive adjustments
-  function adjustForMobile() {
-    if (window.innerWidth <= 600) {
-      wrapper.style.width = 'calc(100vw - 24px)';
-      wrapper.style.height = 'calc(100vh - 100px)';
-      wrapper.style.right = '12px';
-      wrapper.style.bottom = '80px';
-      document.getElementById('cv-chatbot-container').style.right = '12px';
-      document.getElementById('cv-chatbot-container').style.bottom = '12px';
-    }
-  }
-  
-  window.addEventListener('resize', adjustForMobile);
-  adjustForMobile();
-})();
-</script>
-
-<style>
-  /* Hover effect for open button */
-  #cv-chatbot-open-btn:hover {
-    background: #0056d6 !important;
-    transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(0,105,255,0.4) !important;
-  }
-  
-  #cv-chatbot-close-btn:hover {
-    background: rgba(255,255,255,0.2) !important;
-  }
-  
-  /* Mobile responsive */
-  @media (max-width: 600px) {
-    #cv-chatbot-wrapper {
-      width: calc(100vw - 24px) !important;
-      height: calc(100vh - 100px) !important;
-      max-width: none !important;
-      border-radius: 12px !important;
-    }
-    
-    #cv-chatbot-container {
-      right: 12px !important;
-      bottom: 12px !important;
-    }
-    
-    #cv-chatbot-open-btn {
-      padding: 12px 20px !important;
-      font-size: 14px !important;
-    }
-  }
-</style>
+<!-- Load widget runtime (externalized JS built from TypeScript) -->
+<script src="assets/cv-chatbot-widget.js" defer></script>
 <!-- CV Chatbot Widget end -->
+
+<!-- Dev override: ensure widget targets local chatbot on port 4001 when running locally -->
+<script>
+  (function(){
+    try {
+      var isLocal = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+      if (isLocal) {
+        // prefer http://localhost:4001 for local chatbot dev
+        window.__CV_CHATBOT_ORIGIN = 'http://localhost:4001';
+        console.log('Development override: setting __CV_CHATBOT_ORIGIN to', window.__CV_CHATBOT_ORIGIN);
+      }
+    } catch (e) { /* ignore */ }
+  })();
+</script>
 
 </body>
 </html>
