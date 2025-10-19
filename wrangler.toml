@@ -1,4 +1,4 @@
 name = "my-cv"
 compatibility_date = "2025-01-15"
-# Angular build output directory for Wrangler Pages publishing
-pages_build_output_dir = "dist/my-cv"
+# Angular 19 builds to dist/my-cv/browser (browser is the static output subdirectory)
+pages_build_output_dir = "dist/my-cv/browser"
