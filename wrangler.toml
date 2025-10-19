@@ -1,5 +1,4 @@
 name = "my-cv"
 compatibility_date = "2025-01-15"
-# Angular builds to `dist/my-cv` by default (see angular.json -> outputPath). Use that folder
-# as the Pages build output directory so `wrangler pages publish` will pick up the right files.
-pages_build_output_dir = "static-web-app/my-cv/browser"
+# Angular build output directory for Wrangler Pages publishing
+pages_build_output_dir = "dist/my-cv"
