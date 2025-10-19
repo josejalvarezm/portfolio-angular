@@ -1,4 +1,4 @@
-name = "my-cv"
+name = "portfolio-cv-private"
 compatibility_date = "2025-01-15"
 # Angular 19 builds to dist/my-cv/browser (browser is the static output subdirectory)
 pages_build_output_dir = "dist/my-cv/browser"
