@@ -56,8 +56,6 @@
   border-radius: 28px;
   cursor: pointer;
   box-shadow: 0 4px 16px rgba(0,105,255,0.3);
-  font-size: 15px;
-  font-weight: 600;
   transition: all 0.3s ease;
 }
 
