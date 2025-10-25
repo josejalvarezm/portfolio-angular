@@ -11,6 +11,7 @@
   var allowedChatbotOrigins = isLocalhost ? DEV_CHATBOT_ORIGINS : [PROD_CHATBOT_ORIGIN];
   var CHATBOT_ORIGIN = allowedChatbotOrigins[0];
   var siteKey = isLocalhost ? TURNSTILE_SITE_KEY_DEV : TURNSTILE_SITE_KEY_PROD;
+  var DEBUG = isLocalhost; // Only log in dev
   // Allow a host-provided override for the chatbot origin (useful in dev/test)
   var hostOverride = window.__CV_CHATBOT_ORIGIN || window.CV_CHATBOT_ORIGIN;
   if (typeof hostOverride === 'string' && hostOverride.length > 0) {
@@ -31,7 +32,9 @@
   var challenge = document.getElementById('cv-chatbot-challenge');
   var frameWrapper = document.getElementById('cv-chatbot-frame-wrapper');
 
-  console.log('Chatbot widget initialized:', { isLocalhost: isLocalhost, siteKey: siteKey, hostname: window.location.hostname });
+  if (DEBUG) {
+    console.log('Chatbot widget initialized:', { isLocalhost: isLocalhost, siteKey: siteKey, hostname: window.location.hostname });
+  }
 
   // Expose callback used by Turnstile when rendered programmatically
   window.onCVChatbotTurnstileSuccess = function (token) {
@@ -104,14 +107,14 @@
       iframe.title = 'CV Chatbot Assistant';
       iframe.allow = 'clipboard-read; clipboard-write';
       iframe.onload = function () {
-        console.log('Iframe loaded successfully');
+        if (DEBUG) console.log('Iframe loaded successfully');
         // Security: Pass token via postMessage after load (secure cross-origin transport)
         if (iframe && iframe.contentWindow && turnstileToken) {
           iframe.contentWindow.postMessage(
             { type: 'turnstile-token', token: turnstileToken },
             CHATBOT_ORIGIN
           );
-          console.log('Turnstile token sent via postMessage');
+          if (DEBUG) console.log('Turnstile token sent via postMessage');
         }
       };
       iframe.onerror = function (e) { return console.error('Iframe load error:', e); };
