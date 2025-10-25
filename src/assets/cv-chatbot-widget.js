@@ -96,14 +96,24 @@
 
     if (!iframe) {
       iframe = document.createElement('iframe');
-      var iframeSrc = CHATBOT_ORIGIN + '?turnstile=' + encodeURIComponent(turnstileToken || '');
-      iframe.src = iframeSrc;
+      // Security: Load iframe without token in URL (prevents history/log leakage)
+      iframe.src = CHATBOT_ORIGIN;
       iframe.style.width = '100%';
       iframe.style.height = '100%';
       iframe.style.border = 'none';
       iframe.title = 'CV Chatbot Assistant';
       iframe.allow = 'clipboard-read; clipboard-write';
-      iframe.onload = function () { return console.log('Iframe loaded successfully'); };
+      iframe.onload = function () {
+        console.log('Iframe loaded successfully');
+        // Security: Pass token via postMessage after load (secure cross-origin transport)
+        if (iframe && iframe.contentWindow && turnstileToken) {
+          iframe.contentWindow.postMessage(
+            { type: 'turnstile-token', token: turnstileToken },
+            CHATBOT_ORIGIN
+          );
+          console.log('Turnstile token sent via postMessage');
+        }
+      };
       iframe.onerror = function (e) { return console.error('Iframe load error:', e); };
       frameWrapper.appendChild(iframe);
 
