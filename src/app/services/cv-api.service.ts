@@ -122,25 +122,22 @@ export class CvApiService {
 
   /**
    * Load specific CV section with caching and fallback
+   * Uses V2 API endpoints (normalized tables) for better performance
    */
   loadSection<T extends SectionData>(section: SectionType): Observable<T> {
     const cacheKey = `cv-section-${section}`;
-    const endpoint = `${this.baseUrl}/api/cvs/1/sections/${section}`;
+    // V2 API: normalized tables, returns data directly (no json_content wrapper)
+    const endpoint = `${this.baseUrl}/api/v2/cvs/1/${section}`;
     const fallbackFile = `${section}-content.json`;
     
     this.setLoadingState(section, true);
     
     return this.getCachedOrFetch(
       cacheKey,
-      () => this.http.get<{json_content: T}>(endpoint).pipe(
+      () => this.http.get<T>(endpoint).pipe(
         map(response => {
-          // Handle the actual API response structure with json_content
-          if (response && response.json_content) {
-            return response.json_content as T;
-          } else {
-            console.warn(`No json_content found in ${section} response, using raw response`);
-            return response as unknown as T;
-          }
+          // V2 API returns data directly, no json_content wrapper needed
+          return response as T;
         }),
         catchError(error => {
           console.error(`API Error for ${section}:`, error);
