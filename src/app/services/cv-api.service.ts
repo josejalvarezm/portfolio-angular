@@ -145,10 +145,14 @@ export class CvApiService {
       () => this.http.get<unknown>(endpoint).pipe(
         map(response => {
           if (isV1) {
-            // V1 API returns { json_content: "..." } - parse the JSON string
-            const v1Response = response as { json_content?: string };
+            // V1 API returns { json_content: ... } - may be string or already-parsed object
+            const v1Response = response as { json_content?: string | object };
             if (v1Response.json_content) {
-              return JSON.parse(v1Response.json_content) as T;
+              // If it's a string, parse it; if already an object, use directly
+              if (typeof v1Response.json_content === 'string') {
+                return JSON.parse(v1Response.json_content) as T;
+              }
+              return v1Response.json_content as T;
             }
           }
           // V2 API returns data directly
