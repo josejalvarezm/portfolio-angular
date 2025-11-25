@@ -122,21 +122,36 @@ export class CvApiService {
 
   /**
    * Load specific CV section with caching and fallback
-   * Uses V2 API endpoints (normalized tables) for better performance
+   * Uses V2 API endpoints (normalized tables) for most sections
+   * Home and achievements use V1 API (JSON blob storage)
    */
   loadSection<T extends SectionData>(section: SectionType): Observable<T> {
     const cacheKey = `cv-section-${section}`;
-    // V2 API: normalized tables, returns data directly (no json_content wrapper)
-    const endpoint = `${this.baseUrl}/api/v2/cvs/1/${section}`;
+    
+    // V1 sections: home and achievements use JSON blob storage
+    const v1Sections: SectionType[] = ['home', 'achievements'];
+    const isV1 = v1Sections.includes(section);
+    
+    // V1: JSON blob with json_content wrapper, V2: normalized tables with direct data
+    const endpoint = isV1 
+      ? `${this.baseUrl}/api/cvs/1/sections/${section}`
+      : `${this.baseUrl}/api/v2/cvs/1/${section}`;
     const fallbackFile = `${section}-content.json`;
     
     this.setLoadingState(section, true);
     
     return this.getCachedOrFetch(
       cacheKey,
-      () => this.http.get<T>(endpoint).pipe(
+      () => this.http.get<unknown>(endpoint).pipe(
         map(response => {
-          // V2 API returns data directly, no json_content wrapper needed
+          if (isV1) {
+            // V1 API returns { json_content: "..." } - parse the JSON string
+            const v1Response = response as { json_content?: string };
+            if (v1Response.json_content) {
+              return JSON.parse(v1Response.json_content) as T;
+            }
+          }
+          // V2 API returns data directly
           return response as T;
         }),
         catchError(error => {
