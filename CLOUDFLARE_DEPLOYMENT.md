@@ -1,11 +1,13 @@
 # Cloudflare Pages Deployment Guide
 
 ## Overview
+
 This document provides instructions for deploying the MyCV Angular application to Cloudflare Pages.
 
 ## Build Configuration
 
 ### Build Settings in Cloudflare Pages Dashboard
+
 When setting up your project in Cloudflare Pages, use the following settings:
 
 **Framework preset:** Angular  
@@ -13,11 +15,13 @@ When setting up your project in Cloudflare Pages, use the following settings:
 **Build output directory:** `dist/my-cv/browser`
 
 ### Environment Variables (if needed)
+
 None required for basic deployment.
 
 ## Local Files Configuration
 
 ### 1. `wrangler.toml`
+
 This file configures the Cloudflare Pages deployment:
 
 ```toml
@@ -30,16 +34,21 @@ bucket = "dist/my-cv/browser"
 ```
 
 ### 2. `public/_headers`
+
 Cloudflare Pages uses this file to set custom HTTP headers:
+
 - Cache control for static assets (JS/CSS)
 - Security headers
 - Asset-specific caching strategies
 
 ### 3. `public/_redirects`
+
 This file handles client-side routing for Angular:
+
 ```
 /*    /index.html   200
 ```
+
 This ensures all routes are handled by Angular's router.
 
 ## Angular Build Configuration
@@ -67,6 +76,7 @@ The `angular.json` file is configured to copy Cloudflare-specific files to the b
 ## Deployment Steps
 
 ### Option 1: Git Integration (Recommended)
+
 1. Push your code to GitHub
 2. Go to [Cloudflare Pages Dashboard](https://dash.cloudflare.com/?to=/:account/pages)
 3. Click "Create a project"
@@ -77,6 +87,7 @@ The `angular.json` file is configured to copy Cloudflare-specific files to the b
 Every push to your main branch will trigger an automatic deployment.
 
 ### Option 2: Direct Upload via Wrangler CLI
+
 ```bash
 # Install Wrangler if not already installed
 npm install -g wrangler
@@ -92,6 +103,7 @@ wrangler pages deploy dist/my-cv/browser --project-name=my-cv
 ```
 
 ### Option 3: Deploy from Local Build
+
 1. Build the project: `npm run build`
 2. Go to Cloudflare Pages Dashboard
 3. Click "Upload assets"
@@ -108,20 +120,24 @@ wrangler pages deploy dist/my-cv/browser --project-name=my-cv
 ## Troubleshooting
 
 ### "Output directory not found" Error
+
 - **Cause:** Cloudflare is looking in the wrong directory
 - **Solution:** Ensure "Build output directory" is set to `dist/my-cv/browser` (not `static-web-app/my-cv/browser`)
 
 ### "Page not found" on Routes
+
 - **Cause:** Missing or incorrect `_redirects` file
 - **Solution:** Verify `public/_redirects` exists and is being copied to the build output
 
 ### Build Failures
+
 1. Check Node.js version compatibility (v18+ recommended)
 2. Verify all dependencies are in `package.json`
 3. Check build logs for specific errors
 4. Ensure `npm install` runs successfully
 
 ### Cache Issues
+
 - Clear Cloudflare cache: Dashboard > Caching > Purge Everything
 - Force rebuild: Dashboard > Deployments > Retry deployment
 
@@ -138,6 +154,7 @@ wrangler pages deploy dist/my-cv/browser --project-name=my-cv
 ## Performance Optimization
 
 The `_headers` file is configured for optimal caching:
+
 - **JavaScript/CSS:** 1 year cache (immutable)
 - **Images:** 30 days cache
 - **JSON data:** 1 hour cache
@@ -146,6 +163,7 @@ The `_headers` file is configured for optimal caching:
 ## Security Headers
 
 The following security headers are automatically applied:
+
 - `X-Frame-Options: SAMEORIGIN`
 - `X-Content-Type-Options: nosniff`
 - `Referrer-Policy: strict-origin-when-cross-origin`
@@ -160,6 +178,7 @@ The following security headers are automatically applied:
 ## Rollback
 
 To rollback to a previous deployment:
+
 1. Go to Cloudflare Pages Dashboard > Deployments
 2. Find the working deployment
 3. Click "..." > "Rollback to this deployment"
