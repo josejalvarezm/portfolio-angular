@@ -1,41 +1,47 @@
 <!doctype html>
 <html lang="en">
-<head>  <meta charset="utf-8">
+
+<head>
+  <meta charset="utf-8">
   <title>Jose Alvarez - Principal Engineer</title>
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  
+
   <!-- SEO Meta Tags -->
-  <meta name="description" content="Principal Engineer with 24+ years of experience in .NET, Angular, and SQL Server. Expert in modernizing legacy systems and database optimization. Based in UK, available for remote opportunities.">
-  <meta name="keywords" content="senior full stack developer, .net developer, angular developer, sql server, c# developer, typescript, software engineer">
+  <meta name="description"
+    content="Principal Engineer with 24+ years of experience in .NET, Angular, and SQL Server. Expert in modernizing legacy systems and database optimization. Based in UK, available for remote opportunities.">
+  <meta name="keywords"
+    content="senior full stack developer, .net developer, angular developer, sql server, c# developer, typescript, software engineer">
   <meta name="author" content="Jose Joaquin Alvarez Munoz">
-  
+
   <!-- Open Graph Meta Tags for LinkedIn -->
   <meta property="og:title" content="Jose Alvarez - Principal Engineer">
-  <meta property="og:description" content="Principal Engineer with 24+ years of experience in .NET, Angular, and SQL Server. Expert in modernizing legacy systems and database optimization.">
+  <meta property="og:description"
+    content="Principal Engineer with 24+ years of experience in .NET, Angular, and SQL Server. Expert in modernizing legacy systems and database optimization.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://{YOUR_DOMAIN}">
   <meta property="og:image" content="https://{YOUR_DOMAIN}/assets/developer-miro-minimal.svg">
   <meta property="og:site_name" content="Jose Alvarez Professional Profile">
-  
+
   <!-- LinkedIn specific tags -->
   <meta property="linkedin:owner" content="">
-  
+
   <!-- Twitter Card Tags -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Jose Alvarez - Principal Engineer">
-  <meta name="twitter:description" content="Principal Engineer with 24+ years of experience in .NET, Angular, and SQL Server. Expert in modernizing legacy systems and database optimization.">
+  <meta name="twitter:description"
+    content="Principal Engineer with 24+ years of experience in .NET, Angular, and SQL Server. Expert in modernizing legacy systems and database optimization.">
   <meta name="twitter:image" content="https://{YOUR_DOMAIN}/assets/developer-miro-minimal.svg">
-  
+
   <link rel="icon" href="assets/developer-miro-minimal.svg" type="image/svg+xml">
   <link rel="icon" href="assets/developer-miro-minimal.svg" sizes="any">
   <link rel="apple-touch-icon" href="assets/developer-miro-minimal.svg">
-  
+
   <!-- Cloudflare Turnstile for chatbot verification -->
   <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
   <!-- Widget stylesheet (externalized) -->
   <link rel="stylesheet" href="assets/cv-chatbot-widget.css">
-  
+
   <!-- Critical CSS for initial loading spinner (prevents FOUC) -->
   <style>
     .app-initial-loading {
@@ -44,10 +50,12 @@
       align-items: center;
       justify-content: center;
       height: 100vh;
-      background-color: #1b2a32; /* Dark theme background */
+      background-color: #1b2a32;
+      /* Dark theme background */
       color: #e8e8e8;
       font-family: 'Metropolis', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
+
     .app-initial-loading .spinner {
       width: 48px;
       height: 48px;
@@ -56,16 +64,21 @@
       border-radius: 50%;
       animation: spin 1s linear infinite;
     }
+
     .app-initial-loading .loading-text {
       margin-top: 1rem;
       font-size: 1rem;
       opacity: 0.8;
     }
+
     @keyframes spin {
-      to { transform: rotate(360deg); }
+      to {
+        transform: rotate(360deg);
+      }
     }
   </style>
 </head>
+
 <body cds-theme="dark">
   <app-root>
     <!-- Initial loading content shown while Angular bootstraps (replaced automatically) -->
@@ -75,56 +88,61 @@
     </div>
   </app-root>
   <!-- Calendly badge widget begin -->
-<!-- <link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet">
+  <!-- <link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet">
 <script src="https://assets.calendly.com/assets/external/widget.js" type="text/javascript" async></script>
 <script type="text/javascript">window.onload = function() { Calendly.initBadgeWidget({ url: 'https://calendly.com/josej-alvarezm', text: 'Schedule a consultation', color: '#0069ff', textColor: '#ffffff', branding: false }); }</script> -->
-<!-- Calendly badge widget end -->
+  <!-- Calendly badge widget end -->
 
-<!-- CV Chatbot Widget begin -->
-<div id="cv-chatbot-container" style="position:fixed;bottom:24px;right:24px;z-index:9999;">
-  <button id="cv-chatbot-open-btn" class="cv-chatbot-open-btn" aria-expanded="false" aria-controls="cv-chatbot-wrapper" aria-label="Open chat with CV assistant">
-    <cds-icon shape="chat-bubble" style="width:20px;height:20px;"></cds-icon>
-    <span>Chat with CV Bot</span>
-  </button>
+  <!-- CV Chatbot Widget begin -->
+  <div id="cv-chatbot-container" style="position:fixed;bottom:24px;right:24px;z-index:9999;">
+    <button id="cv-chatbot-open-btn" class="cv-chatbot-open-btn" aria-expanded="false"
+      aria-controls="cv-chatbot-wrapper" aria-label="Open chat with CV assistant">
+      <cds-icon shape="chat-bubble" style="width:20px;height:20px;"></cds-icon>
+      <span>Chat with CV Bot</span>
+    </button>
 
-  <div id="cv-chatbot-wrapper" class="cv-chatbot-wrapper" style="display:none;width:420px;max-width:calc(100vw - 48px);height:650px;max-height:calc(100vh - 100px);background:white;border-radius:16px;box-shadow:0 8px 32px rgba(0,0,0,0.2);overflow:hidden;position:absolute;bottom:70px;right:0;">
-    <div class="cv-chatbot-header" style="background:#0D233A;color:white;padding:16px;display:flex;justify-content:space-between;align-items:center;">
-      <div style="display:flex;align-items:center;gap:10px;">
-        <cds-icon shape="chat-bubble" style="width:24px;height:24px;"></cds-icon>
-        <span>CV Assistant (Preview)</span>
+    <div id="cv-chatbot-wrapper" class="cv-chatbot-wrapper"
+      style="display:none;width:420px;max-width:calc(100vw - 48px);height:650px;max-height:calc(100vh - 100px);background:white;border-radius:16px;box-shadow:0 8px 32px rgba(0,0,0,0.2);overflow:hidden;position:absolute;bottom:70px;right:0;">
+      <div class="cv-chatbot-header"
+        style="background:#0D233A;color:white;padding:16px;display:flex;justify-content:space-between;align-items:center;">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <cds-icon shape="chat-bubble" style="width:24px;height:24px;"></cds-icon>
+          <span>CV Assistant (Preview)</span>
+        </div>
+        <button id="cv-chatbot-close-btn" class="cv-chatbot-close-btn" aria-label="Close chat">×</button>
       </div>
-      <button id="cv-chatbot-close-btn" class="cv-chatbot-close-btn" aria-label="Close chat">×</button>
-    </div>
 
-    <div id="cv-chatbot-challenge" class="cv-chatbot-challenge" style="padding:60px 40px;text-align:center;background:#f8f9fa;">
-      <h3 style="margin:0 0 12px 0;color:#333;font-size:18px;font-weight:600;">Verify you're human</h3>
-      <p style="margin:0 0 24px 0;color:#666;font-size:14px;">Complete this quick check to start chatting</p>
-      <div style="display:flex;justify-content:center;">
-        <div id="cv-turnstile-widget"></div>
+      <div id="cv-chatbot-challenge" class="cv-chatbot-challenge"
+        style="padding:60px 40px;text-align:center;background:#f8f9fa;">
+        <h3 style="margin:0 0 12px 0;color:#333;font-size:18px;font-weight:600;">Verify you're human</h3>
+        <p style="margin:0 0 24px 0;color:#666;font-size:14px;">Complete this quick check to start chatting</p>
+        <div style="display:flex;justify-content:center;">
+          <div id="cv-turnstile-widget"></div>
+        </div>
       </div>
-    </div>
 
-    <div id="cv-chatbot-frame-wrapper" style="display:none;width:100%;height:calc(100% - 64px);"></div>
+      <div id="cv-chatbot-frame-wrapper" style="display:none;width:100%;height:calc(100% - 64px);"></div>
+    </div>
   </div>
-</div>
 
-<!-- Load widget runtime (externalized JS built from TypeScript) -->
-<script src="assets/cv-chatbot-widget.js" defer></script>
-<!-- CV Chatbot Widget end -->
+  <!-- Load widget runtime (externalized JS built from TypeScript) -->
+  <script src="assets/cv-chatbot-widget.js" defer></script>
+  <!-- CV Chatbot Widget end -->
 
-<!-- Dev override: ensure widget targets local chatbot on port 4001 when running locally -->
-<script>
-  (function(){
-    try {
-      var isLocal = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
-      if (isLocal) {
-        // prefer http://localhost:4001 for local chatbot dev
-        window.__CV_CHATBOT_ORIGIN = 'http://localhost:4001';
-        console.log('Development override: setting __CV_CHATBOT_ORIGIN to', window.__CV_CHATBOT_ORIGIN);
-      }
-    } catch (e) { /* ignore */ }
-  })();
-</script>
+  <!-- Dev override: ensure widget targets local chatbot on port 4001 when running locally -->
+  <script>
+    (function () {
+      try {
+        var isLocal = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+        if (isLocal) {
+          // prefer http://localhost:4001 for local chatbot dev
+          window.__CV_CHATBOT_ORIGIN = 'http://localhost:4001';
+          console.log('Development override: setting __CV_CHATBOT_ORIGIN to', window.__CV_CHATBOT_ORIGIN);
+        }
+      } catch (e) { /* ignore */ }
+    })();
+  </script>
 
 </body>
+
 </html>
