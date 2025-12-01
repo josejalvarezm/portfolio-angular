@@ -2,17 +2,17 @@ export const environment = {
   production: false,
   // Keep Lit in development mode for development builds
   litDevMode: true,
-  
+
   // Cloudflare Turnstile Configuration
   turnstileSiteKey: '0x4AAAAAABnPdw0_KCfMbdbR',
-  
+
   // Cloudflare Workers API Configuration - Single worker for all CV data
   apiUrl: 'https://api.d1.worker.{YOUR_DOMAIN}',
-  
+
   // Fallback configuration
   enableApiFallback: true,
   fallbackPath: '/assets/data',
-  
+
   // API Request Configuration
   api: {
     timeout: 10000, // 10 seconds
@@ -21,7 +21,7 @@ export const environment = {
     enableCache: true,
     fallbackToLocal: true
   },
-  
+
   // Caching Configuration
   cache: {
     defaultTtl: 15 * 60 * 1000, // 15 minutes
@@ -35,7 +35,7 @@ export const environment = {
       achievements: 20 * 60 * 1000  // 20 minutes - moderate updates
     }
   },
-  
+
   // Development specific settings
   debug: {
     enableApiLogging: true,

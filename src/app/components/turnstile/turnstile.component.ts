@@ -9,10 +9,10 @@ import { takeUntil } from 'rxjs/operators';
  * Renders Cloudflare Turnstile widget and emits token changes
  */
 @Component({
-  selector: 'app-turnstile',
-  standalone: true,
-  imports: [CommonModule],
-  template: `
+    selector: 'app-turnstile',
+    standalone: true,
+    imports: [CommonModule],
+    template: `
     <div class="turnstile-wrapper">
       <div
         id="cf-turnstile"
@@ -23,8 +23,8 @@ import { takeUntil } from 'rxjs/operators';
       <div *ngIf="error" class="turnstile-error">{{ error }}</div>
     </div>
   `,
-  styles: [
-    `
+    styles: [
+        `
       .turnstile-wrapper {
         display: flex;
         flex-direction: column;
@@ -46,90 +46,90 @@ import { takeUntil } from 'rxjs/operators';
         filter: invert(0.93);
       }
     `,
-  ],
+    ],
 })
 export class TurnstileComponent implements OnInit, OnDestroy {
-  @Input() theme: 'light' | 'dark' = 'light';
-  @Input() size: 'normal' | 'compact' = 'normal';
-  @Output() tokenChange = new EventEmitter<string | null>();
-  @Output() ready = new EventEmitter<void>();
+    @Input() theme: 'light' | 'dark' = 'light';
+    @Input() size: 'normal' | 'compact' = 'normal';
+    @Output() tokenChange = new EventEmitter<string | null>();
+    @Output() ready = new EventEmitter<void>();
 
-  error: string | null = null;
-  private destroy$ = new Subject<void>();
+    error: string | null = null;
+    private destroy$ = new Subject<void>();
 
-  constructor(private turnstileService: TurnstileService) {}
+    constructor(private turnstileService: TurnstileService) { }
 
-  ngOnInit(): void {
-    this.initializeTurnstile();
-  }
-
-  ngOnDestroy(): void {
-    this.destroy$.next();
-    this.destroy$.complete();
-  }
-
-  /**
-   * Initialize Turnstile widget
-   */
-  private initializeTurnstile(): void {
-    // Wait for Turnstile service to be ready
-    this.turnstileService
-      .isReady()
-      .pipe(takeUntil(this.destroy$))
-      .subscribe((isReady) => {
-        if (isReady) {
-          this.renderWidget();
-        }
-      });
-
-    // Also try immediately in case Turnstile is already loaded
-    if ((window as any).turnstile) {
-      this.renderWidget();
+    ngOnInit(): void {
+        this.initializeTurnstile();
     }
-  }
 
-  /**
-   * Render the Turnstile widget
-   */
-  private renderWidget(): void {
-    this.turnstileService.render('cf-turnstile', this.theme).catch((err) => {
-      this.error = 'Failed to load Turnstile. Please refresh the page.';
-      console.error('Turnstile render error:', err);
-    });
+    ngOnDestroy(): void {
+        this.destroy$.next();
+        this.destroy$.complete();
+    }
 
-    // Listen for token changes
-    this.turnstileService
-      .getToken$()
-      .pipe(takeUntil(this.destroy$))
-      .subscribe((token) => {
-        this.tokenChange.emit(token);
-        if (!token) {
-          this.error = null; // Clear error when token is cleared
+    /**
+     * Initialize Turnstile widget
+     */
+    private initializeTurnstile(): void {
+        // Wait for Turnstile service to be ready
+        this.turnstileService
+            .isReady()
+            .pipe(takeUntil(this.destroy$))
+            .subscribe((isReady) => {
+                if (isReady) {
+                    this.renderWidget();
+                }
+            });
+
+        // Also try immediately in case Turnstile is already loaded
+        if ((window as any).turnstile) {
+            this.renderWidget();
         }
-      });
+    }
 
-    // Emit ready event
-    this.ready.emit();
-  }
+    /**
+     * Render the Turnstile widget
+     */
+    private renderWidget(): void {
+        this.turnstileService.render('cf-turnstile', this.theme).catch((err) => {
+            this.error = 'Failed to load Turnstile. Please refresh the page.';
+            console.error('Turnstile render error:', err);
+        });
 
-  /**
-   * Reset the widget
-   */
-  reset(): void {
-    this.turnstileService.reset('cf-turnstile');
-  }
+        // Listen for token changes
+        this.turnstileService
+            .getToken$()
+            .pipe(takeUntil(this.destroy$))
+            .subscribe((token) => {
+                this.tokenChange.emit(token);
+                if (!token) {
+                    this.error = null; // Clear error when token is cleared
+                }
+            });
 
-  /**
-   * Get current token
-   */
-  getToken(): string | null {
-    return this.turnstileService.getToken();
-  }
+        // Emit ready event
+        this.ready.emit();
+    }
 
-  /**
-   * Check if token is valid
-   */
-  isTokenValid(): boolean {
-    return this.turnstileService.isTokenValid();
-  }
+    /**
+     * Reset the widget
+     */
+    reset(): void {
+        this.turnstileService.reset('cf-turnstile');
+    }
+
+    /**
+     * Get current token
+     */
+    getToken(): string | null {
+        return this.turnstileService.getToken();
+    }
+
+    /**
+     * Check if token is valid
+     */
+    isTokenValid(): boolean {
+        return this.turnstileService.isTokenValid();
+    }
 }

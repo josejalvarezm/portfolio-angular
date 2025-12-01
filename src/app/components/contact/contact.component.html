@@ -39,32 +39,26 @@
                 <dd class="contact-value">{{contactInfo.name}}</dd>
               </div>
             </div>
-            
+
             <!-- Turnstile Verification Widget -->
             <div class="contact-item contact-turnstile-wrapper" role="listitem">
               <cds-icon shape="shield-check" class="contact-icon" aria-hidden="true"></cds-icon>
               <div class="contact-content">
                 <dt class="contact-label">Verification</dt>
                 <dd class="contact-value">
-                  <app-turnstile 
-                    theme="light" 
-                    size="normal"
-                    (tokenChange)="onTurnstileTokenChange($event)">
+                  <app-turnstile theme="light" size="normal" (tokenChange)="onTurnstileTokenChange($event)">
                   </app-turnstile>
                   <small class="turnstile-hint">This helps prevent automated abuse</small>
                 </dd>
               </div>
             </div>
-            
+
             <div class="contact-item" role="listitem">
               <cds-icon shape="envelope" class="contact-icon" aria-hidden="true"></cds-icon>
               <div class="contact-content">
                 <dt class="contact-label">Email</dt>
                 <dd class="contact-value">
-                  <button 
-                    class="btn btn-link contact-btn" 
-                    (click)="openEmailClient()" 
-                    [disabled]="!turnstileToken()"
+                  <button class="btn btn-link contact-btn" (click)="openEmailClient()" [disabled]="!turnstileToken()"
                     [attr.aria-label]="'Open email client to send professional inquiry' + (turnstileToken() ? '' : ' (requires verification)')">
                     Get in touch via email
                   </button>
@@ -77,7 +71,8 @@
               <div class="contact-content">
                 <dt class="contact-label">LinkedIn</dt>
                 <dd class="contact-value">
-                  <a href="{{contactInfo.linkedin}}" target="_blank" [attr.aria-label]="'View LinkedIn profile (opens in new tab)'">View Profile</a>
+                  <a href="{{contactInfo.linkedin}}" target="_blank"
+                    [attr.aria-label]="'View LinkedIn profile (opens in new tab)'">View Profile</a>
                 </dd>
               </div>
             </div>
@@ -94,13 +89,15 @@
                 <dt class="contact-label">Residency Status</dt>
                 <dd class="contact-value">{{contactInfo.residency}}</dd>
               </div>
-            </div>          </dl>
+            </div>
+          </dl>
 
           <div class="cv-download-section">
             <h4>CV Downloads</h4>
             <p>Download my complete professional CV in different formats:</p>
             <div class="cv-download-buttons">
-              <a routerLink="/compact-cv" class="btn btn-primary btn-primary-outline" aria-label="Go to Compact CV download page">
+              <a routerLink="/compact-cv" class="btn btn-primary btn-primary-outline"
+                aria-label="Go to Compact CV download page">
                 <cds-icon shape="download" aria-hidden="true"></cds-icon>
                 View Download Options
               </a>

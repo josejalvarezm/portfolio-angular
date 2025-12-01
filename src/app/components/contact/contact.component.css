@@ -35,7 +35,7 @@
 }
 
 .contact-value a {
-    font-size: var(--cds-global-typography-font-size-5);
+  font-size: var(--cds-global-typography-font-size-5);
 }
 
 .contact-value a:hover {

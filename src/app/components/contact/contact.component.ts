@@ -15,14 +15,14 @@ import { TurnstileComponent } from '../turnstile/turnstile.component';
 })
 export class ContactComponent implements OnInit, OnDestroy {
   @ViewChild(TurnstileComponent) turnstileComponent?: TurnstileComponent;
-  
+
   contactInfo: ContactInfo | null = null;
   isLoading = signal<boolean>(false); // Use Angular signal
   loadingError = signal<boolean>(false); // Use Angular signal
   turnstileToken = signal<string | null>(null); // Track Turnstile token
   private subscription = new Subscription();
 
-  constructor(private contactService: ContactService) {}
+  constructor(private contactService: ContactService) { }
 
   ngOnInit(): void {
     this.loadContactInfo();
@@ -39,7 +39,7 @@ export class ContactComponent implements OnInit, OnDestroy {
       ).subscribe({
         next: (contactInfo) => {
           this.contactInfo = contactInfo;
-          if(contactInfo){
+          if (contactInfo) {
             this.isLoading.set(false);
           }
         },
@@ -85,7 +85,7 @@ export class ContactComponent implements OnInit, OnDestroy {
 
           const mailtoLink = `mailto:${email}?subject=${subject}&body=${body}`;
           window.open(mailtoLink, '_self');
-          
+
           // Reset Turnstile after successful email open
           this.turnstileComponent?.reset();
         }
@@ -95,7 +95,7 @@ export class ContactComponent implements OnInit, OnDestroy {
         // Fallback to basic email without template
         const email = this.contactInfo?.email || '';
         window.open(`mailto:${email}`, '_self');
-        
+
         // Reset Turnstile after successful email open
         this.turnstileComponent?.reset();
       }
