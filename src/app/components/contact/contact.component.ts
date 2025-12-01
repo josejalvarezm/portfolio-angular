@@ -1,21 +1,25 @@
-﻿import { Component, OnInit, OnDestroy, signal } from '@angular/core';
+﻿import { Component, OnInit, OnDestroy, signal, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ClarityModule } from '@clr/angular';
 import { RouterModule } from '@angular/router';
 import { Subscription, finalize } from 'rxjs';
 import { ContactService, ContactInfo } from '../../services/contact.service';
+import { TurnstileComponent } from '../turnstile/turnstile.component';
 
 @Component({
   selector: 'app-contact',
   standalone: true,
-  imports: [CommonModule, ClarityModule, RouterModule],
+  imports: [CommonModule, ClarityModule, RouterModule, TurnstileComponent],
   templateUrl: './contact.component.html',
   styleUrl: './contact.component.css'
 })
 export class ContactComponent implements OnInit, OnDestroy {
+  @ViewChild(TurnstileComponent) turnstileComponent?: TurnstileComponent;
+  
   contactInfo: ContactInfo | null = null;
   isLoading = signal<boolean>(false); // Use Angular signal
   loadingError = signal<boolean>(false); // Use Angular signal
+  turnstileToken = signal<string | null>(null); // Track Turnstile token
   private subscription = new Subscription();
 
   constructor(private contactService: ContactService) {}
@@ -64,6 +68,12 @@ export class ContactComponent implements OnInit, OnDestroy {
       return;
     }
 
+    // Check if Turnstile token is present
+    if (!this.turnstileToken()) {
+      alert('Please complete the verification (Turnstile) before sending an email.');
+      return;
+    }
+
     this.contactService.getEmailDefaults().subscribe({
       next: (defaults) => {
         if (defaults) {
@@ -75,6 +85,9 @@ export class ContactComponent implements OnInit, OnDestroy {
 
           const mailtoLink = `mailto:${email}?subject=${subject}&body=${body}`;
           window.open(mailtoLink, '_self');
+          
+          // Reset Turnstile after successful email open
+          this.turnstileComponent?.reset();
         }
       },
       error: (error) => {
@@ -82,8 +95,18 @@ export class ContactComponent implements OnInit, OnDestroy {
         // Fallback to basic email without template
         const email = this.contactInfo?.email || '';
         window.open(`mailto:${email}`, '_self');
+        
+        // Reset Turnstile after successful email open
+        this.turnstileComponent?.reset();
       }
     });
+  }
+
+  /**
+   * Handle Turnstile token change
+   */
+  onTurnstileTokenChange(token: string | null): void {
+    this.turnstileToken.set(token);
   }
 
 }

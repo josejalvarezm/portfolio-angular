@@ -29,6 +29,7 @@
     "marked": "^15.0.12",
     "mermaid": "^10.9.1",
     "ngx-markdown": "^19.1.0",
+    "ngx-turnstile": "^0.2.5",
     "pdfmake": "^0.2.20",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0",

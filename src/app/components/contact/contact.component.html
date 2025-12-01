@@ -38,14 +38,37 @@
                 <dt class="contact-label">Name</dt>
                 <dd class="contact-value">{{contactInfo.name}}</dd>
               </div>
-            </div>            <div class="contact-item" role="listitem">
+            </div>
+            
+            <!-- Turnstile Verification Widget -->
+            <div class="contact-item contact-turnstile-wrapper" role="listitem">
+              <cds-icon shape="shield-check" class="contact-icon" aria-hidden="true"></cds-icon>
+              <div class="contact-content">
+                <dt class="contact-label">Verification</dt>
+                <dd class="contact-value">
+                  <app-turnstile 
+                    theme="light" 
+                    size="normal"
+                    (tokenChange)="onTurnstileTokenChange($event)">
+                  </app-turnstile>
+                  <small class="turnstile-hint">This helps prevent automated abuse</small>
+                </dd>
+              </div>
+            </div>
+            
+            <div class="contact-item" role="listitem">
               <cds-icon shape="envelope" class="contact-icon" aria-hidden="true"></cds-icon>
               <div class="contact-content">
                 <dt class="contact-label">Email</dt>
                 <dd class="contact-value">
-                  <button class="btn btn-link contact-btn" (click)="openEmailClient()" aria-label="Open email client to send professional inquiry">
+                  <button 
+                    class="btn btn-link contact-btn" 
+                    (click)="openEmailClient()" 
+                    [disabled]="!turnstileToken()"
+                    [attr.aria-label]="'Open email client to send professional inquiry' + (turnstileToken() ? '' : ' (requires verification)')">
                     Get in touch via email
                   </button>
+                  <span *ngIf="!turnstileToken()" class="turnstile-required">Verify first →</span>
                 </dd>
               </div>
             </div>

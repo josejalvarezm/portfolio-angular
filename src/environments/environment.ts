@@ -3,6 +3,9 @@ export const environment = {
   // Keep Lit in development mode for development builds
   litDevMode: true,
   
+  // Cloudflare Turnstile Configuration
+  turnstileSiteKey: '0x4AAAAAABnPdw0_KCfMbdbR',
+  
   // Cloudflare Workers API Configuration - Single worker for all CV data
   apiUrl: 'https://api.d1.worker.{YOUR_DOMAIN}',
   
