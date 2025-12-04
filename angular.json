@@ -19,7 +19,8 @@
             "polyfills": [
               "zone.js"
             ],
-            "tsConfig": "tsconfig.app.json",            "assets": [
+            "tsConfig": "tsconfig.app.json",
+            "assets": [
               "src/favicon.ico",
               "src/favicon.svg",
               "src/assets",
@@ -56,7 +57,8 @@
                 "src/styles"
               ]
             }
-          },          "configurations": {
+          },
+          "configurations": {
             "production": {
               "budgets": [
                 {
