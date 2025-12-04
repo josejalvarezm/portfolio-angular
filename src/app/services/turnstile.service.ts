@@ -3,6 +3,20 @@ import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { BehaviorSubject, Observable } from 'rxjs';
 import { environment } from '../../environments/environment';
 
+interface TurnstileRenderOptions {
+    sitekey: string;
+    theme?: 'light' | 'dark';
+    callback?: (token: string) => void;
+    'error-callback'?: () => void;
+    'expired-callback'?: () => void;
+    'timeout-callback'?: () => void;
+}
+
+interface TurnstileApi {
+    render: (selector: string, options: TurnstileRenderOptions) => string | undefined;
+    reset: (widgetId: string) => void;
+}
+
 /**
  * Turnstile Service
  * Manages Cloudflare Turnstile CAPTCHA token generation and verification
@@ -15,7 +29,7 @@ export class TurnstileService {
     private tokenSubject = new BehaviorSubject<string | null>(null);
 
     // Site key from Cloudflare - should be set via environment or config
-    private siteKey: string = environment.turnstileSiteKey || '';
+    private siteKey = environment.turnstileSiteKey || '';
 
     constructor(private http: HttpClient) {
         this.initializeTurnstile();
@@ -26,14 +40,14 @@ export class TurnstileService {
      */
     private initializeTurnstile(): void {
         // Check if Turnstile script is already loaded
-        if ((window as any).turnstile) {
+        if ((window as unknown as { turnstile?: unknown }).turnstile) {
             this.turnstileReady$.next(true);
             return;
         }
 
         // Poll until Turnstile is available
         const checkTurnstile = setInterval(() => {
-            if ((window as any).turnstile) {
+            if ((window as unknown as { turnstile?: unknown }).turnstile) {
                 clearInterval(checkTurnstile);
                 this.turnstileReady$.next(true);
             }
@@ -83,15 +97,15 @@ export class TurnstileService {
     /**
      * Reset Turnstile widget (useful for forms)
      */
-    reset(containerId: string = 'cf-turnstile'): void {
+    reset(containerId = 'cf-turnstile'): void {
         try {
-            const turnstile = (window as any).turnstile;
+            const turnstile = (window as unknown as { turnstile?: { reset: (id: string) => void } }).turnstile;
             if (turnstile) {
                 // Find the container element
                 const container = document.getElementById(containerId);
                 if (container) {
                     // Get widget ID from container's data attribute
-                    const widgetId = (container as any).__turnstile__?.response;
+                    const widgetId = (container as unknown as { __turnstile__?: { response?: string } }).__turnstile__?.response;
                     if (widgetId !== undefined) {
                         turnstile.reset(widgetId);
                     }
@@ -106,9 +120,9 @@ export class TurnstileService {
     /**
      * Render Turnstile widget
      */
-    render(containerId: string = 'cf-turnstile', theme: 'light' | 'dark' = 'light'): Promise<void> {
+    render(containerId = 'cf-turnstile', theme: 'light' | 'dark' = 'light'): Promise<void> {
         return new Promise((resolve, reject) => {
-            const turnstile = (window as any).turnstile;
+            const turnstile = (window as unknown as { turnstile?: TurnstileApi }).turnstile;
             if (!turnstile) {
                 reject(new Error('Turnstile is not loaded'));
                 return;

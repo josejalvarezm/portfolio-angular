@@ -1,4 +1,32 @@
 (() => {
+  // Type definitions for Turnstile API
+  interface TurnstileRenderOptions {
+    sitekey: string;
+    callback: (token: string) => void;
+    'error-callback': () => void;
+    theme: 'light' | 'dark';
+    size: 'normal' | 'compact';
+  }
+
+  interface TurnstileApi {
+    render: (container: HTMLElement, options: TurnstileRenderOptions) => string | undefined;
+    reset: (widgetId: string) => void;
+  }
+
+  interface WindowWithTurnstile extends Window {
+    turnstile?: TurnstileApi;
+    __CV_CHATBOT_ORIGIN?: string;
+    CV_CHATBOT_ORIGIN?: string;
+    onCVChatbotTurnstileSuccess?: (token: string) => void;
+  }
+
+  interface ChatbotMessage {
+    type: 'resize' | 'requestToken' | 'tokenRefresh' | 'turnstile-token';
+    height?: string;
+    token?: string;
+    error?: string;
+  }
+
   // Compact TypeScript-style widget (will be compiled to JS when built)
   // Exposes no globals; intended to be bundled or compiled to a single JS file.
   const TURNSTILE_SITE_KEY_PROD = '0x4AAAAAAB6vJSywYKJKEfgj';
@@ -14,7 +42,8 @@
   const CHATBOT_ORIGIN = allowedChatbotOrigins[0];
   const siteKey = isLocalhost ? TURNSTILE_SITE_KEY_DEV : TURNSTILE_SITE_KEY_PROD;
   // Allow a host-provided override for the chatbot origin (useful in dev/test)
-  const hostOverride = (window as any).__CV_CHATBOT_ORIGIN || (window as any).CV_CHATBOT_ORIGIN;
+  const win = window as WindowWithTurnstile;
+  const hostOverride = win.__CV_CHATBOT_ORIGIN || win.CV_CHATBOT_ORIGIN;
   if (typeof hostOverride === 'string' && hostOverride.length > 0) {
     // Ensure the override is discoverable in the allowlist
     if (!allowedChatbotOrigins.includes(hostOverride)) {
@@ -26,7 +55,7 @@
   let verified = false;
   let isOpen = false;
   let turnstileToken: string | null = null;
-  let turnstileWidgetId: any = null;
+  let turnstileWidgetId: string | undefined = undefined;
 
   const openBtn = document.getElementById('cv-chatbot-open-btn');
   const closeBtn = document.getElementById('cv-chatbot-close-btn');
@@ -36,7 +65,7 @@
 
   console.log('Chatbot widget initialized:', { isLocalhost, siteKey, hostname: window.location.hostname });
 
-  (window as any).onCVChatbotTurnstileSuccess = function(token: string) {
+  win.onCVChatbotTurnstileSuccess = function (token: string) {
     verified = true;
     turnstileToken = token;
     loadChatbot();
@@ -44,18 +73,24 @@
 
   openBtn?.addEventListener('click', () => {
     if (!isOpen) {
-      wrapper && (wrapper.style.display = 'block');
+      if (wrapper) {
+        wrapper.style.display = 'block';
+      }
       isOpen = true;
       if (!verified) {
-        challenge && (challenge.style.display = 'block');
-        frameWrapper && (frameWrapper.style.display = 'none');
-        if (!turnstileWidgetId && (window as any).turnstile) {
+        if (challenge) {
+          challenge.style.display = 'block';
+        }
+        if (frameWrapper) {
+          frameWrapper.style.display = 'none';
+        }
+        if (!turnstileWidgetId && win.turnstile) {
           const container = document.getElementById('cv-turnstile-widget');
           if (container) {
             try {
-              turnstileWidgetId = (window as any).turnstile.render(container, {
+              turnstileWidgetId = win.turnstile.render(container, {
                 sitekey: siteKey,
-                callback: function(token: string) {
+                callback: function (token: string) {
                   verified = true;
                   turnstileToken = token;
                   if (!iframe) {
@@ -64,7 +99,7 @@
                     iframe.contentWindow?.postMessage({ type: 'tokenRefresh', token }, CHATBOT_ORIGIN);
                   }
                 },
-                'error-callback': function() {
+                'error-callback': function () {
                   alert('Turnstile verification failed.');
                   if (iframe && iframe.contentWindow) {
                     iframe.contentWindow.postMessage({ type: 'tokenRefresh', error: 'Turnstile verification failed' }, CHATBOT_ORIGIN);
@@ -83,13 +118,17 @@
   });
 
   closeBtn?.addEventListener('click', () => {
-    wrapper && (wrapper.style.display = 'none');
+    if (wrapper) {
+      wrapper.style.display = 'none';
+    }
     isOpen = false;
   });
 
   function loadChatbot() {
     if (!frameWrapper) return;
-    challenge && (challenge.style.display = 'none');
+    if (challenge) {
+      challenge.style.display = 'none';
+    }
     frameWrapper.style.display = 'block';
     if (!iframe) {
       iframe = document.createElement('iframe');
@@ -114,7 +153,7 @@
       iframe.onerror = (e) => console.error('Iframe load error:', e);
       frameWrapper.appendChild(iframe);
 
-      window.addEventListener('message', (e) => {
+      window.addEventListener('message', (e: MessageEvent<ChatbotMessage>) => {
         // Basic structural validation
         if (!e.data || typeof e.data !== 'object') return;
         const msgType = typeof e.data.type === 'string' ? e.data.type : null;
@@ -125,7 +164,7 @@
           return;
         }
         const msg = e.data;
-        if (msg.type === 'resize') {
+        if (msg.type === 'resize' && msg.height) {
           const newHeight = parseInt(msg.height, 10);
           if (newHeight && newHeight > 0 && wrapper) {
             const maxHeight = window.innerHeight - 150;
@@ -134,10 +173,15 @@
           }
         }
         if (msg.type === 'requestToken') {
-          if ((window as any).turnstile && turnstileWidgetId) {
-            try { (window as any).turnstile.reset(turnstileWidgetId); }
-            catch (error) { iframe?.contentWindow?.postMessage({ type: 'tokenRefresh', error: 'Failed to reset Turnstile' }, CHATBOT_ORIGIN); }
-          } else { iframe?.contentWindow?.postMessage({ type: 'tokenRefresh', error: 'Turnstile not available' }, CHATBOT_ORIGIN); }
+          if (win.turnstile && turnstileWidgetId) {
+            try {
+              win.turnstile.reset(turnstileWidgetId);
+            } catch {
+              iframe?.contentWindow?.postMessage({ type: 'tokenRefresh', error: 'Failed to reset Turnstile' }, CHATBOT_ORIGIN);
+            }
+          } else {
+            iframe?.contentWindow?.postMessage({ type: 'tokenRefresh', error: 'Turnstile not available' }, CHATBOT_ORIGIN);
+          }
         }
       });
     }
@@ -150,7 +194,10 @@
       wrapper.style.right = '12px';
       wrapper.style.bottom = '80px';
       const container = document.getElementById('cv-chatbot-container');
-      if (container) { container.style.right = '12px'; container.style.bottom = '12px'; }
+      if (container) {
+        container.style.right = '12px';
+        container.style.bottom = '12px';
+      }
     }
   }
 

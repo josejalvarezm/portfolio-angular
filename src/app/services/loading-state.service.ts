@@ -17,7 +17,7 @@ export class LoadingStateService {
   private globalLoadingSubject = new BehaviorSubject<boolean>(false);
   private loadingMessagesSubject = new BehaviorSubject<string[]>([]);
 
-  constructor(private cvApiService: CvApiService) {}
+  constructor(private cvApiService: CvApiService) { }
 
   /**
    * Get loading state for a specific section
@@ -69,10 +69,10 @@ export class LoadingStateService {
       map(states => {
         const sections = Object.keys(states) as SectionType[];
         const totalSections = sections.length;
-        const loadedSections = sections.filter(section => 
+        const loadedSections = sections.filter(section =>
           !states[section].isLoading && states[section].lastUpdated
         ).length;
-        
+
         return totalSections > 0 ? (loadedSections / totalSections) * 100 : 0;
       })
     );
@@ -160,6 +160,7 @@ export class LoadingStateService {
    */
   getSectionDisplayName(section: SectionType): string {
     const displayNames: Record<SectionType, string> = {
+      home: 'Home',
       profile: 'Profile Information',
       technologies: 'Technical Skills',
       experience: 'Work Experience',
@@ -167,7 +168,7 @@ export class LoadingStateService {
       contact: 'Contact Information',
       achievements: 'Key Achievements'
     };
-    
+
     return displayNames[section] || section;
   }
 

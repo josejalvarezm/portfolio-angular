@@ -83,7 +83,7 @@ export class TurnstileComponent implements OnInit, OnDestroy {
             });
 
         // Also try immediately in case Turnstile is already loaded
-        if ((window as any).turnstile) {
+        if ((window as unknown as { turnstile?: unknown }).turnstile) {
             this.renderWidget();
         }
     }

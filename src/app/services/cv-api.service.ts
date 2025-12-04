@@ -1,13 +1,13 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Observable, BehaviorSubject, throwError, of, timer } from 'rxjs';
-import { 
-  catchError, 
-  tap, 
-  map, 
-  retryWhen, 
+import {
+  catchError,
+  tap,
+  map,
+  retryWhen,
   mergeMap,
-  finalize 
+  finalize
 } from 'rxjs/operators';
 import { environment } from '../../environments/environment';
 import {
@@ -45,7 +45,7 @@ import {
 export class CvApiService {
   private readonly baseUrl = environment.apiUrl || 'https://api.d1.worker.{YOUR_DOMAIN}';
   private readonly fallbackPath = '/assets/data';
-  
+
   // Cache storage - use static to persist across service instances
   private static cache = new Map<string, CachedResponse<Record<string, unknown>>>();
   private readonly DEFAULT_TTL = 15 * 60 * 1000; // 15 minutes
@@ -97,7 +97,7 @@ export class CvApiService {
   private initializeService(): void {
     // Clear expired cache entries on initialization
     this.clearExpiredCache();
-    
+
     // Set up periodic cache cleanup (every 10 minutes)
     timer(10 * 60 * 1000, 10 * 60 * 1000).subscribe(() => {
       this.clearExpiredCache();
@@ -109,7 +109,7 @@ export class CvApiService {
    */
   loadVersions(): Observable<CvVersionsResponse> {
     const cacheKey = 'cv-versions';
-    
+
     return this.getCachedOrFetch(
       cacheKey,
       () => this.http.get<ApiResponse<CvVersionsResponse>>(`${this.baseUrl}/api/versions`).pipe(
@@ -127,19 +127,19 @@ export class CvApiService {
    */
   loadSection<T extends SectionData>(section: SectionType): Observable<T> {
     const cacheKey = `cv-section-${section}`;
-    
+
     // V1 sections: home and achievements use JSON blob storage
     const v1Sections: SectionType[] = ['home', 'achievements'];
     const isV1 = v1Sections.includes(section);
-    
+
     // V1: JSON blob with json_content wrapper, V2: normalized tables with direct data
-    const endpoint = isV1 
+    const endpoint = isV1
       ? `${this.baseUrl}/api/cvs/1/sections/${section}`
       : `${this.baseUrl}/api/v2/cvs/1/${section}`;
     const fallbackFile = `${section}-content.json`;
-    
+
     this.setLoadingState(section, true);
-    
+
     return this.getCachedOrFetch(
       cacheKey,
       () => this.http.get<unknown>(endpoint).pipe(
@@ -219,11 +219,11 @@ export class CvApiService {
     if (Array.isArray(value)) {
       return value;
     }
-    
+
     if (typeof value === 'string') {
       return value.split(',').map(item => item.trim()).filter(item => item.length > 0);
     }
-    
+
     return [];
   }
 
@@ -260,7 +260,7 @@ export class CvApiService {
    */
   preloadAllSections(): void {
     const sections: SectionType[] = ['profile', 'technologies', 'experience', 'education', 'contact', 'achievements', 'home'];
-    
+
     sections.forEach(section => {
       this.loadSection(section).subscribe({
         next: () => { /* Preload success */ },
@@ -318,11 +318,11 @@ export class CvApiService {
     ttl: number
   ): Observable<T> {
     const cached = CvApiService.cache.get(cacheKey);
-    
+
     if (cached && !this.isCacheExpired(cached)) {
       return of(cached.data as T);
     }
-    
+
     return fetchFn().pipe(
       tap(data => {
         CvApiService.cache.set(cacheKey, {
@@ -338,7 +338,7 @@ export class CvApiService {
             if (retryAttempt > 3) {
               return throwError(error);
             }
-            
+
             const delay = Math.pow(2, retryAttempt) * 1000; // Exponential backoff
             return timer(delay);
           })
@@ -353,7 +353,7 @@ export class CvApiService {
     parser: (data: unknown) => T
   ): Observable<T> {
     console.error('API Error:', error);
-    
+
     if (environment.enableApiFallback) {
       return this.http.get(`${this.fallbackPath}/${fallbackFile}`).pipe(
         map(data => parser(data)),
@@ -367,7 +367,7 @@ export class CvApiService {
         })
       );
     }
-    
+
     return throwError(this.createApiError(
       error.status?.toString() || 'UNKNOWN_ERROR',
       error.message || 'An unknown error occurred',
@@ -405,11 +405,12 @@ export class CvApiService {
       case 'technologies':
         this.technologiesSubject.next(data as TechnologiesData);
         break;
-      case 'experience':
+      case 'experience': {
         // Normalize experience data before emitting to subscribers
         const normalizedData = this.normalizeExperienceData(data as ExperienceData);
         this.experienceSubject.next(normalizedData);
         break;
+      }
       case 'education':
         this.educationSubject.next(data as EducationData);
         break;
@@ -433,15 +434,15 @@ export class CvApiService {
 
   private clearExpiredCache(): void {
     const expiredKeys: string[] = [];
-    
+
     CvApiService.cache.forEach((cached: CachedResponse<Record<string, unknown>>, key: string) => {
       if (this.isCacheExpired(cached)) {
         expiredKeys.push(key);
       }
     });
-    
+
     expiredKeys.forEach(key => CvApiService.cache.delete(key));
-    
+
     // Only log errors/warnings in production
   }
 

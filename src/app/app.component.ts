@@ -40,7 +40,7 @@ import {
   angleIcon,
   chatBubbleIcon
 } from '@cds/core/icon';
-import {ThemeToggleComponent} from './shared/theme-toggle/theme-toggle.component';
+import { ThemeToggleComponent } from './shared/theme-toggle/theme-toggle.component';
 
 // Register the icons
 ClarityIcons.addIcons(
@@ -95,7 +95,7 @@ export class AppComponent implements OnInit, OnDestroy {
   isMobile = false;
 
   constructor(
-    private router: Router, 
+    private router: Router,
     private cvApiService: CvApiService,
     private cvService: CvService,
     private pdfGenerator: PdfGeneratorService
@@ -128,7 +128,7 @@ export class AppComponent implements OnInit, OnDestroy {
         setTimeout(() => {
           this.isRouteLoading = false;
         }, 150);
-        
+
         // Scroll to top on route change
         window.scrollTo(0, 0);
         document.documentElement.scrollTop = 0;
@@ -154,7 +154,7 @@ export class AppComponent implements OnInit, OnDestroy {
     this.isDarkTheme = !this.isDarkTheme;
     document.body.setAttribute('cds-theme', this.isDarkTheme ? 'dark' : 'light');
   }
-  
+
   toggleVerticalNav() {
     this.isNavCollapsed = !this.isNavCollapsed;
 
@@ -210,7 +210,7 @@ export class AppComponent implements OnInit, OnDestroy {
     const target = event.target as HTMLSelectElement | null;
     if (target && target.value) {
       const value = target.value;
-      
+
       if (value === 'executive-generated') {
         this.generatePDFFromAPI('executive');
       } else if (value === 'extended-generated') {
@@ -218,7 +218,7 @@ export class AppComponent implements OnInit, OnDestroy {
       } else {
         this.downloadCV(value as 'executive' | 'extended');
       }
-      
+
       // Reset the select to show "Download CV" again
       target.value = '';
     }
@@ -245,12 +245,12 @@ export class AppComponent implements OnInit, OnDestroy {
     try {
       this.isPdfGenerating = true;
       console.log('🚀 Starting PDF generation from API...');
-      
+
       // First, trigger the API call and wait for the response
       this.cvService.loadMarkdownCV(1); // Trigger the API call
-      
+
       // Create a promise that waits for the API response
-      const cvContent = await new Promise<any>((resolve, reject) => {
+      const cvContent = await new Promise<{ content: string; file_name?: string }>((resolve, reject) => {
         const subscription = this.cvService.getMarkdownCV().subscribe({
           next: (response) => {
             if (response && response.content) {
@@ -272,7 +272,7 @@ export class AppComponent implements OnInit, OnDestroy {
             reject(apiError);
           }
         });
-        
+
         // Timeout after 10 seconds
         setTimeout(() => {
           subscription.unsubscribe();
@@ -283,7 +283,7 @@ export class AppComponent implements OnInit, OnDestroy {
       // Now we have the content, proceed with PDF generation
       if (cvContent && cvContent.content) {
         console.log('🔄 Converting markdown to HTML...');
-        
+
         // Convert markdown to HTML
         const marked = await import('marked');
         const htmlContent = await marked.marked(cvContent.content);
@@ -297,12 +297,12 @@ export class AppComponent implements OnInit, OnDestroy {
 
         // Generate PDF
         await this.pdfGenerator.generatePdf(htmlContent, fileName);
-        
+
         console.log('✅ PDF generated successfully:', fileName);
       } else {
         throw new Error('Invalid CV content received from API');
       }
-      
+
     } catch (error) {
       console.error('❌ PDF generation error:', error);
       // Show a brief, non-intrusive error message

@@ -1,4 +1,8 @@
 declare module 'html-to-pdfmake' {
-  function htmlToPdfmake(html: string, options?: any): any;
+  interface HtmlToPdfmakeOptions {
+    defaultStyles?: Record<string, Record<string, unknown>>;
+    [key: string]: unknown;
+  }
+  function htmlToPdfmake(html: string, options?: HtmlToPdfmakeOptions): unknown;
   export = htmlToPdfmake;
 }
