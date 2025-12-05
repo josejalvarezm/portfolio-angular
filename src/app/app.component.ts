@@ -7,74 +7,12 @@ import { CvApiService } from './services/cv-api.service';
 import { CvService } from './services/cv.service';
 import { PdfGeneratorService } from './services/pdf-generator.service';
 import { Subscription } from 'rxjs';
-import {
-  ClarityIcons,
-  userIcon,
-  cogIcon,
-  homeIcon,
-  vmBugIcon,
-  sunIcon,
-  moonIcon,
-  codeIcon,
-  briefcaseIcon,
-  bookIcon,
-  envelopeIcon,
-  printerIcon,
-  phoneHandsetIcon,
-  networkGlobeIcon,
-  clockIcon,
-  mapMarkerIcon,
-  barsIcon,
-  downloadIcon,
-  infoCircleIcon,
-  // Add missing icons used in development-story component
-  calendarIcon,
-  applicationIcon,
-  boltIcon,
-  successStandardIcon,
-  barChartIcon,
-  warningStandardIcon,
-  dashboardIcon,
-  // Add new icons for CV dropdown
-  fileGroupIcon,
-  angleIcon,
-  chatBubbleIcon
-} from '@cds/core/icon';
+import { environment } from '../environments/environment';
+import { registerAppIcons } from './core/icons/icon-registry';
 import { ThemeToggleComponent } from './shared/theme-toggle/theme-toggle.component';
 
-// Register the icons
-ClarityIcons.addIcons(
-  userIcon,
-  cogIcon,
-  homeIcon,
-  vmBugIcon,
-  sunIcon,
-  moonIcon,
-  codeIcon,
-  briefcaseIcon,
-  bookIcon,
-  envelopeIcon,
-  printerIcon,
-  phoneHandsetIcon,
-  networkGlobeIcon,
-  clockIcon,
-  mapMarkerIcon,
-  barsIcon,
-  downloadIcon,
-  infoCircleIcon,
-  // Register missing icons
-  calendarIcon,
-  applicationIcon,
-  boltIcon,
-  successStandardIcon,
-  barChartIcon,
-  warningStandardIcon,
-  dashboardIcon,
-  // Add new icons for CV dropdown
-  fileGroupIcon,
-  angleIcon,
-  chatBubbleIcon
-);
+// Register all application icons using centralized registry (SRP)
+registerAppIcons();
 
 @Component({
   selector: 'app-root',
@@ -244,7 +182,9 @@ export class AppComponent implements OnInit, OnDestroy {
   async generatePDFFromAPI(type: 'executive' | 'extended' = 'executive'): Promise<void> {
     try {
       this.isPdfGenerating = true;
-      console.log('🚀 Starting PDF generation from API...');
+      if (environment.debug?.enableApiLogging) {
+        console.log('🚀 Starting PDF generation from API...');
+      }
 
       // First, trigger the API call and wait for the response
       this.cvService.loadMarkdownCV(1); // Trigger the API call
@@ -254,12 +194,16 @@ export class AppComponent implements OnInit, OnDestroy {
         const subscription = this.cvService.getMarkdownCV().subscribe({
           next: (response) => {
             if (response && response.content) {
-              console.log('✅ CV content received, length:', response.content.length);
+              if (environment.debug?.enableApiLogging) {
+                console.log('✅ CV content received, length:', response.content.length);
+              }
               subscription.unsubscribe();
               resolve(response);
             } else if (response === null) {
               // Still loading, wait for next emission
-              console.log('⏳ Still waiting for API response...');
+              if (environment.debug?.enableApiLogging) {
+                console.log('⏳ Still waiting for API response...');
+              }
             } else {
               // Empty response after API call completed
               subscription.unsubscribe();
@@ -267,7 +211,9 @@ export class AppComponent implements OnInit, OnDestroy {
             }
           },
           error: (apiError) => {
-            console.error('❌ API error:', apiError);
+            if (environment.debug?.enableApiLogging) {
+              console.error('❌ API error:', apiError);
+            }
             subscription.unsubscribe();
             reject(apiError);
           }
@@ -282,7 +228,9 @@ export class AppComponent implements OnInit, OnDestroy {
 
       // Now we have the content, proceed with PDF generation
       if (cvContent && cvContent.content) {
-        console.log('🔄 Converting markdown to HTML...');
+        if (environment.debug?.enableApiLogging) {
+          console.log('🔄 Converting markdown to HTML...');
+        }
 
         // Convert markdown to HTML
         const marked = await import('marked');
@@ -293,20 +241,25 @@ export class AppComponent implements OnInit, OnDestroy {
           ? cvContent.file_name?.replace('.md', '_Executive.pdf') || 'Jose_Joaquin_Alvarez_Munoz_Executive_CV.pdf'
           : cvContent.file_name?.replace('.md', '_Extended.pdf') || 'Jose_Joaquin_Alvarez_Munoz_Extended_CV.pdf';
 
-        console.log('📄 Generating PDF with filename:', fileName);
+        if (environment.debug?.enableApiLogging) {
+          console.log('📄 Generating PDF with filename:', fileName);
+        }
 
         // Generate PDF
         await this.pdfGenerator.generatePdf(htmlContent, fileName);
 
-        console.log('✅ PDF generated successfully:', fileName);
+        if (environment.debug?.enableApiLogging) {
+          console.log('✅ PDF generated successfully:', fileName);
+        }
       } else {
         throw new Error('Invalid CV content received from API');
       }
 
     } catch (error) {
-      console.error('❌ PDF generation error:', error);
-      // Show a brief, non-intrusive error message
-      console.error('PDF generation failed. Please check console for details.');
+      if (environment.debug?.enableApiLogging) {
+        console.error('❌ PDF generation error:', error);
+        console.error('PDF generation failed. Please check console for details.');
+      }
     } finally {
       this.isPdfGenerating = false;
     }

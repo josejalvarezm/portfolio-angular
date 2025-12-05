@@ -1,4 +1,5 @@
 ﻿import { Injectable } from '@angular/core';
+import { environment } from '../../environments/environment';
 
 export interface PdfOptions {
   filename: string;
@@ -157,7 +158,9 @@ export class PdfGeneratorService {
       };
 
       pdfMake.createPdf(docDefinition).download(fileName);
-      console.log('PDF generation complete.');
+      if (environment.debug?.enableApiLogging) {
+        console.log('PDF generation complete.');
+      }
 
     } catch (error) {
       console.error('PDF generation error with PDFMake:', error);

@@ -54,6 +54,7 @@ import {
 import { ThemedImageComponent } from '../../shared/themed-image/themed-image.component';
 import { HomeContentService, HomeContent } from '../../services/home-content.service';
 import { CvService } from '../../services/cv.service';
+import { environment } from '../../../environments/environment';
 
 // Register the icons
 ClarityIcons.addIcons(
@@ -129,7 +130,7 @@ export class HomeComponent implements OnInit, OnDestroy {
     private cvService: CvService,
     private router: Router,
     private route: ActivatedRoute
-  ) {}
+  ) { }
 
   ngOnInit(): void {
     // Detect initial theme
@@ -145,7 +146,9 @@ export class HomeComponent implements OnInit, OnDestroy {
           this.content = content;
         },
         error: (error) => {
-          console.error('Error loading home content:', error);
+          if (environment.debug?.enableApiLogging) {
+            console.error('Error loading home content:', error);
+          }
           // Error handling
         }
       });

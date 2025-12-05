@@ -6,6 +6,7 @@ import { Observable, Subscription } from 'rxjs';
 import { CvService, CVData, MarkdownCVResponse } from '../../services/cv.service';
 import { PdfGeneratorService } from '../../services/pdf-generator.service';
 import { marked } from 'marked';
+import { environment } from '../../../environments/environment';
 import {
   ClarityIcons,
   downloadIcon,
@@ -50,14 +51,14 @@ export class CompactCvComponent implements OnInit, OnDestroy {
   error = '';
   cvId = 1; // Default CV ID, can be changed using setCvId() method
   cvMetadata: MarkdownCVResponse | null = null; // Store CV metadata for dynamic filenames
-  
+
   private subscription?: Subscription;
 
   constructor(
-    private cvService: CvService, 
+    private cvService: CvService,
     private http: HttpClient,
     private pdfGenerator: PdfGeneratorService
-  ) {}
+  ) { }
 
   ngOnInit(): void {
     this.loadMarkdownContent();
@@ -74,7 +75,7 @@ export class CompactCvComponent implements OnInit, OnDestroy {
 
     // Trigger the service to load markdown content with proper fallback chain
     this.cvService.loadMarkdownCV(this.cvId);
-    
+
     // Subscribe to the markdown content observable
     this.subscription = this.cvService.getMarkdownCV().subscribe({
       next: async (response) => {
@@ -93,7 +94,7 @@ export class CompactCvComponent implements OnInit, OnDestroy {
       error: async (error) => {
         console.error('Error loading CV content:', error);
         this.error = 'Failed to load CV content. Please try again later.';
-        
+
         // Use fallback content to ensure something is displayed
         this.markdownContent = 'CV not available';
         this.htmlContent = await marked(this.markdownContent);
@@ -203,20 +204,26 @@ export class CompactCvComponent implements OnInit, OnDestroy {
 
   async downloadFullCV(type: 'executive' | 'extended'): Promise<void> {
     if (!this.htmlContent || this.isLoading) {
-      console.warn('No content available for PDF generation');
+      if (environment.debug?.enableApiLogging) {
+        console.warn('No content available for PDF generation');
+      }
       return;
     }
 
     try {
       // Use the PDF generator with tight spacing for both executive and extended
-      const options = type === 'executive' 
+      const options = type === 'executive'
         ? this.pdfGenerator.getExecutiveOptions()
         : this.pdfGenerator.getExtendedOptions();
 
       await this.pdfGenerator.generatePdf(this.htmlContent, options.filename, options);
-      console.log(`${type} CV PDF generated successfully`);
+      if (environment.debug?.enableApiLogging) {
+        console.log(`${type} CV PDF generated successfully`);
+      }
     } catch (error) {
-      console.error(`Error generating ${type} PDF:`, error);
+      if (environment.debug?.enableApiLogging) {
+        console.error(`Error generating ${type} PDF:`, error);
+      }
       // Fallback to the original service method if PDF generation fails  
       this.cvService.downloadPdfCV(type);
     }
@@ -248,8 +255,8 @@ export class CompactCvComponent implements OnInit, OnDestroy {
       this.isLoading = true;
 
       // Generate filename based on CV metadata
-      const fileName = this.cvMetadata?.file_name?.replace('.md', '.pdf') || 
-                      'Jose_Joaquin_Alvarez_Munoz_CV.pdf';
+      const fileName = this.cvMetadata?.file_name?.replace('.md', '.pdf') ||
+        'Jose_Joaquin_Alvarez_Munoz_CV.pdf';
 
       // Get executive PDF options for professional formatting
       const pdfOptions = this.pdfGenerator.getExecutiveOptions(fileName);
@@ -279,8 +286,8 @@ export class CompactCvComponent implements OnInit, OnDestroy {
       this.isLoading = true;
 
       // Generate filename for extended version
-      const fileName = this.cvMetadata?.file_name?.replace('.md', '_Extended.pdf') || 
-                      'Jose_Joaquin_Alvarez_Munoz_Extended_CV.pdf';
+      const fileName = this.cvMetadata?.file_name?.replace('.md', '_Extended.pdf') ||
+        'Jose_Joaquin_Alvarez_Munoz_Extended_CV.pdf';
 
       // Get extended PDF options for detailed formatting
       const pdfOptions = this.pdfGenerator.getExtendedOptions(fileName);
